@@ -51,8 +51,13 @@
     endif
   endif
 
+  assign canonical_clean = canonical_url | default: '' | split: '?' | first
+  if canonical_clean != blank and current_page and current_page > 1
+    assign canonical_clean = canonical_clean | append: '?page=' | append: current_page
+  endif
+
   assign og_title = seo_title
-  assign og_url = canonical_url | default: '' | split: '?' | first | default: request.origin
+  assign og_url = canonical_clean | default: request.origin
   assign og_type = 'website'
   assign og_description = seo_description
 
@@ -151,7 +156,6 @@
   {%- endif -%}
 </title>
 
-{%- assign canonical_clean = canonical_url | default: '' | split: '?' | first -%}
 {%- if canonical_clean != blank -%}
   <link rel="canonical" href="{{ canonical_clean }}">
 {%- endif -%}
@@ -167,8 +171,6 @@
   assign should_noindex = false
 
   if request.page_type == 'search'
-    assign should_noindex = true
-  elsif current_page and current_page > 1
     assign should_noindex = true
   endif
 
