@@ -90,18 +90,28 @@
   assign og_image = glossary_page_image | default: page_image
 -%}
 {%- if og_image -%}
+  {%- liquid
+    assign og_image_w = og_image.width | at_most: 1200
+    assign og_image_h = og_image.height | times: og_image_w | divided_by: og_image.width
+  -%}
   <meta
     property="og:image"
-    content="https:{{ og_image | image_url }}"
+    content="https:{{ og_image | image_url: width: og_image_w }}"
   >
   <meta
     property="og:image:width"
-    content="{{ og_image.width }}"
+    content="{{ og_image_w }}"
   >
   <meta
     property="og:image:height"
-    content="{{ og_image.height }}"
+    content="{{ og_image_h }}"
   >
+  {% comment %}theme-check-disable RemoteAsset{% endcomment %}
+  <meta
+    name="twitter:image"
+    content="https:{{ og_image | image_url: width: og_image_w }}"
+  >
+  {% comment %}theme-check-enable RemoteAsset{% endcomment %}
 {%- endif -%}
 
 {%- if request.page_type == 'product' -%}
@@ -141,7 +151,10 @@
   {%- endif -%}
 </title>
 
-<link rel="canonical" href="{{ canonical_url | default: '' | split: '?' | first }}">
+{%- assign canonical_clean = canonical_url | default: '' | split: '?' | first -%}
+{%- if canonical_clean != blank -%}
+  <link rel="canonical" href="{{ canonical_clean }}">
+{%- endif -%}
 
 {% if seo_description != blank %}
   <meta
