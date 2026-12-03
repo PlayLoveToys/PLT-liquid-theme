@@ -29,6 +29,9 @@ export default async ({engine}) => {
       assert.match(result,/data-plt-product-error/);
       assert.match(result,/d-alert d-alert-error/);
       assert.match(result,/name="id"/);
+      assert(result.includes('id="product-form-'+item.key+'"'),'form id must resolve from the Liquid context');
+      assert.match(result,/data-type="add-to-cart-form"/);
+      assert.match(result,/name="add"/);
       assert.match(result,/data-editor-block="purchase"/);
       assert.match(result,/aria-busy="false"/);
     }
