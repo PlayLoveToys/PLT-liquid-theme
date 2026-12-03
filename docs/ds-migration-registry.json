@@ -595,5 +595,12 @@
       }
     }
   ],
-  "file_inventory": "ds-file-inventory.json"
+  "file_inventory": "ds-file-inventory.json",
+  "current_dependency": {
+    "theme_commit": "ede1a5bc8a64a47feeb9a6c1e9d258d9384bb16e",
+    "ds_pin": "5e710b67df8e806e497698f01527d76eeaa1d312",
+    "pr": 74,
+    "ci_run": 47184020848,
+    "preview_verified": false
+  }
 }
