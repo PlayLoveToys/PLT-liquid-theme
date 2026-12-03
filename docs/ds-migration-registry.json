@@ -1,0 +1,598 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "date": "2026-12-03",
+    "theme_commit": "dce62246d21db3f41366a548a2e4f899858af4f2",
+    "ds_pin": "bad8290",
+    "ds_candidate": "22ddc7502f3eae1a15c8e69eb49ab79afb6318d6"
+  },
+  "inventory_complete": false,
+  "notes": "Inventario inicial de componentes inspeccionados. Los estados no acreditan QA visual. Completar consumidores y dependencias transitivas en WO-001 antes de medir cobertura.",
+  "components": [
+    {
+      "id": "multicolumn",
+      "source": "sections/multicolumn.liquid",
+      "status": "partial",
+      "work_package": "WP-06",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Card",
+          "Button",
+          "Section Header"
+        ]
+      },
+      "legacy_dependencies": [
+        "Dawn SliderComponent (swipe móvil)"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      },
+      "note": "PR #68/#69; cinco heading_size pendientes"
+    },
+    {
+      "id": "multicolumn-2x2",
+      "source": "sections/multicolumn-2x2.liquid",
+      "status": "pending",
+      "work_package": "WP-06",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Card",
+          "Carousel"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-multicolumn.css",
+        "component-slider.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "main-product",
+      "source": "sections/main-product.liquid",
+      "status": "partial",
+      "work_package": "WP-03",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Product Detail",
+          "Product Gallery",
+          "Variant Picker",
+          "Quantity Selector",
+          "Buy Bar"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-main-product.css",
+        "component-accordion.css",
+        "component-slider.css",
+        "otros: inventariar"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "buy-buttons",
+      "source": "snippets/buy-buttons.liquid",
+      "status": "pending",
+      "work_package": "WP-03",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Buy Bar"
+        ]
+      },
+      "legacy_dependencies": [
+        "Dawn button markup"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "variant-picker",
+      "source": "snippets/product-variant-picker.liquid",
+      "status": "pending",
+      "work_package": "WP-03",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Variant Picker",
+          "Swatch"
+        ]
+      },
+      "legacy_dependencies": [
+        "Dawn product-variant-options"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "featured-product",
+      "source": "sections/featured-product.liquid",
+      "status": "partial",
+      "work_package": "WP-03",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Product Detail"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-featured-product.css",
+        "section-main-product.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "header",
+      "source": "sections/header.liquid",
+      "status": "pending",
+      "work_package": "WP-04",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Navbar",
+          "Megamenu",
+          "Predictive Search",
+          "Market Selector"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-list-menu.css",
+        "component-menu-drawer.css",
+        "plt-header-nav-compat.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "footer",
+      "source": "sections/footer.liquid",
+      "status": "partial",
+      "work_package": "WP-04",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Footer",
+          "Newsletter"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-footer.css",
+        "component-newsletter.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "main-collection",
+      "source": "sections/main-collection.liquid",
+      "status": "partial",
+      "work_package": "WP-05",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Product Grid",
+          "Filter Bar",
+          "Sort Select",
+          "Pagination"
+        ]
+      },
+      "legacy_dependencies": [
+        "template-collection.css",
+        "component-card.css",
+        "component-facets.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "collection-list",
+      "source": "sections/collection-list.liquid",
+      "status": "partial",
+      "work_package": "WP-05",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Collection Card",
+          "Carousel"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-collection-list.css",
+        "component-card.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "featured-collection",
+      "source": "sections/featured-collection.liquid",
+      "status": "partial",
+      "work_package": "WP-05",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Product Grid",
+          "Product Card"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-card.css",
+        "component-slider.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "related-products",
+      "source": "sections/related-products.liquid",
+      "status": "partial",
+      "work_package": "WP-05",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Product Grid"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-related-products.css",
+        "component-card.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "main-search",
+      "source": "sections/main-search.liquid",
+      "status": "partial",
+      "work_package": "WP-05",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Search Field",
+          "Filter Bar",
+          "Product Grid"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-search.css",
+        "component-facets.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "product-card",
+      "source": "snippets/card-product.liquid",
+      "status": "partial",
+      "work_package": "WP-05",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Product Card",
+          "Quick View"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-rating.css",
+        "component-volume-pricing.css",
+        "quantity-popover.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "slideshow",
+      "source": "sections/slideshow.liquid",
+      "status": "pending",
+      "work_package": "WP-06",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Carousel"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-image-banner.css",
+        "component-slider.css",
+        "component-slideshow.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "image-banner",
+      "source": "sections/image-banner.liquid",
+      "status": "pending",
+      "work_package": "WP-06",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Hero"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-image-banner.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "image-with-text",
+      "source": "sections/image-with-text.liquid",
+      "status": "pending",
+      "work_package": "WP-06",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Split CTA"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-image-with-text.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "featured-blog",
+      "source": "sections/featured-blog.liquid",
+      "status": "partial",
+      "work_package": "WP-06",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Editorial Card"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-article-card.css",
+        "section-featured-blog.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "main-cart-items",
+      "source": "sections/main-cart-items.liquid",
+      "status": "partial",
+      "work_package": "WP-07",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Cart Line",
+          "Quantity Selector"
+        ]
+      },
+      "legacy_dependencies": [
+        "cart-item-b: auditar dependencias transitivas"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "main-cart-footer",
+      "source": "sections/main-cart-footer.liquid",
+      "status": "partial",
+      "work_package": "WP-07",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Cart Summary"
+        ]
+      },
+      "legacy_dependencies": [
+        "auditar dependencias transitivas"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "main-blog",
+      "source": "sections/main-blog.liquid",
+      "status": "pending",
+      "work_package": "WP-08",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Editorial Card"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-article-card.css",
+        "section-main-blog.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "main-article",
+      "source": "sections/main-article.liquid",
+      "status": "partial",
+      "work_package": "WP-08",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Prose",
+          "Section Header"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-blog-post.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "rich-text",
+      "source": "sections/rich-text.liquid",
+      "status": "pending",
+      "work_package": "WP-08",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Rich Text"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-rich-text.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "collapsible-content",
+      "source": "sections/collapsible-content.liquid",
+      "status": "pending",
+      "work_package": "WP-08",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "FAQ"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-accordion.css",
+        "collapsible-content.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "contact-form",
+      "source": "sections/contact-form.liquid",
+      "status": "pending",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Form controls"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-contact-form.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "newsletter",
+      "source": "sections/newsletter.liquid",
+      "status": "pending",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Newsletter"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-newsletter.css",
+        "newsletter-section.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "main-login",
+      "source": "sections/main-login.liquid",
+      "status": "pending",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Form controls"
+        ]
+      },
+      "legacy_dependencies": [
+        "customer.css"
+      ],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    }
+  ]
+}
