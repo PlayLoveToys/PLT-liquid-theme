@@ -46,7 +46,17 @@ jobs:
         run: npm ci
 
       - name: shopify theme check (baseline)
+        env:
+          THEME_CHECK_REPORT: ${{ runner.temp }}/ds-current/theme-check.json
         run: npm run check:theme-check
+
+      - name: Upload current Theme Check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ds-current-theme-check
+          path: ${{ runner.temp }}/ds-current/theme-check.json
+          if-no-files-found: warn
 
       - name: check:plt
         run: npm run check:plt
@@ -84,3 +94,61 @@ jobs:
 
       - name: snippet harness
         run: npm run test:harness
+
+  ds-candidate:
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/wp-02-candidate-validation'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      DS_CANDIDATE: 5a9018f97494374fd3fe64602401e66efd03d983
+      LEGACY_ENFORCE_BULMA: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+      - name: Prepare immutable candidate
+        run: |
+          npm install --package-lock-only --ignore-scripts "@playlovetoys/platform@github:PlayLoveToys/PLT-design-system#${DS_CANDIDATE}"
+          npm ci
+          npm run sync:plt
+          npm run build:css
+      - name: Verify candidate contracts and gates
+        id: candidate_contracts
+        run: |
+          npm run check:plt
+          npm run check:theme-css
+          npm run check:theme-schemas -- --self-test
+          npm run check:theme-schemas
+          npm run check:tailwind-arbitrary
+          npm run check:no-legacy
+          npm run test:templates:ci
+      - name: Candidate Theme Check
+        if: ${{ !cancelled() && steps.candidate_contracts.outcome == 'success' }}
+        env:
+          THEME_CHECK_REPORT: ${{ runner.temp }}/ds-candidate/theme-check.json
+        run: npm run check:theme-check
+      - name: Install Playwright
+        id: candidate_playwright
+        if: ${{ !cancelled() && steps.candidate_contracts.outcome == 'success' }}
+        run: npx playwright install chromium
+      - name: Candidate harness
+        if: ${{ !cancelled() && steps.candidate_playwright.outcome == 'success' }}
+        run: npm run test:harness
+      - name: Capture candidate diff
+        if: always()
+        run: |
+          mkdir -p "${RUNNER_TEMP}/ds-candidate"
+          git add -N .
+          git diff --binary --no-ext-diff -- package.json package-lock.json snippets assets styles > "${RUNNER_TEMP}/ds-candidate/candidate.patch"
+          printf '%s\n' "$DS_CANDIDATE" > "${RUNNER_TEMP}/ds-candidate/sha.txt"
+          git status --short > "${RUNNER_TEMP}/ds-candidate/status.txt"
+      - name: Upload candidate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ds-candidate-evidence
+          path: ${{ runner.temp }}/ds-candidate

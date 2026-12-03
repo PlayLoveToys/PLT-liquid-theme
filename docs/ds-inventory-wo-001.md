@@ -65,3 +65,16 @@ PR #71 integrado en `c2eced49b868691720e122e8cf190d3f1f7fca58`. [CI del PR](http
 - Revisar las 103 rutas sin referencia literal antes de considerar cualquier retirada. Completar clasificación semántica y prueba de Preview.
 
 WO-001 sigue parcial. Se acepta la evidencia de ejecución del inventario inicial, no el porcentaje de conformidad DS. El siguiente incremento debe revisar el grafo refinado y completar fichas/consumidores antes de cerrar el inventario.
+
+
+## Grafo refinado — PR #72
+
+Fuente: CI post-merge [47176687067](https://github.com/PlayLoveToys/PLT-liquid-theme/actions/runs/47176687067), success, commit `ebe2fb95f6485ea741cc9e8055aba2ea89ab4542`. Artefacto [15760608843](https://github.com/PlayLoveToys/PLT-liquid-theme/actions/runs/47176687067/artifacts/15760608843), descargado y leído.
+
+- 450 archivos; 755 aristas resueltas; 334 candidatos alcanzables, 13 referenciados sin raíz alcanzable, 103 sin referencia literal.
+- 139 entradas dinámicas (48 menos que las 187 iniciales): 102 tipos de bloque, 19 referencias a bloques de tema/app, 11 renders, 3 asset_url, 3 imports externos/de paquete y 1 inline_asset_content.
+- 3 referencias no resueltas: icon-error, icon-3d-model, y la sección deshabilitada AA-Banner-HTML-copy en región. Este incremento corrige las dos referencias de iconos añadiendo .svg; el nuevo grafo debe confirmar la corrección. No elimina la sección deshabilitada.
+- 154 archivos Liquid de sections/snippets/blocks candidatos alcanzables: 44 con señal DS sin señal Dawn, 13 con ambas, 16 solo con señal Dawn y 81 sin ninguna. Son indicadores, no pruebas de conformidad. Los 55 CSS candidatos alcanzables incluyen 54 bajo assets y 1 bajo styles; no todos son Dawn.
+- Bloques locales de sección y apps externas deben distinguirse de bloques de tema; los 139 casos no son automáticamente errores. No declarar rutas muertas o cobertura DS verificada a partir de estos datos.
+
+WO-001 sigue parcial en clasificación semántica y dependencias dinámicas; WP-02 puede comenzar en paralelo según el plan.

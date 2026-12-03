@@ -140,3 +140,8 @@ WP-04..09 se despachan después de estabilizar sus dependencias. Cada orden debe
 Partir del HEAD actualizado de dev-ai, usar una rama aislada por paquete o incremento coherente y abrir PR a dev-ai. Si hay cambios upstream, aprobar el PR en DS antes de actualizar el pin consumidor. No modificar stage/main sin aprobación humana ni forzar ramas compartidas. Integrar cambios de docs/registro junto con cada PR.
 
 Objetivo final: 100% de componentes visuales activos bajo control de PLT inventariados y verificados con DS; cero CSS visual Dawn activo y cero overrides/excepciones visuales no resueltos; 4/4 locales verificados; CI y QA aprobados. Las superficies de terceros fuera del control del tema se documentan, no se cuentan como migradas. Los porcentajes se calculan a partir del inventario completo, no de muestras. No se promete calendario ni release antes de validar dependencias y alcance.
+
+## Seguimiento de ejecución
+
+- [WO-001 — inventario y grafo](ds-inventory-wo-001.md): PRs #71/#72 integrados; clasificación aún parcial.
+- [WP-02 — validación de candidato](ds-wp-02-candidate.md): prueba aislada de pin inmutable, sin cambiar todavía la dependencia efectiva.
