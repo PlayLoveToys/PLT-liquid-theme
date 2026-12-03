@@ -1,0 +1,2333 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "de6a05f985bc7e5fb4dea39ce02e0ff190c5adaf",
+  "scope": [
+    "assets",
+    "blocks",
+    "config",
+    "layout",
+    "sections",
+    "snippets",
+    "styles",
+    "templates"
+  ],
+  "method": "Complete Git tree path enumeration at baseline; not a completed semantic or runtime dependency audit.",
+  "counts": {
+    "assets": 203,
+    "blocks": 36,
+    "config": 2,
+    "layout": 2,
+    "sections": 63,
+    "snippets": 94,
+    "styles": 3,
+    "templates": 47
+  },
+  "total": 450,
+  "files": [
+    {
+      "path": "assets/a-plt-custom-style.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/aa-mesh-background.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/animations.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/base.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/cart-api.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/cart-fragment.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/cart.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/collapsible-content.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-accordion.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-article-card.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-card.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-cart-items.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-cart.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-collection-hero.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-complementary-products.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-deferred-media.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-discounts.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-facets.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-image-with-text.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-list-menu.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-list-payment.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-list-social.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-localization-form.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-mega-menu.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-menu-drawer.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-modal-video.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-model-viewer-ui.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-newsletter.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-pagination.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-pickup-availability.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-predictive-search.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-price.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-product-model.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-product-variant-picker.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-progress-bar.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-rating.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-search.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-show-more.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-slider.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-slideshow.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-swatch-input.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-swatch.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-totals.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/component-volume-pricing.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/constants.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/custom.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/customer.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/customer.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/details-disclosure.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/details-modal.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/email-signup-banner-background-mobile.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/email-signup-banner-background.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/faq.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/faq.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/font-loading.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/global.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/header-cart-bubble.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-3d-model.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-account.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-apple.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-arrow.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-banana.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-bluesky.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-bottle.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-box.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-caret.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-carrot.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-cart-empty.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-cart.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-chat-bubble.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-check-mark.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-checkmark.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-clipboard.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-close-small.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-close.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-copy.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-dairy-free.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-dairy.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-discount.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-dryer.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-error.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-eye.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-facebook.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-filter.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-fire.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-gluten-free.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-hamburger.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-heart.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-info.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-instagram.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-inventory-status.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-iron.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-leaf.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-leather.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-lightning-bolt.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-lipstick.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-lock.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-map-pin.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-minus.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-nut-free.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-padlock.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-pants.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-pause.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-paw-print.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-pepper.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-perfume.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-pinterest.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-plane.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-plant.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-play.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-plus.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-price-tag.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-question-mark.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-recycle.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-remove.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-reset.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-return.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-ruler.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-search.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-serving-dish.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-share.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-shirt.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-shoe.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-shopify.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-silhouette.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-snapchat.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-snowflake.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-star.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-stopwatch.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-success.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-tick.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-tiktok.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-truck.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-tumblr.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-twitter.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-unavailable.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-vimeo.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-washing.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-youtube.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/icon-zoom.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/loading-spinner.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/localization-form.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/magnify.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/main-search.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/mask-arch.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/mask-blobs.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/media-gallery.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/newsletter-section.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/password-modal.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/pickup-availability.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/playlovetoys_favicon.ico",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/plt-carousel-compat.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/plt-carousel.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/plt-cart-drawer-bridge.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/plt-header-nav-compat.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/plt-section-nav.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/plt-web-components.bundle.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/predictive-search.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/price-per-item.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/product-form.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/product-info.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/product-modal.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/product-model.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/pubsub.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/quantity-popover.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/quantity-popover.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/quick-add-bulk.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/quick-add.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/quick-add.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/quick-order-list.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/quick-order-list.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/recipient-form.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/return-icon.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/search-form.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/section-blog-post.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/section-collection-list.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/section-contact-form.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/section-email-signup-banner.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/section-featured-blog.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/section-featured-product.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/section-footer.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/section-image-banner.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/section-image-grid.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/section-main-blog.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/section-main-page.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/section-main-product.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/section-multicolumn.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/section-password.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/section-related-products.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/section-rich-text.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/share-hub-icon.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/share.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/show-more.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/sparkle.gif",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/square.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/sticky-header.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/template-collection.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/template-giftcard.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/theme-editor.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/theme.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/trineo.svg",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/video-section.css",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "assets/x_global-script-analytics.js",
+      "kind": "assets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/_aa-banner-slice.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/_aa-styled-button.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/_aa-styled-text-block.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/_divider.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/a-vertical-tab-card.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/ai_gen_block_21c03e4.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/ai_gen_block_76093fc.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/ai_gen_block_b6c6708.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/ai_gen_block_ee9d13a.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/b-card-article.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/b-card-collection.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/b-card-collections-grid.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/b-card-products-grid.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/b-carousel.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/b-cell.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/b-header.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/blog-carousel.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/blog_post_display.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/breadcrumb.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/button.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/flexible-content.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/glossary-term-external-links.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/glossary-term-related-links.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/glossary-term-synonyms.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/group.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/icon.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/jumbo-text.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/location_map.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/logo.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/marquee.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/masonry-collections.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/modern-2-column-blog.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/modern_blog_layout.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/service-area-link-list.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/spacer.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "blocks/text.liquid",
+      "kind": "blocks",
+      "review": "unreviewed"
+    },
+    {
+      "path": "config/settings_data.json",
+      "kind": "config",
+      "review": "unreviewed"
+    },
+    {
+      "path": "config/settings_schema.json",
+      "kind": "config",
+      "review": "unreviewed"
+    },
+    {
+      "path": "layout/password.liquid",
+      "kind": "layout",
+      "review": "unreviewed"
+    },
+    {
+      "path": "layout/theme.liquid",
+      "kind": "layout",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/_blocks.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/a-local-faqs.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/a-logo-motto.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/a-matrix.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/aa-email-signup.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/aa-header-section.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/aa-hero-toggle-content.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/aa-newsletter.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/after-page-content.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/after-page-richtext-content.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/apps.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/b-section.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/blog-mansory.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/collapsible-content.liquid",
+      "kind": "sections",
+      "review": "pending",
+      "component": "collapsible-content",
+      "work_package": "WP-08"
+    },
+    {
+      "path": "sections/collection-list.liquid",
+      "kind": "sections",
+      "review": "partial",
+      "component": "collection-list",
+      "work_package": "WP-05"
+    },
+    {
+      "path": "sections/contact-form.liquid",
+      "kind": "sections",
+      "review": "pending",
+      "component": "contact-form",
+      "work_package": "WP-09"
+    },
+    {
+      "path": "sections/custom-liquid.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/custom_section.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/email-signup-banner.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/featured-blog.liquid",
+      "kind": "sections",
+      "review": "partial",
+      "component": "featured-blog",
+      "work_package": "WP-06"
+    },
+    {
+      "path": "sections/featured-collection.liquid",
+      "kind": "sections",
+      "review": "partial",
+      "component": "featured-collection",
+      "work_package": "WP-05"
+    },
+    {
+      "path": "sections/featured-product.liquid",
+      "kind": "sections",
+      "review": "partial",
+      "component": "featured-product",
+      "work_package": "WP-03"
+    },
+    {
+      "path": "sections/footer-group.json",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/footer.liquid",
+      "kind": "sections",
+      "review": "partial",
+      "component": "footer",
+      "work_package": "WP-04"
+    },
+    {
+      "path": "sections/header-group.json",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/header.liquid",
+      "kind": "sections",
+      "review": "pending",
+      "component": "header",
+      "work_package": "WP-04"
+    },
+    {
+      "path": "sections/image-banner.liquid",
+      "kind": "sections",
+      "review": "pending",
+      "component": "image-banner",
+      "work_package": "WP-06"
+    },
+    {
+      "path": "sections/image-with-text.liquid",
+      "kind": "sections",
+      "review": "pending",
+      "component": "image-with-text",
+      "work_package": "WP-06"
+    },
+    {
+      "path": "sections/main-404.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/main-account.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/main-activate-account.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/main-addresses.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/main-article.liquid",
+      "kind": "sections",
+      "review": "partial",
+      "component": "main-article",
+      "work_package": "WP-08"
+    },
+    {
+      "path": "sections/main-blog-mansory.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/main-blog.liquid",
+      "kind": "sections",
+      "review": "pending",
+      "component": "main-blog",
+      "work_package": "WP-08"
+    },
+    {
+      "path": "sections/main-bloggle-article.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/main-cart-footer.liquid",
+      "kind": "sections",
+      "review": "partial",
+      "component": "main-cart-footer",
+      "work_package": "WP-07"
+    },
+    {
+      "path": "sections/main-cart-items.liquid",
+      "kind": "sections",
+      "review": "partial",
+      "component": "main-cart-items",
+      "work_package": "WP-07"
+    },
+    {
+      "path": "sections/main-collection-banner.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/main-collection-sanity.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/main-collection.liquid",
+      "kind": "sections",
+      "review": "partial",
+      "component": "main-collection",
+      "work_package": "WP-05"
+    },
+    {
+      "path": "sections/main-list-collections.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/main-login.liquid",
+      "kind": "sections",
+      "review": "pending",
+      "component": "main-login",
+      "work_package": "WP-09"
+    },
+    {
+      "path": "sections/main-order.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/main-page.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/main-password-footer.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/main-password-header.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/main-product.liquid",
+      "kind": "sections",
+      "review": "partial",
+      "component": "main-product",
+      "work_package": "WP-03"
+    },
+    {
+      "path": "sections/main-register.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/main-reset-password.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/main-search.liquid",
+      "kind": "sections",
+      "review": "partial",
+      "component": "main-search",
+      "work_package": "WP-05"
+    },
+    {
+      "path": "sections/multicolumn-2x2.liquid",
+      "kind": "sections",
+      "review": "pending",
+      "component": "multicolumn-2x2",
+      "work_package": "WP-06"
+    },
+    {
+      "path": "sections/multicolumn.liquid",
+      "kind": "sections",
+      "review": "partial",
+      "component": "multicolumn",
+      "work_package": "WP-06"
+    },
+    {
+      "path": "sections/multirow.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/newsletter.liquid",
+      "kind": "sections",
+      "review": "pending",
+      "component": "newsletter",
+      "work_package": "WP-09"
+    },
+    {
+      "path": "sections/page.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/pickup-availability.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/predictive-search.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/quick-order-list.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "sections/related-products.liquid",
+      "kind": "sections",
+      "review": "partial",
+      "component": "related-products",
+      "work_package": "WP-05"
+    },
+    {
+      "path": "sections/rich-text.liquid",
+      "kind": "sections",
+      "review": "pending",
+      "component": "rich-text",
+      "work_package": "WP-08"
+    },
+    {
+      "path": "sections/slideshow.liquid",
+      "kind": "sections",
+      "review": "pending",
+      "component": "slideshow",
+      "work_package": "WP-06"
+    },
+    {
+      "path": "sections/video.liquid",
+      "kind": "sections",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/_collection-hero-collapsable-content.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/_collection-seo-faqs.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/_filter-locale.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/_global-constants.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/_global-scripts-defer.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/_plt-collapse-icons.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/_plt-details-disclosure.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/_plt-ds-token-vars.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/_sanity-portable-text.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/_sanity-value.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/_theme-hreflang.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/_theme-plausible-script.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/aa-banner-slice.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/aa-cloudinary-image.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/article-card.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/avada-defer-css.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/b-cell.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/background-image.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/background-media.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/background-video.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/border-override.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/button.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/buy-buttons.liquid",
+      "kind": "snippets",
+      "review": "pending",
+      "component": "buy-buttons",
+      "work_package": "WP-03"
+    },
+    {
+      "path": "snippets/c-card-article.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/c-card-collection.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/c-card-collections-grid.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/c-card-products-grid.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/c-collection-mini.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/card-collection.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/card-product-quick-add.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/card-product.liquid",
+      "kind": "snippets",
+      "review": "partial",
+      "component": "product-card",
+      "work_package": "WP-05"
+    },
+    {
+      "path": "snippets/cart-drawer.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/cart-item-b.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/collection_structured_data.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/country-localization.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/defer-stylesheet.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/divider.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/ds-carousel.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/facets.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/gap-style.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/gift-card-recipient-form.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/global_favicon_renderer.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/global_seo_snippets.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/glossary-term-structured-data.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/header-drawer.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/header-dropdown-menu.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/header-mega-menu.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/header-search.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/icon-accordion.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/icon-with-text.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/language-localization.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/layout-panel-style.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/loading-spinner.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/meta-tags.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/overlay.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/pagination.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/plt-cart-drawer.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/plt-filter-bar.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/plt-pagination.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/plt-quantity-selector.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/plt-sort-select.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/plt-variant-picker.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/plt-web-components.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/portable-text-accordion.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/portable-text-asset.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/portable-text-block.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/portable-text-callout.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/portable-text-span.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/portable-text-video.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/portable-text.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/price-facet.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/price.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/product-media-gallery.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/product-media-modal.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/product-media.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/product-thumbnail.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/product-variant-options.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/product-variant-picker.liquid",
+      "kind": "snippets",
+      "review": "pending",
+      "component": "variant-picker",
+      "work_package": "WP-03"
+    },
+    {
+      "path": "snippets/progress-bar.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/quantity-input.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/quick-order-list-row.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/quick-order-list.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/quick-order-product-row.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/section.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/share-button.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/social-icons.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/spacing-padding.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/spacing-style.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/storefront-web-components-loader.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/swatch-input.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/swatch.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/text.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/typography-style.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "snippets/unit-price.liquid",
+      "kind": "snippets",
+      "review": "unreviewed"
+    },
+    {
+      "path": "styles/global.css",
+      "kind": "styles",
+      "review": "unreviewed"
+    },
+    {
+      "path": "styles/plt/variant-picker.css",
+      "kind": "styles",
+      "review": "unreviewed"
+    },
+    {
+      "path": "styles/plt/web-components.css",
+      "kind": "styles",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/404.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/article.bloggle-custom.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/article.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/blog.blog-pilar.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/blog.custom-blog.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/blog.custom-mansory-blog.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/blog.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/blog.masonry-blog.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/cart.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/collection.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/collection.lingerie.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/collection.plt.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/collection.sanity-content-collection.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/customers/account.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/customers/activate_account.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/customers/addresses.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/customers/login.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/customers/order.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/customers/register.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/customers/reset_password.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/gift_card.liquid",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/index.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/list-collections.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/metaobject/glossary_term.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/metaobject/html_pages.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/metaobject/local_page.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/metaobject/location_page.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/metaobject/region.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/metaobject/root_page.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/metaobject/seo_collection.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/metaobject/seo_keyword.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/page.age-restricted.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/page.avada-articles-tags.liquid",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/page.collabs.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/page.contact.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/page.general-blogs.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/page.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/page.our-locations.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/page.test.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/password.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/product.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/product.lingerie-product.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/product.promocional-product.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/robots.txt.liquid",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/search.avada-seo.liquid",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/search.json",
+      "kind": "templates",
+      "review": "unreviewed"
+    },
+    {
+      "path": "templates/search.json.liquid",
+      "kind": "templates",
+      "review": "unreviewed"
+    }
+  ],
+  "reference_graph": "Generate with npm run inventory:ds. Literal references are candidates; dynamic references, disabled sections, app blocks, selectors and runtime reachability require review."
+}
