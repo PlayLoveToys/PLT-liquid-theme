@@ -84,3 +84,53 @@ jobs:
 
       - name: snippet harness
         run: npm run test:harness
+
+  ds-candidate:
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/wp-02-candidate-validation'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      DS_CANDIDATE: 22ddc7502f3eae1a15c8e69eb49ab79afb6318d6
+      LEGACY_ENFORCE_BULMA: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+      - name: Prepare immutable candidate
+        run: |
+          npm install --package-lock-only --ignore-scripts "@playlovetoys/platform@github:PlayLoveToys/PLT-design-system#${DS_CANDIDATE}"
+          npm ci
+          npm run sync:plt
+          npm run build:css
+      - name: Verify candidate contracts and gates
+        run: |
+          npm run check:plt
+          npm run check:theme-css
+          npm run check:theme-schemas -- --self-test
+          npm run check:theme-schemas
+          npm run check:tailwind-arbitrary
+          npm run check:no-legacy
+          npm run test:templates:ci
+          npm run check:theme-check
+      - name: Install Playwright
+        run: npx playwright install chromium
+      - name: Candidate harness
+        run: npm run test:harness
+      - name: Capture candidate diff
+        if: always()
+        run: |
+          mkdir -p "${RUNNER_TEMP}/ds-candidate"
+          git add -N .
+          git diff --binary --no-ext-diff -- package.json package-lock.json snippets assets styles > "${RUNNER_TEMP}/ds-candidate/candidate.patch"
+          printf '%s\n' "$DS_CANDIDATE" > "${RUNNER_TEMP}/ds-candidate/sha.txt"
+          git status --short > "${RUNNER_TEMP}/ds-candidate/status.txt"
+      - name: Upload candidate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ds-candidate-evidence
+          path: ${{ runner.temp }}/ds-candidate
