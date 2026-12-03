@@ -43,8 +43,8 @@
           %}
         </fieldset>
       {%- elsif picker_type == 'button' -%}
-        <fieldset class="js product-form__input product-form__input--pill">
-          <legend class="form__label">{{ option.name }}</legend>
+        <fieldset class="js product-form__input flex flex-wrap gap-2" data-plt-option-pills>
+          <legend class="theme-label-bold">{{ option.name | escape }}</legend>
           {% render 'product-variant-options',
             product: product,
             option: option,

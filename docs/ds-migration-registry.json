@@ -119,6 +119,7 @@
         "theme": "playlovetoys",
         "components": [
           "Select",
+          "Button (native radio pills)",
           "Variant Picker (pending contract bridge)",
           "Swatch (pending)"
         ]
@@ -128,10 +129,10 @@
       ],
       "consumers": "pending inventory",
       "evidence": {
-        "functional_tests": "pdp-variant-dropdown harness added; pending CI",
+        "functional_tests": "PR #78 CI PASS 44/44; pdp-variant-pills added, pending CI",
         "preview_verified": false
       },
-      "note": "Plain dropdown uses DS primitives; Shopify option IDs, section rendering events and variant JSON retained. Pills and swatch dropdown still Dawn. Full shared component not integrated."
+      "note": "Plain dropdown and radio pills use DS primitives. Shopify server-authoritative option IDs/events and variant JSON preserved. Swatches and swatch dropdown still Dawn; complete WC bridge pending."
     },
     {
       "id": "featured-product",
