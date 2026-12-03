@@ -51,3 +51,9 @@ PR DS #27 fusionado en main: `5e710b67df8e806e497698f01527d76eeaa1d312`. Compara
 La rama feature/wp-02-adopt-ds usa temporalmente un workflow de adopción limitado a PRs de esa misma rama y repositorio. El job read-only genera el pin definitivo, lockfile, sincronización y CSS, ejecuta gates; un job separado con permiso contents:write puede aplicar el parche validado y publicar únicamente los archivos generados permitidos en esa rama (sin force). No modifica dev-ai, stage o main. La herramienta se retira después de confirmar el commit generado; se requiere nueva ejecución ordinaria sobre ese commit (los pushes del token de Actions no siempre generan nuevos workflows). Mantener el PR en draft hasta que se verifique el cambio real. Preview sigue pendiente antes de cerrar WP-02.
 
 Se retira el job temporal de validación del candidato #73; se conserva el reporte detallado de Theme Check.
+
+## Adopción integrada — PR #74
+
+El [PR #74](https://github.com/PlayLoveToys/PLT-liquid-theme/pull/74) se fusionó en dev-ai `ede1a5bc8a64a47feeb9a6c1e9d258d9384bb16e`. Se verificó package.json y el resolved de package-lock.json: ambos fijan `5e710b67df8e806e497698f01527d76eeaa1d312`. El [CI del commit definitivo](https://github.com/PlayLoveToys/PLT-liquid-theme/actions/runs/47184020848) pasó todos los gates. El [CI post-merge](https://github.com/PlayLoveToys/PLT-liquid-theme/actions/runs/47184361452) estaba en ejecución al verificar.
+
+Se retira el workflow temporal wp-02-adopt.yml y su permiso contents:write. Se conserva el CI ordinario y sus informes. WP-02: adopción técnica integrada, pendiente QA de humo en Shopify Preview con revisión verificable, mercados y dispositivos. No declarar componentes migrados por mera disponibilidad de adapters. El siguiente frente es WP-03 PDP y, en paralelo, WP-01/WO-001. No promover a stage/main sin aprobación.
