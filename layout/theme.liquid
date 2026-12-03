@@ -30,6 +30,13 @@
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     {%- endunless -%}
 
+    {%- comment -%} The design-system theme names these fonts and expects the app to load them. {%- endcomment -%}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    {% comment %}theme-check-disable RemoteAsset{% endcomment %}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Roboto+Condensed:wght@400;600;700&display=swap">
+    {% comment %}theme-check-enable RemoteAsset{% endcomment %}
+
     {%- comment -%} Preload fonts for better performance {%- endcomment -%}
     {%- unless settings.type_body_font.system? -%}
       {% comment %}theme-check-disable AssetPreload{% endcomment %}

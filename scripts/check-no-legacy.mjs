@@ -34,6 +34,11 @@ const ALPINE_STORE_PATTERNS = [
   /\$store\[/,
 ];
 
+/** Sections already migrated to the design system must not regain Dawn markup or CSS. */
+const MIGRATED_SECTIONS = {
+  'sections/multicolumn.liquid': /section-multicolumn\.css|component-slider\.css|multicolumn-card|class="button\b/,
+};
+
 /** Attribute-style directives only (avoids `[x-cloak]` rules in inline CSS). */
 const ALPINE_DIRECTIVE_PATTERNS = [
   /(?<!\[)\bx-data\s*=/,
@@ -121,6 +126,13 @@ function collectViolations() {
         file: 'layout/theme.liquid',
         detail: 'do not add Alpine CDN while bundled runtime is retired',
       });
+    }
+  }
+
+  for (const [file, pattern] of Object.entries(MIGRATED_SECTIONS)) {
+    const content = fs.readFileSync(path.join(root, file), 'utf8');
+    for (const hit of lineHits(content, [pattern])) {
+      violations.push({ kind: 'dawn-regression', file, line: hit.line, detail: hit.text.trim() });
     }
   }
 
