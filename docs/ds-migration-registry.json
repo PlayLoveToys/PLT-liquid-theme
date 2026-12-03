@@ -7,7 +7,7 @@
     "ds_candidate": "22ddc7502f3eae1a15c8e69eb49ab79afb6318d6"
   },
   "inventory_complete": false,
-  "notes": "Inventario inicial de componentes inspeccionados. Los estados no acreditan QA visual. Completar consumidores y dependencias transitivas en WO-001 antes de medir cobertura.",
+  "notes": "27 component records from initial inspection; complete baseline path enumeration in ds-file-inventory.json. Semantic classification and dependency review remain open. No verified coverage percentage until complete.",
   "components": [
     {
       "id": "multicolumn",
@@ -594,5 +594,6 @@
         "preview_verified": false
       }
     }
-  ]
+  ],
+  "file_inventory": "ds-file-inventory.json"
 }

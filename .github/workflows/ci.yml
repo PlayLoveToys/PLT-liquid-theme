@@ -60,6 +60,17 @@ jobs:
       - name: check:tailwind-arbitrary
         run: npm run check:tailwind-arbitrary
 
+      - name: DS inventory self-test and graph
+        run: |
+          npm run inventory:ds -- --self-test
+          npm run --silent inventory:ds > "${RUNNER_TEMP}/plt-ds-reference-graph.json"
+
+      - name: Upload DS reference graph
+        uses: actions/upload-artifact@v4
+        with:
+          name: plt-ds-reference-graph
+          path: ${{ runner.temp }}/plt-ds-reference-graph.json
+
       - name: check:no-legacy
         env:
           LEGACY_ENFORCE_BULMA: '1'
