@@ -18,6 +18,15 @@
         assign gift_card_recipient_feature_active = true
       endif
 
+      assign quantity_rule_soldout = false
+      if product.selected_or_first_available_variant != null
+        if product.selected_or_first_available_variant.inventory_management == 'shopify' and product.selected_or_first_available_variant.inventory_policy != 'continue'
+          if product.selected_or_first_available_variant.quantity_rule.min > product.selected_or_first_available_variant.inventory_quantity
+            assign quantity_rule_soldout = true
+          endif
+        endif
+      endif
+
       assign show_dynamic_checkout = false
       if block.settings.show_dynamic_checkout and gift_card_recipient_feature_active == false
         assign show_dynamic_checkout = true
@@ -29,11 +38,10 @@
       data-hide-errors="{{ gift_card_recipient_feature_active }}"
       data-section-id="{{ section.id }}"
     >
-      <div class="product-form__error-message-wrapper" role="alert" hidden>
-        <span class="svg-wrapper">
-          {{- 'icon-error.svg' | inline_asset_content -}}
-        </span>
-        <span class="product-form__error-message"></span>
+      <div data-plt-product-error role="alert" hidden>
+        <div class="d-alert d-alert-error mb-4">
+          <span class="product-form__error-message"></span>
+        </div>
       </div>
 
       {%- form 'product',
@@ -61,23 +69,12 @@
         {%- endif -%}
 
         <div class="product-form__buttons">
-          {%- liquid
-            assign check_against_inventory = true
-            if product.selected_or_first_available_variant.inventory_management != 'shopify' or product.selected_or_first_available_variant.inventory_policy == 'continue'
-              assign check_against_inventory = false
-            endif
-            if product.selected_or_first_available_variant.quantity_rule.min > product.selected_or_first_available_variant.inventory_quantity and check_against_inventory
-              assign quantity_rule_soldout = true
-            endif
-          -%}
           <button
             id="ProductSubmitButton-{{ section_id }}"
             type="submit"
             name="add"
-            class="
-              product-form__submit button
-              button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}
-            "
+            class="product-form__submit d-btn d-btn-block theme-label-bold {% if show_dynamic_checkout %}d-btn-outline{% else %}d-btn-primary{% endif %}"
+            aria-busy="false"
             {% if product.selected_or_first_available_variant.available == false
               or quantity_rule_soldout
               or product.selected_or_first_available_variant == null
@@ -94,7 +91,7 @@
                 {{ 'products.product.add_to_cart' | t }}
               {%- endif -%}
             </span>
-            {%- render 'loading-spinner' -%}
+            {%- render 'loading-spinner', class: 'loading__spinner hidden static' -%}
           </button>
           {%- if show_dynamic_checkout -%}
             {{ form | payment_button }}
@@ -108,7 +105,7 @@
         <button
           type="submit"
           name="add"
-          class="product-form__submit button button--full-width button--primary"
+          class="product-form__submit d-btn d-btn-block d-btn-primary theme-label-bold"
           disabled
         >
           {{ 'products.product.sold_out' | t }}

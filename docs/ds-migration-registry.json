@@ -84,22 +84,31 @@
     {
       "id": "buy-buttons",
       "source": "snippets/buy-buttons.liquid",
-      "status": "pending",
+      "status": "partial",
       "work_package": "WP-03",
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Buy Bar"
+          "Button",
+          "Alert",
+          "Buy Bar (future sticky integration)"
         ]
       },
       "legacy_dependencies": [
-        "Dawn button markup"
+        "product-form__submit/buttons layout hooks in section-main-product.css",
+        "loading-spinner SVG + legacy animation",
+        "pickup availability CSS",
+        "gift-card recipient and Shopify dynamic checkout surfaces"
       ],
-      "consumers": "pending inventory",
+      "consumers": [
+        "sections/main-product.liquid",
+        "sections/featured-product.liquid"
+      ],
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "pdp-purchase-controls real snippet and mocked cart interaction; pending CI",
         "preview_verified": false
-      }
+      },
+      "note": "Primary/outline buttons and error alert use DS; retained Shopify integration and transitional spinner/layout. Sticky Buy Bar is separate."
     },
     {
       "id": "variant-picker",
@@ -613,7 +622,7 @@
         "sections/main-product.liquid"
       ],
       "evidence": {
-        "functional_tests": "pdp-description harness added; pending CI",
+        "functional_tests": "PR #76 CI PASS, Preview pending",
         "preview_verified": false
       },
       "note": "Uses synchronized DS renderer. Merchant HTML preserved; links escaped; collection list punctuation corrected. Verify computed styles and legacy selectors before declaring migrated."
