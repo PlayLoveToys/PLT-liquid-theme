@@ -54,10 +54,10 @@
         </fieldset>
       {%- else -%}
         <div class="product-form__input product-form__input--dropdown">
-          <label class="form__label" for="Option-{{ section.id }}-{{ forloop.index0 }}">
-            {{ option.name }}
+          <label class="{% if picker_type == 'swatch_dropdown' %}form__label{% else %}theme-label-bold{% endif %}" for="Option-{{ section.id }}-{{ forloop.index0 }}">
+            {{ option.name | escape }}
           </label>
-          <div class="select">
+          <div{% if picker_type == 'swatch_dropdown' %} class="select"{% endif %}>
             {%- if picker_type == 'swatch_dropdown' -%}
               <span
                 data-selected-value
@@ -68,7 +68,7 @@
             {%- endif -%}
             <select
               id="Option-{{ section.id }}-{{ forloop.index0 }}"
-              class="select__select"
+              class="{% if picker_type == 'swatch_dropdown' %}select__select{% else %}d-select w-full{% endif %}"
               name="options[{{ option.name | escape }}]"
               form="{{ product_form_id }}"
             >
@@ -79,9 +79,11 @@
                 picker_type: picker_type
               %}
             </select>
-            <span class="svg-wrapper">
-              {{- 'icon-caret.svg' | inline_asset_content -}}
-            </span>
+            {%- if picker_type == 'swatch_dropdown' -%}
+              <span class="svg-wrapper">
+                {{- 'icon-caret.svg' | inline_asset_content -}}
+              </span>
+            {%- endif -%}
           </div>
         </div>
       {%- endif -%}
