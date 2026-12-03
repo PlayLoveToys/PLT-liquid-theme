@@ -11,7 +11,6 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="">
 
     {% render 'meta-tags' %}
     <!-- hreflang -->
@@ -318,6 +317,10 @@
       @layer legacy, theme, base, components, utilities;
     </style>
     {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {%- comment -%} Start fetching base.css before the @import below discovers it (avoids a serial CSS waterfall). {%- endcomment -%}
+    {% comment %}theme-check-disable AssetPreload{% endcomment %}
+    <link rel="preload" href="{{ 'base.css' | asset_url }}" as="style">
+    {% comment %}theme-check-enable AssetPreload{% endcomment %}
     <style>
       @import url('{{ 'base.css' | asset_url }}') layer(legacy);
     </style>

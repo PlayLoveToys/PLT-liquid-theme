@@ -1,3 +1,4 @@
+{% comment %}theme-check-disable RemoteAsset{% endcomment %}
 {% liquid
   assign page_type = request.page_type
   assign subfolder = ''
@@ -5,57 +6,75 @@
   assign ca_index_only = false
   assign us_index_only = false
   assign glossary_hreflang = false
+  assign emit_hreflang = false
 
   case page_type
     when 'index'
+      assign emit_hreflang = true
       assign subfolder = ''
       assign handle_url = ''
 
     when 'product'
+      assign emit_hreflang = true
       assign subfolder = 'products/'
       assign handle_url = product.handle
 
     when 'collection'
+      assign emit_hreflang = true
       assign subfolder = 'collections/'
       assign handle_url = collection.handle
 
     when 'blog'
+      assign emit_hreflang = true
       assign subfolder = 'blogs/'
       assign handle_url = blog.handle
 
     when 'article'
-      assign subfolder = 'blogs/'
+      assign emit_hreflang = true
+      assign subfolder = 'blogs/' | append: article.blog.handle | append: '/'
       assign handle_url = article.handle
 
     when 'page'
+      assign emit_hreflang = true
       assign subfolder = 'pages/'
       assign handle_url = page.handle
 
     when 'metaobject'
       if metaobject.system.type == 'location_page'
+        assign emit_hreflang = true
         assign subfolder = 'pages/canada-location/'
         assign handle_url = metaobject.system.handle
         assign ca_index_only = true
       elsif metaobject.system.type == 'region'
+        assign emit_hreflang = true
         assign subfolder = 'pages/canada/'
         assign handle_url = metaobject.system.handle
         assign ca_index_only = true
       elsif metaobject.system.type == 'local_page'
+        assign emit_hreflang = true
         assign subfolder = 'pages/en-us/'
         assign handle_url = metaobject.system.handle
         assign us_index_only = true
       elsif metaobject.system.type == 'glossary_term'
+        assign emit_hreflang = true
         assign subfolder = 'pages/glossary/'
         assign handle_url = metaobject.system.handle
         assign glossary_hreflang = true
       endif
+    when 'list-collections'
+      assign emit_hreflang = true
+      assign subfolder = 'collections'
+      assign handle_url = ''
     when 'search'
+      assign emit_hreflang = true
       assign subfolder = 'search/'
       assign handle_url = ''
   endcase
 %}
 
-{% if glossary_hreflang %}
+{% if emit_hreflang == false %}
+  {%- comment -%}No alternates for cart, 404, account, password, gift card pages.{%- endcomment -%}
+{% elsif glossary_hreflang %}
   {% assign current_term = metaobject.term.value %}
   {% assign glossary_default_url = metaobject.system.url | default: canonical_url %}
 
@@ -114,6 +133,11 @@
   <link
     rel="alternate"
     hreflang="en-US"
+    href="https://playlovetoys.com/{{- subfolder -}}{{- handle_url -}}"
+  >
+  <link
+    rel="alternate"
+    hreflang="es-US"
     href="https://playlovetoys.com/es/{{- subfolder -}}{{- handle_url -}}"
   >
   {% if request.host != 'playlovetoys.com' %}
@@ -147,3 +171,4 @@
     href="https://playlovetoys.ca/fr/{{- subfolder -}}{{- handle_url -}}"
   >
 {% endif %}
+{% comment %}theme-check-enable RemoteAsset{% endcomment %}

@@ -788,8 +788,14 @@
               {% if selected_variant.sku != blank %}
               "sku": {{ selected_variant.sku | json }},
               {% endif %}
-              {% if selected_variant.barcode != blank %}
-              "gtin": {{ selected_variant.barcode | json }},
+              {%- assign barcode_len = selected_variant.barcode | strip | size -%}
+              {%- assign barcode_num = selected_variant.barcode | strip | plus: 0 -%}
+              {%- assign barcode_valid = false -%}
+              {%- if barcode_len == 8 or barcode_len == 12 or barcode_len == 13 or barcode_len == 14 -%}
+                {%- if barcode_num > 0 -%}{%- assign barcode_valid = true -%}{%- endif -%}
+              {%- endif -%}
+              {% if barcode_valid %}
+              "gtin": {{ selected_variant.barcode | strip | json }},
               {% endif %}
               {% if product.vendor != blank %}
               "brand": {
@@ -804,11 +810,12 @@
       ],
               "offers": {
                 "@type": "AggregateOffer",
-                "priceCurrency": {{ shop.currency | json }},
+                "priceCurrency": {{ cart.currency.iso_code | json }},
                 "offerCount": {{ product.variants.size }},
                 "lowPrice": {{ product.price_min | divided_by: 100.0 | json }},
                 "highPrice": {{ product.price_max | divided_by: 100.0 | json }},
-                "availability": "https://schema.org/{% if selected_variant.available %}InStock{% else %}OutOfStock{% endif %}",
+                "url": {{ request.origin | append: product.url | json }},
+                "availability": "https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}",
                 "seller": {
                   "@type": "Organization",
                   "name": {{ shop.name | json }}

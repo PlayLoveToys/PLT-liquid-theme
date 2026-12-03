@@ -1,18 +1,20 @@
-{% for group in robots.default_groups %}
-{{- group.user_agent }}
-
-{%- for rule in group.rules %}
-  {{- rule -}}
-{% endfor %}
-
-{%- if group.sitemap != blank %}
-{{- group.sitemap -}}
-{% endif %}
-{% endfor %}
-
-
+{%- comment -%}
+  Extra rules must live INSIDE the `User-agent: *` group. Rules written after the
+  last group (as before) attach to whichever bot group happens to come last.
+{%- endcomment -%}
+{%- for group in robots.default_groups -%}
+{{ group.user_agent }}
+{% for rule in group.rules -%}
+{{ rule }}
+{% endfor -%}
+{%- if group.user_agent.value == '*' -%}
 Disallow: /search
 Disallow: /cart
 Disallow: /checkout
 Disallow: /account
 Disallow: /*.atom
+{% endif -%}
+{%- if group.sitemap != blank -%}
+{{ group.sitemap }}
+{% endif %}
+{% endfor -%}
