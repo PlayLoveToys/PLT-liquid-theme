@@ -593,6 +593,30 @@
         "functional_tests": "pending",
         "preview_verified": false
       }
+    },
+    {
+      "id": "product-description",
+      "source": "snippets/product-description.liquid",
+      "status": "partial",
+      "work_package": "WP-03",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "RichText",
+          "plt-prose"
+        ]
+      },
+      "legacy_dependencies": [
+        "product__description / quick-add-hidden integration hooks; PDP shell still loads section-main-product.css"
+      ],
+      "consumers": [
+        "sections/main-product.liquid"
+      ],
+      "evidence": {
+        "functional_tests": "pdp-description harness added; pending CI",
+        "preview_verified": false
+      },
+      "note": "Uses synchronized DS renderer. Merchant HTML preserved; links escaped; collection list punctuation corrected. Verify computed styles and legacy selectors before declaring migrated."
     }
   ],
   "file_inventory": "ds-file-inventory.json",
