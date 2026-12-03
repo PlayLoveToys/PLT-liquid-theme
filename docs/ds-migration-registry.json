@@ -105,7 +105,7 @@
         "sections/featured-product.liquid"
       ],
       "evidence": {
-        "functional_tests": "pdp-purchase-controls real snippet and mocked cart interaction; pending CI",
+        "functional_tests": "PR #77 ordinary CI PASS: 43/43 harness cases; Preview pending",
         "preview_verified": false
       },
       "note": "Primary/outline buttons and error alert use DS; retained Shopify integration and transitional spinner/layout. Sticky Buy Bar is separate."
@@ -113,13 +113,14 @@
     {
       "id": "variant-picker",
       "source": "snippets/product-variant-picker.liquid",
-      "status": "pending",
+      "status": "partial",
       "work_package": "WP-03",
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Variant Picker",
-          "Swatch"
+          "Select",
+          "Variant Picker (pending contract bridge)",
+          "Swatch (pending)"
         ]
       },
       "legacy_dependencies": [
@@ -127,9 +128,10 @@
       ],
       "consumers": "pending inventory",
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "pdp-variant-dropdown harness added; pending CI",
         "preview_verified": false
-      }
+      },
+      "note": "Plain dropdown uses DS primitives; Shopify option IDs, section rendering events and variant JSON retained. Pills and swatch dropdown still Dawn. Full shared component not integrated."
     },
     {
       "id": "featured-product",

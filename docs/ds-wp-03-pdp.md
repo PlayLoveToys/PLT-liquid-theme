@@ -30,3 +30,12 @@ Harness tests available/soldout/minimum/backorder/unavailable/placeholder/expres
 ### Harness correction — PR #77
 
 The first purchase harness run rendered an empty form (42/43 cases passed). LiquidJS 10.30.1's renderTemplates without an emitter creates its own buffer and returns it; the old Shopify form shim discarded that return value. The shim also read a nonexistent tagToken.hash, losing form IDs/classes. Fix the shared harness to render nested templates into the existing emitter and evaluate named Shopify form attributes in context. Add a regression probe and assert real form IDs/data-type in the purchase test. No production Liquid, JS or CSS changes in this correction. The stronger harness may expose previously masked cases; retain all assertions and investigate any CI failures. Full CI pending.
+
+
+## WP-03.3a — Plain variant dropdown
+
+PR #77 merged at `17c16b07fdda18fe75e52ac3518593c5926ccc7a`; [CI](https://github.com/PlayLoveToys/PLT-liquid-theme/actions/runs/47187004428) PASS (43/43 harness cases, Theme Check 5/362). The corrected harness preserves Shopify form bodies.
+
+Replace plain dropdown's Dawn select/label/extra caret with d-select w-full and theme-label-bold. Preserve variant-selects, product-form association, data-option-value-id, data-product-url, selected state, unavailable options and selected-variant JSON. Escape option names and labels; use normalized option value name. Keep swatch dropdown and pill modes on existing markup until shared contracts cover their behavior. No changes to generated CSS or vendor files. New harness renders real snippets and executes production VariantSelects class with mocked publish to verify multiple option IDs, cross-product URL, responsive layout and single-variant fallback. Shopify Section Rendering and high-variant behavior remain unverified in Preview. Do not declare full Variant Picker migrated. Next increments: swatch/pill states and accessible labels; bridge server-authoritative option selections to upstream DS contract, including combined listings.
+
+The available browser Preview was readable as text only; no computed CSS, interaction or deployed commit identity could be established.
