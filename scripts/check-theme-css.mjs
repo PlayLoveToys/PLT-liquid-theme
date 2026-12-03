@@ -4,7 +4,9 @@
  * owns component CSS (mega-menu, bento, …). Fail closed when global.css
  * imports playlovetoys but the compiled bundle is missing required markers.
  */
+import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -47,6 +49,26 @@ if (missing.length > 0) {
   );
   process.exit(1);
 }
+
+// The committed bundle must be exactly what the canonical sources compile to.
+const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'theme-css-'));
+const fresh = path.join(outDir, 'theme.css');
+try {
+  execFileSync(
+    path.join(root, 'node_modules', '.bin', 'tailwindcss'),
+    ['-i', 'styles/global.css', '-o', fresh, '--minify'],
+    {cwd: root, stdio: 'ignore'},
+  );
+  if (fs.readFileSync(fresh, 'utf8') !== themeCss) {
+    process.stderr.write(
+      'check-theme-css: assets/theme.css differs from a fresh build. Run: npm run build:css\n',
+    );
+    process.exitCode = 1;
+  }
+} finally {
+  fs.rmSync(outDir, {recursive: true, force: true});
+}
+if (process.exitCode) process.exit();
 
 process.stdout.write(
   `check-theme-css: ok (${REQUIRED_MARKERS.length} markers present)\n`,

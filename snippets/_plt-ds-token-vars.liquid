@@ -6,24 +6,20 @@
     scheme — objeto de esquema (solo color_scheme)
 {%- endcomment -%}
 {%- if scope == 'color_scheme' and scheme != blank -%}
+  {%- comment -%}
+    Brand and semantic colours belong to the design-system theme. Only surface and text
+    colours follow the Shopify scheme, so dark sections (header, footer) stay legible
+    until the design system offers a dark surface variant.
+  {%- endcomment -%}
   {%- liquid
     assign plt_bg = scheme.settings.background
     assign plt_base_200 = plt_bg | color_lighten: 4
     assign plt_base_300 = plt_bg | color_darken: 6
-    assign plt_on_primary = scheme.settings.button_label
-    assign plt_secondary = scheme.settings.secondary_button_label
-    assign plt_accent = scheme.settings.shadow
   -%}
   --plt-color-base-100: {{ plt_bg }};
   --plt-color-base-200: {{ plt_base_200 }};
   --plt-color-base-300: {{ plt_base_300 }};
   --plt-color-base-content: {{ scheme.settings.text }};
-  --plt-color-primary: {{ scheme.settings.button }};
-  --plt-color-primary-content: {{ plt_on_primary }};
-  --plt-color-secondary: {{ plt_secondary }};
-  --plt-color-secondary-content: {{ plt_on_primary }};
-  --plt-color-accent: {{ plt_accent }};
-  --plt-color-accent-content: {{ plt_on_primary }};
   --plt-color-neutral: {{ scheme.settings.text }};
   --plt-color-neutral-content: {{ scheme.settings.background }};
 {%- elsif scope == 'global' -%}
