@@ -46,7 +46,17 @@ jobs:
         run: npm ci
 
       - name: shopify theme check (baseline)
+        env:
+          THEME_CHECK_REPORT: ${{ runner.temp }}/ds-current/theme-check.json
         run: npm run check:theme-check
+
+      - name: Upload current Theme Check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ds-current-theme-check
+          path: ${{ runner.temp }}/ds-current/theme-check.json
+          if-no-files-found: warn
 
       - name: check:plt
         run: npm run check:plt
@@ -107,6 +117,7 @@ jobs:
           npm run sync:plt
           npm run build:css
       - name: Verify candidate contracts and gates
+        id: candidate_contracts
         run: |
           npm run check:plt
           npm run check:theme-css
@@ -115,10 +126,17 @@ jobs:
           npm run check:tailwind-arbitrary
           npm run check:no-legacy
           npm run test:templates:ci
-          npm run check:theme-check
+      - name: Candidate Theme Check
+        if: ${{ !cancelled() && steps.candidate_contracts.outcome == 'success' }}
+        env:
+          THEME_CHECK_REPORT: ${{ runner.temp }}/ds-candidate/theme-check.json
+        run: npm run check:theme-check
       - name: Install Playwright
+        id: candidate_playwright
+        if: ${{ !cancelled() && steps.candidate_contracts.outcome == 'success' }}
         run: npx playwright install chromium
       - name: Candidate harness
+        if: ${{ !cancelled() && steps.candidate_playwright.outcome == 'success' }}
         run: npm run test:harness
       - name: Capture candidate diff
         if: always()

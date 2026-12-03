@@ -24,3 +24,12 @@ La CI ordinaria verifica el pin actual por separado. La ejecución candidata no 
 Revisar el artefacto y gates del candidato; si son conformes, incorporar pin, lockfile, snippets/bundle y CSS compilado de forma atómica. Si aparece incompatibilidad, corregir upstream o el adaptador en PR acotado. Añadir pruebas de humo y Preview antes de declarar WP-02 completado. Retirar la condición temporal del job cuando finalice la evaluación o convertirla en un mecanismo reutilizable aprobado.
 
 WO-001 continúa en paralelo (clasificación y referencias dinámicas). No hay cambios de pin en este incremento, ni promoción a stage/main.
+
+
+## Primera ejecución: candidato bloqueado
+
+Run [47177241838](https://github.com/PlayLoveToys/PLT-liquid-theme/actions/runs/47177241838), job [ds-candidate](https://github.com/PlayLoveToys/PLT-liquid-theme/actions/runs/47177241838/job/144506358469): FAIL. Gates ordinarios con el pin instalado y branch-flow: PASS.
+
+El candidato sincroniza 28 artefactos. CSS, schemas, Tailwind, no-legacy y 42/42 templates: PASS. Shopify CLI 3.91.0 reporta 23 errores y 367 warnings frente a los límites 6/362. Harness candidato no ejecutado por el fallo anterior. El parche candidato contiene 18 snippets nuevos, cambios de bundle, CSS, lockfile y pin; no debe integrarse.
+
+El wrapper de Theme Check descartaba las incidencias individuales. Se amplía su diagnóstico sin modificar el baseline: registrar JSON completo del pin instalado y candidato como artefactos y mostrar incidencias por archivo al superar el límite. El harness candidato se ejecuta independientemente del resultado de Theme Check si los contratos previos pasan; cualquier fallo sigue bloqueando el job. Comparar ambos JSON por archivo, regla, severidad y mensaje (sin confundir diferencias de línea con nuevos defectos). Las correcciones de adapters sincronizados corresponden a PLT-design-system, no a copias locales. Si la causa es una incompatibilidad de herramienta, documentarla y validar una solución reproducible sin relajar la exigencia. No aprobar el candidato hasta que los gates estén verdes.
