@@ -26,6 +26,8 @@ export default async ({engine})=>{
   assert.match(ordinary,/name="options\[Size\]"/);
   assert.match(ordinary,/form="product-form-variant-test"/);
   assert.match(ordinary,/data-option-value-id="12"/);
+  assert.match(ordinary,/id="variant-test-1-0"/);
+  assert.match(ordinary,/id="variant-test-2-1"/);
   assert.match(ordinary,/data-product-url="\/products\/other"/);
   assert.match(ordinary,/Small &amp; compact/);
   assert.match(ordinary,/data-selected-variant/);

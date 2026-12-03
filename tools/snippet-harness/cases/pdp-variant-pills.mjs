@@ -23,7 +23,9 @@ export default async ({engine})=>{
   assert.match(html,/aria-label="Small &amp; compact"/);
   assert.match(html,/data-option-value-id="12"/);
   assert.match(html,/data-product-url="\/products\/other"/);
-  assert.match(html,/form="product-form-pill-test"/);
+  assert.equal((html.match(/form="product-form-pill-test"/g)||[]).length,5);
+  assert.match(html,/id="pill-test-1-0"/);
+  assert.match(html,/id="pill-test-2-1"/);
   assert.doesNotMatch(html,/product-form__input--pill/);
   const css=fs.readFileSync(path.join(process.cwd(),'assets/component-product-variant-picker.css'),'utf8');
   return '<style>'+css+'</style><section class="case" id="variant-pills"><form id="product-form-pill-test"></form>'+html+'</section>';
@@ -43,6 +45,8 @@ export async function verify({root}){
       await page.evaluate(()=>{window.PUB_SUB_EVENTS={optionValueSelectionChange:'options'};window.events=[];window.publish=(name,payload)=>window.events.push({name,ids:payload.data.selectedOptionValues,url:payload.data.target.dataset.productUrl});});
       await page.addScriptTag({content:source.slice(start,end+marker.length)});
       const get=id=>page.locator('#variant-pills input[data-option-value-id="'+id+'"]');
+      assert.equal(await get(11).evaluate(el=>el.form?.id),'product-form-pill-test');
+      assert.equal(await get(11).getAttribute('id'),'pill-test-1-0');
       assert(await get(11).isChecked());
       assert(await get(21).isChecked());
       assert(await get(12).isEnabled(),'unavailable options must remain selectable for Shopify');

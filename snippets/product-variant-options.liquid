@@ -5,7 +5,9 @@
   - product: {Object} product object.
   - option: {Object} current product_option object.
   - block: {Object} block object.
-  - picker_type: {String} type of picker to dispay
+  - picker_type: {String} type of picker to display
+  - section_id: {String} section ID for unique option controls
+  - product_form_id: {String} associated product form ID
 
 
   Usage:
@@ -17,7 +19,10 @@
   %}
 {% endcomment %}
 {%- liquid
-  assign product_form_id = 'product-form-' | append: section.id
+  assign section_id = section_id | default: section.id
+  if product_form_id == blank
+    assign product_form_id = 'product-form-' | append: section_id
+  endif
 -%}
 
 {%- for value in option.values -%}
@@ -40,7 +45,7 @@
   -%}
 
   {%- capture input_id -%}
-    {{ section.id }}-{{ option.position }}-{{ forloop.index0 -}}
+    {{ section_id }}-{{ option.position }}-{{ forloop.index0 -}}
   {%- endcapture -%}
 
   {%- capture input_name -%}
