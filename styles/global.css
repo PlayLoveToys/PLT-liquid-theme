@@ -6,8 +6,7 @@
  * en @layer base queda por encima de legacy y choca con resets Dawn; no es requisito
  * para retirar b-style (markup ya usa d-* / Tailwind).
  *
- * Canonical theme: design-system `cheesecake` (mirror of the Liquid `brand`
- * daisyUI theme). Do not redeclare @plugin "daisyui/theme" or @utility
+ * Canonical theme: design-system `playlovetoys`. Do not redeclare @plugin "daisyui/theme" or @utility
  * theme-* here; fix shared styles upstream and bump the pin in package.json.
  */
 @layer theme, base, components, utilities;
@@ -23,7 +22,7 @@
 @source "../node_modules/@playlovetoys/platform/packages/web-components/dist";
 @source "../node_modules/@playlovetoys/platform/packages/web-components/adapters/liquid";
 
-@import "@playlovetoys/platform/packages/design-system/themes/cheesecake.css";
+@import "@playlovetoys/platform/packages/design-system/themes/playlovetoys.css";
 
 /*
  * Dawn base.css defines `.grid { display: flex }` in @layer legacy. The Tailwind
