@@ -1124,7 +1124,15 @@ class VariantSelects extends HTMLElement {
       );
     } else if (tagName === 'INPUT' && target.type === 'radio') {
       const selectedSwatchValue = target.closest(`.product-form__input`).querySelector('[data-selected-value]');
-      if (selectedSwatchValue) selectedSwatchValue.innerHTML = value;
+      if (selectedSwatchValue) selectedSwatchValue.textContent = value;
+      const swatchGroup = target.closest('[data-plt-option-swatches]');
+      if (swatchGroup) {
+        swatchGroup.querySelectorAll('[data-plt-swatch-choice]').forEach((label) => {
+          const checked = label.querySelector('input[type="radio"]').checked;
+          label.classList.toggle('d-btn-primary', checked);
+          label.classList.toggle('d-btn-outline', !checked);
+        });
+      }
     }
   }
 
