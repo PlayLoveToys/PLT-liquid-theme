@@ -17,3 +17,16 @@ Acceptance: 0/1/2/3 collections, empty description, rich HTML, escaped collectio
 - WP-03.6: integration tests, Preview on four locales and mobile/desktop, merchant configurations, add-to-cart and checkout. Record evidence before marking verified.
 
 Do not infer conformance from presence of the adapter or from a green harness alone. No changes to stage/main.
+
+
+## WP-03.2 — Purchase controls (first increment)
+
+PR #76 merged at `ddaaaa840d20f5147565a067e854f7a3738e5045`, [CI](https://github.com/PlayLoveToys/PLT-liquid-theme/actions/runs/47185491930) PASS. Description Preview remains pending.
+
+Buy-buttons now uses DS d-btn/d-btn-primary/d-btn-outline and d-alert/d-alert-error. Existing product-form, product submit ID, name=id, quantity rules, Shopify form, recipient and dynamic checkout contracts are preserved. Quantity-rule soldout is calculated before rendering the form and button. AJAX integration keeps legacy quick-add selector fallback, prevents disabled submissions, and sets aria-busy during the request. Error wrapper is a data hook, not Dawn error presentation. The existing loading spinner remains temporarily, with in-flow placement; product-form__submit/buttons layout, pickup availability and recipient styles are still transitional. No vendored or local CSS changes. Sticky Buy Bar is not substituted for a Shopify product form.
+
+Harness tests available/soldout/minimum/backorder/unavailable/placeholder/express states and mocked cart submit success/error, duplicate prevention, busy state, and responsive overflow. Mocked payment button and cart are not live Shopify evidence. Gift-card/checkout/pickup and real stock/market tests remain required in Preview. WP-03.2 remains partial until shared loading presentation and remaining dependencies are verified.
+
+### Harness correction — PR #77
+
+The first purchase harness run rendered an empty form (42/43 cases passed). LiquidJS 10.30.1's renderTemplates without an emitter creates its own buffer and returns it; the old Shopify form shim discarded that return value. The shim also read a nonexistent tagToken.hash, losing form IDs/classes. Fix the shared harness to render nested templates into the existing emitter and evaluate named Shopify form attributes in context. Add a regression probe and assert real form IDs/data-type in the purchase test. No production Liquid, JS or CSS changes in this correction. The stronger harness may expose previously masked cases; retain all assertions and investigate any CI failures. Full CI pending.

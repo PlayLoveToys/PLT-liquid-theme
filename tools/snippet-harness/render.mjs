@@ -11,7 +11,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {Liquid} from 'liquidjs';
+import {Liquid, Hash} from 'liquidjs';
+import assert from 'node:assert/strict';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const theme = path.resolve(here, '..', '..');
@@ -46,7 +47,11 @@ engine.registerTag('doc', {
 });
 engine.registerTag('form', {
   parse(tagToken, remainTokens) {
-    this.hash = tagToken.hash;
+    // Shopify form has positional arguments before the named HTML attributes.
+    // LiquidJS's generic tag hash starts at the first positional argument, so
+    // parse the named suffix explicitly and evaluate it in the render context.
+    const named = tagToken.args.match(/,\s*(?:id|class|novalidate|data-type)\s*:/);
+    this.formHash = new Hash(named ? tagToken.args.slice(named.index + 1) : '');
     this.templates = [];
     const stream = this.liquid.parser.parseStream(remainTokens);
     stream
@@ -58,10 +63,15 @@ engine.registerTag('form', {
     stream.start();
   },
   *render(ctx, emitter) {
-    const id = this.hash?.id ? ` id="${this.hash.id}"` : '';
-    const klass = this.hash?.class ? ` class="${this.hash.class}"` : '';
-    emitter.write(`<form${id}${klass} method="post" action="/cart/add" data-harness-form>`);
-    yield this.liquid.renderer.renderTemplates(this.templates, ctx);
+    const attrs = yield this.formHash.render(ctx);
+    const escapeAttr = (value) => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    const namedAttrs = ['id', 'class', 'novalidate', 'data-type']
+      .filter((key) => attrs[key] != null && attrs[key] !== false && attrs[key] !== '')
+      .map((key) => ` ${key}="${escapeAttr(attrs[key])}"`).join('');
+    emitter.write(`<form${namedAttrs} method="post" action="/cart/add" data-harness-form>`);
+    // Pass the caller's emitter; without it LiquidJS creates a separate buffer
+    // and the returned body is discarded, resulting in an empty form.
+    yield this.liquid.renderer.renderTemplates(this.templates, ctx, emitter);
     emitter.write('</form>');
   },
 });
@@ -69,6 +79,15 @@ engine.registerTag('endform', {
   parse() {},
   *render() {},
 });
+// Regression: use a real Liquid form with a variable id, literal class,
+ // nested conditional and input; the harness must not silently drop its body.
+const formProbe = await engine.parseAndRender(
+  "{% form 'product', product, id: form_id, class: 'form', data-type: 'add-to-cart-form' %}{% if product.available %}<input name=\"id\" value=\"{{ product.id }}\"><button>Buy</button>{% endif %}{% endform %}",
+  {product: {id: 101, available: true}, form_id: 'probe-form'},
+);
+assert.match(formProbe, /<form id="probe-form" class="form" data-type="add-to-cart-form"/);
+assert.match(formProbe, /<input name="id" value="101"><button>Buy<\/button><\/form>/);
+
 engine.registerTag('stylesheet', {
   parse(_token, remaining) {
     while (remaining.length && remaining[0].name !== 'endstylesheet') {
