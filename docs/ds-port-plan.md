@@ -1,5 +1,7 @@
 # Plan de port: PLT-liquid-theme → PLT-design-system
 
+> **Archivo histórico de la migración.** Desde 2026-12-03, la secuencia operativa y los estados vigentes están en [Plan de implementación DS](ds-implementation-plan.md) y [registro de migración](ds-migration-registry.json). Las referencias siguientes a cheesecake, fases, pins, números de pruebas y riesgos corresponden a snapshots históricos; no son el contrato vigente. La autoridad visual actual se rige por [ds-architecture.md](ds-architecture.md) y el tema canónico playlovetoys.
+
 Destino: `git@github.com:PlayLoveToys/PLT-design-system.git` (paquete `@playlovetoys/platform`).
 Decisión de dirección (2026-11-12): **port en este repo**. `plt-frontend-liquid` es el donante
 de tooling (`sync-plt`, `check-theme-css`, `validate-template-json`, `styles/global.css`, harness y
