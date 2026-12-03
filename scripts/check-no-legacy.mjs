@@ -34,9 +34,16 @@ const ALPINE_STORE_PATTERNS = [
   /\$store\[/,
 ];
 
-/** Sections already migrated to the design system must not regain Dawn markup or CSS. */
-const MIGRATED_SECTIONS = {
-  'sections/multicolumn.liquid': /section-multicolumn\.css|component-slider\.css|multicolumn-card|class="button\b/,
+/**
+ * Migration ratchet: add a file here once it is migrated to the design system.
+ * Each pattern describes what must never come back.
+ */
+const DAWN_IN_MIGRATED = /(?:section|component)-[\w-]+\.css|multicolumn-card|class="button\b/;
+const GUARDED_FILES = {
+  'sections/multicolumn.liquid': DAWN_IN_MIGRATED,
+  'snippets/_plt-ds-token-vars.liquid':
+    /--plt-(?:color-(?:primary|secondary|accent|info|success|warning|error)|font-|radius-|border-|shadow-)/,
+  'layout/theme.liquid': /settings\.type_(?:body|header)_font/,
 };
 
 /** Attribute-style directives only (avoids `[x-cloak]` rules in inline CSS). */
@@ -129,7 +136,7 @@ function collectViolations() {
     }
   }
 
-  for (const [file, pattern] of Object.entries(MIGRATED_SECTIONS)) {
+  for (const [file, pattern] of Object.entries(GUARDED_FILES)) {
     const content = fs.readFileSync(path.join(root, file), 'utf8');
     for (const hit of lineHits(content, [pattern])) {
       violations.push({ kind: 'dawn-regression', file, line: hit.line, detail: hit.text.trim() });
