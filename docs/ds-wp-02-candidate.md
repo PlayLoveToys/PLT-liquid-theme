@@ -42,3 +42,12 @@ Run [47180742952](https://github.com/PlayLoveToys/PLT-liquid-theme/actions/runs/
 La corrección pertenece a [PLT-design-system PR #27](https://github.com/PlayLoveToys/PLT-design-system/pull/27). Se ajustan los cinco renderers estáticos y se regeneran sus adapters, los adaptadores de carrito/nav/galería y los tipos LiquidDoc; se explicitan las dimensiones reales cuando las proporciona el mapper, con fallback de caja del DS. Las excepciones acotadas al lightbox sin src y a URL de bundle explícita requieren revisión; no se desactivan reglas globales. Los scripts default utilizan asset_url directamente. Las nuevas pruebas upstream y Theme Check deben confirmar el resultado.
 
 Candidato de diagnóstico: `5a9018f97494374fd3fe64602401e66efd03d983`, commit de la rama del PR #27, **no** es todavía una versión upstream aprobada. CI evalúa exclusivamente ese SHA en aislamiento. No incorporar el pin efectivo ni fusionar este PR hasta que DS #27 esté aprobado y se compruebe el SHA definitivo. Si el candidato falla, conservar el baseline y revisar diagnósticos; no ignorar el resultado.
+
+
+## Candidato aprobado y adopción efectiva
+
+PR DS #27 fusionado en main: `5e710b67df8e806e497698f01527d76eeaa1d312`. Comparación con `5a9018f97494374fd3fe64602401e66efd03d983`: cero diferencias de archivos. PR theme #73 fusionado en dev-ai `48ba138166264916d4c1c194ebeb83d48d173a54`. CI candidato [47182223623](https://github.com/PlayLoveToys/PLT-liquid-theme/actions/runs/47182223623) PASS: 28 artefactos, 42/42 templates, Theme Check 5 errores / 362 warnings (límite 6/362), harness 41/41. CI post-merge theme [47183177162](https://github.com/PlayLoveToys/PLT-liquid-theme/actions/runs/47183177162) PASS. El pin efectivo en dev-ai sigue siendo bad8290.
+
+La rama feature/wp-02-adopt-ds usa temporalmente un workflow de adopción limitado a PRs de esa misma rama y repositorio. El job read-only genera el pin definitivo, lockfile, sincronización y CSS, ejecuta gates; un job separado con permiso contents:write puede aplicar el parche validado y publicar únicamente los archivos generados permitidos en esa rama (sin force). No modifica dev-ai, stage o main. La herramienta se retira después de confirmar el commit generado; se requiere nueva ejecución ordinaria sobre ese commit (los pushes del token de Actions no siempre generan nuevos workflows). Mantener el PR en draft hasta que se verifique el cambio real. Preview sigue pendiente antes de cerrar WP-02.
+
+Se retira el job temporal de validación del candidato #73; se conserva el reporte detallado de Theme Check.
