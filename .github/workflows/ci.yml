@@ -101,7 +101,7 @@ jobs:
     permissions:
       contents: read
     env:
-      DS_CANDIDATE: 22ddc7502f3eae1a15c8e69eb49ab79afb6318d6
+      DS_CANDIDATE: 5a9018f97494374fd3fe64602401e66efd03d983
       LEGACY_ENFORCE_BULMA: '1'
     steps:
       - uses: actions/checkout@v4
