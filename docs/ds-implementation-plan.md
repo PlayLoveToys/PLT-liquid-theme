@@ -145,3 +145,5 @@ Objetivo final: 100% de componentes visuales activos bajo control de PLT inventa
 
 - [WO-001 — inventario y grafo](ds-inventory-wo-001.md): PRs #71/#72 integrados; clasificación aún parcial.
 - [WP-02 — validación de candidato](ds-wp-02-candidate.md): prueba aislada de pin inmutable, sin cambiar todavía la dependencia efectiva.
+
+- WP-02: candidato corregido validado en PR #73 y DS #27 integrado. Adopción efectiva del SHA aprobado pendiente de commit generado y gates de integración; ver [evidencia](ds-wp-02-candidate.md).
