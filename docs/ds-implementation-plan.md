@@ -149,3 +149,5 @@ Objetivo final: 100% de componentes visuales activos bajo control de PLT inventa
 - WP-02: candidato corregido validado en PR #73 y DS #27 integrado. Adopción efectiva del SHA aprobado pendiente de commit generado y gates de integración; ver [evidencia](ds-wp-02-candidate.md).
 
 - PR #74 integrado: pin efectivo `5e710b6`, lockfile, 28 artefactos compartidos y CSS sincronizados; CI del commit definitivo PASS. Se retira el workflow temporal de adopción. WP-02 pendiente únicamente de comprobaciones post-merge/Preview; WP-03 puede iniciar implementación sobre el pin estable. Mantener WP-01 y WO-001 abiertos hasta completar sus criterios.
+
+- WP-03 initiated: [PDP migration increments](ds-wp-03-pdp.md), first description adapter using plt-prose; acceptance pending CI and Preview.
