@@ -11,7 +11,7 @@ specs Playwright), no de sections: solo comparten 18 de 65 sections y 9 de 89 sn
 
 ### Git: `dev-ai` → `stage` → `main`
 
-Ramas de trabajo y PRs de port salen de **`dev-ai`** y apuntan a **`dev-ai`** (no abrir features directo a `main`). Promoción: **`dev-ai` → `stage`** (QA) → **`main`** (producción). Aprobaciones: Chief of Staff puede mergear en `dev-ai`; **`stage` y `main` requieren Alejandro**. Detalle en [`CONTRIBUTING.md`](../CONTRIBUTING.md) y [`AGENTS.md`](../AGENTS.md).
+Ramas de trabajo y PRs de port salen de **`dev-ai`** y apuntan a **`dev-ai`** (no abrir features directo a `main`). Promoción: **`dev-ai` → `stage`** (QA) → **`main`** (producción). Aprobaciones: AGOS Core decide la integración a `dev-ai` cuando estén verificados su permiso y su ejecutor acotados; hasta entonces integra un mantenedor humano autorizado; **`stage` y `main` requieren Alejandro**. Detalle en [`CONTRIBUTING.md`](../CONTRIBUTING.md) y [`AGENTS.md`](../AGENTS.md).
 
 **Última actualización:** 2026-11-21. Estado de ramas: **`dev-ai` @ `7e7891f`** (PRs #41–#53 mergeados), **`stage` @ `1800d42`** (PR #47) y **`main` @ `f6c4705`** (PR #26, producción). En `dev-ai`: pin DS `@playlovetoys/platform` en `bad8290` (upstream [DS#19](https://github.com/PlayLoveToys/PLT-design-system/pull/19) ya mergeado en `1ad8166`, listo para bump + `plt-navbar`); Bulma y Alpine retirados y bloqueados en CI (`check:no-legacy` con `LEGACY_ENFORCE_BULMA=1`); 9 gates activos en `.github/workflows/ci.yml` y 41 casos de harness; `theme check` ≤ **6 errores / 362 avisos** y `test:templates:ci` (40/42) en baseline; 7 snippets `plt-*` vendorizados.
 
