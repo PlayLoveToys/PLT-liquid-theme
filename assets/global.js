@@ -1100,28 +1100,24 @@ class VariantSelects extends HTMLElement {
     const { value, tagName } = target;
 
     if (tagName === 'SELECT' && target.selectedOptions.length) {
-      Array.from(target.options)
-        .find((option) => option.getAttribute('selected'))
-        .removeAttribute('selected');
-      target.selectedOptions[0].setAttribute('selected', 'selected');
-
-      const swatchValue = target.selectedOptions[0].dataset.optionSwatchValue;
-      const selectedDropdownSwatchValue = target
-        .closest('.product-form__input')
-        .querySelector('[data-selected-value] > .swatch');
-      if (!selectedDropdownSwatchValue) return;
-      if (swatchValue) {
-        selectedDropdownSwatchValue.style.setProperty('--swatch--background', swatchValue);
-        selectedDropdownSwatchValue.classList.remove('swatch--unavailable');
-      } else {
-        selectedDropdownSwatchValue.style.setProperty('--swatch--background', 'unset');
-        selectedDropdownSwatchValue.classList.add('swatch--unavailable');
+      const selectedOption = target.selectedOptions[0];
+      for (const previous of target.querySelectorAll('option[selected]')) {
+        if (previous !== selectedOption) previous.removeAttribute('selected');
       }
+      selectedOption.setAttribute('selected', 'selected');
 
-      selectedDropdownSwatchValue.style.setProperty(
-        '--swatch-focal-point',
-        target.selectedOptions[0].dataset.optionSwatchFocalPoint || 'unset'
-      );
+      const swatchGroup = target.closest('[data-plt-dropdown-swatch]');
+      if (swatchGroup) {
+        const preview = swatchGroup.querySelector('[data-plt-dropdown-swatch-preview]');
+        const template = Array.from(swatchGroup.querySelectorAll('template[data-plt-option-swatch]')).find(
+          (candidate) => candidate.dataset.pltOptionSwatch === selectedOption.dataset.optionValueId
+        );
+        if (preview) {
+          if (template) preview.replaceChildren(template.content.cloneNode(true));
+          else preview.replaceChildren();
+          preview.hidden = !template;
+        }
+      }
     } else if (tagName === 'INPUT' && target.type === 'radio') {
       const selectedSwatchValue = target.closest(`.product-form__input`).querySelector('[data-selected-value]');
       if (selectedSwatchValue) selectedSwatchValue.textContent = value;

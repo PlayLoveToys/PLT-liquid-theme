@@ -629,6 +629,24 @@
         "preview_verified": false
       },
       "note": "Uses synchronized DS renderer. Merchant HTML preserved; links escaped; collection list punctuation corrected. Verify computed styles and legacy selectors before declaring migrated."
+    },
+    {
+      "id": "product-variant-dropdown-swatch-presentation",
+      "source": "snippets/product-variant-picker.liquid (swatch_dropdown)",
+      "status": "partial",
+      "work_package": "WP-03.3d",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": ["d-select", "plt-swatch"],
+        "pin": "1eb678e2996e4d9edcb086f7f687fea6a922e07d"
+      },
+      "legacy_dependencies": ["Shopify native option selection and Section Rendering remain platform-owned"],
+      "consumers": ["sections/main-product.liquid", "sections/featured-product.liquid"],
+      "evidence": {
+        "functional_tests": "pdp-variant-dropdown-swatches harness; Shopify Section Rendering not covered by the fixture",
+        "preview_verified": false
+      },
+      "note": "See ds-wp-03-dropdown-swatches.md. Shared VariantPicker bridge remains separate."
     }
   ],
   "file_inventory": "ds-file-inventory.json",

@@ -35,9 +35,10 @@ export default async ({engine})=>{
   assert.equal((await render({...product,has_only_default_variant:true},{picker_type:'dropdown'})).trim(),'');
   const swatchValues=values.map(v=>({...v,swatch:{color:{rgb:'10, 20, 30'}}}));
   const swatch=await render({...product,options_with_values:[{...product.options_with_values[0],values:swatchValues,selected_value:swatchValues[0]}]},{picker_type:'dropdown',swatch_shape:'square'});
-  assert.match(swatch,/class="select__select"/);
-  assert.match(swatch,/class="dropdown-swatch"/);
-  assert.match(swatch,/data-option-swatch-value=/);
+  assert.match(swatch,/class="d-select w-full min-w-0"/);
+  assert.match(swatch,/data-plt-dropdown-swatch-preview/);
+  assert.match(swatch,/template data-plt-option-swatch=/);
+  assert.doesNotMatch(swatch,/class="select__select"|class="dropdown-swatch"|data-option-swatch-value=/);
   const css=fs.readFileSync(path.join(process.cwd(),'assets/component-product-variant-picker.css'),'utf8');
   return '<style>'+css+'</style><section class="case" id="variant-ordinary"><form id="product-form-variant-test"></form>'+ordinary+'</section><section class="case" id="variant-swatch">'+swatch.replaceAll('variant-test','variant-swatch-test')+'</section>';
 };
