@@ -64,7 +64,10 @@ export async function verify({root}){
       await choice(13).click();
       assert(await radio(13).isChecked());
       assert.deepEqual(await page.evaluate(()=>window.events.at(-1)),{name:'options',ids:['13'],url:'/products/other'});
-      assert.equal(await group.locator('[data-selected-value]').innerText(),'Other');
+      const current=group.locator('[data-selected-value]');
+      assert.equal(await current.textContent(),'Other');
+      assert.equal(await current.evaluate(el=>getComputedStyle(el).textTransform),'none','current value must retain the canonical DS typography');
+      assert.equal(await current.innerText(),'Other');
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),'horizontal overflow');
       await page.close();
     }

@@ -31,7 +31,7 @@
         <fieldset class="js product-form__input plt-option-picker plt-variant-picker__option" data-plt-option-swatches>
           <legend class="theme-label-bold plt-option-picker__label">
             {{ option.name | escape }}:
-            <span data-selected-value>
+            <span class="plt-variant-picker__current" data-selected-value>
               {{- option.selected_value.name | default: option.selected_value | escape -}}
             </span>
           </legend>
