@@ -120,7 +120,7 @@
         "components": [
           "Select",
           "Button (native radio pills)",
-          "Swatch (radio mode; pending adoption CI)",
+          "Swatch (radio mode; integrated, Preview pending)",
           "Variant Picker (pending server-authoritative contract bridge)"
         ]
       },
@@ -129,10 +129,10 @@
       ],
       "consumers": "pending inventory",
       "evidence": {
-        "functional_tests": "PR #79 merged, CI PASS; swatch harness pending",
+        "functional_tests": "PR #80 ordinary CI PASS (47268033049); Shopify Preview pending",
         "preview_verified": false
       },
-      "note": "Radio swatches consume shared renderer with shape/focal metadata after DS pin adoption. Swatch dropdown still legacy; shared WC bridge pending."
+      "note": "Radio swatches consume shared renderer with shape/focal metadata on the adopted DS pin. Swatch dropdown still legacy; shared WC bridge pending."
     },
     {
       "id": "featured-product",
@@ -633,16 +633,10 @@
   ],
   "file_inventory": "ds-file-inventory.json",
   "current_dependency": {
-    "theme_commit": "ede1a5bc8a64a47feeb9a6c1e9d258d9384bb16e",
-    "ds_pin": "5e710b67df8e806e497698f01527d76eeaa1d312",
-    "pr": 74,
-    "ci_run": 47184020848,
-    "preview_verified": false
-  },
-  "pending_dependency": {
+    "theme_commit": "c8f191800b0ad9b9c7e5a21cca298b7d4a130fe2",
     "ds_pin": "1eb678e2996e4d9edcb086f7f687fea6a922e07d",
-    "upstream_pr": 28,
-    "status": "adoption pending generated commit and CI",
+    "pr": 80,
+    "ci_run": 47268033049,
     "preview_verified": false
   }
 }

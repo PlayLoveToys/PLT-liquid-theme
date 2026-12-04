@@ -64,3 +64,7 @@ Initial candidate [run 47190917994](https://github.com/PlayLoveToys/PLT-liquid-t
 ### Canonical selected-value typography — PR #80
 
 Candidate [run 47266203529](https://github.com/PlayLoveToys/PLT-liquid-theme/actions/runs/47266203529) passed all static gates (Theme Check 5/362) and previous missing/colour/image swatch assertions; harness 45/46 now fails at the last selected-value assertion on mobile (rendered OTHER instead of Other). The label inherited the uppercase theme-label-bold transform because the integration omitted the canonical DS plt-variant-picker__current class (text-transform:none, font-weight:400). Apply the existing DS class; keep the visible-text assertion and add exact DOM value and computed text-transform assertions. No local CSS, no lowered thresholds, no skip. Ordinary CI remains blocked by the old pin until candidate passes and publish succeeds.
+
+### WP-03.3c integration and workflow cleanup
+
+PR [#80](https://github.com/PlayLoveToys/PLT-liquid-theme/pull/80) integrated on `dev-ai` at `c8f191800b0ad9b9c7e5a21cca298b7d4a130fe2`; `package.json` and the lockfile both pin `1eb678e2996e4d9edcb086f7f687fea6a922e07d`. [Ordinary PR CI](https://github.com/PlayLoveToys/PLT-liquid-theme/actions/runs/47268033049) passed, including the snippet harness. Remove the temporary adoption workflow and its write grant; ordinary CI remains unchanged. Shopify Preview is not verified; require a preview mapped to the integrated revision before recording a visual pass.
