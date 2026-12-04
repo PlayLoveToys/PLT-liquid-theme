@@ -45,12 +45,16 @@ export async function verify({root}){
       const group=page.locator('#circle');
       const choice=id=>group.locator('label').filter({has:page.locator('input[data-option-value-id="'+id+'"]')});
       const radio=id=>group.locator('input[data-option-value-id="'+id+'"]');
+      assert.equal(await choice(11).locator('.plt-swatch').count(),1);
+      assert.equal(await choice(11).locator('img').count(),0,'color-only swatch must not create an image');
+      assert.equal(await choice(12).locator('img').count(),1);
+      assert.equal(await choice(13).locator('.plt-swatch').count(),0,'missing swatch must render text only');
       assert(await radio(11).isChecked());
       assert(await radio(12).isEnabled());
       assert.equal(await radio(11).evaluate(el=>el.form?.id),'product-form-swatch-circle');
       assert.equal(await group.locator('.plt-swatch--circle').first().evaluate(el=>getComputedStyle(el).borderRadius),'50%');
       assert.equal(await page.locator('#square .plt-swatch--square').first().evaluate(el=>getComputedStyle(el).borderRadius),'0px');
-      assert.equal(await group.locator('img').evaluate(el=>getComputedStyle(el).objectPosition),'25% 70%');
+      assert.equal(await choice(12).locator('img').evaluate(el=>getComputedStyle(el).objectPosition),'25% 70%');
       await radio(11).focus();
       await page.keyboard.press('ArrowRight');
       assert(await radio(12).isChecked());
