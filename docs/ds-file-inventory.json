@@ -11,6 +11,15 @@
     "styles",
     "templates"
   ],
+  "incremental_updates": [
+    {
+      "work_package": "WP-03.3d",
+      "path": "snippets/product-option-swatch-preview.liquid",
+      "kind": "snippets",
+      "review": "Shopify mapping to canonical plt-swatch; no visual styles",
+      "consumers": ["snippets/product-option-swatch.liquid", "snippets/product-variant-picker.liquid"]
+    }
+  ],
   "method": "Complete Git tree path enumeration at baseline; not a completed semantic or runtime dependency audit.",
   "counts": {
     "assets": 203,

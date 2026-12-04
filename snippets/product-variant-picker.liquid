@@ -60,21 +60,23 @@
         </fieldset>
       {%- else -%}
         <div class="product-form__input product-form__input--dropdown">
-          <label class="{% if picker_type == 'swatch_dropdown' %}form__label{% else %}theme-label-bold{% endif %}" for="Option-{{ section.id }}-{{ forloop.index0 }}">
+          <label class="theme-label-bold" for="Option-{{ section.id }}-{{ forloop.index0 }}">
             {{ option.name | escape }}
           </label>
-          <div{% if picker_type == 'swatch_dropdown' %} class="select"{% endif %}>
+          <div{% if picker_type == 'swatch_dropdown' %} class="flex items-center gap-2" data-plt-dropdown-swatch{% endif %}>
             {%- if picker_type == 'swatch_dropdown' -%}
-              <span
-                data-selected-value
-                class="dropdown-swatch"
-              >
-                {% render 'swatch', swatch: option.selected_value.swatch, shape: block.settings.swatch_shape %}
-              </span>
+              {%- assign selected_option = option.values | where: 'selected', true | first -%}
+              {%- capture selected_swatch -%}{%- render 'product-option-swatch-preview', option_value: selected_option, shape: block.settings.swatch_shape -%}{%- endcapture -%}
+              <span data-plt-dropdown-swatch-preview class="shrink-0" aria-hidden="true"{% if selected_swatch == blank %} hidden{% endif %}>{{ selected_swatch }}</span>
+              {%- for swatch_option in option.values -%}
+                {%- if swatch_option.swatch.image or swatch_option.swatch.color -%}
+                  <template data-plt-option-swatch="{{ swatch_option.id | escape }}">{%- render 'product-option-swatch-preview', option_value: swatch_option, shape: block.settings.swatch_shape -%}</template>
+                {%- endif -%}
+              {%- endfor -%}
             {%- endif -%}
             <select
               id="Option-{{ section.id }}-{{ forloop.index0 }}"
-              class="{% if picker_type == 'swatch_dropdown' %}select__select{% else %}d-select w-full{% endif %}"
+              class="d-select w-full{% if picker_type == 'swatch_dropdown' %} min-w-0{% endif %}"
               name="options[{{ option.name | escape }}]"
               form="{{ product_form_id }}"
             >
@@ -87,11 +89,6 @@
                 product_form_id: product_form_id
               %}
             </select>
-            {%- if picker_type == 'swatch_dropdown' -%}
-              <span class="svg-wrapper">
-                {{- 'icon-caret.svg' | inline_asset_content -}}
-              </span>
-            {%- endif -%}
           </div>
         </div>
       {%- endif -%}
