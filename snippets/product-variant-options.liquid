@@ -57,14 +57,14 @@
     data-option-value-id="{{ value.id }}"
   {%- endcapture -%}
 
-  {%- capture label_unavailable -%}
-    <span class="visually-hidden label-unavailable">
-      {{- 'products.product.variant_sold_out_or_unavailable' | t -}}
-    </span>
-  {%- endcapture -%}
-
   {%- if picker_type == 'swatch' -%}
-    {% render 'swatch-input', id: input_id, name: input_name, value: value, swatch: value.swatch, product_form_id: product_form_id, checked: value.selected, visually_disabled: option_disabled, shape: block.settings.swatch_shape, help_text: '<span class="visually-hidden">', append: label_unavailable, additional_props: input_dataset %}
+    {%- render 'product-option-swatch',
+      option_value: value,
+      input_id: input_id,
+      input_name: input_name,
+      product_form_id: product_form_id,
+      shape: block.settings.swatch_shape
+    -%}
   {%- elsif picker_type == 'button' -%}
     {%- assign option_value_name = value.name | default: value -%}
     {%- assign pill_label = option_value_name -%}
