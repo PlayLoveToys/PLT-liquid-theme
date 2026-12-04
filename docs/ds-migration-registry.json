@@ -79,7 +79,8 @@
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
-      }
+      },
+      "note": "Quantity host dropped the Dawn .quantity class (double frame found in dev-ai Preview, a17e293). Preview recheck pending."
     },
     {
       "id": "buy-buttons",

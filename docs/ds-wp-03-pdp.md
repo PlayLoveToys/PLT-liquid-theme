@@ -68,3 +68,7 @@ Candidate [run 47266203529](https://github.com/PlayLoveToys/PLT-liquid-theme/act
 ### WP-03.3c integration and workflow cleanup
 
 PR [#80](https://github.com/PlayLoveToys/PLT-liquid-theme/pull/80) integrated on `dev-ai` at `c8f191800b0ad9b9c7e5a21cca298b7d4a130fe2`; `package.json` and the lockfile both pin `1eb678e2996e4d9edcb086f7f687fea6a922e07d`. [Ordinary PR CI](https://github.com/PlayLoveToys/PLT-liquid-theme/actions/runs/47268033049) passed, including the snippet harness. Remove the temporary adoption workflow and its write grant; ordinary CI remains unchanged. Shopify Preview is not verified; require a preview mapped to the integrated revision before recording a visual pass.
+
+## Quantity selector frame (dev-ai Preview finding)
+
+Desktop QA on the `dev-ai` Preview at `a17e293` showed a second, offset frame around the PDP quantity control. `main-product` added `class="quantity"` to the `plt-quantity-selector` host, so Dawn's `.quantity` box and pseudo-element borders (plus the mirror rule in `section-main-product.css`) were drawn around the DS control. Remove the class, as `featured-product` already does, delete the mirror rule and guard the host attributes in `check:no-legacy`. The control keeps the DS height; no local CSS. `quantity-input.liquid` still uses the class for quick-order and bulk add, which have dependent Dawn CSS and no active template found; handle it separately. Preview recheck pending.
