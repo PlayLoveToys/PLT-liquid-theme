@@ -11,9 +11,13 @@ feature/cursor-*  →  dev-ai  →  stage  →  main
 
 | Step | Base branch | Head branch | Who may merge |
 |------|-------------|-------------|----------------|
-| Integration | `dev-ai` | Any work branch (`cursor/…`, `feature/…`) | Chief of Staff (and team per policy) |
-| Staging / QA | `stage` | **`dev-ai` only** | Chief of Staff may merge; **Alejandro must approve** merges into `stage` |
+| Integration | `dev-ai` | Any work branch (`cursor/…`, `feature/…`) | AGOS Core via the scoped executor once verified; otherwise an authorized human maintainer |
+| Staging / QA | `stage` | **`dev-ai` only** | **Alejandro must approve** merges into `stage` |
 | Production | `main` | **`stage` only** | **Alejandro must approve** merges into `main` |
+
+## Integration authority
+
+AGOS Core is the designated decision owner for integration to `dev-ai` only. Automated merges stay disabled until AGOS verifies the Core instance, the exact `PlayLoveToys/PLT-liquid-theme` / `dev-ai` grant, a scoped GitHub executor, and required CI on the exact head SHA. Neither a Core model verdict nor a passing CI run grants write authority. Until then, a human maintainer with existing repository permissions may integrate through GitHub. Do not create an alternate automated role.
 
 ## Rules for agents
 

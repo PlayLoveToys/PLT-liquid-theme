@@ -4,7 +4,7 @@
 
 All theme development converges on **`dev-ai`**. Staging and production are promoted in order:
 
-1. **Work branches → `dev-ai`** — Create branches from `origin/dev-ai`. Open PRs with **base `dev-ai`**. Chief of Staff can approve and merge here.
+1. **Work branches → `dev-ai`** — Create branches from `origin/dev-ai`. Open PRs with **base `dev-ai`**. AGOS Core owns the integration decision after its repository grant and scoped executor are verified. Until then, integration stays with an authorized human maintainer.
 2. **`dev-ai` → `stage`** — Single promotion PR; **only `dev-ai`** may be the head branch. Testing and audit happen on `stage`. **Requires Alejandro’s approval** to merge.
 3. **`stage` → `main`** — Release PR; **only `stage`** may be the head branch. **Requires Alejandro’s approval** to merge.
 
