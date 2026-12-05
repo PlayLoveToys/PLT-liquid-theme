@@ -33,10 +33,9 @@
     aria-controls="{{ localPosition }}-country-results"
     aria-describedby="{{ localPosition }}Label"
   >
-    <span>
-      {{- localization.country.name }} |
-      {{ localization.country.currency.iso_code }}
-      {{ localization.country.currency.symbol -}}
+    <span class="localization-country-label">
+      <span class="localization-country-flag" data-country-flag="{{ localization.country.iso_code | escape }}" aria-hidden="true"></span>
+      <span>{{ localization.country.name }} | {{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }}</span>
     </span>
   </button>
   <div class="disclosure__list-wrapper country-selector" hidden>
@@ -110,7 +109,7 @@
                 >
                   {{- 'icon-checkmark.svg' | inline_asset_content -}}
                 </span>
-                <span class="country">{{- country.name }}</span>
+                <span class="country"><span class="localization-country-flag" data-country-flag="{{ country.iso_code | escape }}" aria-hidden="true"></span>{{- country.name }}</span>
                 <span class="localization-form__currency motion-reduce{% unless show_currencies %} hidden{% endunless %}">
                   {{ country.currency.iso_code }}
                   {{ country.currency.symbol -}}
@@ -139,7 +138,7 @@
               >
                 {{- 'icon-checkmark.svg' | inline_asset_content -}}
               </span>
-              <span class="country">{{- country.name }}</span>
+              <span class="country"><span class="localization-country-flag" data-country-flag="{{ country.iso_code | escape }}" aria-hidden="true"></span>{{- country.name }}</span>
               <span class="localization-form__currency motion-reduce{% unless show_currencies %} hidden{% endunless %}">
                 {{ country.currency.iso_code }}
                 {{ country.currency.symbol -}}

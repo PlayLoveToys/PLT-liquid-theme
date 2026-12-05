@@ -63,7 +63,7 @@
           <label class="theme-label-bold" for="Option-{{ section.id }}-{{ forloop.index0 }}">
             {{ option.name | escape }}
           </label>
-          <div{% if picker_type == 'swatch_dropdown' %} class="flex items-center gap-2" data-plt-dropdown-swatch{% endif %}>
+          <div class="w-full{% if picker_type == 'swatch_dropdown' %} flex items-center gap-2{% endif %}"{% if picker_type == 'swatch_dropdown' %} data-plt-dropdown-swatch{% endif %}>
             {%- if picker_type == 'swatch_dropdown' -%}
               {%- assign selected_option = option.values | where: 'selected', true | first -%}
               {%- capture selected_swatch -%}{%- render 'product-option-swatch-preview', option_value: selected_option, shape: block.settings.swatch_shape -%}{%- endcapture -%}
