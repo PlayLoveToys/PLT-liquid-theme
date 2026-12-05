@@ -20,6 +20,22 @@
   .header__menu-item {
     font-size: max(1.4rem, 14px);
   }
+
+  /* Keep country, language, and search controls on one centered, evenly spaced row. */
+  .section-header .header__icons--localization {
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .section-header .desktop-localization-wrapper {
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-header .header__icons--localization > .header__search {
+    flex: 0 0 auto;
+  }
 }
 
 /* Keep the header icons legible on every color scheme; global link accents must not recolor them. */
