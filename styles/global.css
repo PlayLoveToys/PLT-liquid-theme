@@ -105,10 +105,18 @@
 
 .collection-card-wrapper .d-card-actions a,
 .collection-card-wrapper .d-card-actions a:hover {
-  color: #ffb3c4; /* 5.96:1 on primary */
+  color: var(--color-primary-content); /* 10:1 on primary */
 }
 
 .section-collection-list > div > a.d-btn-link,
 .section-collection-list > div > a.d-btn-link:hover {
-  color: #de0d3d; /* 4.5:1 on #f4f4f4 */
+  color: var(--color-primary);
+}
+
+/*
+ * Dawn sets html to 62.5% * body scale (12.1px), so the design system's
+ * 0.875rem CTA label renders at 10.6px. Restore the intended 14px on CTAs only.
+ */
+.d-btn.theme-label-bold {
+  font-size: 14px;
 }
