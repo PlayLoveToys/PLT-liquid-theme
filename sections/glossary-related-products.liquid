@@ -1,0 +1,84 @@
+{%- liquid
+  assign visible_products = section.settings.products
+  assign show_section = false
+  if visible_products != blank and visible_products.size > 0
+    assign show_section = true
+  endif
+-%}
+
+{%- if show_section -%}
+  {%- style -%}
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  {%- endstyle -%}
+
+  <div class="color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width section-{{ section.id }}-padding">
+      {%- if section.settings.title != blank -%}
+        <h2 class="title inline-richtext h1">{{ section.settings.title }}</h2>
+      {%- endif -%}
+      <ul class="grid grid-cols-2 gap-4 list-none p-0 m-0 md:grid-cols-4" role="list">
+        {%- for product in visible_products limit: section.settings.products_to_show -%}
+          <li class="min-w-0">
+            <article class="d-card h-full bg-base-100 theme-bordered theme-elevated plt-media-card plt-product-card">
+              <a class="plt-media-card__media block" href="{{ product.url }}">
+                <figure class="m-0 aspect-square overflow-hidden">
+                  {{
+                    product.featured_image
+                    | image_url: width: 600
+                    | image_tag:
+                      widths: '50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600',
+                      loading: 'lazy',
+                      alt: product.title,
+                      class: 'h-full w-full object-cover'
+                  }}
+                </figure>
+              </a>
+              <div class="d-card-body plt-media-card__body">
+                <h3 class="d-card-title theme-headline-sm plt-media-card__title m-0">
+                  <a href="{{ product.url }}">{{ product.title }}</a>
+                </h3>
+                {%- if section.settings.show_vendor and product.vendor != blank -%}
+                  <p class="theme-meta plt-media-card__meta m-0">{{ product.vendor }}</p>
+                {%- endif -%}
+                <div class="d-card-actions plt-media-card__actions">
+                  {%- liquid
+                    # Only ask for badges when one will show: the empty container would indent the price.
+                    assign has_badge = false
+                    if product.available == false or product.compare_at_price > product.price
+                      assign has_badge = true
+                    endif
+                    render 'price', product: product, show_badges: has_badge, show_compare_at_price: true
+                  -%}
+                </div>
+              </div>
+            </article>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Glossary products",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 12 },
+    { "type": "inline_richtext", "id": "title", "label": "Heading", "default": "Related products" },
+    { "type": "range", "id": "products_to_show", "label": "Maximum products", "min": 1, "max": 12, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 }
+  ],
+  "presets": [{ "name": "Glossary products" }]
+}
+{% endschema %}

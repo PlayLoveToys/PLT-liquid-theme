@@ -36,10 +36,20 @@
   }
 }
 
+/* Keep the header icons legible on every color scheme; global link accents must not recolor them. */
+.section-header .header__icon {
+  color: rgb(var(--color-foreground));
+}
+
 @media screen and (max-width: 989px) {
   .section-header .header {
     padding-top: 13px;
     padding-bottom: 13px;
+  }
+
+  .header__icon {
+    width: 44px;
+    height: 44px;
   }
 
   .header__icon .svg-wrapper {
@@ -49,7 +59,13 @@
 
   .header__icon .icon,
   .header__icon--cart .icon {
-    width: max(2rem, 20px);
-    height: max(2rem, 20px);
+    width: 20px;
+    height: 20px;
+  }
+
+  /* The cart SVG has no .icon class; override Dawn's .svg-wrapper > svg { width/height: 100% }. */
+  .header__icon--cart .svg-wrapper > svg {
+    width: 20px;
+    height: 20px;
   }
 }

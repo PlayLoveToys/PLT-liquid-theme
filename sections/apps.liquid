@@ -1,10 +1,11 @@
+{%- comment -%}
+  App blocks own their internal UI (including typography and card surfaces).
+  Keep only the Shopify section spacing here; do not wrap third-party widgets
+  in a design-system card, which would shrink their text via d-card-body.
+{%- endcomment -%}
 {%- for block in section.blocks -%}
-  <div class="page-width py-4">
-    <div class="d-card bg-base-100 theme-bordered theme-elevated">
-      <div class="d-card-body">
-        {% render block %}
-      </div>
-    </div>
+  <div class="{% if section.settings.include_margins %}page-width {% endif %}py-4">
+    {% render block %}
   </div>
 {%- endfor -%}
 

@@ -15,10 +15,11 @@
     "check:branch-flow": "node scripts/check-branch-flow.mjs",
     "check:no-legacy": "node scripts/check-no-legacy.mjs",
     "test:harness": "node scripts/run-harness-cases.mjs",
-    "harness:snippet": "node tools/snippet-harness/render.mjs"
+    "harness:snippet": "node tools/snippet-harness/render.mjs",
+    "inventory:ds": "node scripts/inventory-ds.mjs"
   },
   "dependencies": {
-    "@playlovetoys/platform": "github:PlayLoveToys/PLT-design-system#bad8290",
+    "@playlovetoys/platform": "github:PlayLoveToys/PLT-design-system#1eb678e2996e4d9edcb086f7f687fea6a922e07d",
     "@tailwindcss/cli": "^4.3.2",
     "tailwindcss": "^4.3.2"
   },

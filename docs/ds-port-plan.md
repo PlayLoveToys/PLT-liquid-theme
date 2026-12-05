@@ -1,5 +1,7 @@
 # Plan de port: PLT-liquid-theme → PLT-design-system
 
+> **Archivo histórico de la migración.** Desde 2026-12-03, la secuencia operativa y los estados vigentes están en [Plan de implementación DS](ds-implementation-plan.md) y [registro de migración](ds-migration-registry.json). Las referencias siguientes a cheesecake, fases, pins, números de pruebas y riesgos corresponden a snapshots históricos; no son el contrato vigente. La autoridad visual actual se rige por [ds-architecture.md](ds-architecture.md) y el tema canónico playlovetoys.
+
 Destino: `git@github.com:PlayLoveToys/PLT-design-system.git` (paquete `@playlovetoys/platform`).
 Decisión de dirección (2026-11-12): **port en este repo**. `plt-frontend-liquid` es el donante
 de tooling (`sync-plt`, `check-theme-css`, `validate-template-json`, `styles/global.css`, harness y
@@ -9,7 +11,7 @@ specs Playwright), no de sections: solo comparten 18 de 65 sections y 9 de 89 sn
 
 ### Git: `dev-ai` → `stage` → `main`
 
-Ramas de trabajo y PRs de port salen de **`dev-ai`** y apuntan a **`dev-ai`** (no abrir features directo a `main`). Promoción: **`dev-ai` → `stage`** (QA) → **`main`** (producción). Aprobaciones: Chief of Staff puede mergear en `dev-ai`; **`stage` y `main` requieren Alejandro**. Detalle en [`CONTRIBUTING.md`](../CONTRIBUTING.md) y [`AGENTS.md`](../AGENTS.md).
+Ramas de trabajo y PRs de port salen de **`dev-ai`** y apuntan a **`dev-ai`** (no abrir features directo a `main`). Promoción: **`dev-ai` → `stage`** (QA) → **`main`** (producción). Aprobaciones: AGOS Core decide la integración a `dev-ai` cuando estén verificados su permiso y su ejecutor acotados; hasta entonces integra un mantenedor humano autorizado; **`stage` y `main` requieren Alejandro**. Detalle en [`CONTRIBUTING.md`](../CONTRIBUTING.md) y [`AGENTS.md`](../AGENTS.md).
 
 **Última actualización:** 2026-11-21. Estado de ramas: **`dev-ai` @ `7e7891f`** (PRs #41–#53 mergeados), **`stage` @ `1800d42`** (PR #47) y **`main` @ `f6c4705`** (PR #26, producción). En `dev-ai`: pin DS `@playlovetoys/platform` en `bad8290` (upstream [DS#19](https://github.com/PlayLoveToys/PLT-design-system/pull/19) ya mergeado en `1ad8166`, listo para bump + `plt-navbar`); Bulma y Alpine retirados y bloqueados en CI (`check:no-legacy` con `LEGACY_ENFORCE_BULMA=1`); 9 gates activos en `.github/workflows/ci.yml` y 41 casos de harness; `theme check` ≤ **6 errores / 362 avisos** y `test:templates:ci` (40/42) en baseline; 7 snippets `plt-*` vendorizados.
 
@@ -475,7 +477,7 @@ En `dev-ai` @ `7e7891f` **Bulma y Alpine ya fueron retirados por completo** (car
 | 1 | `templates/collection.json` | `main-collection`, `main-collection-banner`, `featured-blog`, `after-page-*`, `aa-hero-toggle-content`, `collection-list` | hecho (sin Bulma/Alpine) | `collection.json` en `dev-ai` con grid Dawn + `card-product` sin Alpine, hero/carousel migrados |
 | 2 | `templates/search.json` | `custom_section` + `main-search` | pendiente | facets WC listos; migrar cabecera/shell Dawn; predictive search en [DS#20](https://github.com/PlayLoveToys/PLT-design-system/issues/20) |
 | 2 | `templates/collection.plt.json` / `lingerie` / `sanity-*` | variantes de colección | pendiente | sin Bulma ni Alpine; quedan wrappers/secciones Dawn residuales |
-| 3 | `templates/index.json` | secciones Dawn (`slideshow`, `image-banner`, `multicolumn`, etc.) | pendiente | carruseles y `a-matrix` ya sin Bulma/Alpine ([PR #41](https://github.com/PlayLoveToys/PLT-liquid-theme/pull/41), [#48](https://github.com/PlayLoveToys/PLT-liquid-theme/pull/48), [#50](https://github.com/PlayLoveToys/PLT-liquid-theme/pull/50)); quedan secciones Dawn |
+| 3 | `templates/index.json` | secciones Dawn (`slideshow`, `image-banner`, `multicolumn`, etc.) | pendiente | carruseles y `a-matrix` ya sin Bulma/Alpine ([PR #41](https://github.com/PlayLoveToys/PLT-liquid-theme/pull/41), [#48](https://github.com/PlayLoveToys/PLT-liquid-theme/pull/48), [#50](https://github.com/PlayLoveToys/PLT-liquid-theme/pull/50)); quedan secciones Dawn; `multicolumn` migrada a DS |
 | 4 | páginas de contenido / FAQ | `collapsible-content` y secciones Dawn de contenido | pendiente | `_collection-seo-faqs` y heroes toggle ya sin Alpine en `dev-ai`; quedan secciones Dawn |
 | 5 | `templates/blog*.json`, `article*.json` | grids blog + `EditorialCard` | pendiente | `article-card` solo parcial (2e); `EditorialCard` pendiente ([DS#23](https://github.com/PlayLoveToys/PLT-design-system/issues/23)) |
 | 5 | Formularios (transversal) | **31 archivos de formularios** (login, cuenta, direcciones, contacto, newsletter, comentarios, reset) | pendiente | markup Dawn `field__input` / `form__message` / botones Dawn |

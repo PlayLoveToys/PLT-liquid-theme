@@ -1,0 +1,34 @@
+{% comment %}Maps Shopify swatch data to the canonical PLT renderer. Empty media renders nothing.{% endcomment %}
+{%- liquid
+  assign swatch_image = option_value.swatch.image
+  assign has_swatch = false
+  assign swatch_url = ''
+  assign swatch_color = ''
+  assign focal_x = ''
+  assign focal_y = ''
+  if swatch_image
+    assign swatch_url = swatch_image | image_url: width: 80
+    assign has_swatch = true
+    if swatch_image.presentation.focal_point != blank
+      assign focal_parts = swatch_image.presentation.focal_point | split: ' '
+      if focal_parts.size == 2
+        assign focal_x = focal_parts[0] | remove: '%' | plus: 0
+        assign focal_y = focal_parts[1] | remove: '%' | plus: 0
+      endif
+    endif
+  elsif option_value.swatch.color
+    assign swatch_color = 'rgb(' | append: option_value.swatch.color.rgb | append: ')'
+    assign has_swatch = true
+  endif
+-%}
+{%- if has_swatch -%}
+  {%- render 'plt-swatch',
+    color: swatch_color,
+    image_url: swatch_url,
+    image_width: swatch_image.width,
+    image_height: swatch_image.height,
+    shape: shape,
+    image_focal_x: focal_x,
+    image_focal_y: focal_y
+  -%}
+{%- endif -%}

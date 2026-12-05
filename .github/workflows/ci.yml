@@ -46,7 +46,17 @@ jobs:
         run: npm ci
 
       - name: shopify theme check (baseline)
+        env:
+          THEME_CHECK_REPORT: ${{ runner.temp }}/ds-current/theme-check.json
         run: npm run check:theme-check
+
+      - name: Upload current Theme Check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ds-current-theme-check
+          path: ${{ runner.temp }}/ds-current/theme-check.json
+          if-no-files-found: warn
 
       - name: check:plt
         run: npm run check:plt
@@ -59,6 +69,17 @@ jobs:
 
       - name: check:tailwind-arbitrary
         run: npm run check:tailwind-arbitrary
+
+      - name: DS inventory self-test and graph
+        run: |
+          npm run inventory:ds -- --self-test
+          npm run --silent inventory:ds > "${RUNNER_TEMP}/plt-ds-reference-graph.json"
+
+      - name: Upload DS reference graph
+        uses: actions/upload-artifact@v4
+        with:
+          name: plt-ds-reference-graph
+          path: ${{ runner.temp }}/plt-ds-reference-graph.json
 
       - name: check:no-legacy
         env:
@@ -73,3 +94,4 @@ jobs:
 
       - name: snippet harness
         run: npm run test:harness
+
