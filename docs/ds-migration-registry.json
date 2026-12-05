@@ -7,7 +7,7 @@
     "ds_candidate": "22ddc7502f3eae1a15c8e69eb49ab79afb6318d6"
   },
   "inventory_complete": false,
-  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137). Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete.",
+  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete.",
   "components": [
     {
       "id": "multicolumn",
@@ -747,6 +747,36 @@
         "preview_verified": false
       },
       "note": "Uses synchronized DS renderer. Merchant HTML preserved; links escaped; collection list punctuation corrected. Verify computed styles and legacy selectors before declaring migrated."
+    },
+    {
+      "id": "product-gallery",
+      "source": "snippets/product-media-gallery.liquid",
+      "status": "partial",
+      "work_package": "WP-03",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Product Gallery (<plt-product-gallery>, ProductDetail contract hooks)"
+        ]
+      },
+      "legacy_dependencies": [
+        "media-gallery.js",
+        "product-thumbnail.liquid",
+        "product-media.liquid",
+        "product-media-modal.liquid",
+        "component-slider.css / slider-component",
+        "section-main-product.css (product__media-*)",
+        "product-info.js updateMedia (variant media change)"
+      ],
+      "consumers": [
+        "sections/featured-product.liquid",
+        "sections/main-product.liquid"
+      ],
+      "evidence": {
+        "functional_tests": "C12a: pdp-gallery-media harness renders the new adapter snippets/product-gallery.liquid (images, Shopify video, external video, hide_variants, limit 1, zoom modes) and drives the DS element (thumbnails, keys, selectMedia, lightbox, plt:gallery-change); live sections still render the legacy gallery; Shopify Preview pending",
+        "preview_verified": false
+      },
+      "note": "C12a adds the Shopify data adapter snippets/product-gallery.liquid: DS contract markup and data-plt-gallery-* hooks rendered from product.media (the synchronized plt-product-gallery snippet needs normalized objects that Shopify Liquid cannot build; the contract keeps media markup in the frontend). 3D models are excluded and the adapter is not yet rendered by main-product/featured-product: C12b adds models/XR and the variant media change (product-info.js updateMedia -> selectMedia) and then switches the sections over. Gallery layouts stacked/columns and mobile_thumbnails hide have no DS Product Gallery variant yet (decide in C12b: keep legacy for them or open a U card)."
     },
     {
       "id": "product-variant-dropdown-swatch-presentation",

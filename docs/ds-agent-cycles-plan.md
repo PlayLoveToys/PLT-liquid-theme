@@ -69,7 +69,7 @@ Leyenda: ✓ ejecutable · ✂ dividido para cumplir E3 · ⛓ espera un gate (m
 | C10 | 03.3e | Puente `product-variant-picker` ↔ `plt-variant-picker` (`plt:variant-change` ↔ VariantSelects) para los modos ya migrados | `pdp-variant-*` | ✓ |
 | C11 | 03.3e | Combined listings y productos con muchas variantes | nuevo `pdp-variant-combined` | ⛓ C10 |
 | C12a | 03.4 | Galería: imágenes y vídeo con `plt-product-gallery` | `pdp-gallery-mobile-overflow` + nuevo | ✂ ✓ |
-| C12b | 03.4 | Modelos 3D/XR y cambio de media por variante | nuevo | ✂ ⛓ C12a |
+| C12b | 03.4 | Modelos 3D/XR y cambio de media por variante en el adaptador `product-gallery` de C12a; conmutar `main-product`/`featured-product` y decidir layouts `stacked`/`columns` (legacy o tarjeta U) | nuevo | ✂ ⛓ C12a |
 | C13a–d | 03.5 | `main-product` (2319 líneas) por bloques: título/precio, disclosure, complementarios, `featured-product` | `main-product-pdp-shell` | ✂ ✓ cada uno |
 | C20 | 04 | `header-dropdown-menu` a d-menu; retirar `.header__menu-item.link--text` de `styles/global.css` | `header` | ✓ (CSS) |
 | C21 | 04 | `header-search` + `predictive-search` → `plt-predictive-search` | nuevo `predictive-search` | ✓ |
