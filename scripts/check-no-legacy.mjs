@@ -34,6 +34,21 @@ const ALPINE_STORE_PATTERNS = [
   /\$store\[/,
 ];
 
+/**
+ * Migration ratchet: add a file here once it is migrated to the design system.
+ * Each pattern describes what must never come back.
+ */
+const DAWN_IN_MIGRATED = /(?:section|component)-[\w-]+\.css|multicolumn-card|class="button\b/;
+const GUARDED_FILES = {
+  'sections/multicolumn.liquid': DAWN_IN_MIGRATED,
+  'snippets/buy-buttons.liquid': /button--(?:primary|secondary|full-width)|class="product-form__error-message-wrapper"/,
+  'snippets/product-description.liquid': /(?:section|component)-[\w-]+\.css|class="[^"]*\brte\b/,
+  'snippets/_plt-ds-token-vars.liquid':
+    /--plt-(?:color-(?:primary|secondary|accent|info|success|warning|error)|font-|radius-|border-|shadow-)/,
+  'layout/theme.liquid': /settings\.type_(?:body|header)_font/,
+  'sections/main-product.liquid': /plt_qty_host_attrs\s*=.*\bclass="[^"]*\bquantity(?=[\s"])/,
+};
+
 /** Attribute-style directives only (avoids `[x-cloak]` rules in inline CSS). */
 const ALPINE_DIRECTIVE_PATTERNS = [
   /(?<!\[)\bx-data\s*=/,
@@ -121,6 +136,13 @@ function collectViolations() {
         file: 'layout/theme.liquid',
         detail: 'do not add Alpine CDN while bundled runtime is retired',
       });
+    }
+  }
+
+  for (const [file, pattern] of Object.entries(GUARDED_FILES)) {
+    const content = fs.readFileSync(path.join(root, file), 'utf8');
+    for (const hit of lineHits(content, [pattern])) {
+      violations.push({ kind: 'dawn-regression', file, line: hit.line, detail: hit.text.trim() });
     }
   }
 

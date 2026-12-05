@@ -43,6 +43,19 @@ try {
   console.error(`theme-check JSON parse error: ${error.message}`);
   process.exit(1);
 }
+if (!Array.isArray(data)) {
+  console.error('theme-check returned an unexpected JSON structure');
+  process.exit(1);
+}
+
+// Preserve the complete diagnostic report for comparing the installed and candidate DS.
+const reportPath = process.env.THEME_CHECK_REPORT;
+if (reportPath) {
+  const destination = path.resolve(reportPath);
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  fs.writeFileSync(destination, raw + '\n', 'utf8');
+}
+
 let errors = 0;
 let warnings = 0;
 for (const file of data) {
@@ -59,6 +72,16 @@ console.log(
 );
 
 if (!withinBaseline) {
+  // Print individual offenses rather than only aggregate counts. Keep the
+  // raw JSON artifact as the authoritative report (including exact locations).
+  for (const file of data) {
+    if (!(file.errorCount || file.warningCount)) continue;
+    const filename = file.path ?? file.filePath ?? file.filename ?? '(unknown path)';
+    console.error(`\n${filename}: ${file.errorCount ?? 0} error(s), ${file.warningCount ?? 0} warning(s)`);
+    for (const offense of file.offenses ?? file.messages ?? []) {
+      console.error(JSON.stringify(offense));
+    }
+  }
   if (errors > baseline.maxErrors) {
     console.error(
       `theme-check failed: ${errors} errors exceeds baseline max ${baseline.maxErrors}`,

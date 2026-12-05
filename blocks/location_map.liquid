@@ -8,9 +8,9 @@
   the map , make map width adjustable
 {% enddoc %}
 {% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
-{% assign city = block.settings.City | url_encode %}
-{% assign province = block.settings.Province | url_encode %}
-{% assign country = block.settings.Country | url_encode %}
+{% assign city = block.settings.City %}
+{% assign province = block.settings.Province %}
+{% assign country = block.settings.Country %}
 {% assign map_width = block.settings.map_width %}
 {% assign map_height = block.settings.map_height %}
 {% assign map_zoom = block.settings.map_zoom | default: 14 %}
@@ -173,7 +173,7 @@
   <div class="ai-map-embed-wrapper-{{ ai_gen_id }}">
     {% if block.settings.show_map %}
       <iframe
-        src="https://www.google.com/maps/embed/v1/place?q={%if city != blank and city != 'None' %}{{ city }}+{% endif %}{{ province }}+{{ country }}&zoom={{ map_zoom }}&key={{ map_api_key }}"
+        src="https://www.google.com/maps/embed/v1/place?q={%if city != blank and city != 'None' %}{{ city | url_encode }}+{% endif %}{{ province | url_encode }}+{{ country | url_encode }}&zoom={{ map_zoom }}&key={{ map_api_key }}"
         alt="{{ city | url_encode }}-{{ province | url_encode }}-{{ country | url_encode }}-Service-Area-PlayLoveToys"
         height="{{ map_height }}"
         width="{{ map_width }}"
@@ -207,8 +207,8 @@
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      "name": "Online Retail of Couples' Sex Toys and Wellness Products in {{ area_name_full }}",
-      "description": "PlayLoveToys is a safe, inclusive, and empowering Canadian online source for high-quality, ethically sourced sex toys and sexual wellness information, serving couples across {{ area_name_full }}.",
+      "name": {{ "Online Retail of Couples' Sex Toys and Wellness Products in " | append: area_name_full | json }},
+      "description": {{ "PlayLoveToys is a safe, inclusive, and empowering Canadian online source for high-quality, ethically sourced sex toys and sexual wellness information, serving couples across " | append: area_name_full | append: "." | json }},
       "provider": {
         "@type": "Organization",
         "name": "PlayLoveToys",
@@ -217,12 +217,12 @@
       },
       "areaServed": {
         "@type": {% if area_served_type_city %}"City"{% else %}"AdministrativeArea"{% endif %},
-          "name": "{{ area_name }}",
+          "name": {{ area_name | json }},
           "address": {
             "@type": "PostalAddress",
             "addressCountry": "CA",
-            "addressRegion": "{{ province_code }}"
-            {% if area_served_type_city %}, "addressLocality": "{{ area_name }}"{% endif %}
+            "addressRegion": {{ province_code | json }}
+            {% if area_served_type_city %}, "addressLocality": {{ area_name | json }}{% endif %}
           }
       },
       "hoursAvailable": {
@@ -244,14 +244,14 @@
       "availableChannel": {
         "@type": "ServiceChannel",
         "serviceUrl": "{{ request.origin }}{{ request.path }}",
-        "description": "Online store accessible 24/7 with discreet shipping to all of {{ area_name_full }}."
+        "description": {{ "Online store accessible 24/7 with discreet shipping to all of " | append: area_name_full | append: "." | json }}
       },
       "audience": {
         "@type": "Audience",
         "audienceType": "Couples aged 25-55",
         "geographicArea": {
           "@type": {% if area_served_type_city %}"City"{% else %}"AdministrativeArea"{% endif %},
-          "name": "{{ area_name_full }}"
+          "name": {{ area_name_full | json }}
         }
       },
       "offers": {

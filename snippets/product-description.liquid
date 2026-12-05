@@ -1,0 +1,49 @@
+{% comment %}
+  Shopify data adapter for the PDP description. Visual presentation is owned by
+  the synchronized plt-prose renderer. product__description / quick-add-hidden
+  remain integration hooks while the PDP shell and Quick Add are migrated.
+  Product description is trusted merchant HTML, as in the previous PDP.
+{% endcomment %}
+{%- if product.description != blank -%}
+  {%- capture description_body -%}
+    {{ product.description }}
+    {%- if product.collections.size > 0 -%}
+      <div class="product-collections">
+        <p>
+          {% if product.collections.size == 1 %}
+            This product belongs to our
+            <a href="{{ product.collections.first.url | escape }}" title="View all products in {{ product.collections.first.title | escape }}">
+              {{- product.collections.first.title | escape -}}
+            </a>
+            collection.
+          {% elsif product.collections.size == 2 %}
+            This product is available in our
+            <a href="{{ product.collections[0].url | escape }}" title="View {{ product.collections[0].title | escape }}">
+              {{- product.collections[0].title | escape -}}
+            </a>
+            and
+            <a href="{{ product.collections[1].url | escape }}" title="View {{ product.collections[1].title | escape }}">
+              {{- product.collections[1].title | escape -}}
+            </a>
+            collections.
+          {% else %}
+            {% assign last_index = product.collections.size | minus: 1 %}
+            This product is available in our
+            {% for collection in product.collections %}
+              <a href="{{ collection.url | escape }}" title="View all products in {{ collection.title | escape }}">
+                {{- collection.title | escape -}}
+              </a>
+              {%- unless forloop.last -%}
+                {%- if forloop.index == last_index %} and {% else %}, {% endif -%}
+              {%- endunless %}
+            {% endfor %}
+            collections.
+          {% endif %}
+        </p>
+      </div>
+    {%- endif -%}
+  {%- endcapture -%}
+  <div class="product__description quick-add-hidden" {{ block.shopify_attributes }}>
+    {% render 'plt-prose', body: description_body %}
+  </div>
+{%- endif -%}
