@@ -37,6 +37,22 @@
   else
     assign has_content = false
   endif
+
+  if has_content
+    capture hero_summary
+      echo '<span class="d-btn d-btn-outline d-btn-link">'
+      render '_plt-collapse-icons', fold_path: icon_fold_svg, unfold_path: icon_unfold_svg, icon_class: 'inline-flex text-primary'
+      echo '<span>'
+      echo 'sections.collections.learn_more' | t
+      echo '</span></span>'
+    endcapture
+    capture hero_body
+      echo '<div class="rte my-6">'
+      echo localized_intro
+      echo '</div>'
+    endcapture
+    assign hero_panel_id = 'content-' | append: section_id
+  endif
 %}
 
 <section class="py-8">
@@ -71,29 +87,17 @@
                 {{ localized_subtitle }}
               </h2>
             {% endif %}
+            {% if has_content %}
+              {% render '_plt-details-disclosure',
+                panel_id: hero_panel_id,
+                summary_markup: hero_summary,
+                content_markup: hero_body,
+                summary_class: 'plt-details-disclosure__summary mt-4'
+              %}
+            {% endif %}
           </div>
         </div>
       </div>
     </div>
-    {% if has_content %}
-      {% capture hero_summary %}
-        <span class="d-btn d-btn-outline d-btn-link">
-          {% render '_plt-collapse-icons', fold_path: icon_fold_svg, unfold_path: icon_unfold_svg, icon_class: 'inline-flex text-primary' %}
-          <span>{{ 'sections.collections.learn_more' | t }}</span>
-        </span>
-      {% endcapture %}
-      {% capture hero_body %}
-        <div class="rte my-6">
-          {{ localized_intro }}
-        </div>
-      {% endcapture %}
-      {% assign hero_panel_id = 'content-' | append: section_id %}
-      {% render '_plt-details-disclosure',
-        panel_id: hero_panel_id,
-        summary_markup: hero_summary,
-        content_markup: hero_body,
-        summary_class: 'plt-details-disclosure__summary mt-4'
-      %}
-    {% endif %}
   </div>
 </section>
