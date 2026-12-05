@@ -144,10 +144,10 @@ Pendientes de implementar (no existen todavía): check:ds-authority, check:ds-co
 | WO-004 | Gates y regresión del bump | WP-02 | Hecho en CI; Preview pendiente |
 | WO-005 | Cerrar excepciones visuales | WP-01 | Abierto |
 | WO-006 | Migrar PDP | WP-03 | En curso (3.3e siguiente) |
-| WO-007 | Preview mapeado a revisión: PDP, header/footer, article card | WP-03/04/08 | Siguiente |
-| WO-008 | Recalcular inventario y completar fichas (header, breadcrumb, masonry, comentarios) | WP-01 | Siguiente |
+| WO-007 | Preview mapeado a revisión: PDP, header/footer, article card | WP-03/04/08 | Siguiente (ciclo C01) |
+| WO-008 | Recalcular inventario y completar fichas (header, breadcrumb, masonry, comentarios) | WP-01 | Siguiente (ciclo C00) |
 
-Cada orden indica alcance, repositorio, rama, criterios, pruebas y evidencia. Eliminar activos heredados por consumidor, no de golpe.
+Cada orden indica alcance, repositorio, rama, criterios, pruebas y evidencia. Eliminar activos heredados por consumidor, no de golpe. La ejecución se trocea en ciclos de agente según el [plan de ciclos autónomos](ds-agent-cycles-plan.md).
 
 ## Gobernanza y finalización
 
@@ -157,6 +157,7 @@ Objetivo final: 100% de componentes visuales activos bajo control de PLT inventa
 
 ## Documentos de seguimiento
 
+- [Plan de ciclos autónomos de agente](ds-agent-cycles-plan.md)
 - [WO-001 — inventario y grafo](ds-inventory-wo-001.md)
 - [WP-02 — validación de candidato](ds-wp-02-candidate.md)
 - [WP-03 — PDP](ds-wp-03-pdp.md) · [WP-03.3d — Dropdown Swatches](ds-wp-03-dropdown-swatches.md)
