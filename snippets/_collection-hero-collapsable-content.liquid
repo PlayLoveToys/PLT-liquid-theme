@@ -87,7 +87,7 @@
           {% endif %}
 
           {% if has_content %}
-            <span class="d-btn d-btn-outline d-btn-link self-start">
+            <span class="d-btn d-btn-outline d-btn-link collection-hero__cta">
               {% render '_plt-collapse-icons', fold_path: icon_fold_svg, unfold_path: icon_unfold_svg, icon_class: 'inline-flex text-primary' %}
               <span>{{ 'sections.collections.learn_more' | t }}</span>
             </span>
@@ -115,3 +115,10 @@
     </{{ hero_tag }}>
   </div>
 </section>
+
+{% stylesheet %}
+  .collection-hero__cta {
+    align-self: flex-start;
+    width: fit-content;
+  }
+{% endstylesheet %}
