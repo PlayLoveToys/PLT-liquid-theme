@@ -1431,6 +1431,9 @@
           },
           "options__2": {
             "label": "Collage"
+          },
+          "options__3": {
+            "label": "Masonry"
           }
         },
         "image_height": {
@@ -1447,6 +1450,21 @@
           "options__4": {
             "label": "Grand"
           }
+        },
+        "grid_settings": {
+          "label": "Grille d’articles"
+        },
+        "columns_mobile": {
+          "label": "Colonnes sur mobile"
+        },
+        "columns_tablet": {
+          "label": "Colonnes sur tablette"
+        },
+        "columns_desktop": {
+          "label": "Colonnes sur ordinateur"
+        },
+        "columns_wide": {
+          "label": "Colonnes sur grand écran"
         }
       }
     },

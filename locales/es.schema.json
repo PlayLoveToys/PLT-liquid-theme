@@ -1431,6 +1431,9 @@
           },
           "options__2": {
             "label": "Collage"
+          },
+          "options__3": {
+            "label": "Mosaico tipo masonry"
           }
         },
         "image_height": {
@@ -1447,6 +1450,21 @@
           "options__4": {
             "label": "Grande"
           }
+        },
+        "grid_settings": {
+          "label": "Cuadrícula de artículos"
+        },
+        "columns_mobile": {
+          "label": "Columnas en móvil"
+        },
+        "columns_tablet": {
+          "label": "Columnas en tablet"
+        },
+        "columns_desktop": {
+          "label": "Columnas en escritorio"
+        },
+        "columns_wide": {
+          "label": "Columnas en pantallas amplias"
         }
       }
     },

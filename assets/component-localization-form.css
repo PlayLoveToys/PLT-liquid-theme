@@ -369,8 +369,46 @@
 /* Header icons (desktop) */
 .desktop-localization-wrapper {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: center;
   justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.desktop-localization-wrapper > localization-form {
+  display: block;
+}
+
+.desktop-localization-wrapper .localization-form {
+  margin: 0;
+  padding: 0;
+}
+
+.localization-country-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.localization-country-label > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.localization-country-flag {
+  display: inline-block;
+  flex: 0 0 1.5em;
+  width: 1.5em;
+  text-align: center;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+.country .localization-country-flag {
+  margin-right: 0.5rem;
 }
 
 .desktop-localization-wrapper .localization-selector + .disclosure__list-wrapper {
@@ -424,8 +462,39 @@
   }
 }
 
+.menu-drawer__localization {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .menu-drawer__localization localization-form {
   display: block;
+  min-width: 0;
+}
+
+.menu-drawer__localization localization-form:only-child {
+  grid-column: 1 / -1;
+}
+
+.menu-drawer__localization .localization-form > div,
+.menu-drawer__localization .localization-form .disclosure {
+  width: 100%;
+}
+
+.menu-drawer__localization .localization-form__select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.menu-drawer__localization .localization-form__select > span {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .menu-drawer__localization .localization-form__select {
