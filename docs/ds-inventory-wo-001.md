@@ -78,3 +78,41 @@ Fuente: CI post-merge [47176687067](https://github.com/PlayLoveToys/PLT-liquid-t
 - Bloques locales de sección y apps externas deben distinguirse de bloques de tema; los 139 casos no son automáticamente errores. No declarar rutas muertas o cobertura DS verificada a partir de estos datos.
 
 WO-001 sigue parcial en clasificación semántica y dependencias dinámicas; WP-02 puede comenzar en paralelo según el plan.
+
+## Inventario recalculado sobre HEAD — ciclo C00 (2026-12-05)
+
+Commit: `b16d66dcd5af33d32156e89ca6f2f5685c4f6984` (`dev-ai`, PR #137 merged). Pin DS: `920198b`. Ejecución local con `node scripts/inventory-ds.mjs` (stdlib, sin dependencias instaladas); self-test PASS.
+
+### Métricas estáticas (delta vs. grafo refinado de PR #72 sobre 450 archivos)
+
+| Métrica | PR #72 (de6a05f-era) | C00 (b16d66d) |
+|---|---:|---:|
+| Archivos en raíces del escáner (assets/blocks/config/layout/sections/snippets/styles/templates) | 450 | 470 |
+| assets / blocks / config / layout / sections / snippets / styles / templates | 203 / 36 / 2 / 2 / 63 / 94 / 3 / 47 | 201 / 36 / 2 / 2 / 64 / 115 / 3 / 47 |
+| Aristas resueltas | 755 | 742 |
+| Rutas candidatas alcanzables | 334 | 331 |
+| Referenciadas sin raíz alcanzable | 13 | 16 |
+| Sin referencia literal | 103 | 123 |
+| Referencias no resueltas | 3 | 0 |
+| Entradas dinámicas/ambiguas | 139 | 134 |
+
+- Las 3 referencias no resueltas desaparecen: `icon-error`/`icon-3d-model` ya resuelven con `.svg` y la sección deshabilitada `AA-Banner-HTML-copy` ya no figura como no resuelta.
+- Entradas dinámicas por tipo (134): bloques de sección `blocks` 96, theme/app blocks 19, `render` dinámico 11, `asset_url` 3, import externo/paquete 4, `inline_asset_content` 1.
+- Liquid candidato alcanzable de sections/snippets/blocks: 155 archivos (antes 154). Señales heurísticas: 61 solo DS, 13 ambas, 11 solo Dawn, 70 sin señal (antes 44/13/16/81). Los contadores de señal no prueban conformidad.
+- CSS candidato alcanzable: 49 bajo `assets/` + `styles/global.css` (antes 55 candidatos). Consumidores directos más altos: `component-price.css` (9), `component-card.css` (8), `customer.css` (7), `component-slider.css` (5), `template-collection.css` (4), `component-accordion.css`/`component-deferred-media.css`/`component-facets.css`/`component-newsletter.css`/`component-rating.css` (3 cada uno).
+- `styles/plt/variant-picker.css` y `styles/plt/web-components.css` siguen sin referencia literal (se cargan desde el bundle/sincronización, no por import Liquid).
+- Consumidores de cada ficha del [registro](ds-migration-registry.json) completados desde el grafo (33 fichas). Cinco secciones no tienen referencia literal y quedan marcadas como seleccionables desde el editor: `featured-product`, `slideshow`, `image-with-text`, `rich-text`, `collapsible-content`.
+
+### Duración de los gates medida en esta sesión (Node 22, árbol descargado de la API de GitHub)
+
+| Gate | Resultado | Duración |
+|---|---|---:|
+| `inventory:ds --self-test` | PASS | ~0.11 s |
+| `inventory:ds` (grafo completo) | JSON válido, 470 archivos | ~0.29 s |
+| `check:theme-schemas` | ok | ~0.24 s |
+| `test:templates:ci` | OK 42/42 | ~0.11 s |
+| `check:no-legacy` | ok | ~0.20 s |
+| `check:branch-flow --self-test` | ok | ~0.10 s |
+| `check:plt`, `check:theme-css`, `check:tailwind-arbitrary`, `check:theme-check`, `test:harness` | no ejecutables en este entorno (requieren `npm ci`: DS privado, tailwind, @shopify/cli, liquidjs) | en CI del PR |
+
+WO-001 sigue parcial: falta la clasificación semántica completa, la revisión manual de dinámicos/app blocks y la evidencia de Preview antes de marcar `inventory_complete: true`.

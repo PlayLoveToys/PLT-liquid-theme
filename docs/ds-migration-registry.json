@@ -7,7 +7,7 @@
     "ds_candidate": "22ddc7502f3eae1a15c8e69eb49ab79afb6318d6"
   },
   "inventory_complete": false,
-  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #132). Complete baseline path enumeration in ds-file-inventory.json (de6a05f, not yet recalculated). Semantic classification and dependency review remain open. No verified coverage percentage until complete.",
+  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137). Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete.",
   "components": [
     {
       "id": "multicolumn",
@@ -25,7 +25,14 @@
       "legacy_dependencies": [
         "Dawn SliderComponent (swipe móvil)"
       ],
-      "consumers": "pending inventory",
+      "consumers": [
+        "templates/404.json",
+        "templates/index.json",
+        "templates/list-collections.json",
+        "templates/metaobject/local_page.json",
+        "templates/metaobject/location_page.json",
+        "templates/metaobject/region.json"
+      ],
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -48,7 +55,9 @@
         "section-multicolumn.css",
         "component-slider.css"
       ],
-      "consumers": "pending inventory",
+      "consumers": [
+        "templates/metaobject/html_pages.json"
+      ],
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -75,7 +84,11 @@
         "component-slider.css",
         "otros: inventariar"
       ],
-      "consumers": "pending inventory",
+      "consumers": [
+        "templates/product.json",
+        "templates/product.lingerie-product.json",
+        "templates/product.promocional-product.json"
+      ],
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -102,8 +115,8 @@
         "gift-card recipient and Shopify dynamic checkout surfaces"
       ],
       "consumers": [
-        "sections/main-product.liquid",
-        "sections/featured-product.liquid"
+        "sections/featured-product.liquid",
+        "sections/main-product.liquid"
       ],
       "evidence": {
         "functional_tests": "PR #77 ordinary CI PASS: 43/43 harness cases; Preview pending",
@@ -128,7 +141,10 @@
       "legacy_dependencies": [
         "Dawn product-variant-options"
       ],
-      "consumers": "pending inventory",
+      "consumers": [
+        "sections/featured-product.liquid",
+        "sections/main-product.liquid"
+      ],
       "evidence": {
         "functional_tests": "PR #80 ordinary CI PASS (47268033049); Shopify Preview pending",
         "preview_verified": false
@@ -150,7 +166,7 @@
         "section-featured-product.css",
         "section-main-product.css"
       ],
-      "consumers": "pending inventory",
+      "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -176,7 +192,9 @@
         "styles/global.css header link adapter",
         "header-dropdown-menu / header-search Dawn classes"
       ],
-      "consumers": "pending inventory",
+      "consumers": [
+        "sections/header-group.json"
+      ],
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -196,7 +214,9 @@
         ]
       },
       "legacy_dependencies": [],
-      "consumers": "pending inventory",
+      "consumers": [
+        "sections/footer-group.json"
+      ],
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -222,7 +242,10 @@
         "component-card.css",
         "component-facets.css"
       ],
-      "consumers": "pending inventory",
+      "consumers": [
+        "templates/collection.json",
+        "templates/collection.lingerie.json"
+      ],
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -244,7 +267,20 @@
         "section-collection-list.css",
         "component-card.css"
       ],
-      "consumers": "pending inventory",
+      "consumers": [
+        "templates/404.json",
+        "templates/collection.json",
+        "templates/collection.lingerie.json",
+        "templates/collection.plt.json",
+        "templates/collection.sanity-content-collection.json",
+        "templates/index.json",
+        "templates/list-collections.json",
+        "templates/metaobject/local_page.json",
+        "templates/metaobject/location_page.json",
+        "templates/metaobject/region.json",
+        "templates/page.json",
+        "templates/product.lingerie-product.json"
+      ],
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -267,7 +303,20 @@
         "component-card.css",
         "component-slider.css"
       ],
-      "consumers": "pending inventory",
+      "consumers": [
+        "templates/404.json",
+        "templates/cart.json",
+        "templates/index.json",
+        "templates/list-collections.json",
+        "templates/metaobject/glossary_term.json",
+        "templates/metaobject/local_page.json",
+        "templates/metaobject/location_page.json",
+        "templates/metaobject/region.json",
+        "templates/metaobject/seo_collection.json",
+        "templates/page.json",
+        "templates/page.test.json",
+        "templates/product.promocional-product.json"
+      ],
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -288,7 +337,11 @@
         "section-related-products.css",
         "component-card.css"
       ],
-      "consumers": "pending inventory",
+      "consumers": [
+        "templates/product.json",
+        "templates/product.lingerie-product.json",
+        "templates/product.promocional-product.json"
+      ],
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -311,7 +364,9 @@
         "component-search.css",
         "component-facets.css"
       ],
-      "consumers": "pending inventory",
+      "consumers": [
+        "templates/search.json"
+      ],
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -334,7 +389,14 @@
         "component-volume-pricing.css",
         "quantity-popover.css"
       ],
-      "consumers": "pending inventory",
+      "consumers": [
+        "sections/featured-collection.liquid",
+        "sections/main-collection-sanity.liquid",
+        "sections/main-collection.liquid",
+        "sections/main-product.liquid",
+        "sections/main-search.liquid",
+        "sections/related-products.liquid"
+      ],
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -356,7 +418,7 @@
         "component-slider.css",
         "component-slideshow.css"
       ],
-      "consumers": "pending inventory",
+      "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -376,7 +438,10 @@
       "legacy_dependencies": [
         "section-image-banner.css"
       ],
-      "consumers": "pending inventory",
+      "consumers": [
+        "templates/blog.custom-blog.json",
+        "templates/metaobject/html_pages.json"
+      ],
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -396,7 +461,7 @@
       "legacy_dependencies": [
         "component-image-with-text.css"
       ],
-      "consumers": "pending inventory",
+      "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -415,10 +480,10 @@
       },
       "legacy_dependencies": [],
       "consumers": [
-        "sections/featured-blog.liquid",
-        "sections/main-blog.liquid",
-        "sections/main-blog-mansory.liquid",
         "sections/blog-mansory.liquid",
+        "sections/featured-blog.liquid",
+        "sections/main-blog-mansory.liquid",
+        "sections/main-blog.liquid",
         "sections/main-search.liquid"
       ],
       "evidence": {
@@ -441,7 +506,15 @@
       "legacy_dependencies": [
         "section-featured-blog.css"
       ],
-      "consumers": "pending inventory",
+      "consumers": [
+        "templates/collection.json",
+        "templates/collection.lingerie.json",
+        "templates/collection.plt.json",
+        "templates/collection.sanity-content-collection.json",
+        "templates/page.json",
+        "templates/product.lingerie-product.json",
+        "templates/product.promocional-product.json"
+      ],
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -462,7 +535,9 @@
       "legacy_dependencies": [
         "cart-item-b: auditar dependencias transitivas"
       ],
-      "consumers": "pending inventory",
+      "consumers": [
+        "templates/cart.json"
+      ],
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -482,7 +557,9 @@
       "legacy_dependencies": [
         "auditar dependencias transitivas"
       ],
-      "consumers": "pending inventory",
+      "consumers": [
+        "templates/cart.json"
+      ],
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -502,7 +579,12 @@
       "legacy_dependencies": [
         "section-main-blog.css"
       ],
-      "consumers": "pending inventory",
+      "consumers": [
+        "templates/blog.blog-pilar.json",
+        "templates/blog.custom-blog.json",
+        "templates/blog.json",
+        "templates/blog.masonry-blog.json"
+      ],
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -523,7 +605,9 @@
       "legacy_dependencies": [
         "section-blog-post.css"
       ],
-      "consumers": "pending inventory",
+      "consumers": [
+        "templates/article.json"
+      ],
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -544,7 +628,7 @@
       "legacy_dependencies": [
         "section-rich-text.css"
       ],
-      "consumers": "pending inventory",
+      "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -565,7 +649,7 @@
         "component-accordion.css",
         "collapsible-content.css"
       ],
-      "consumers": "pending inventory",
+      "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -585,7 +669,10 @@
       "legacy_dependencies": [
         "section-contact-form.css"
       ],
-      "consumers": "pending inventory",
+      "consumers": [
+        "templates/page.collabs.json",
+        "templates/page.contact.json"
+      ],
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -603,7 +690,12 @@
         ]
       },
       "legacy_dependencies": [],
-      "consumers": "pending inventory",
+      "consumers": [
+        "templates/blog.custom-mansory-blog.json",
+        "templates/page.general-blogs.json",
+        "templates/page.json",
+        "templates/page.test.json"
+      ],
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -624,7 +716,9 @@
       "legacy_dependencies": [
         "customer.css"
       ],
-      "consumers": "pending inventory",
+      "consumers": [
+        "templates/customers/login.json"
+      ],
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
@@ -671,8 +765,8 @@
         "Shopify native option selection and Section Rendering remain platform-owned"
       ],
       "consumers": [
-        "sections/main-product.liquid",
-        "sections/featured-product.liquid"
+        "sections/featured-product.liquid",
+        "sections/main-product.liquid"
       ],
       "evidence": {
         "functional_tests": "pdp-variant-dropdown-swatches harness; Shopify Section Rendering not covered by the fixture",
@@ -694,7 +788,9 @@
       "legacy_dependencies": [
         "Dawn page-width, title/inline-richtext/h1 and color-scheme/gradient wrapper classes"
       ],
-      "consumers": "templates/metaobject/glossary_term.json (glossary_related_products)",
+      "consumers": [
+        "templates/metaobject/glossary_term.json"
+      ],
       "evidence": {
         "functional_tests": "tools/snippet-harness/cases/glossary-related-products.mjs",
         "preview_verified": false
@@ -713,7 +809,37 @@
         ]
       },
       "legacy_dependencies": [],
-      "consumers": "pending inventory",
+      "consumers": [
+        "templates/404.json",
+        "templates/article.json",
+        "templates/blog.blog-pilar.json",
+        "templates/blog.custom-blog.json",
+        "templates/blog.custom-mansory-blog.json",
+        "templates/blog.json",
+        "templates/blog.masonry-blog.json",
+        "templates/cart.json",
+        "templates/collection.json",
+        "templates/collection.lingerie.json",
+        "templates/collection.plt.json",
+        "templates/collection.sanity-content-collection.json",
+        "templates/index.json",
+        "templates/list-collections.json",
+        "templates/metaobject/glossary_term.json",
+        "templates/metaobject/local_page.json",
+        "templates/metaobject/location_page.json",
+        "templates/metaobject/region.json",
+        "templates/metaobject/seo_collection.json",
+        "templates/page.age-restricted.json",
+        "templates/page.contact.json",
+        "templates/page.general-blogs.json",
+        "templates/page.json",
+        "templates/page.our-locations.json",
+        "templates/page.test.json",
+        "templates/product.json",
+        "templates/product.lingerie-product.json",
+        "templates/product.promocional-product.json",
+        "templates/search.json"
+      ],
       "evidence": {
         "functional_tests": "harness breadcrumb",
         "preview_verified": false
@@ -745,9 +871,9 @@
   ],
   "file_inventory": "ds-file-inventory.json",
   "current_dependency": {
-    "theme_commit": "dd00ac6",
+    "theme_commit": "b16d66dcd5af33d32156e89ca6f2f5685c4f6984",
     "ds_pin": "920198bef47ccf61d676c39daa48fc2e20dcdda6",
-    "pr": 110,
+    "pr": 137,
     "ds_pr": "PLT-design-system#32",
     "preview_verified": false
   }
