@@ -652,19 +652,19 @@
     {
       "id": "glossary-related-products",
       "source": "sections/glossary-related-products.liquid",
-      "status": "done",
+      "status": "partial",
       "work_package": "glossary",
       "design_system": {
         "theme": "playlovetoys",
         "components": ["Product Card"]
       },
-      "legacy_dependencies": [],
+      "legacy_dependencies": ["Dawn page-width, title/inline-richtext/h1 and color-scheme/gradient wrapper classes"],
       "consumers": "templates/metaobject/glossary_term.json (glossary_related_products)",
       "evidence": {
         "functional_tests": "tools/snippet-harness/cases/glossary-related-products.mjs",
         "preview_verified": false
       },
-      "note": "Issue #90: rebuilt on DS card markup (d-card/plt-media-card); dropped card-product snippet, component-card.css and Dawn grid classes."
+      "note": "Issue #90: rebuilt on DS card markup (d-card/plt-media-card); dropped card-product snippet, component-card.css and Dawn grid classes. Price and sale/sold-out badges come from the shared price snippet. Preview not verified."
     }
   ],
   "file_inventory": "ds-file-inventory.json",

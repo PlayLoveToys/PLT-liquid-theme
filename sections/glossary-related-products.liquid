@@ -44,7 +44,14 @@
                   <p class="theme-meta plt-media-card__meta m-0">{{ product.vendor }}</p>
                 {%- endif -%}
                 <div class="d-card-actions plt-media-card__actions">
-                  <span class="plt-product-card__price">{{ product.price | money }}</span>
+                  {%- liquid
+                    # Only ask for badges when one will show: the empty container would indent the price.
+                    assign has_badge = false
+                    if product.available == false or product.compare_at_price > product.price
+                      assign has_badge = true
+                    endif
+                    render 'price', product: product, show_badges: has_badge, show_compare_at_price: true
+                  -%}
                 </div>
               </div>
             </article>
