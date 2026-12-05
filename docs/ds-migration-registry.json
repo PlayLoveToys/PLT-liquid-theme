@@ -146,10 +146,10 @@
         "sections/main-product.liquid"
       ],
       "evidence": {
-        "functional_tests": "pdp-variant-bridge harness (C10): DS plt:variant-change payload after Section Rendering for swatch, pill, dropdown and swatch-dropdown modes; Shopify Preview pending",
+        "functional_tests": "pdp-variant-bridge harness (C10) + pdp-variant-combined (C11): DS plt:variant-change after Section Rendering (same product) and after combined-listing product swaps, incl. 3-option high-variant payloads; Shopify Preview pending",
         "preview_verified": false
       },
-      "note": "Radio swatches consume shared renderer with shape/focal metadata on the adopted DS pin. C10: <variant-selects> emits the DS plt:variant-change contract once Shopify resolves the variant; Shopify variantChange pub/sub unchanged. Pending: combined-listing swaps and high-variant products (C11), plt-variant-picker -> VariantSelects direction (needs an option-value-id mapping) and Preview."
+      "note": "Radio swatches consume shared renderer with shape/focal metadata on the adopted DS pin. C10: <variant-selects> emits the DS plt:variant-change contract once Shopify resolves the variant; Shopify variantChange pub/sub unchanged. C11: combined-listing product swaps emit plt:variant-change from the swapped-in connected picker (previousVariantId preserved); high-variant (3-option) products covered by pdp-variant-combined. Pending: plt-variant-picker -> VariantSelects direction (needs an option-value-id mapping) and Preview."
     },
     {
       "id": "featured-product",

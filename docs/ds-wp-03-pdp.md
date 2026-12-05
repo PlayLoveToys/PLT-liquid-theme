@@ -71,7 +71,7 @@ PR [#80](https://github.com/PlayLoveToys/PLT-liquid-theme/pull/80) integrated on
 
 ## Quantity selector frame (dev-ai Preview finding)
 
-Desktop QA on the `dev-ai` Preview at `a17e293` showed a second, offset frame around the PDP quantity control. `main-product` added `class="quantity"` to the `plt-quantity-selector` host, so Dawn's `.quantity` box and pseudo-element borders (plus the mirror rule in `section-main-product.css`) were drawn around the DS control. Remove the class, as `featured-product` already does, delete the mirror rule and guard the host attributes in `check:no-legacy`. The control keeps the DS height; no local CSS. `quantity-input.liquid` still uses the class for quick-order and bulk add, which have dependent Dawn CSS and no active template found; handle it separately. Merged in PR #94; Preview recheck pending.
+Desktop QA on the `dev-ai` Preview at `a17e293` showed a second, offset frame around the PDP quantity control. `main-product` added `class=\"quantity\"` to the `plt-quantity-selector` host, so Dawn's `.quantity` box and pseudo-element borders (plus the mirror rule in `section-main-product.css`) were drawn around the DS control. Remove the class, as `featured-product` already does, delete the mirror rule and guard the host attributes in `check:no-legacy`. The control keeps the DS height; no local CSS. `quantity-input.liquid` still uses the class for quick-order and bulk add, which have dependent Dawn CSS and no active template found; handle it separately. Merged in PR #94; Preview recheck pending.
 
 ## WP-03.3e — Variant Picker contract bridge (cycle C10)
 
@@ -79,8 +79,10 @@ The migrated Shopify option modes (radio swatches, native DS pills, dropdown and
 
 Harness `pdp-variant-bridge` runs the production VariantSelects and product-info.js against Section Rendering responses rendered from the real snippet: sold-out, non-existent and available combinations for both layouts, exact payloads, one DS event per selection, emission from the connected updated picker after the form id update, and the unchanged Shopify event order.
 
-Not covered: product swaps and combined listings (C11), high-variant products, the opposite direction (a rendered `<plt-variant-picker>` driving VariantSelects needs an option-value-id mapping the contract does not carry; it belongs with the renderer replacement) and Shopify Preview.
+C11 extends the bridge to combined listings and high-variant products: when the selected option value belongs to a sibling product (`data-product-url`), `handleSwapProduct` swaps the section fragment (featured-product) or the whole `<main>` plus title and URL (main-product), and the swapped-in, connected `<variant-selects>` then emits `plt:variant-change` with the sibling product's resolved variant and the pre-swap `previousVariantId`. No Shopify `variantChange` is published on swaps (Dawn contract unchanged). Same-product selections on products with several option groups keep the C10 path, with `selectedOptions` in option order and every selected option value id in the `option_values` request parameter. Harness `pdp-variant-combined` covers full-page and section swaps in both directions and a 3-option, 192-combination product, including an unavailable combination.
+
+Not covered: the opposite direction (a rendered `<plt-variant-picker>` driving VariantSelects needs an option-value-id mapping the contract does not carry; it belongs with the renderer replacement) and Shopify Preview.
 
 ## Status — 2026-12-05
 
-Done: 3.1, 3.2, 3.3a–d, 3.3e bridge (C10), quantity frame. Current DS pin is `920198b` (moved for WP-04/WP-08 work; no PDP contract changes). Next: C11 combined listings and high-variant products, then 3.4 gallery. No PDP component is `verified`; a Preview mapped to the integrated revision is still required.
+Done: 3.1, 3.2, 3.3a–d, 3.3e bridge (C10 + C11 combined listings and high-variant products), quantity frame. Current DS pin is `920198b` (moved for WP-04/WP-08 work; no PDP contract changes). Next: 3.4 gallery. No PDP component is `verified`; a Preview mapped to the integrated revision is still required.

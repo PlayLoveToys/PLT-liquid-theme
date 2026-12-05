@@ -211,6 +211,7 @@ if (!customElements.get('product-info')) {
 
           const selector = updateFullPage ? "product-info[id^='MainProduct']" : 'product-info';
           const variant = this.getSelectedVariant(html.querySelector(selector));
+          const previousVariantId = this.getSelectedVariant(this)?.id ?? null;
           this.updateURL(productUrl, variant?.id);
 
           if (updateFullPage) {
@@ -230,6 +231,15 @@ if (!customElements.get('product-info')) {
               this.postProcessHtmlCallbacks
             );
           }
+
+          // DS VariantPicker contract (plt:variant-change) after a combined-listing product swap
+          // (C11): the swapped-in, connected <variant-selects> emits the sibling product's
+          // resolved variant. The Shopify pub/sub contract is unchanged (no variantChange on swaps).
+          const scope = updateFullPage ? document.querySelector('main') : this.parentNode;
+          const swapped = Array.from(
+            scope?.querySelectorAll(`product-info[data-url="${productUrl}"] variant-selects`) ?? []
+          ).find((el) => el.isConnected && el.closest('product-info')?.style.display !== 'none');
+          swapped?.dispatchVariantChange?.(previousVariantId);
         };
       }
 
