@@ -1,94 +1,51 @@
 {% comment %}
-  Renders a megamenu for the header.
+  Shopify header navigation using the PLT MegaMenu contract.
 
-  Usage:
-  {% render 'header-mega-menu' %}
+  The top-level Shopify menu remains the source of truth. Its child links map to
+  PLT MegaMenu columns and grandchildren map to links within each column.
 {% endcomment %}
 
-<nav class="header__inline-menu">
-  <ul class="list-menu list-menu--inline items-center" role="list">
-    {%- for link in section.settings.menu.links -%}
-      <li>
-        {%- if link.links != blank -%}
-          <header-menu>
-            <details id="Details-HeaderMenu-{{ forloop.index }}" class="mega-menu">
-              <summary
-                id="HeaderMenu-{{ link.handle }}"
-                class="header__menu-item list-menu__item d-btn d-btn-ghost box-border theme-body-lg"
-              >
-                <span
-                  {%- if link.child_active %}
-                    class="header__active-menu-item"
-                  {% endif %}
-                >
-                  {{- link.title | escape -}}
-                </span>
-                {{- 'icon-caret.svg' | inline_asset_content -}}
-              </summary>
-              <div
-                id="MegaMenu-Content-{{ forloop.index }}"
-                class="mega-menu__content plt-surface-reset motion-reduce global-settings-popup"
-                tabindex="-1"
-              >
-                <ul
-                  class="mega-menu__list page-width{% if link.levels == 1 %} mega-menu__list--condensed{% endif %}"
-                  role="list"
-                >
-                  {%- for childlink in link.links -%}
-                    <li>
-                      <a
-                        id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
-                        href="{{ childlink.url }}"
-                        class="mega-menu__link mega-menu__link--level-2 d-link d-link-hover{% if childlink.current %} mega-menu__link--active{% endif %}"
-                        {% if childlink.current %}
-                          aria-current="page"
-                        {% endif %}
-                      >
-                        {{ childlink.title | escape }}
-                      </a>
-                      {%- if childlink.links != blank -%}
-                        <ul class="list-unstyled" role="list">
-                          {%- for grandchildlink in childlink.links -%}
-                            <li>
-                              <a
-                                id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
-                                href="{{ grandchildlink.url }}"
-                                class="mega-menu__link d-link d-link-hover{% if grandchildlink.current %} mega-menu__link--active{% endif %}"
-                                {% if grandchildlink.current %}
-                                  aria-current="page"
-                                {% endif %}
-                              >
-                                {{ grandchildlink.title | escape }}
-                              </a>
-                            </li>
-                          {%- endfor -%}
-                        </ul>
-                      {%- endif -%}
-                    </li>
-                  {%- endfor -%}
-                </ul>
-              </div>
-            </details>
-          </header-menu>
-        {%- else -%}
-          <a
-            id="HeaderMenu-{{ link.handle }}"
-            href="{{ link.url }}"
-            class="header__menu-item list-menu__item d-btn d-btn-ghost box-border theme-body-lg"
-            {% if link.current %}
-              aria-current="page"
-            {% endif %}
-          >
-            <span
-              {%- if link.current %}
-                class="header__active-menu-item"
-              {% endif %}
+<plt-navbar class="plt-header-mega-menu" hover-delay="150">
+  <nav class="header__inline-menu" aria-label="{{ 'sections.header.menu' | t | escape }}">
+    <ul class="list-menu list-menu--inline items-center d-menu d-menu-horizontal" role="list">
+      {%- for link in section.settings.menu.links -%}
+        <li>
+          {%- if link.links != blank -%}
+            {% assign megamenu_id = 'PLT-MegaMenu-' | append: link.handle %}
+            <button
+              id="HeaderMenu-{{ link.handle }}"
+              type="button"
+              class="header__menu-item list-menu__item d-btn d-btn-ghost box-border theme-body-lg"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="{{ megamenu_id }}"
             >
-              {{- link.title | escape -}}
-            </span>
-          </a>
-        {%- endif -%}
-      </li>
+              <span{% if link.child_active %} class="header__active-menu-item"{% endif %}>
+                {{- link.title | escape -}}
+              </span>
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </button>
+          {%- else -%}
+            <a
+              id="HeaderMenu-{{ link.handle }}"
+              href="{{ link.url }}"
+              class="header__menu-item list-menu__item d-btn d-btn-ghost box-border theme-body-lg"
+              {% if link.current %}aria-current="page"{% endif %}
+            >
+              <span{% if link.current %} class="header__active-menu-item"{% endif %}>
+                {{- link.title | escape -}}
+              </span>
+            </a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- for link in section.settings.menu.links -%}
+      {%- if link.links != blank -%}
+        {% assign megamenu_id = 'PLT-MegaMenu-' | append: link.handle %}
+        {% render 'plt-megamenu', id: megamenu_id, label: link.title, child_links: link.links %}
+      {%- endif -%}
     {%- endfor -%}
-  </ul>
-</nav>
+  </nav>
+</plt-navbar>
