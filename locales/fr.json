@@ -564,5 +564,13 @@
       "expanded": "Formulaire de destinataire de carte-cadeau agrandi",
       "collapsed": "Formulaire de destinataire de carte-cadeau réduit"
     }
+  },
+  "breadcrumbs": {
+    "label": "Fil d’Ariane",
+    "home": "Accueil",
+    "cart": "Panier",
+    "search": "Recherche",
+    "search_results": "Résultats de recherche pour « {{ terms }} »",
+    "not_found": "Page introuvable"
   }
 }
