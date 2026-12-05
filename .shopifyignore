@@ -1,9 +1,11 @@
 # Excluded from Shopify CLI operations (push, pull, dev).
 # Build tooling and documentation are not theme files.
-/node_modules/
-/docs/
-/scripts/
-/styles/
-/package.json
-/package-lock.json
-/tools/
+# Never wrap a pattern in slashes: the CLI reads `/scripts/` as a regex and
+# would also drop `snippets/_global-scripts-defer.liquid`.
+node_modules/*
+docs/*
+scripts/*
+styles/*
+package.json
+package-lock.json
+tools/*

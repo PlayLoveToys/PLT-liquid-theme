@@ -1,0 +1,59 @@
+{%- liquid
+  assign visible_products = section.settings.products
+  assign show_section = false
+  if visible_products != blank
+    assign show_section = true
+  endif
+-%}
+
+{%- if show_section -%}
+  {{ 'component-card.css' | asset_url | stylesheet_tag }}
+
+  {%- style -%}
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  {%- endstyle -%}
+
+  <div class="color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width section-{{ section.id }}-padding">
+      {%- if section.settings.title != blank -%}
+        <h2 class="title inline-richtext h1">{{ section.settings.title }}</h2>
+      {%- endif -%}
+      <ul class="grid product-grid contains-card contains-card--product grid--2-col-tablet-down grid--4-col-desktop" role="list">
+        {%- for product in visible_products limit: section.settings.products_to_show -%}
+          <li class="grid__item">
+            {% render 'card-product',
+              card_product: product,
+              media_aspect_ratio: 'square',
+              show_vendor: section.settings.show_vendor,
+              section_id: section.id
+            %}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Glossary products",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 12 },
+    { "type": "inline_richtext", "id": "title", "label": "Heading", "default": "Related products" },
+    { "type": "range", "id": "products_to_show", "label": "Maximum products", "min": 1, "max": 12, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 }
+  ],
+  "presets": [{ "name": "Glossary products" }]
+}
+{% endschema %}

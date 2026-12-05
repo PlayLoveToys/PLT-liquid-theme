@@ -975,106 +975,6 @@
         "content_padding_right": 0,
         "custom_class": "custom-section-class"
       }
-    },
-    "aa_banner_html_copy_dT7QKk": {
-      "type": "AA-Banner-HTML-copy",
-      "blocks": {
-        "aa_banner_slice_mFeNYJ": {
-          "type": "_aa-banner-slice",
-          "name": "aa-banner-slice",
-          "settings": {
-            "slice_image": "shopify://shop_images/Halloween-themed_product_display.png",
-            "slice_background_type": "gradient",
-            "slice_bg_solid_color": "#231f20",
-            "slice_gradient_color_1": "#000000",
-            "slice_gradient_color_2": "#533278",
-            "slice_gradient_direction": "to bottom right"
-          },
-          "blocks": {
-            "aa_styled_text_block_Cx3TUE": {
-              "type": "_aa-styled-text-block",
-              "name": "aa-styled-text-block",
-              "settings": {
-                "text_content": "No Tricks, Just Treats",
-                "text_htag": "p",
-                "text_font": "bungee_n4",
-                "text_alignment_mobile": "b-has-text-centered-mobile",
-                "text_alignment_tablet": "b-has-text-centered-tablet",
-                "text_alignment_desktop": "",
-                "text_alignment_widescreen": "",
-                "text_alignment_fullhd": "",
-                "text_size_mobile": "b-is-size-2-mobile",
-                "text_size_tablet": "b-is-size-2-tablet",
-                "text_size_desktop": "b-is-size-1-desktop",
-                "text_size_widescreen": "",
-                "text_size_fullhd": "",
-                "text_color_mode": "gradient",
-                "text_color_gradient": "linear-gradient(181deg, rgba(255, 71, 0, 1), rgba(255, 128, 0, 1) 97.41%)",
-                "text_color_solid": "#ffffff"
-              },
-              "blocks": {}
-            },
-            "aa_styled_text_block_8BpqxB": {
-              "type": "_aa-styled-text-block",
-              "name": "aa-styled-text-block",
-              "settings": {
-                "text_content": "Unwrap something wicked good this Halloween",
-                "text_htag": "p",
-                "text_font": "assistant_n4",
-                "text_alignment_mobile": "b-has-text-centered-mobile",
-                "text_alignment_tablet": "b-has-text-centered-tablet",
-                "text_alignment_desktop": "",
-                "text_alignment_widescreen": "",
-                "text_alignment_fullhd": "",
-                "text_size_mobile": "b-is-size-2-mobile",
-                "text_size_tablet": "b-is-size-2-tablet",
-                "text_size_desktop": "",
-                "text_size_widescreen": "",
-                "text_size_fullhd": "",
-                "text_color_mode": "solid",
-                "text_color_gradient": "linear-gradient(181deg, rgba(255, 255, 255, 1), rgba(37, 103, 152, 1) 97.41%)",
-                "text_color_solid": "#ffffff"
-              },
-              "blocks": {}
-            },
-            "aa_styled_button_bT8qAC": {
-              "type": "_aa-styled-button",
-              "name": "aa-styled-button",
-              "settings": {
-                "button_text": "Shop Halloween Deals",
-                "button_url": "shopify://collections",
-                "button_size": "large",
-                "button_alignment_mobile": "b-has-text-centered-mobile",
-                "button_alignment_tablet": "b-has-text-centered-tablet",
-                "button_alignment_desktop": "b-has-text-centered-desktop",
-                "button_alignment_widescreen": "b-has-text-centered-widescreen",
-                "button_alignment_fullhd": "b-has-text-centered-fullhd",
-                "b_is_outlined": false,
-                "b_is_text": false,
-                "b_is_ghost": false,
-                "b_is_light": false,
-                "b_is_responsive": true,
-                "b_is_rounded": true,
-                "b_is_fullwidth": false,
-                "button_new_tab": false,
-                "button_color_style": "primary"
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "aa_styled_text_block_Cx3TUE",
-            "aa_styled_text_block_8BpqxB",
-            "aa_styled_button_bT8qAC"
-          ]
-        }
-      },
-      "block_order": [
-        "aa_banner_slice_mFeNYJ"
-      ],
-      "disabled": true,
-      "name": "AA-Slideshow-New",
-      "settings": {}
     }
   },
   "order": [
@@ -1089,7 +989,6 @@
     "featured_collection2",
     "custom_section_wdLCPH",
     "a_local_faqs_PjK44B",
-    "custom_section_KmFRFa",
-    "aa_banner_html_copy_dT7QKk"
+    "custom_section_KmFRFa"
   ]
 }
