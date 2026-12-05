@@ -90,7 +90,7 @@
   }
 {%- endstyle -%}
 
-{% render 'defer-stylesheet', asset: 'plt-header-nav-compat.css' %}
+{{ 'plt-header-nav-compat.css' | asset_url | stylesheet_tag }}
 
 <script src="{{ 'sticky-header.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'header-cart-bubble.js' | asset_url }}" defer="defer"></script>

@@ -365,7 +365,7 @@
       }
     {% endstyle %}
 
-    {% render 'defer-stylesheet', asset: 'a-plt-custom-style.css' %}
+    {{ 'a-plt-custom-style.css' | asset_url | stylesheet_tag }}
 
     <script src="{{ 'cart-api.js' | asset_url }}" defer></script>
     <script src="{{ 'cart-fragment.js' | asset_url }}" defer="defer"></script>
