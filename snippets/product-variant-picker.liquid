@@ -28,7 +28,7 @@
         endif
       -%}
       {%- if picker_type == 'swatch' -%}
-        <fieldset class="js product-form__input plt-option-picker plt-variant-picker__option" data-plt-option-swatches>
+        <fieldset class="js product-form__input plt-option-picker plt-variant-picker__option" data-plt-option-swatches data-plt-option-name="{{ option.name | escape }}">
           <legend class="theme-label-bold plt-option-picker__label">
             {{ option.name | escape }}:
             <span class="plt-variant-picker__current" data-selected-value>
@@ -47,7 +47,7 @@
           </div>
         </fieldset>
       {%- elsif picker_type == 'button' -%}
-        <fieldset class="js product-form__input flex flex-wrap gap-2" data-plt-option-pills>
+        <fieldset class="js product-form__input flex flex-wrap gap-2" data-plt-option-pills data-plt-option-name="{{ option.name | escape }}">
           <legend class="theme-label-bold">{{ option.name | escape }}</legend>
           {% render 'product-variant-options',
             product: product,
@@ -59,7 +59,7 @@
           %}
         </fieldset>
       {%- else -%}
-        <div class="product-form__input product-form__input--dropdown">
+        <div class="product-form__input product-form__input--dropdown" data-plt-option-name="{{ option.name | escape }}">
           <label class="theme-label-bold" for="Option-{{ section.id }}-{{ forloop.index0 }}">
             {{ option.name | escape }}
           </label>
