@@ -71,4 +71,8 @@ PR [#80](https://github.com/PlayLoveToys/PLT-liquid-theme/pull/80) integrated on
 
 ## Quantity selector frame (dev-ai Preview finding)
 
-Desktop QA on the `dev-ai` Preview at `a17e293` showed a second, offset frame around the PDP quantity control. `main-product` added `class="quantity"` to the `plt-quantity-selector` host, so Dawn's `.quantity` box and pseudo-element borders (plus the mirror rule in `section-main-product.css`) were drawn around the DS control. Remove the class, as `featured-product` already does, delete the mirror rule and guard the host attributes in `check:no-legacy`. The control keeps the DS height; no local CSS. `quantity-input.liquid` still uses the class for quick-order and bulk add, which have dependent Dawn CSS and no active template found; handle it separately. Preview recheck pending.
+Desktop QA on the `dev-ai` Preview at `a17e293` showed a second, offset frame around the PDP quantity control. `main-product` added `class="quantity"` to the `plt-quantity-selector` host, so Dawn's `.quantity` box and pseudo-element borders (plus the mirror rule in `section-main-product.css`) were drawn around the DS control. Remove the class, as `featured-product` already does, delete the mirror rule and guard the host attributes in `check:no-legacy`. The control keeps the DS height; no local CSS. `quantity-input.liquid` still uses the class for quick-order and bulk add, which have dependent Dawn CSS and no active template found; handle it separately. Merged in PR #94; Preview recheck pending.
+
+## Status — 2026-12-05
+
+Done: 3.1, 3.2, 3.3a–d, quantity frame. Current DS pin is `920198b` (moved for WP-04/WP-08 work; no PDP contract changes). Next: WP-03.3e Variant Picker bridge, then 3.4 gallery. No PDP component is `verified`; a Preview mapped to the integrated revision is still required.
