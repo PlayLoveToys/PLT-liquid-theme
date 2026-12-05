@@ -9,104 +9,104 @@
   %}
 {% endcomment %}
 
-<ul class="list-unstyled list-social{% if class %} {{ class}}{% endif %}" role="list">
+<ul class="m-0 flex list-none flex-wrap gap-2 p-0{% if class %} {{ class }}{% endif %}" role="list">
   {%- if settings.social_facebook_link != blank -%}
-    <li class="list-social__item">
-      <a href="{{ settings.social_facebook_link }}" class="link list-social__link">
-        <span class="svg-wrapper">
+    <li>
+      <a href="{{ settings.social_facebook_link }}" class="d-btn d-btn-ghost d-btn-square">
+        <span class="inline-flex w-5">
           {{- 'icon-facebook.svg' | inline_asset_content -}}
         </span>
-        <span class="visually-hidden">{{ 'general.social.links.facebook' | t }}</span>
+        <span class="sr-only">{{ 'general.social.links.facebook' | t }}</span>
       </a>
     </li>
   {%- endif -%}
   {%- if settings.social_instagram_link != blank -%}
-    <li class="list-social__item">
-      <a href="{{ settings.social_instagram_link }}" class="link list-social__link">
-        <span class="svg-wrapper">
+    <li>
+      <a href="{{ settings.social_instagram_link }}" class="d-btn d-btn-ghost d-btn-square">
+        <span class="inline-flex w-5">
           {{- 'icon-instagram.svg' | inline_asset_content -}}
         </span>
-        <span class="visually-hidden">{{ 'general.social.links.instagram' | t }}</span>
+        <span class="sr-only">{{ 'general.social.links.instagram' | t }}</span>
       </a>
     </li>
   {%- endif -%}
     {%- if settings.social_bluesky_link != blank -%}
-    <li class="list-social__item">
-      <a href="{{ settings.social_bluesky_link }}" class="link list-social__link">
-        <span class="svg-wrapper">
+    <li>
+      <a href="{{ settings.social_bluesky_link }}" class="d-btn d-btn-ghost d-btn-square">
+        <span class="inline-flex w-5">
           {{- 'icon-bluesky.svg' | inline_asset_content -}}
         </span>
-        <span class="visually-hidden">{{ 'general.social.links.bluesky' | t }}</span>
+        <span class="sr-only">{{ 'general.social.links.bluesky' | t }}</span>
       </a>
     </li>
   {%- endif -%}
   {%- if settings.social_youtube_link != blank -%}
-    <li class="list-social__item">
-      <a href="{{ settings.social_youtube_link }}" class="link list-social__link">
-        <span class="svg-wrapper">
+    <li>
+      <a href="{{ settings.social_youtube_link }}" class="d-btn d-btn-ghost d-btn-square">
+        <span class="inline-flex w-5">
           {{- 'icon-youtube.svg' | inline_asset_content -}}
         </span>
-        <span class="visually-hidden">{{ 'general.social.links.youtube' | t }}</span>
+        <span class="sr-only">{{ 'general.social.links.youtube' | t }}</span>
       </a>
     </li>
   {%- endif -%}
   {%- if settings.social_tiktok_link != blank -%}
-    <li class="list-social__item">
-      <a href="{{ settings.social_tiktok_link }}" class="link list-social__link">
-        <span class="svg-wrapper">
+    <li>
+      <a href="{{ settings.social_tiktok_link }}" class="d-btn d-btn-ghost d-btn-square">
+        <span class="inline-flex w-5">
           {{- 'icon-tiktok.svg' | inline_asset_content -}}
         </span>
-        <span class="visually-hidden">{{ 'general.social.links.tiktok' | t }}</span>
+        <span class="sr-only">{{ 'general.social.links.tiktok' | t }}</span>
       </a>
     </li>
   {%- endif -%}
   {%- if settings.social_twitter_link != blank -%}
-    <li class="list-social__item">
-      <a href="{{ settings.social_twitter_link }}" class="link list-social__link">
-        <span class="svg-wrapper">
+    <li>
+      <a href="{{ settings.social_twitter_link }}" class="d-btn d-btn-ghost d-btn-square">
+        <span class="inline-flex w-5">
           {{- 'icon-twitter.svg' | inline_asset_content -}}
         </span>
-        <span class="visually-hidden">{{ 'general.social.links.twitter' | t }}</span>
+        <span class="sr-only">{{ 'general.social.links.twitter' | t }}</span>
       </a>
     </li>
   {%- endif -%}
   {%- if settings.social_pinterest_link != blank -%}
-    <li class="list-social__item">
-      <a href="{{ settings.social_pinterest_link }}" class="link list-social__link">
-        <span class="svg-wrapper">
+    <li>
+      <a href="{{ settings.social_pinterest_link }}" class="d-btn d-btn-ghost d-btn-square">
+        <span class="inline-flex w-5">
           {{- 'icon-pinterest.svg' | inline_asset_content -}}
         </span>
-        <span class="visually-hidden">{{ 'general.social.links.pinterest' | t }}</span>
+        <span class="sr-only">{{ 'general.social.links.pinterest' | t }}</span>
       </a>
     </li>
   {%- endif -%}
   {%- if settings.social_snapchat_link != blank -%}
-    <li class="list-social__item">
-      <a href="{{ settings.social_snapchat_link }}" class="link list-social__link">
-        <span class="svg-wrapper">
+    <li>
+      <a href="{{ settings.social_snapchat_link }}" class="d-btn d-btn-ghost d-btn-square">
+        <span class="inline-flex w-5">
           {{- 'icon-snapchat.svg' | inline_asset_content -}}
         </span>
-        <span class="visually-hidden">{{ 'general.social.links.snapchat' | t }}</span>
+        <span class="sr-only">{{ 'general.social.links.snapchat' | t }}</span>
       </a>
     </li>
   {%- endif -%}
   {%- if settings.social_tumblr_link != blank -%}
-    <li class="list-social__item">
-      <a href="{{ settings.social_tumblr_link }}" class="link list-social__link">
-        <span class="svg-wrapper">
+    <li>
+      <a href="{{ settings.social_tumblr_link }}" class="d-btn d-btn-ghost d-btn-square">
+        <span class="inline-flex w-5">
           {{- 'icon-tumblr.svg' | inline_asset_content -}}
         </span>
-        <span class="visually-hidden">{{ 'general.social.links.tumblr' | t }}</span>
+        <span class="sr-only">{{ 'general.social.links.tumblr' | t }}</span>
       </a>
     </li>
   {%- endif -%}
   {%- if settings.social_vimeo_link != blank -%}
-    <li class="list-social__item">
-      <a href="{{ settings.social_vimeo_link }}" class="link list-social__link">
-        <span class="svg-wrapper">
+    <li>
+      <a href="{{ settings.social_vimeo_link }}" class="d-btn d-btn-ghost d-btn-square">
+        <span class="inline-flex w-5">
           {{- 'icon-vimeo.svg' | inline_asset_content -}}
         </span>
-        <span class="visually-hidden">{{ 'general.social.links.vimeo' | t }}</span>
+        <span class="sr-only">{{ 'general.social.links.vimeo' | t }}</span>
       </a>
     </li>
   {%- endif -%}

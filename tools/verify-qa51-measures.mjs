@@ -15,7 +15,6 @@ const ARTIFACTS = '/opt/cursor/artifacts';
 const injectCss = [
   'assets/section-main-product.css',
   'assets/section-blog-post.css',
-  'assets/section-footer.css',
   'assets/a-plt-custom-style.css',
 ].map((f) => fs.readFileSync(path.join(process.cwd(), f), 'utf8')).join('\n');
 

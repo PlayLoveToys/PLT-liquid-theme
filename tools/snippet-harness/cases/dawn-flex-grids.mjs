@@ -17,7 +17,7 @@ function gridItems(count, label = 'Block') {
 }
 
 export default async () => {
-  const sliderCss = ['component-slider.css', 'section-footer.css', 'section-multicolumn.css']
+  const sliderCss = ['component-slider.css', 'section-multicolumn.css']
     .map((file) => {
       const css = fs.readFileSync(path.join(process.cwd(), 'assets', file), 'utf8');
       return `<style data-source="${file}">${css}</style>`;
