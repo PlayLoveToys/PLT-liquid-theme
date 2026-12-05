@@ -35,7 +35,8 @@
   >
     <span class="localization-country-label">
       <span class="localization-country-flag" data-country-flag="{{ localization.country.iso_code | escape }}" aria-hidden="true"></span>
-      <span>{{ localization.country.name }} | {{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }}</span>
+      <span class="sr-only">{{ localization.country.name }}</span>
+      <span>{{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }}</span>
     </span>
   </button>
   <div class="disclosure__list-wrapper plt-surface-reset country-selector" hidden>
