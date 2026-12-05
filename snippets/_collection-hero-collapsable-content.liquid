@@ -38,66 +38,80 @@
     assign has_content = false
   endif
 
+  if has_image
+    assign hero_copy_column_class = 'md:col-start-5 md:col-span-8'
+  else
+    assign hero_copy_column_class = 'md:col-span-12'
+  endif
+
+  assign hero_tag = 'div'
   if has_content
-    capture hero_summary
-      echo '<span class="d-btn d-btn-outline d-btn-link">'
-      render '_plt-collapse-icons', fold_path: icon_fold_svg, unfold_path: icon_unfold_svg, icon_class: 'inline-flex text-primary'
-      echo '<span>'
-      echo 'sections.collections.learn_more' | t
-      echo '</span></span>'
-    endcapture
-    capture hero_body
-      echo '<div class="rte my-6">'
-      echo localized_intro
-      echo '</div>'
-    endcapture
+    assign hero_tag = 'details'
     assign hero_panel_id = 'content-' | append: section_id
   endif
 %}
 
 <section class="py-8">
   <div class="page-width">
-    <div class="d-card p-6">
-      <div class="grid grid-cols-1 items-center gap-6 md:grid-cols-12">
+    <{{ hero_tag }}{% if has_content %} id="{{ hero_panel_id }}"{% endif %} class="{% if has_content %}plt-details-disclosure {% endif %}d-card p-6">
+      {% if has_content %}
+        <summary class="plt-details-disclosure__summary grid grid-cols-1 items-center gap-6 md:grid-cols-12">
+      {% else %}
+        <div class="grid grid-cols-1 items-center gap-6 md:grid-cols-12">
+      {% endif %}
         {% if has_image %}
-          <div class="content-center md:col-span-4">
-            <figure class="w-full">
-              {% assign alt_text = collection.title | append: ' - ' | append: 'hero image' %}
-              {{
-                image
-                | image_url: width: 1200
-                | image_tag:
-                  widths: '300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1050, 1100, 1150, 1200',
-                  preload: true,
-                  loading: 'eager',
-                  alt: alt_text,
-                  class: 'h-auto w-full'
-              }}
-            </figure>
-          </div>
+          <figure class="w-full md:col-span-4">
+            {% assign alt_text = collection.title | append: ' - ' | append: 'hero image' %}
+            {{
+              image
+              | image_url: width: 1200
+              | image_tag:
+                widths: '300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1050, 1100, 1150, 1200',
+                preload: true,
+                loading: 'eager',
+                alt: alt_text,
+                class: 'h-auto w-full'
+            }}
+          </figure>
         {% endif %}
-        <div class="flex flex-col justify-evenly gap-4 px-0 md:col-span-8 md:px-6">
-          <div class="md:mx-4">
-            <h1 class="h1 max-md:text-xl md:text-4xl">
-              {{ localized_h1 }}
-            </h1>
 
-            {% if localized_subtitle != blank %}
-              <h2 class="mt-6 text-lg md:text-2xl">
-                {{ localized_subtitle }}
-              </h2>
-            {% endif %}
-            {% if has_content %}
-              {% render '_plt-details-disclosure',
-                panel_id: hero_panel_id,
-                summary_markup: hero_summary,
-                content_markup: hero_body,
-                summary_class: 'plt-details-disclosure__summary mt-4'
-              %}
-            {% endif %}
+        <div class="flex flex-col gap-4 {{ hero_copy_column_class }}">
+          <h1 class="h1 max-md:text-xl md:text-4xl">
+            {{ localized_h1 }}
+          </h1>
+
+          {% if localized_subtitle != blank %}
+            <h2 class="text-lg md:text-2xl">
+              {{ localized_subtitle }}
+            </h2>
+          {% endif %}
+
+          {% if has_content %}
+            <span class="d-btn d-btn-outline d-btn-link w-fit">
+              {% render '_plt-collapse-icons', fold_path: icon_fold_svg, unfold_path: icon_unfold_svg, icon_class: 'inline-flex text-primary' %}
+              <span>{{ 'sections.collections.learn_more' | t }}</span>
+            </span>
+          {% endif %}
+        </div>
+      {% if has_content %}
+        </summary>
+
+        <div class="alert relative mt-6 bg-primary/10 p-6">
+          <button
+            type="button"
+            class="d-btn d-btn-circle d-btn-ghost btn-sm absolute right-2 top-2"
+            aria-label="{{ 'accessibility.close' | t | default: 'Close' }}"
+            onclick="this.closest('details')?.removeAttribute('open')"
+          >
+            ×
+          </button>
+          <div class="rte my-6">
+            {{ localized_intro }}
           </div>
         </div>
-      </div>
-    </div>
+      {% else %}
+        </div>
+      {% endif %}
+    </{{ hero_tag }}>
   </div>
 </section>
