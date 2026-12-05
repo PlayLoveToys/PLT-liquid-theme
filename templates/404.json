@@ -16,22 +16,7 @@
           "type": "breadcrumb",
           "settings": {
             "home_text": "",
-            "show_home_icon": true,
-            "separator_style": "arrow",
-            "font_size": 18,
-            "font_weight": "500",
-            "background_color": "#f4f4f4",
-            "link_color": "#533278",
-            "link_hover_color": "#f4436c",
-            "link_hover_background": "#f4f4f4",
-            "current_color": "#533278",
-            "current_background": "#f4f4f4",
-            "separator_color": "#533278",
-            "focus_color": "#0c7489",
-            "padding_top": 4,
-            "padding_bottom": 10,
-            "item_spacing": 4,
-            "border_radius": 6
+            "show_home_icon": true
           },
           "blocks": {}
         }
@@ -152,17 +137,6 @@
             "columns_mobile": "1",
             "gap": 20,
             "padding": 0,
-            "margin": 20,
-            "border_radius": 8,
-            "enable_shadow": true,
-            "border_width": 1,
-            "section_bg_color": "#f4f4f4",
-            "card_bg_color": "#ffffff",
-            "border_color": "#c6c6c6",
-            "title_size": 24,
-            "title_weight": "600",
-            "title_color": "#333333",
-            "enable_title_shadow": true,
             "overlay_color": "#000000",
             "overlay_opacity": 0,
             "rotation_speed": 3

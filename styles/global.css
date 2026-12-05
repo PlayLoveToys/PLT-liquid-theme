@@ -127,6 +127,20 @@
   font-size: 14px;
 }
 
+/*
+ * Breadcrumbs: the design system's unlayered `a { color }` paints links accent
+ * pink (below 4.5:1 on the page background), so use the primary token. The
+ * second rule removes the duplicated page gutter when a custom section (two
+ * nested .page-width) holds the breadcrumbs, aligning them with the content.
+ */
+.plt-breadcrumbs a {
+  color: var(--color-primary);
+}
+
+.section-wrapper > .section.page-width:has(.section-content-wrapper > .plt-breadcrumbs) {
+  padding-inline: 0;
+}
+
 /* Keep mega-menu column labels at the DS 14px minimum under Dawn root scaling. */
 .plt-megamenu__title.theme-label-bold {
   font-size: 14px;

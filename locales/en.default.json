@@ -552,5 +552,13 @@
       "send_on": "YYYY-MM-DD",
       "send_on_label": "Send on (optional)"
     }
+  },
+  "breadcrumbs": {
+    "label": "Breadcrumb",
+    "home": "Home",
+    "cart": "Cart",
+    "search": "Search",
+    "search_results": "Search results for “{{ terms }}”",
+    "not_found": "Page not found"
   }
 }
