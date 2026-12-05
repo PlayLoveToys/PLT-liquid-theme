@@ -1,3 +1,5 @@
+import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
+
 // Fixtures for snippets/article-card.liquid → DS Editorial Card (plt-article-card).
 export default async ({engine}) => {
   engine.registerFilter('image_url', (source) => {
@@ -121,8 +123,7 @@ export default async ({engine}) => {
 
 export async function verify({root}) {
   const fs = await import('node:fs');
-  const path = await import('node:path');
-  const page = fs.readFileSync(path.join(root, 'tools', 'snippet-harness', '.out', 'article-card.html'), 'utf8');
+  const page = fs.readFileSync(harnessOutPath(root, 'article-card'), 'utf8');
   const html = page.slice(page.indexOf('<body'));
   const cards = html.match(/<article class="d-card[^"]*plt-editorial-card/g) ?? [];
   if (cards.length < 4) throw new Error(`expected 4 editorial cards, got ${cards.length}`);
