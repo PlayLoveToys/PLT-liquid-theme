@@ -11,9 +11,11 @@ PLT-design-system y se integra aquí.
 
 ## Excepciones temporales
 
-- Los colores de superficie y texto siguen el esquema de Shopify (falta variante oscura en el DS).
-- Adaptador de enlaces del header en `styles/global.css` (hasta WP-DS-03).
-- `multicolumn` usa `SliderComponent` de Dawn con `swipe_on_mobile` (el DS no tiene carrusel solo móvil).
+Estado al 2026-12-05 (pin DS `920198b`):
+
+- Los colores de superficie y texto siguen el esquema de Shopify (falta variante oscura en el DS). Header y footer ya usan `plt-gradient-surface` del DS (#110).
+- Adaptador de enlaces del header en `styles/global.css` (`.header__menu-item.link--text`) y `assets/plt-header-nav-compat.css`, hasta migrar header-dropdown-menu y header-search (WP-04).
+- `multicolumn` usa `SliderComponent` de Dawn con `swipe_on_mobile` (el DS no tiene carrusel solo móvil); `plt-carousel-compat.css` sigue cargado (WP-06).
 
 Los selectores de fuente del editor de Shopify ya no tienen efecto en `layout/theme.liquid`.
 

@@ -7,7 +7,7 @@
     "ds_candidate": "22ddc7502f3eae1a15c8e69eb49ab79afb6318d6"
   },
   "inventory_complete": false,
-  "notes": "27 component records from initial inspection; complete baseline path enumeration in ds-file-inventory.json. Semantic classification and dependency review remain open. No verified coverage percentage until complete.",
+  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #132). Complete baseline path enumeration in ds-file-inventory.json (de6a05f, not yet recalculated). Semantic classification and dependency review remain open. No verified coverage percentage until complete.",
   "components": [
     {
       "id": "multicolumn",
@@ -159,7 +159,7 @@
     {
       "id": "header",
       "source": "sections/header.liquid",
-      "status": "pending",
+      "status": "partial",
       "work_package": "WP-04",
       "design_system": {
         "theme": "playlovetoys",
@@ -172,14 +172,16 @@
       },
       "legacy_dependencies": [
         "component-list-menu.css",
-        "component-menu-drawer.css",
-        "plt-header-nav-compat.css"
+        "plt-header-nav-compat.css",
+        "styles/global.css header link adapter",
+        "header-dropdown-menu / header-search Dawn classes"
       ],
       "consumers": "pending inventory",
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
-      }
+      },
+      "note": "plt-gradient-surface and DS buttons (#110); mega menu on plt-megamenu, component-mega-menu.css removed (#116, #132); drawer submenus on d-menu (#131); localization/search alignment (#105, #117, #121, #127). Predictive search not migrated."
     },
     {
       "id": "footer",
@@ -193,15 +195,13 @@
           "Newsletter"
         ]
       },
-      "legacy_dependencies": [
-        "section-footer.css",
-        "component-newsletter.css"
-      ],
+      "legacy_dependencies": [],
       "consumers": "pending inventory",
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
-      }
+      },
+      "note": "Rebuilt with d-footer/d-input/d-btn on plt-gradient-surface; section-footer.css removed; guarded in check:no-legacy (#110). Harness footer-newsletter-input."
     },
     {
       "id": "main-collection",
@@ -248,7 +248,8 @@
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
-      }
+      },
+      "note": "Card link contrast fix (#108)."
     },
     {
       "id": "featured-collection",
@@ -408,10 +409,18 @@
       "work_package": "WP-08",
       "design_system": {
         "theme": "playlovetoys",
-        "components": ["Editorial Card"]
+        "components": [
+          "Editorial Card"
+        ]
       },
       "legacy_dependencies": [],
-      "consumers": ["sections/featured-blog.liquid", "sections/main-blog.liquid", "sections/main-blog-mansory.liquid", "sections/blog-mansory.liquid", "sections/main-search.liquid"],
+      "consumers": [
+        "sections/featured-blog.liquid",
+        "sections/main-blog.liquid",
+        "sections/main-blog-mansory.liquid",
+        "sections/blog-mansory.liquid",
+        "sections/main-search.liquid"
+      ],
       "evidence": {
         "functional_tests": "harness article-card verify(): 4 plt-editorial-card shells via plt-article-card adapter, no Dawn card markup, no double-escaped excerpt, badge/date/author meta line, stretched-card meta height",
         "preview_verified": false,
@@ -518,7 +527,8 @@
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
-      }
+      },
+      "note": "Comment form on DS components; its section-blog-post.css rules removed; guarded in check:no-legacy (#107)."
     },
     {
       "id": "rich-text",
@@ -651,11 +661,19 @@
       "work_package": "WP-03.3d",
       "design_system": {
         "theme": "playlovetoys",
-        "components": ["d-select", "plt-swatch"],
+        "components": [
+          "d-select",
+          "plt-swatch"
+        ],
         "pin": "1eb678e2996e4d9edcb086f7f687fea6a922e07d"
       },
-      "legacy_dependencies": ["Shopify native option selection and Section Rendering remain platform-owned"],
-      "consumers": ["sections/main-product.liquid", "sections/featured-product.liquid"],
+      "legacy_dependencies": [
+        "Shopify native option selection and Section Rendering remain platform-owned"
+      ],
+      "consumers": [
+        "sections/main-product.liquid",
+        "sections/featured-product.liquid"
+      ],
       "evidence": {
         "functional_tests": "pdp-variant-dropdown-swatches harness; Shopify Section Rendering not covered by the fixture",
         "preview_verified": false
@@ -669,23 +687,68 @@
       "work_package": "glossary",
       "design_system": {
         "theme": "playlovetoys",
-        "components": ["Product Card"]
+        "components": [
+          "Product Card"
+        ]
       },
-      "legacy_dependencies": ["Dawn page-width, title/inline-richtext/h1 and color-scheme/gradient wrapper classes"],
+      "legacy_dependencies": [
+        "Dawn page-width, title/inline-richtext/h1 and color-scheme/gradient wrapper classes"
+      ],
       "consumers": "templates/metaobject/glossary_term.json (glossary_related_products)",
       "evidence": {
         "functional_tests": "tools/snippet-harness/cases/glossary-related-products.mjs",
         "preview_verified": false
       },
       "note": "Issue #90: rebuilt on DS card markup (d-card/plt-media-card); dropped card-product snippet, component-card.css and Dawn grid classes. Price and sale/sold-out badges come from the shared price snippet. Preview not verified."
+    },
+    {
+      "id": "breadcrumb",
+      "source": "blocks/breadcrumb.liquid",
+      "status": "partial",
+      "work_package": "WP-04",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Breadcrumbs"
+        ]
+      },
+      "legacy_dependencies": [],
+      "consumers": "pending inventory",
+      "evidence": {
+        "functional_tests": "harness breadcrumb",
+        "preview_verified": false
+      },
+      "note": "Aligned with DS breadcrumbs (#119)."
+    },
+    {
+      "id": "masonry-collections",
+      "source": "blocks/masonry-collections.liquid",
+      "status": "partial",
+      "work_package": "WP-05",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Collection Card"
+        ]
+      },
+      "legacy_dependencies": [],
+      "consumers": [
+        "templates/404.json",
+        "templates/list-collections.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      },
+      "note": "Cards on DS; per-template overrides removed (#126)."
     }
   ],
   "file_inventory": "ds-file-inventory.json",
   "current_dependency": {
-    "theme_commit": "c8f191800b0ad9b9c7e5a21cca298b7d4a130fe2",
-    "ds_pin": "1eb678e2996e4d9edcb086f7f687fea6a922e07d",
-    "pr": 80,
-    "ci_run": 47268033049,
+    "theme_commit": "dd00ac6",
+    "ds_pin": "920198bef47ccf61d676c39daa48fc2e20dcdda6",
+    "pr": 110,
+    "ds_pr": "PLT-design-system#32",
     "preview_verified": false
   }
 }
