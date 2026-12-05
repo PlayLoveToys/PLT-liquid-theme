@@ -93,3 +93,22 @@
 .header__menu-item.link--text {
   color: rgb(var(--color-foreground));
 }
+
+/*
+ * WCAG AA contrast for collection cards. The design system's unlayered
+ * `a { color }` beats the text-* utilities, painting accent pink on primary
+ * purple (2.8:1). Unlayered on purpose so these scoped rules win.
+ */
+.collection-card-wrapper .d-card-title a {
+  color: var(--color-primary-content); /* 10:1 on primary */
+}
+
+.collection-card-wrapper .d-card-actions a,
+.collection-card-wrapper .d-card-actions a:hover {
+  color: #ffb3c4; /* 5.96:1 on primary */
+}
+
+.section-collection-list > div > a.d-btn-link,
+.section-collection-list > div > a.d-btn-link:hover {
+  color: #de0d3d; /* 4.5:1 on #f4f4f4 */
+}
