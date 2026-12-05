@@ -29,6 +29,11 @@ export default async function build({engine}) {
     url: `/products/product-${n}`,
     vendor: 'Play Love Toys',
     price: 1000 * n,
+    price_min: 1000 * n,
+    price_max: 1000 * n,
+    price_varies: false,
+    compare_at_price: null,
+    available: true,
     featured_image: {src: `https://cdn.example.com/p${n}.jpg`, alt: `Product ${n}`},
   });
   const render = (products, settings = {}) =>
@@ -72,8 +77,24 @@ export default async function build({engine}) {
   const noVendor = await render(products.slice(0, 1), {show_vendor: false});
   assert.doesNotMatch(noVendor, /Play Love Toys/);
 
+  // Commercial states the card must keep showing (parity with the former card-product).
+  const onSale = await render([{...product(1), compare_at_price: 1500}]);
+  assert.match(onSale, /plt-product-card__compare-price">\s*\$15\.00/, 'compare-at price on sale');
+  assert.match(onSale, /class="d-badge d-badge-secondary theme-label-bold price__badge-sale"/, 'sale badge visible');
+
+  const soldOut = await render([{...product(1), available: false}]);
+  assert.match(soldOut, /price__badge-sold-out">\s*Sold out/, 'sold-out badge');
+
+  const varies = await render([{...product(1), price_varies: true, price_max: 3000}]);
+  assert.match(varies, /From \$10\.00/, '"From" price when variants differ');
+
+  const regular = await render(products.slice(0, 1));
+  assert.doesNotMatch(regular, /plt-product-card__compare-price|price__badge-sold-out/);
+  assert.doesNotMatch(regular, /price__badge/, 'no badge container at regular price');
+
   assert.equal((await render([])).trim(), '', 'empty list renders nothing');
   assert.equal((await render(null)).trim(), '', 'blank list renders nothing');
 
-  return `<section class="case"><h3>Glossary related products</h3>${html}</section>`;
+  return `<section class="case"><h3>Glossary related products</h3>${html}</section>
+    <section class="case"><h3>On sale / sold out / varying price</h3>${onSale}${soldOut}${varies}</section>`;
 }
