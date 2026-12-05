@@ -1141,6 +1141,56 @@ class VariantSelects extends HTMLElement {
       ({ dataset }) => dataset.optionValueId
     );
   }
+
+  /** DS VariantPicker contract: `[{ name, value }]` in option order, from the server-rendered selection. */
+  get selectedOptions() {
+    return Array.from(this.querySelectorAll('[data-plt-option-name]')).map((group) => {
+      const selected = group.querySelector('select option[selected], input:checked');
+      return { name: group.dataset.pltOptionName, value: selected ? selected.value : '' };
+    });
+  }
+
+  /** Shopify variant resolved by Section Rendering, or null for an unavailable combination. */
+  get selectedVariant() {
+    const json = this.querySelector('[data-selected-variant]')?.textContent.trim();
+    if (!json) return null;
+    try {
+      return JSON.parse(json);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  /**
+   * Bridge to the DS VariantPicker contract: emits `plt:variant-change` with
+   * `{ variantId, variant, available, selectedOptions, previousVariantId }` once Shopify
+   * has resolved the selection. `variant` is normalized to `{ id, options, available, title }`;
+   * prices, media and inventory stay on the Shopify `variantChange` pub/sub event.
+   */
+  dispatchVariantChange(previousVariantId = null) {
+    const source = this.selectedVariant;
+    const variant = source
+      ? {
+          id: String(source.id),
+          options: Array.isArray(source.options) ? source.options.map(String) : [],
+          available: source.available === true,
+          title: source.title === undefined || source.title === null ? undefined : String(source.title),
+        }
+      : null;
+    this.dispatchEvent(
+      new CustomEvent('plt:variant-change', {
+        bubbles: true,
+        composed: true,
+        detail: {
+          variantId: variant ? variant.id : null,
+          variant,
+          available: Boolean(variant && variant.available),
+          selectedOptions: this.selectedOptions,
+          previousVariantId: previousVariantId === null || previousVariantId === undefined ? null : String(previousVariantId),
+        },
+      })
+    );
+  }
 }
 
 customElements.define('variant-selects', VariantSelects);

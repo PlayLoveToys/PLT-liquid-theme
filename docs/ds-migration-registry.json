@@ -135,7 +135,7 @@
           "Select",
           "Button (native radio pills)",
           "Swatch (radio mode; integrated, Preview pending)",
-          "Variant Picker (pending server-authoritative contract bridge)"
+          "Variant Picker (plt:variant-change bridge from the migrated Shopify modes, C10; <plt-variant-picker> renderer not adopted)"
         ]
       },
       "legacy_dependencies": [
@@ -146,10 +146,10 @@
         "sections/main-product.liquid"
       ],
       "evidence": {
-        "functional_tests": "PR #80 ordinary CI PASS (47268033049); Shopify Preview pending",
+        "functional_tests": "pdp-variant-bridge harness (C10): DS plt:variant-change payload after Section Rendering for swatch, pill, dropdown and swatch-dropdown modes; Shopify Preview pending",
         "preview_verified": false
       },
-      "note": "Radio swatches consume shared renderer with shape/focal metadata on the adopted DS pin. Swatch dropdown still legacy; shared WC bridge pending."
+      "note": "Radio swatches consume shared renderer with shape/focal metadata on the adopted DS pin. C10: <variant-selects> emits the DS plt:variant-change contract once Shopify resolves the variant; Shopify variantChange pub/sub unchanged. Pending: combined-listing swaps and high-variant products (C11), plt-variant-picker -> VariantSelects direction (needs an option-value-id mapping) and Preview."
     },
     {
       "id": "featured-product",

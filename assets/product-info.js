@@ -284,6 +284,7 @@ if (!customElements.get('product-info')) {
       handleUpdateProductInfo(productUrl) {
         return (html) => {
           const variant = this.getSelectedVariant(html);
+          const previousVariantId = this.getSelectedVariant(this)?.id ?? null;
 
           this.pickupAvailability?.update(variant);
           this.updateOptionValues(html);
@@ -292,6 +293,7 @@ if (!customElements.get('product-info')) {
 
           if (!variant) {
             this.setUnavailable();
+            this.variantSelectors?.dispatchVariantChange?.(previousVariantId);
             return;
           }
 
@@ -328,6 +330,9 @@ if (!customElements.get('product-info')) {
               variant,
             },
           });
+
+          // DS VariantPicker contract (plt:variant-change) for the migrated option modes.
+          this.variantSelectors?.dispatchVariantChange?.(previousVariantId);
         };
       }
 
