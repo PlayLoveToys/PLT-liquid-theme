@@ -130,4 +130,32 @@ export async function verify({root}) {
   if (/class="card\b|card__inner|article-card__/.test(html)) throw new Error('legacy Dawn card markup rendered');
   if (/&amp;amp;|&lt;p&gt;/.test(html)) throw new Error('excerpt double-escaped or HTML leaked');
   if (!html.includes('Blog · November 12, 2026 · Play Love Toys')) throw new Error('meta line missing badge/date/author');
+
+  // A card stretched by its grid row must not grow its <p> lines (daisyUI sets
+  // `.d-card-body p { flex-grow: 1 }`); the DS keeps meta/description at content height.
+  const path = await import('node:path');
+  const {pathToFileURL} = await import('node:url');
+  const {chromium} = await import('playwright');
+  const browser = await chromium.launch({headless: true});
+  try {
+    const tab = await browser.newPage({viewport: {width: 1100, height: 900}});
+    await tab.goto(pathToFileURL(path.resolve(harnessOutPath(root, 'article-card'))).href, {waitUntil: 'load'});
+    const result = await tab.evaluate(() => {
+      const cards = [...document.querySelectorAll('article.plt-editorial-card')];
+      const row = document.createElement('div');
+      row.style.cssText = 'display:grid;grid-template-columns:repeat(2,18rem);gap:1rem';
+      document.body.prepend(row);
+      const tall = cards[0].cloneNode(true);
+      const short = cards[2].cloneNode(true);
+      short.querySelector('.plt-media-card__description')?.remove();
+      row.append(tall, short);
+      const meta = short.querySelector('.plt-media-card__meta');
+      return {grow: getComputedStyle(meta).flexGrow, height: meta.getBoundingClientRect().height};
+    });
+    if (result.grow !== '0' || result.height > 60) {
+      throw new Error(`stretched card meta should keep content height, got flex-grow ${result.grow}, ${result.height}px`);
+    }
+  } finally {
+    await browser.close();
+  }
 }
