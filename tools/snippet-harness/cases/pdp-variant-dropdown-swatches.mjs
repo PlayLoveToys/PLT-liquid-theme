@@ -3,6 +3,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
+import {MARKET_LOCALES, loadLocale, translator} from '../lib/locale.mjs';
+
+const theme = path.resolve(import.meta.dirname, '..', '..', '..');
+// main-product and featured-product load these unlayered, so they win over theme.css layers.
+const SECTION_CSS = ['component-product-variant-picker.css', 'section-main-product.css'];
+// The unavailable option label each theme locale must produce for the "Pattern" fixture value.
+const UNAVAILABLE_PATTERN = {
+  'en.default': 'Pattern - Unavailable',
+  es: 'Pattern: no disponible',
+  fr: 'Pattern – indisponible',
+};
 
 export default async ({engine}) => {
   engine.registerFilter('image_url', image => image.url);
@@ -26,7 +37,24 @@ export default async ({engine}) => {
   assert.doesNotMatch(circle, /class="dropdown-swatch"|select__select|data-option-swatch-value|icon-caret\.svg/);
   assert.doesNotMatch(circle, /<template[^>]*data-plt-option-swatch="13"/);
   assert.match(square, /data-plt-dropdown-swatch-preview[^>]*><\/span>/);
-  return '<section id="circle"><form id="product-form-circle"></form>' + circle + '</section><section id="square"><form id="product-form-square"></form>' + square + '</section>';
+  const noMedia = await render('nomedia', 'circle', colors);
+
+  // Every market locale resolves through a theme locale file; render the picker once per file.
+  for (const file of new Set(Object.values(MARKET_LOCALES))) {
+    engine.registerFilter('t', translator(loadLocale(theme, file)));
+    const localized = await render(`locale-${file}`, 'circle', colors);
+    const label = localized.match(/data-option-value-id="12"\s*>([^<]*)</)?.[1].trim();
+    assert.equal(label, UNAVAILABLE_PATTERN[file], `${file}: unavailable option label`);
+  }
+  engine.registerFilter('t', translator(loadLocale(theme, 'en.default')));
+
+  const sectionCss = SECTION_CSS.map(
+    file => `<style data-source="${file}">${fs.readFileSync(path.join(theme, 'assets', file), 'utf8')}</style>`,
+  ).join('');
+  return sectionCss +
+    '<section id="circle"><form id="product-form-circle"></form>' + circle + '</section>' +
+    '<section id="square"><form id="product-form-square"></form>' + square + '</section>' +
+    '<section id="nomedia" class="product--no-media"><form id="product-form-nomedia"></form>' + noMedia + '</section>';
 };
 
 export async function verify({root}) {
@@ -69,6 +97,21 @@ export async function verify({root}) {
       await page.locator('#square').getByLabel('Color', {exact: true}).selectOption('Pink & rose');
       assert.equal(await page.locator('#square [data-plt-dropdown-swatch-preview] .plt-swatch--square').count(), 1);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2));
+
+      // Products without media: Dawn's .product--no-media rule turns the dropdown into a centred
+      // flex column (section CSS loaded unlayered, as on the storefront).
+      const noMedia = await page.evaluate(() => {
+        const width = (el) => el.getBoundingClientRect().width;
+        const wrapper = document.querySelector('#nomedia .product-form__input--dropdown');
+        return {
+          wrapper: width(wrapper),
+          group: width(wrapper.querySelector('[data-plt-dropdown-swatch]')),
+          select: width(wrapper.querySelector('select')),
+          preview: width(wrapper.querySelector('[data-plt-dropdown-swatch-preview]')),
+        };
+      });
+      // TODO(human): assert what a correct no-media dropdown looks like, using `noMedia` and `width`.
+
       await page.close();
     }
   } finally {
