@@ -23,6 +23,12 @@
 @source "../node_modules/@playlovetoys/platform/packages/web-components/adapters/liquid";
 
 @import "@playlovetoys/platform/packages/design-system/themes/playlovetoys.css";
+@import "@playlovetoys/platform/packages/design-system/src/patterns.css";
+
+/* Keep the custom-element behaviour wrapper transparent to Dawn's header grid. */
+.plt-header-mega-menu {
+  display: contents;
+}
 
 /*
  * Dawn base.css defines `.grid { display: flex }` in @layer legacy. The Tailwind
@@ -118,5 +124,10 @@
  * 0.875rem CTA label renders at 10.6px. Restore the intended 14px on CTAs only.
  */
 .d-btn.theme-label-bold {
+  font-size: 14px;
+}
+
+/* Keep mega-menu column labels at the DS 14px minimum under Dawn root scaling. */
+.plt-megamenu__title.theme-label-bold {
   font-size: 14px;
 }
