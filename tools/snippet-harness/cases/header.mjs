@@ -129,10 +129,12 @@ export default async ({engine}) => {
     return engine.parseAndRender(tpl, {cart, routes});
   };
 
-  const megaOpen = await engine.parseAndRender(
-    `{% render 'header-mega-menu', section: section %}`,
-    {section: sectionFixture},
-  );
+  const megaOpen = (
+    await engine.parseAndRender(
+      `{% render 'header-mega-menu', section: section %}`,
+      {section: sectionFixture},
+    )
+  ).replace('data-open="false"', 'data-open="true"');
 
   const bubble0 = await renderCartAnchor(cartEmpty);
   const bubble3 = await renderCartAnchor(cartBusy);
@@ -141,9 +143,9 @@ export default async ({engine}) => {
     'base.css',
     'component-list-menu.css',
     'component-menu-drawer.css',
-    'component-mega-menu.css',
     'component-search.css',
     'plt-header-nav-compat.css',
+    'theme.css',
   ]
     .map((f) => readCss(f))
     .join('\n');
@@ -184,8 +186,6 @@ ${dawnRootTypo}
     min-height: 64px;
   }
   .harness-viewport { max-width: 100%; margin: 0 auto; }
-  .mega-menu[open] .mega-menu__content,
-  details.mega-menu[open] .mega-menu__content { opacity: 1; transform: translateY(0); }
   details[open].menu-drawer-container .menu-drawer { visibility: visible; transform: translateX(0); }
   .header__inline-menu { display: inline-flex; }
   @media (max-width: 989px) { .header__inline-menu { display: none; } }
@@ -332,15 +332,15 @@ export async function verify({root}) {
         'header-desktop-1440',
         {width: 1440, height: 900},
         async (page) => {
-          const linkCount = await page.$$eval('.mega-menu__link', (els) => els.length);
+          const linkCount = await page.$$eval('.plt-megamenu__link', (els) => els.length);
           if (linkCount < 4) {
             throw new Error(`mega-menu: expected links, got ${linkCount}`);
           }
-          const level2Font = await page.$eval('.mega-menu__link--level-2', (el) =>
+          const level2Font = await page.$eval('.plt-megamenu__title', (el) =>
             parseFloat(getComputedStyle(el).fontSize),
           );
           if (level2Font < 14) {
-            throw new Error(`mega-menu level-2 font ${level2Font}px < 14px`);
+            throw new Error(`mega-menu column title font ${level2Font}px < 14px`);
           }
           const cartGlyph = await page.$eval(
             '[data-harness-case="header-desktop-icons-1440"] #cart-icon-bubble .svg-wrapper > svg',
