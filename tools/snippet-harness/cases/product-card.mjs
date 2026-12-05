@@ -1,4 +1,5 @@
 // Fixtures for snippets/card-product.liquid → DS plt-product-card markup (sin Alpine).
+import assert from 'node:assert/strict';
 const money = (cents) => `$${(Number(cents || 0) / 100).toFixed(2)}`;
 
 const media = (alt = 'Product photo') => ({
@@ -99,6 +100,15 @@ export default async ({engine}) => {
   const regular = await render(
     `{% render 'card-product', card_product: regular, show_vendor: true %}`,
   );
+  const square = await render(
+    `{% render 'card-product', card_product: regular, media_aspect_ratio: 'square' %}`,
+  );
+  // Both Shopify image_url branches must leave image fit to the shared DS CSS.
+  for (const html of [regular, square]) {
+    assert.match(html, /class="plt-media-card__media[^\"]*"/);
+    assert.match(html, /<img\b[^>]*loading="lazy"/);
+    assert.doesNotMatch(html, /<img\b[^>]*\bstyle=/);
+  }
   const sale = await render(
     `{% render 'card-product', card_product: onSale, show_vendor: true %}`,
   );
