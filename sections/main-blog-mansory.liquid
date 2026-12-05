@@ -1,90 +1,17 @@
 {{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-    }
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
 
   @media screen and (min-width: 750px) {
-
-      .blog-mansory-articles{
-          grid-template-columns: 1fr 1fr;
-          column-gap: var(--grid-desktop-horizontal-spacing);
-          row-gap: var(--grid-desktop-vertical-spacing);
-      }
-
-      .custom-mansory-grid-span-1 {
-        grid-column: span 1 !important;
-        font-size: clamp(.5rem, 4vw, 3rem);
-
-      }
-
-      .custom-mansory-grid-span-1s {
-        grid-column: span 1 !important;
-        font-size: clamp(.5rem, 4vw, 1.25rem);
-
-      }
-      .custom-mansory-grid-span-2 {
-        grid-column: span 2 !important;
-      }
-  }
-
-
-  @media screen and (min-width: 990px) {
-
-      .blog-mansory-articles{
-          grid-template-columns: 1fr 1fr 1fr;
-          column-gap: var(--grid-desktop-horizontal-spacing);
-          row-gap: var(--grid-desktop-vertical-spacing);
-      }
-
-      .custom-mansory-grid-span-1 {
-        grid-column: span 1 !important;
-        font-size: clamp(.5rem, 4vw, 3rem);
-
-      }
-
-      .custom-mansory-grid-span-1s {
-        grid-column: span 1 !important;
-        font-size: clamp(.5rem, 4vw, 1.25rem);
-
-      }
-      .custom-mansory-grid-span-2 {
-        grid-column: span 2 !important;
-      }
-  }
-  @media screen and (min-width: 1400px) {
-
-      .blog-mansory-articles{
-          grid-template-columns: 1fr 1fr 1fr 1fr;
-          column-gap: var(--grid-desktop-horizontal-spacing);
-          row-gap: var(--grid-desktop-vertical-spacing);
-      }
-
-      .custom-mansory-grid-span-1 {
-        grid-column: span 1 !important;
-        font-size: clamp(.5rem, 4vw, 3rem);
-
-      }
-
-      .custom-mansory-grid-span-1s {
-        grid-column: span 1 !important;
-        font-size: clamp(.5rem, 4vw, 1.25rem);
-      }
-      .custom-mansory-grid-span-2 {
-        grid-column: span 2 !important;
-      }
-      .custom-mansory-grid-span-2s {
-        grid-column: span 2 !important;
-      }
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
     }
-    @media screen and (min-width: 750px) {
-      .section-{{ section.id }}-padding {
-        padding-top: {{ section.settings.padding_top }}px;
-        padding-bottom: {{ section.settings.padding_bottom }}px;
-      }
-    }
+  }
 {%- endstyle -%}
 
 {%- paginate blog.articles by 12 -%}
@@ -93,15 +20,19 @@
       {{ blog.title | escape }}
     </h1>
 
-    <div class="blog-articles blog-mansory-articles">
+    <div
+      class="plt-blog-articles-grid"
+      data-layout="{{ section.settings.layout }}"
+      style="
+        --plt-blog-articles-grid-columns-mobile: {{ section.settings.columns_mobile }};
+        --plt-blog-articles-grid-columns-tablet: {{ section.settings.columns_tablet }};
+        --plt-blog-articles-grid-columns-desktop: {{ section.settings.columns_desktop }};
+        --plt-blog-articles-grid-columns-wide: {{ section.settings.columns_wide }};
+      "
+    >
       {%- for article in blog.articles -%}
         <div
-          class="
-            blog-articles__article article
-            custom-mansory-grid-span-{%- cycle '2', '1s', '1s', '1s', '1s','2', '1s', '2s', '1s', '1s', '1s', '2s'-%}
-
-            {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}
-          "
+          class="plt-blog-articles-grid__item article{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
           {% if settings.animations_reveal_on_scroll %}
             data-cascade
             style="--animation-order: {{ forloop.index }};"
@@ -126,7 +57,7 @@
 
 {% schema %}
 {
-  "name": "Blog Mansory 3",
+  "name": "Blog Articles Grid",
   "tag": "section",
   "class": "section",
   "settings": [
@@ -137,10 +68,64 @@
         {
           "value": "grid",
           "label": "t:sections.main-blog.settings.layout.options__1.label"
+        },
+        {
+          "value": "masonry",
+          "label": "t:sections.main-blog.settings.layout.options__3.label"
         }
       ],
       "default": "grid",
       "label": "t:sections.main-blog.settings.layout.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-blog.settings.grid_settings"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "1",
+      "label": "t:sections.main-blog.settings.columns_mobile.label"
+    },
+    {
+      "type": "select",
+      "id": "columns_tablet",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "2",
+      "label": "t:sections.main-blog.settings.columns_tablet.label"
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "3",
+      "label": "t:sections.main-blog.settings.columns_desktop.label"
+    },
+    {
+      "type": "select",
+      "id": "columns_wide",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "4",
+      "label": "t:sections.main-blog.settings.columns_wide.label"
     },
     {
       "type": "checkbox",
@@ -211,7 +196,7 @@
   ],
   "presets": [
     {
-      "name": "Blog Mansory 3",
+      "name": "Blog Articles Grid",
       "category": "Blog"
     }
   ]
