@@ -129,16 +129,18 @@
         {% assign location_pages = selected_region.location_pages.value %}
         {% if location_pages %}
           <ul class="region-locations__location-list-{{ ai_gen_id }}">
-            {% for loc in location_pages %}
-              <li class="region-locations__location-item-{{ ai_gen_id }}">
-                <a
-                  href="{{ loc.system.url }}"
-                  class="region-locations__location-link-{{ ai_gen_id }}"
-                >
-                  {{ loc.city }}
-                </a>
-              </li>
-            {% endfor %}
+            {% paginate location_pages by 250 %}
+              {% for loc in location_pages %}
+                <li class="region-locations__location-item-{{ ai_gen_id }}">
+                  <a
+                    href="{{ loc.system.url }}"
+                    class="region-locations__location-link-{{ ai_gen_id }}"
+                  >
+                    {{ loc.city }}
+                  </a>
+                </li>
+              {% endfor %}
+            {% endpaginate %}
           </ul>
         {% else %}
           <div class="region-locations__empty-{{ ai_gen_id }}">No locations found for this region.</div>

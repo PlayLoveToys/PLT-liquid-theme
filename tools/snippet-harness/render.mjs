@@ -88,6 +88,28 @@ const formProbe = await engine.parseAndRender(
 assert.match(formProbe, /<form id="probe-form" class="form" data-type="add-to-cart-form"/);
 assert.match(formProbe, /<input name="id" value="101"><button>Buy<\/button><\/form>/);
 
+// Shopify paginate chunks a collection (by N) before the inner for loop; the harness
+// has no pages, so render the body once over the full collection.
+engine.registerTag('paginate', {
+  parse(tagToken, remainTokens) {
+    this.templates = [];
+    const stream = this.liquid.parser.parseStream(remainTokens);
+    stream
+      .on('tag:endpaginate', () => stream.stop())
+      .on('template', (tpl) => this.templates.push(tpl))
+      .on('end', () => {
+        throw new Error('paginate: missing endpaginate');
+      });
+    stream.start();
+  },
+  *render(ctx, emitter) {
+    yield this.liquid.renderer.renderTemplates(this.templates, ctx, emitter);
+  },
+});
+engine.registerTag('endpaginate', {
+  parse() {},
+  *render() {},
+});
 engine.registerTag('stylesheet', {
   parse(_token, remaining) {
     while (remaining.length && remaining[0].name !== 'endstylesheet') {
