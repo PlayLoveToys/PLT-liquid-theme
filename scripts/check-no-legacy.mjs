@@ -41,6 +41,7 @@ const ALPINE_STORE_PATTERNS = [
 const DAWN_IN_MIGRATED = /(?:section|component)-[\w-]+\.css|multicolumn-card|class="button\b/;
 const GUARDED_FILES = {
   'sections/multicolumn.liquid': DAWN_IN_MIGRATED,
+  'snippets/article-card.liquid': /class="[^"]*(?<![\w-])(?:card__[\w-]+|article-card__[\w-]+|card--[\w-]+|full-unstyled-link)(?![\w-])|\bstyle="/,
   'snippets/buy-buttons.liquid': /button--(?:primary|secondary|full-width)|class="product-form__error-message-wrapper"/,
   'snippets/product-description.liquid': /(?:section|component)-[\w-]+\.css|class="[^"]*\brte\b/,
   'snippets/_plt-ds-token-vars.liquid':

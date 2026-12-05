@@ -402,6 +402,23 @@
       }
     },
     {
+      "id": "article-card",
+      "source": "snippets/article-card.liquid",
+      "status": "migrated",
+      "work_package": "WP-08",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": ["Editorial Card"]
+      },
+      "legacy_dependencies": [],
+      "consumers": ["sections/featured-blog.liquid", "sections/main-blog.liquid", "sections/main-blog-mansory.liquid", "sections/blog-mansory.liquid", "sections/main-search.liquid"],
+      "evidence": {
+        "functional_tests": "harness article-card (DS shell, no Dawn card classes, srcset, badge, no-image)",
+        "preview_verified": false,
+        "notes": "2026-12-05: Shopify theme_screenshot of /collections/vibrators (desktop + mobile) and /blogs/playful-connect with the change applied as uncommitted edits on PLT-liquid-theme/stage (reverted afterwards). Product and article cards share d-card theme-bordered theme-elevated. Formal Preview QA pending after merge."
+      }
+    },
+    {
       "id": "featured-blog",
       "source": "sections/featured-blog.liquid",
       "status": "partial",
@@ -466,7 +483,7 @@
     {
       "id": "main-blog",
       "source": "sections/main-blog.liquid",
-      "status": "pending",
+      "status": "partial",
       "work_package": "WP-08",
       "design_system": {
         "theme": "playlovetoys",

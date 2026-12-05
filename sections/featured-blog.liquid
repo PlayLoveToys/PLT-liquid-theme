@@ -91,48 +91,22 @@
                 style="--animation-order: {{ forloop.index }};"
               {% endif %}
             >
-              <div class="article-card-wrapper card-wrapper{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-                <div
-                  class="
-                    card article-card card--{{ settings.blog_card_style }}
-                    {% if settings.blog_card_style == 'card' %} color-{{ settings.blog_card_color_scheme }} gradient{% endif %}
-                    {% if section.settings.show_image %} card--media{% else %} card--text{% endif %}
-                  "
-                  style=" {% if settings.blog_card_style == 'standard' %} --ratio-percent: 100%;{% elsif settings.blog_card_style == 'card' %} --ratio-percent: 0%;{% endif %}"
-                >
-                  <div
-                    class="card__inner{% if settings.blog_card_style == 'standard' %} color-{{ settings.blog_card_color_scheme }} gradient{% endif %} ratio"
-                    style="--ratio-percent: 80%;"
-                  >
-                    {%- if section.settings.show_image == true -%}
-                      <div class="article-card__image-wrapper card__media">
-                        <div class="article-card__image media">
-                          {{ placeholder_image | placeholder_svg_tag: 'blog-placeholder-svg' }}
-                        </div>
-                      </div>
-                    {%- endif -%}
-                    <div class="card__content">
-                      <div class="card__information">
-                        <h3 class="card__heading h2">
-                          {{ 'sections.featured_blog.onboarding_title' | t }}
-                        </h3>
-                        <p class="article-card__excerpt rte-width">
-                          {{ 'sections.featured_blog.onboarding_content' | t }}
-                        </p>
-                      </div>
+              <div class="article-card-wrapper card-wrapper">
+                <article class="d-card bg-base-100 theme-bordered theme-elevated plt-media-card plt-editorial-card">
+                  {%- if section.settings.show_image -%}
+                    <div class="plt-media-card__media">
+                      {{ placeholder_image | placeholder_svg_tag: 'blog-placeholder-svg' }}
                     </div>
+                  {%- endif -%}
+                  <div class="d-card-body plt-media-card__body">
+                    <h3 class="d-card-title theme-headline-sm plt-media-card__title">
+                      {{ 'sections.featured_blog.onboarding_title' | t }}
+                    </h3>
+                    <p class="theme-body-lg plt-media-card__description">
+                      {{ 'sections.featured_blog.onboarding_content' | t }}
+                    </p>
                   </div>
-                  <div class="card__content">
-                    <div class="card__information">
-                      <h3 class="card__heading h2">
-                        {{ 'sections.featured_blog.onboarding_title' | t }}
-                      </h3>
-                      <p class="article-card__excerpt rte-width">
-                        {{ 'sections.featured_blog.onboarding_content' | t }}
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                </article>
               </div>
             </li>
           {%- endfor -%}

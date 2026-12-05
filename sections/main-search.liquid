@@ -256,26 +256,17 @@
                           lazy_load: lazy_load
                         %}
                       {%- when 'page' -%}
-                        <div class="article-card-wrapper card-wrapper underline-links-hover">
-                          <div
-                            class="card card--card card--text ratio color-{{ settings.blog_card_color_scheme }}"
-                            style="--ratio-percent: 100%;"
-                          >
-                            <div class="card__content">
-                              <div class="card__information">
-                                <h3 class="card__heading">
-                                  <a href="{{ item.url }}" class="full-unstyled-link">
-                                    {{ item.title | truncate: 50 | escape }}
-                                  </a>
-                                </h3>
-                              </div>
-                              <div class="card__badge {{ settings.badge_position }}">
-                                <span class="d-badge theme-label-bold">
-                                  {{- 'templates.search.page' | t -}}
-                                </span>
-                              </div>
+                        <div class="article-card-wrapper card-wrapper">
+                          <article class="d-card bg-base-100 theme-bordered theme-elevated plt-media-card plt-editorial-card">
+                            <div class="d-card-body plt-media-card__body">
+                              <span class="d-badge theme-label-bold">
+                                {{- 'templates.search.page' | t -}}
+                              </span>
+                              <h3 class="d-card-title theme-headline-sm plt-media-card__title">
+                                <a href="{{ item.url }}">{{ item.title | truncate: 100 | escape }}</a>
+                              </h3>
                             </div>
-                          </div>
+                          </article>
                         </div>
                     {%- endcase -%}
                   </li>
