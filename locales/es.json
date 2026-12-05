@@ -564,5 +564,13 @@
       "expanded": "Formulario del destinatario de la tarjeta de regalo expandido",
       "collapsed": "Formulario del destinatario de tarjeta de regalo contraído"
     }
+  },
+  "breadcrumbs": {
+    "label": "Ruta de navegación",
+    "home": "Inicio",
+    "cart": "Carrito",
+    "search": "Buscar",
+    "search_results": "Resultados de búsqueda de “{{ terms }}”",
+    "not_found": "Página no encontrada"
   }
 }
