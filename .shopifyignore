@@ -9,3 +9,11 @@ styles/*
 package.json
 package-lock.json
 tools/*
+
+# Editor/OS temp files are illegal in Shopify themes (upload error:
+# "contains illegal characters"). Never push them.
+*.tmp
+.*.tmp
+*.swp
+.*.swp
+*~
