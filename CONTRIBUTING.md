@@ -33,7 +33,8 @@ From the repo root after `npm ci`:
 | `npm run check:plt` | OK |
 | `npm run check:theme-css` | OK |
 | `npm run check:tailwind-arbitrary` | OK (`--self-test` for fixtures) |
-| `npm run test:templates:ci` | 40/42 (allowlisted `blog.json`, `page.test.json`) |
+| `npm run check:theme-schemas` | OK |
+| `npm run test:templates:ci` | 42/42, no allowlisted failures |
 | `npm run test:harness` | All cases pass |
 | `npm run check:no-legacy` | OK (`--self-test` available) |
 | `npm run check:branch-flow -- --self-test` | OK |
@@ -42,4 +43,7 @@ From the repo root after `npm ci`:
 
 - `AGENTS.md` — Cloud Agent / automation rules.
 - `docs/branch-protection.md` — **Proposed** GitHub branch protection (not applied in-repo).
-- `docs/ds-port-plan.md` — Design-system port plan (references `main` for historical/release baseline where noted).
+- `docs/ds-implementation-plan.md` — Current design-system migration plan (work packages, status, next work orders).
+- `docs/ds-architecture.md` — Presentation contract and active visual exceptions.
+- `docs/ds-migration-registry.json` — Per-component migration status. Update the entry in the same PR that migrates a component.
+- `docs/ds-port-plan.md` — Historical port plan; not the current contract.

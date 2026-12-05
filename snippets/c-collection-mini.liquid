@@ -7,6 +7,21 @@
     assign image_class = image_class | append: ' image-priority-desktop-' | append: block.id
   endif
   assign image_class = image_class | append: ' h-full w-full object-cover'
+
+  comment
+    Honor the block's loading-priority settings: images flagged for mobile are above the fold on phones
+    (eager + high fetch priority, so they can be the LCP); desktop-only images load eagerly at default priority;
+    everything else stays lazy and low priority.
+  endcomment
+  assign image_loading = 'lazy'
+  assign image_fetchpriority = 'low'
+  if block.settings.priority_mobile
+    assign image_loading = 'eager'
+    assign image_fetchpriority = 'high'
+  elsif block.settings.priority_desktop
+    assign image_loading = 'eager'
+    assign image_fetchpriority = 'auto'
+  endif
 %}
 
 <div class="min-w-0 rounded-lg bg-base-100 overflow-hidden shadow-sm" {{ block.shopify_attributes }}>
@@ -17,8 +32,8 @@
         | image_url: width: 140
         | image_tag:
           widths: '50, 80, 100, 120, 140, 160, 180, 200',
-          loading: 'lazy',
-          fetchpriority: 'low',
+          loading: image_loading,
+          fetchpriority: image_fetchpriority,
           preload: false,
           class: image_class
       }}
