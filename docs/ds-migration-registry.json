@@ -413,7 +413,6 @@
         ]
       },
       "legacy_dependencies": [
-        "component-article-card.css",
         "section-featured-blog.css"
       ],
       "consumers": "pending inventory",
@@ -475,7 +474,6 @@
         ]
       },
       "legacy_dependencies": [
-        "component-article-card.css",
         "section-main-blog.css"
       ],
       "consumers": "pending inventory",
