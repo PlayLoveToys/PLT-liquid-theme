@@ -1,52 +1,28 @@
 {% comment %}theme-check-disable UndefinedObject{% endcomment %}
-{{ 'section-footer.css' | asset_url | stylesheet_tag }}
-{{ 'component-newsletter.css' | asset_url | stylesheet_tag }}
-{{ 'component-list-menu.css' | asset_url | stylesheet_tag }}
-{{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
-{{ 'component-list-social.css' | asset_url | stylesheet_tag }}
-
 {%- style -%}
-  .footer {
-    margin-top: {{ section.settings.margin_top | times: 0.75 | round: 0 }}px;
-  }
-
   .section-{{ section.id }}-padding {
+    margin-top: {{ section.settings.margin_top | times: 0.75 | round: 0 }}px;
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
 
-  .footer.section-{{ section.id }}-padding {
-    background: linear-gradient(135deg, {{ section.settings.gradient_start }}, {{ section.settings.gradient_end }});
-  }
-
   {%- if section.settings.background_image -%}
-    .footer.section-{{ section.id }}-padding {
-      background: linear-gradient(135deg, {{ section.settings.gradient_start }}, {{ section.settings.gradient_end }}), url('{{ section.settings.background_image | image_url: width: 1920 }}');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-    }
-
-    @media screen and (min-width: 750px) {
-      .footer.section-{{ section.id }}-padding {
-        background: linear-gradient(135deg, {{ section.settings.gradient_start }}, {{ section.settings.gradient_end }}), url('{{ section.settings.background_image | image_url: width: 2560 }}');
-      }
+    .plt-footer.section-{{ section.id }}-padding {
+      background: var(--plt-gradient-surface), url('{{ section.settings.background_image | image_url: width: 2560 }}') center / cover no-repeat;
     }
   {%- endif -%}
 
   @media screen and (min-width: 750px) {
-    .footer {
-      margin-top: {{ section.settings.margin_top }}px;
-    }
-
     .section-{{ section.id }}-padding {
+      margin-top: {{ section.settings.margin_top }}px;
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
 {%- endstyle -%}
 
-<footer class="footer plt-gradient-background color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding{% if section.settings.background_image %} footer--has-bg{% endif %}">
+<footer class="d-footer plt-footer plt-gradient-surface block section-{{ section.id }}-padding">
+  <div class="plt-footer__inner">
   {%- liquid
     assign has_social_icons = true
     if settings.social_bluesky_link == blank and settings.social_facebook_link == blank and settings.social_instagram_link == blank and settings.social_youtube_link == blank and settings.social_tiktok_link == blank and settings.social_twitter_link == blank and settings.social_pinterest_link == blank and settings.social_snapchat_link == blank and settings.social_tumblr_link == blank and settings.social_vimeo_link == blank
@@ -68,26 +44,17 @@
     or section.settings.enable_follow_on_shop
   -%}
     {%- unless only_empty_brand -%}
-      <div class="footer__content-top page-width">
+      <div class="flex w-full flex-col gap-8">
         {%- if section.blocks.size > 0 -%}
-          {%- liquid
-            if section.blocks.size == 9
-              assign footer_grid_class = 'grid--3-col-tablet'
-            elsif section.blocks.size > 6
-              assign footer_grid_class = 'grid--4-col-desktop'
-            elsif section.blocks.size > 4
-              assign footer_grid_class = 'grid--3-col-tablet'
-            endif
-          -%}
           <div
-            class="footer__blocks-wrapper grid grid--1-col grid--2-col grid--4-col-tablet {{ footer_grid_class }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+            class="plt-footer__columns{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
             {% if settings.animations_reveal_on_scroll %}
               data-cascade
             {% endif %}
           >
             {%- for block in section.blocks -%}
               <div
-                class="footer-block grid__item{% if block.type == 'link_list' %} footer-block--menu{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                class="min-w-0{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                 {{ block.shopify_attributes }}
                 {% if settings.animations_reveal_on_scroll %}
                   data-cascade
@@ -95,7 +62,7 @@
                 {% endif %}
               >
                 {%- if block.settings.heading != blank -%}
-                  <h2 class="footer-block__heading theme-label-bold inline-richtext{% if block.type == 'link_list' %} footer-block__heading--collapsible{% endif %}">
+                  <h2 class="theme-headline-sm plt-footer__column-title inline-richtext">
                     {{- block.settings.heading -}}
                   </h2>
                 {%- endif -%}
@@ -104,27 +71,30 @@
                   {%- when '@app' -%}
                     {% render block %}
                   {%- when 'text' -%}
-                    <div class="footer-block__details-content rte">
+                    <div class="rte">
                       {{ block.settings.subtext }}
                     </div>
                   {%- when 'link_list' -%}
                     {%- if block.settings.menu != blank -%}
                       <button
-                        class="footer-block__toggle"
+                        type="button"
+                        class="footer-block__toggle d-btn d-btn-ghost d-btn-square md:hidden"
                         aria-expanded="false"
                         aria-controls="footer-menu-{{ block.id }}"
+                        aria-label="{{ block.settings.heading | strip_html | escape }}"
                       >
-                        <span class="footer-block__toggle-icon">+</span>
+                        <span aria-hidden="true">+</span>
                       </button>
                       <ul
-                        class="footer-block__details-content list-unstyled footer-block__menu"
+                        class="m-0 flex list-none flex-col gap-2 p-0 max-md:hidden"
                         id="footer-menu-{{ block.id }}"
                       >
                         {%- for link in block.settings.menu.links -%}
                           <li>
                             <a
                               href="{{ link.url }}"
-                              class="link link--text list-menu__item list-menu__item--link{% if link.active %} list-menu__item--active{% endif %}"
+                              class="d-link d-link-hover theme-body-lg inline-block py-1"
+                              {% if link.current %}aria-current="page"{% endif %}
                             >
                               {{ link.title | escape }}
                             </a>
@@ -133,13 +103,13 @@
                       </ul>
                     {%- endif -%}
                   {%- when 'brand_information' -%}
-                    <div class="footer-block__brand-info">
+                    <div class="flex flex-col gap-4">
                       {%- if settings.brand_image != blank -%}
                         {%- assign brand_image_height = settings.brand_image_width
                           | divided_by: settings.brand_image.aspect_ratio
                         -%}
                         <div
-                          class="footer-block__image-wrapper"
+                          class="[&_img]:h-auto [&_img]:max-w-full"
                           style="max-width: min(100%, {{ settings.brand_image_width }}px);"
                         >
                           {{
@@ -154,21 +124,21 @@
                         </div>
                       {%- endif -%}
                       {%- if settings.brand_headline != blank -%}
-                        <h2 class="footer-block__heading theme-label-bold rte">{{ settings.brand_headline }}</h2>
+                        <h2 class="theme-headline-sm plt-footer__column-title rte">{{ settings.brand_headline }}</h2>
                       {%- endif -%}
                       {%- if settings.brand_description != blank -%}
                         <div class="rte">{{ settings.brand_description }}</div>
                       {%- endif -%}
                       {%- if block.settings.show_social and has_social_icons -%}
-                        {%- render 'social-icons', class: 'footer__list-social' -%}
+                        {%- render 'social-icons' -%}
                       {%- endif -%}
                     </div>
                   {%- when 'image' -%}
-                    <div class="footer-block__details-content footer-block-image {{ block.settings.alignment }}">
+                    <div class="text-{{ block.settings.alignment }}">
                       {%- if block.settings.image != blank -%}
                         {%- assign image_size_2x = block.settings.image_width | times: 2 | at_most: 5760 -%}
                         <div
-                          class="footer-block__image-wrapper"
+                          class="[&_img]:h-auto [&_img]:max-w-full"
                           style="max-width: min(100%, {{ block.settings.image_width }}px);"
                         >
                           <img
@@ -191,25 +161,28 @@
         {%- endif -%}
 
         <div
-          class="footer-block--newsletter{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+          class="flex flex-wrap items-end justify-between gap-6{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
           {% if settings.animations_reveal_on_scroll %}
             data-cascade
           {% endif %}
         >
           {%- if section.settings.newsletter_enable -%}
-            <div class="footer-block__newsletter">
+            <div class="w-full max-w-md">
               {%- if section.settings.newsletter_heading != blank -%}
-                <h2 class="footer-block__heading theme-label-bold inline-richtext">{{ section.settings.newsletter_heading }}</h2>
+                <h2 class="theme-headline-sm plt-footer__column-title inline-richtext">{{ section.settings.newsletter_heading }}</h2>
               {%- endif -%}
-              {%- form 'customer', id: 'ContactFooter', class: 'footer__newsletter newsletter-form' -%}
+              {%- form 'customer', id: 'ContactFooter', class: 'newsletter-form' -%}
                 <input type="hidden" name="contact[tags]" value="newsletter">
-                <div class="newsletter-form__field-wrapper">
-                  <div class="field">
+                <div>
+                  <label class="sr-only" for="NewsletterForm--{{ section.id }}">
+                    {{ 'newsletter.label' | t }}
+                  </label>
+                  <div class="d-join w-full">
                     <input
                       id="NewsletterForm--{{ section.id }}"
                       type="email"
                       name="contact[email]"
-                      class="field__input d-input"
+                      class="d-input d-join-item min-h-11 w-full"
                       value="{{ form.email }}"
                       aria-required="true"
                       autocorrect="off"
@@ -225,24 +198,21 @@
                       placeholder="{{ 'newsletter.label' | t }}"
                       required
                     >
-                    <label class="field__label theme-label-bold" for="NewsletterForm--{{ section.id }}">
-                      {{ 'newsletter.label' | t }}
-                    </label>
                     <button
                       type="submit"
-                      class="newsletter-form__button field__button d-btn d-btn-primary theme-bordered theme-elevated theme-label-bold"
+                      class="d-btn d-btn-primary d-join-item theme-bordered theme-elevated min-h-11"
                       name="commit"
                       id="Subscribe"
                       aria-label="{{ 'newsletter.button_label' | t }}"
                     >
-                      <span class="svg-wrapper">
+                      <span class="inline-flex w-4">
                         {{- 'icon-arrow.svg' | inline_asset_content -}}
                       </span>
                     </button>
                   </div>
                   {%- if form.errors -%}
-                    <small class="newsletter-form__message form__message" id="ContactFooter-error">
-                      <span class="svg-wrapper">
+                    <small class="d-alert d-alert-error mt-2" id="ContactFooter-error">
+                      <span class="inline-flex w-4">
                         {{- 'icon-error.svg' | inline_asset_content -}}
                       </span>
                       {{- form.errors.translated_fields.email | capitalize }}
@@ -252,12 +222,12 @@
                 </div>
                 {%- if form.posted_successfully? -%}
                   <h3
-                    class="newsletter-form__message newsletter-form__message--success form__message"
+                    class="d-alert d-alert-success mt-2"
                     id="ContactFooter-success"
                     tabindex="-1"
                     autofocus
                   >
-                    <span class="svg-wrapper">
+                    <span class="inline-flex w-4">
                       {{- 'icon-success.svg' | inline_asset_content -}}
                     </span>
                     {{- 'newsletter.success' | t }}
@@ -268,13 +238,13 @@
           {%- endif -%}
 
           {%- if shop.features.follow_on_shop? and section.settings.enable_follow_on_shop -%}
-            <div class="footer__follow-on-shop">
+            <div>
               {{ shop | login_button: action: 'follow' }}
             </div>
           {%- endif -%}
 
           {%- if section.settings.show_social and has_social_icons -%}
-            {%- render 'social-icons', class: 'footer__list-social' -%}
+            {%- render 'social-icons' -%}
           {%- endif -%}
         </div>
       </div>
@@ -282,18 +252,18 @@
   {%- endif -%}
 
   <div
-    class="footer__content-bottom{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+    class="flex w-full flex-col gap-6{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
     {% if settings.animations_reveal_on_scroll %}
       data-cascade
     {% endif %}
   >
-    <div class="footer__content-bottom-wrapper page-width">
-      <div class="footer__column footer__localization isolate">
+    <div class="plt-footer__bottom">
+      <div class="isolate flex flex-wrap gap-4">
         {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
           <localization-form>
             {%- form 'localization', id: 'FooterCountryForm', class: 'localization-form' -%}
               <div>
-                <h2 class="caption-large text-body" id="FooterCountryLabel">{{ 'localization.country_label' | t }}</h2>
+                <h2 class="d-label theme-label-bold mb-1" id="FooterCountryLabel">{{ 'localization.country_label' | t }}</h2>
                 {%- render 'country-localization', localPosition: 'FooterCountry' -%}
               </div>
             {%- endform -%}
@@ -304,7 +274,7 @@
           <localization-form>
             {%- form 'localization', id: 'FooterLanguageForm', class: 'localization-form' -%}
               <div>
-                <h2 class="caption-large text-body" id="FooterLanguageLabel">
+                <h2 class="d-label theme-label-bold mb-1" id="FooterLanguageLabel">
                   {{ 'localization.language_label' | t }}
                 </h2>
                 {%- render 'language-localization', localPosition: 'FooterLanguage' -%}
@@ -313,14 +283,14 @@
           </localization-form>
         {%- endif -%}
       </div>
-      <div class="footer__column footer__column--info">
+      <div>
         {%- if section.settings.payment_enable -%}
-          <div class="footer__payment">
-            <span class="visually-hidden">{{ 'sections.footer.payment' | t }}</span>
-            <ul class="list list-payment" role="list">
+          <div>
+            <span class="sr-only">{{ 'sections.footer.payment' | t }}</span>
+            <ul class="m-0 flex list-none flex-wrap gap-2 p-0" role="list">
               {%- for type in shop.enabled_payment_types -%}
-                <li class="list-payment__item">
-                  {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+                <li class="flex">
+                  {{ type | payment_type_svg_tag: class: 'h-6 w-auto' }}
                 </li>
               {%- endfor -%}
             </ul>
@@ -328,19 +298,19 @@
         {%- endif -%}
       </div>
     </div>
-    <div class="footer__content-bottom-wrapper page-width{% if section.settings.enable_country_selector == false and section.settings.enable_language_selector == false %} footer__content-bottom-wrapper--center{% endif %}">
-      <div class="footer__copyright caption">
-        <small class="copyright__content"
-          >&copy; {{ 'now' | date: '%Y' }}, {{ shop.name | link_to: routes.root_url -}}
+    <div>
+      <div class="theme-meta flex flex-wrap items-center gap-x-4 gap-y-2">
+        <small
+          >&copy; {{ 'now' | date: '%Y' }}, {{ shop.name | link_to: routes.root_url, class: 'd-link d-link-hover' -}}
         </small>
-        <small class="copyright__content">{{ powered_by_link }}</small>
+        <small>{{ powered_by_link | replace: '<a ', '<a class="d-link d-link-hover" ' }}</small>
         {%- if section.settings.show_policy -%}
-          <ul class="policies list-unstyled">
+          <ul class="m-0 flex list-none flex-wrap gap-x-4 p-0">
             {%- for policy in shop.policies -%}
               {%- if policy != blank -%}
                 <li>
-                  <small class="copyright__content"
-                    ><a href="{{ policy.url }}">{{ policy.title | escape }}</a></small
+                  <small
+                    ><a class="d-link d-link-hover" href="{{ policy.url }}">{{ policy.title | escape }}</a></small
                   >
                 </li>
               {%- endif -%}
@@ -349,6 +319,7 @@
         {%- endif -%}
       </div>
     </div>
+  </div>
   </div>
 </footer>
 
@@ -362,7 +333,7 @@
         const menu = document.getElementById(this.getAttribute('aria-controls'));
 
         this.setAttribute('aria-expanded', !isExpanded);
-        menu.classList.toggle('expanded', !isExpanded);
+        menu.classList.toggle('max-md:hidden', isExpanded);
       });
     });
   });

@@ -1,5 +1,5 @@
 /**
- * Footer newsletter field: DS neutral surface, accessible focus and touch target.
+ * Footer newsletter field: DS white field on the gradient surface, accessible focus and touch target.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,22 +7,18 @@ import {pathToFileURL} from 'node:url';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 
 export default async function build() {
-  const footerCss = fs.readFileSync(path.join(process.cwd(), 'assets', 'section-footer.css'), 'utf8');
+  const themeCss = fs.readFileSync(path.join(process.cwd(), 'assets', 'theme.css'), 'utf8');
   const baseSnippet = fs.readFileSync(path.join(process.cwd(), 'assets', 'base.css'), 'utf8').slice(0, 2500);
   return `
     <style data-source="base-snippet">${baseSnippet}</style>
-    <style data-source="section-footer.css">${footerCss}</style>
+    <style data-source="theme.css">${themeCss}</style>
     <section class="case" id="zone-footer-newsletter">
-      <div class="footer-block__newsletter">
-        <form class="footer__newsletter newsletter-form">
-          <div class="newsletter-form__field-wrapper">
-            <div class="field">
-              <input id="NewsletterForm--footer" type="email" name="contact[email]" class="field__input d-input" placeholder="Email" />
-              <label class="field__label" for="NewsletterForm--footer">Email</label>
-            </div>
-          </div>
-        </form>
-      </div>
+      <footer class="d-footer plt-footer plt-gradient-surface block">
+        <div class="d-join w-full max-w-md">
+          <input id="NewsletterForm--footer" type="email" name="contact[email]" class="d-input d-join-item min-h-11 w-full" placeholder="Email" />
+          <button type="submit" class="d-btn d-btn-primary d-join-item min-h-11">Go</button>
+        </div>
+      </footer>
     </section>`;
 }
 
@@ -35,7 +31,7 @@ export async function verify({root}) {
       const page = await browser.newPage({viewport: {width, height: 800}});
       await page.goto(pathToFileURL(path.resolve(htmlPath)).href, {waitUntil: 'load'});
       const result = await page.evaluate(() => {
-        const input = document.querySelector('#zone-footer-newsletter .field__input');
+        const input = document.querySelector('#zone-footer-newsletter .d-input');
         if (!input) return {ok: false, reason: 'missing footer newsletter input'};
         const r = input.getBoundingClientRect();
         const s = getComputedStyle(input);
@@ -45,15 +41,14 @@ export async function verify({root}) {
           h: r.height,
           bg: s.backgroundColor,
           border: s.borderWidth,
-          neutral: (() => { const probe = document.createElement('span'); probe.style.backgroundColor = 'var(--color-neutral)'; document.body.append(probe); const color = getComputedStyle(probe).backgroundColor; probe.remove(); return color; })(),
         };
       });
       if (!result.ok) throw new Error(result.reason);
       if (result.h < 44) {
         throw new Error(`newsletter input height ${result.h.toFixed(1)}px at viewport ${width} (expected >=44px)`);
       }
-      if (result.bg !== result.neutral) {
-        throw new Error(`newsletter input background ${result.bg} does not match DS neutral ${result.neutral}`);
+      if (result.bg !== 'rgb(255, 255, 255)') {
+        throw new Error(`newsletter input background ${result.bg} is not the DS white field`);
       }
       await page.locator('#NewsletterForm--footer').focus();
       const focus = await page.locator('#NewsletterForm--footer').evaluate((input) => getComputedStyle(input).outlineStyle);
