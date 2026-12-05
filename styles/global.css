@@ -23,6 +23,12 @@
 @source "../node_modules/@playlovetoys/platform/packages/web-components/adapters/liquid";
 
 @import "@playlovetoys/platform/packages/design-system/themes/playlovetoys.css";
+@import "@playlovetoys/platform/packages/design-system/src/patterns.css";
+
+/* Keep the custom-element behaviour wrapper transparent to Dawn's header grid. */
+.plt-header-mega-menu {
+  display: contents;
+}
 
 /*
  * Dawn base.css defines `.grid { display: flex }` in @layer legacy. The Tailwind
@@ -92,4 +98,50 @@
  */
 .header__menu-item.link--text {
   color: rgb(var(--color-foreground));
+}
+
+/*
+ * WCAG AA contrast for collection cards. The design system's unlayered
+ * `a { color }` beats the text-* utilities, painting accent pink on primary
+ * purple (2.8:1). Unlayered on purpose so these scoped rules win.
+ */
+.collection-card-wrapper .d-card-title a {
+  color: var(--color-primary-content); /* 10:1 on primary */
+}
+
+.collection-card-wrapper .d-card-actions a,
+.collection-card-wrapper .d-card-actions a:hover {
+  color: var(--color-primary-content); /* 10:1 on primary */
+}
+
+.section-collection-list > div > a.d-btn-link,
+.section-collection-list > div > a.d-btn-link:hover {
+  color: var(--color-primary);
+}
+
+/*
+ * Dawn sets html to 62.5% * body scale (12.1px), so the design system's
+ * 0.875rem CTA label renders at 10.6px. Restore the intended 14px on CTAs only.
+ */
+.d-btn.theme-label-bold {
+  font-size: 14px;
+}
+
+/*
+ * Breadcrumbs: the design system's unlayered `a { color }` paints links accent
+ * pink (below 4.5:1 on the page background), so use the primary token. The
+ * second rule removes the duplicated page gutter when a custom section (two
+ * nested .page-width) holds the breadcrumbs, aligning them with the content.
+ */
+.plt-breadcrumbs a {
+  color: var(--color-primary);
+}
+
+.section-wrapper > .section.page-width:has(.section-content-wrapper > .plt-breadcrumbs) {
+  padding-inline: 0;
+}
+
+/* Keep mega-menu column labels at the DS 14px minimum under Dawn root scaling. */
+.plt-megamenu__title.theme-label-bold {
+  font-size: 14px;
 }

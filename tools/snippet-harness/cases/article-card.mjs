@@ -1,26 +1,14 @@
-// Fixtures for snippets/article-card.liquid → DS EditorialCard markup
-// (d-card / theme-bordered / theme-elevated / plt-media-card / plt-editorial-card),
-// rendered next to snippets/card-product.liquid so both card types can be compared.
-import fs from 'node:fs';
-import path from 'node:path';
-import {fileURLToPath} from 'node:url';
-import assert from 'node:assert/strict';
+import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const DS_SHELL = 'd-card bg-base-100 theme-bordered theme-elevated plt-media-card plt-editorial-card';
-
-const money = (cents) => `$${(Number(cents || 0) / 100).toFixed(2)}`;
-const IMG = 'https://cdn.shopify.com/s/files/1/0533/2089/files/placeholder-images-image_large.png';
-
+// Fixtures for snippets/article-card.liquid → DS Editorial Card (plt-article-card).
 export default async ({engine}) => {
   engine.registerFilter('image_url', (source) => {
     if (!source) return '';
     if (typeof source === 'string') return source;
     return source.src || source.url || '';
   });
-  engine.registerFilter('money', money);
-  engine.registerFilter('money_with_currency', (cents) => `${money(cents)} USD`);
-  engine.registerFilter('time_tag', (value) => `<time datetime="${value}">Nov 12, 2026</time>`);
+  // Shopify `date: format: 'date'` → localized long date; liquidjs has no named formats.
+  engine.registerFilter('date', () => 'November 12, 2026');
   engine.registerFilter('truncate', (value, length = 50) => {
     const text = String(value ?? '');
     return text.length > length ? `${text.slice(0, length)}…` : text;
@@ -44,93 +32,130 @@ export default async ({engine}) => {
     url: '/blogs/news/how-we-pick-materials',
     author: 'Play Love Toys',
     published_at: '2026-11-12',
-    excerpt: 'A short look at body-safe materials and why we care about certifications.',
+    excerpt: '<p>A short look at body-safe materials &amp; why we care about certifications.</p>',
     content: '',
     comments_count: 3,
     blog: {title: 'News', url: '/blogs/news'},
-    image: {src: {src: IMG, width: 1200, alt: 'Article cover'}, width: 1200, height: 800, aspect_ratio: 1.5},
-  };
-  const longArticle = {
-    ...article,
-    id: 43,
-    title: 'A much longer article title that wraps onto several lines inside the card',
-    excerpt: '',
-    content: '<p>' + 'Body copy used as excerpt fallback when the article has no excerpt. '.repeat(8) + '</p>',
-    comments_count: 0,
-  };
-  const noImage = {...article, id: 44, image: null, title: 'Article without cover image'};
-
-  const product = {
-    id: 1001,
-    title: 'Cheesecake vibrator',
-    url: '/products/cheesecake',
-    vendor: 'Play Love Toys',
-    available: true,
-    price: 2499,
-    price_min: 2499,
-    price_max: 2499,
-    compare_at_price: null,
-    price_varies: false,
-    compare_at_price_varies: false,
-    quantity_price_breaks_configured: false,
-    featured_media: {
-      alt: 'Product photo',
-      src: 'https://cdn.shopify.com/s/files/1/0533/2089/files/placeholder-images-product-1_large.png',
-      width: 600,
-      height: 600,
+    image: {
+      src: {
+        width: 1200,
+        alt: 'Article cover',
+      },
+      width: 1200,
+      height: 800,
+      aspect_ratio: 1.5,
+      alt: 'Article cover',
+      src: 'https://cdn.shopify.com/s/files/1/0533/2089/files/placeholder-images-image_large.png',
     },
-    selected_or_first_available_variant: {price: 2499, compare_at_price: null, available: true},
-    metafields: {reviews: {rating: {value: null}, rating_count: 0}},
   };
 
   const data = {
-    settings: {badge_position: 'bottom left', page_width: 1200, currency_code_enabled: false},
+    settings: {
+      blog_card_style: 'standard',
+      blog_card_color_scheme: 'scheme-1',
+      badge_position: 'bottom left',
+      page_width: 1200,
+      color_schemes: {scheme_1: {}},
+    },
     blog: {comments_enabled: true, title: 'News'},
-    section: {id: 'harness-article-card'},
+    section: {settings: {media_height: 'adapt'}},
     article,
-    longArticle,
-    noImage,
-    product,
   };
-  const render = (tpl) => engine.parseAndRender(tpl, data);
 
-  const featured = (a) =>
-    render(`{% render 'article-card', blog: blog, article: ${a}, media_aspect_ratio: 1.66,
-      show_image: true, show_date: true, show_author: false, show_excerpt: true %}`);
+  const withBadge = await engine.parseAndRender(
+    `{% render 'article-card',
+      blog: blog,
+      article: article,
+      show_image: true,
+      show_date: true,
+      show_author: true,
+      show_badge: true,
+      show_excerpt: true,
+      media_aspect_ratio: 1.5
+    %}`,
+    data,
+  );
 
-  const cards = {
-    featured: await featured('article'),
-    long: await featured('longArticle'),
-    noImage: await featured('noImage'),
-    search: await render(`{% render 'article-card', article: article, show_image: true,
-      show_date: true, show_author: true, show_badge: true, media_aspect_ratio: 1 %}`),
-  };
-  const productCard = await render(`{% render 'card-product', card_product: product, show_vendor: true %}`);
+  const withoutBadge = await engine.parseAndRender(
+    `{% render 'article-card',
+      blog: blog,
+      article: article,
+      show_image: true,
+      show_date: true,
+      show_author: true,
+      show_badge: false,
+      media_aspect_ratio: 1.5
+    %}`,
+    data,
+  );
 
-  for (const [name, html] of Object.entries(cards)) {
-    assert.ok(html.includes(`class="${DS_SHELL}"`), `${name}: DS EditorialCard shell`);
-    assert.doesNotMatch(html, /\bcard__(?:inner|content|information|heading|badge)\b/, `${name}: no Dawn card shell`);
-    assert.doesNotMatch(html, /\bstyle="/, `${name}: no inline styles`);
-    assert.match(html, /class="d-btn d-btn-ghost theme-label-bold"/, `${name}: DS action`);
-  }
-  assert.match(cards.featured, /<img\b[^>]*srcset=/);
-  assert.match(cards.search, /class="d-badge theme-label-bold">Blog</);
-  assert.doesNotMatch(cards.noImage, /plt-media-card__media/);
-  assert.match(cards.long, /Body copy used as excerpt fallback/);
+  const pageBadge = await engine.parseAndRender(
+    `{% render 'plt-article-card', title: 'Shipping policy', url: '/pages/shipping', meta: 'Page', action_label: 'Read more' %}`,
+    {},
+  );
 
-  // Dawn component CSS that featured-blog / main-blog / main-collection still link (unlayered).
-  const dawnCss = ['component-card.css', 'component-article-card.css', 'section-featured-blog.css']
-    .map((f) => fs.readFileSync(path.join(root, 'assets', f), 'utf8'))
-    .join('\n');
+  const noImage = await engine.parseAndRender(
+    `{% render 'article-card', article: article, show_image: false, show_date: true, show_excerpt: true %}`,
+    data,
+  );
 
-  const li = (html) => `<li class="blog__post grid__item article" style="list-style:none">${html}</li>`;
-  const grid = (items) =>
-    `<ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 p-0 m-0" style="max-width:72rem">${items.map(li).join('')}</ul>`;
+  const dsReference = `
+    <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+      <span class="d-badge theme-label-bold">Blog</span>
+      <span class="d-badge theme-label-bold">Page</span>
+      <span class="d-badge d-badge-secondary theme-label-bold">Sale</span>
+    </div>`;
+
+  const cell = (html) =>
+    `<div class="harness-article-card-cell" style="width:18rem;max-width:100%">${html}</div>`;
 
   return `
-    <style data-source="dawn-component-css">${dawnCss}</style>
-    <section class="case"><h3>Collection page: product card + featured-blog article cards</h3>
-      ${grid([productCard, cards.featured, cards.long, cards.noImage])}</section>
-    <section class="case"><h3>Search result (badge)</h3>
-      <div class="row"><div style="width:18rem">${cards.search}</div></div></section>`;
+    <section class="case"><h3>Article card — with blog badge</h3>
+      <div class="row">${cell(withBadge)}</div></section>
+    <section class="case"><h3>Article card — without badge</h3>
+      <div class="row">${cell(withoutBadge)}</div></section>
+    <section class="case"><h3>Article card — no image</h3>
+      <div class="row">${cell(noImage)}</div></section>
+    <section class="case"><h3>Search page result (main-search markup)</h3>
+      <div class="row">${cell(pageBadge)}</div></section>
+    <section class="case"><h3>DS d-badge reference</h3>${dsReference}</section>`;
 };
+
+export async function verify({root}) {
+  const fs = await import('node:fs');
+  const page = fs.readFileSync(harnessOutPath(root, 'article-card'), 'utf8');
+  const html = page.slice(page.indexOf('<body'));
+  const cards = html.match(/<article class="d-card[^"]*plt-editorial-card/g) ?? [];
+  if (cards.length < 4) throw new Error(`expected 4 editorial cards, got ${cards.length}`);
+  if (/class="card\b|card__inner|article-card__/.test(html)) throw new Error('legacy Dawn card markup rendered');
+  if (/&amp;amp;|&lt;p&gt;/.test(html)) throw new Error('excerpt double-escaped or HTML leaked');
+  if (!html.includes('Blog · November 12, 2026 · Play Love Toys')) throw new Error('meta line missing badge/date/author');
+
+  // A card stretched by its grid row must not grow its <p> lines (daisyUI sets
+  // `.d-card-body p { flex-grow: 1 }`); the DS keeps meta/description at content height.
+  const path = await import('node:path');
+  const {pathToFileURL} = await import('node:url');
+  const {chromium} = await import('playwright');
+  const browser = await chromium.launch({headless: true});
+  try {
+    const tab = await browser.newPage({viewport: {width: 1100, height: 900}});
+    await tab.goto(pathToFileURL(path.resolve(harnessOutPath(root, 'article-card'))).href, {waitUntil: 'load'});
+    const result = await tab.evaluate(() => {
+      const cards = [...document.querySelectorAll('article.plt-editorial-card')];
+      const row = document.createElement('div');
+      row.style.cssText = 'display:grid;grid-template-columns:repeat(2,18rem);gap:1rem';
+      document.body.prepend(row);
+      const tall = cards[0].cloneNode(true);
+      const short = cards[2].cloneNode(true);
+      short.querySelector('.plt-media-card__description')?.remove();
+      row.append(tall, short);
+      const meta = short.querySelector('.plt-media-card__meta');
+      return {grow: getComputedStyle(meta).flexGrow, height: meta.getBoundingClientRect().height};
+    });
+    if (result.grow !== '0' || result.height > 60) {
+      throw new Error(`stretched card meta should keep content height, got flex-grow ${result.grow}, ${result.height}px`);
+    }
+  } finally {
+    await browser.close();
+  }
+}

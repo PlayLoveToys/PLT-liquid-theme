@@ -6,10 +6,6 @@
   <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'">
 {%- endif -%}
 
-{%- if section.settings.menu_type_desktop == 'mega' -%}
-  <link rel="stylesheet" href="{{ 'component-mega-menu.css' | asset_url }}" media="print" onload="this.media='all'">
-{%- endif -%}
-
 <style>
   header-drawer {
     justify-self: start;
@@ -94,7 +90,7 @@
   }
 {%- endstyle -%}
 
-{% render 'defer-stylesheet', asset: 'plt-header-nav-compat.css' %}
+{{ 'plt-header-nav-compat.css' | asset_url | stylesheet_tag }}
 
 <script src="{{ 'sticky-header.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'header-cart-bubble.js' | asset_url }}" defer="defer"></script>
@@ -119,7 +115,7 @@
   {% if header_tag == 'sticky-header' %}
     data-sticky-type="{{ section.settings.sticky_header_type }}"
   {% endif %}
-  class="header-wrapper color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}"
+  class="header-wrapper plt-gradient-surface color-{{ section.settings.color_scheme }}{% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}"
 >
   {%- liquid
     assign social_links = false
@@ -148,7 +144,7 @@
       {%- if request.page_type == 'index' -%}
         <h1 class="header__heading">
       {%- endif -%}
-      <a href="{{ routes.root_url }}" class="header__heading-link link link--text focus-inset">
+      <a href="{{ routes.root_url }}" class="header__heading-link d-link d-link-hover focus-inset">
         {%- if settings.logo != blank -%}
           {%- if request.page_type == 'index' -%}
             <span class="visually-hidden">{{ page_title | default: shop.name | escape }}</span>
@@ -198,7 +194,7 @@
       {%- if request.page_type == 'index' -%}
         <h1 class="header__heading">
       {%- endif -%}
-      <a href="{{ routes.root_url }}" class="header__heading-link link link--text focus-inset">
+      <a href="{{ routes.root_url }}" class="header__heading-link d-link d-link-hover focus-inset">
         {%- if settings.logo != blank -%}
           {%- if request.page_type == 'index' -%}
             <span class="visually-hidden">{{ page_title | default: shop.name | escape }}</span>
@@ -263,7 +259,7 @@
       {%- if shop.customer_accounts_enabled -%}
         <a
           href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
-          class="header__icon header__icon--account link focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}"
+          class="header__icon header__icon--account d-btn d-btn-ghost d-btn-square{% if section.settings.menu != blank %} small-hide{% endif %}"
           rel="nofollow"
         >
           {%- if section.settings.enable_customer_avatar -%}
@@ -296,7 +292,7 @@
         {%- endcase -%}
       {%- endfor -%}
 
-      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
+      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart d-btn d-btn-ghost d-btn-square" id="cart-icon-bubble">
         <span class="svg-wrapper" aria-hidden="true">
           <svg
             xmlns="http://www.w3.org/2000/svg"

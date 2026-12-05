@@ -413,9 +413,9 @@
       "legacy_dependencies": [],
       "consumers": ["sections/featured-blog.liquid", "sections/main-blog.liquid", "sections/main-blog-mansory.liquid", "sections/blog-mansory.liquid", "sections/main-search.liquid"],
       "evidence": {
-        "functional_tests": "harness article-card (DS shell, no Dawn card classes, srcset, badge, no-image)",
+        "functional_tests": "harness article-card verify(): 4 plt-editorial-card shells via plt-article-card adapter, no Dawn card markup, no double-escaped excerpt, badge/date/author meta line, stretched-card meta height",
         "preview_verified": false,
-        "notes": "2026-12-05: Shopify theme_screenshot of /collections/vibrators (desktop + mobile) and /blogs/playful-connect with the change applied as uncommitted edits on PLT-liquid-theme/stage (reverted afterwards). Product and article cards share d-card theme-bordered theme-elevated. Formal Preview QA pending after merge."
+        "notes": "Ported in 91786d3 (plt-article-card adapter; component-article-card.css removed). Formal Preview QA pending."
       }
     },
     {
@@ -430,7 +430,6 @@
         ]
       },
       "legacy_dependencies": [
-        "component-article-card.css",
         "section-featured-blog.css"
       ],
       "consumers": "pending inventory",
@@ -492,7 +491,6 @@
         ]
       },
       "legacy_dependencies": [
-        "component-article-card.css",
         "section-main-blog.css"
       ],
       "consumers": "pending inventory",

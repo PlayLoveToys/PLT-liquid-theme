@@ -251,22 +251,21 @@
                           show_image: true,
                           show_date: section.settings.article_show_date,
                           show_author: section.settings.article_show_author,
-                          show_badge: true,
-                          media_aspect_ratio: 1,
-                          lazy_load: lazy_load
+                          show_badge: true
                         %}
                       {%- when 'page' -%}
-                        <div class="article-card-wrapper card-wrapper">
-                          <article class="d-card bg-base-100 theme-bordered theme-elevated plt-media-card plt-editorial-card">
-                            <div class="d-card-body plt-media-card__body">
-                              <span class="d-badge theme-label-bold">
-                                {{- 'templates.search.page' | t -}}
-                              </span>
-                              <h3 class="d-card-title theme-headline-sm plt-media-card__title">
-                                <a href="{{ item.url }}">{{ item.title | truncate: 100 | escape }}</a>
-                              </h3>
-                            </div>
-                          </article>
+                        <div class="article-card-wrapper h-full">
+                          {%- liquid
+                            assign page_card_title = item.title | truncate: 100
+                            assign page_card_meta = 'templates.search.page' | t
+                            assign page_card_action = 'general.read_more' | t
+                          -%}
+                          {%- render 'plt-article-card',
+                            title: page_card_title,
+                            url: item.url,
+                            meta: page_card_meta,
+                            action_label: page_card_action
+                          -%}
                         </div>
                     {%- endcase -%}
                   </li>

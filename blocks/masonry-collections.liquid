@@ -3,42 +3,35 @@
 {% style %}
   .masonry-collection-{{ ai_gen_id }} {
     display: grid;
-    grid-template-columns: repeat({{ block.settings.columns_desktop }}, 1fr);
+    grid-template-columns: repeat({{ block.settings.columns_desktop }}, minmax(0, 1fr));
     gap: {{ block.settings.gap }}px;
-    background-color: {{ block.settings.section_bg_color }};
     padding: {{ block.settings.padding }}px;
   }
 
   .collection-card-{{ ai_gen_id }} {
     position: relative;
-    overflow: hidden;
-    border-radius: {{ block.settings.border_radius }}px;
-    background-color: {{ block.settings.card_bg_color }};
-    box-shadow: {% if block.settings.enable_shadow %}0 4px 10px rgba(0, 0, 0, 0.1){% else %}none{% endif %};border: {{ block.settings.border_width }}px solid {{ block.settings.border_color }};
-    margin-bottom: {{ block.settings.margin }}px;
-    height: 100%;display: flex;
+    display: flex;
+    min-width: 0;
+    height: 100%;
     flex-direction: column;
+    overflow: hidden;
   }
 
   .collection-card-image-wrapper-{{ ai_gen_id }} {
     position: relative;
     width: 100%;
-    padding-bottom: 100%; /* Square aspect ratio */
+    padding-bottom: 100%;
     overflow: hidden;
   }
 
   .collection-card-image-container-{{ ai_gen_id }} {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
   }
 
   .collection-card-image-{{ ai_gen_id }} {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -54,14 +47,12 @@
 
   .collection-card-image-placeholder-{{ ai_gen_id }} {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #f4f4f4;}
+    background-color: var(--plt-color-base-200, #fafafb);
+  }
 
   .collection-card-image-placeholder-{{ ai_gen_id }} svg {
     width: 100%;
@@ -70,38 +61,27 @@
 
   .collection-card-overlay-{{ ai_gen_id }} {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
+    z-index: 1;
     background-color: {{ block.settings.overlay_color }};
     opacity: {{ block.settings.overlay_opacity | divided_by: 100.0 }};
-    z-index: 1;
   }
-
-  .collection-card-content-{{ ai_gen_id }} {
-    padding: 15px;
-    text-align: center;
-    z-index: 2;
-    position: relative;
-  }
-
-  .collection-card-title-{{ ai_gen_id }} {
-    margin: 0;
-    color: {{ block.settings.title_color }};
-    font-size: {{ block.settings.title_size }}px;
-    font-weight: {{ block.settings.title_weight }};
-    {% if block.settings.enable_title_shadow %}text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);{% endif %}}
 
   @media screen and (max-width: 990px) {
     .masonry-collection-{{ ai_gen_id }} {
-      grid-template-columns: repeat({{ block.settings.columns_tablet }}, 1fr);
+      grid-template-columns: repeat({{ block.settings.columns_tablet }}, minmax(0, 1fr));
     }
   }
 
   @media screen and (max-width: 749px) {
     .masonry-collection-{{ ai_gen_id }} {
-      grid-template-columns: repeat({{ block.settings.columns_mobile }}, 1fr);
+      grid-template-columns: repeat({{ block.settings.columns_mobile }}, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .collection-card-image-{{ ai_gen_id }} {
+      transition: none;
     }
   }
 {% endstyle %}
@@ -111,11 +91,11 @@
     {% if collection != blank %}
       <a
         href="{{ collection.url }}"
-        class="collection-card-link-{{ ai_gen_id }}"
+        class="d-card h-full bg-base-100 text-base-content theme-bordered theme-elevated plt-media-card plt-collection-card collection-card-link-{{ ai_gen_id }} collection-card-{{ ai_gen_id }} no-underline"
+        data-collection-id="{{ collection.id }}"
         aria-label="{{ collection.title | escape }}"
       >
-        <div class="collection-card-{{ ai_gen_id }}" data-collection-id="{{ collection.id }}">
-          <div class="collection-card-image-wrapper-{{ ai_gen_id }}">
+          <div class="collection-card-image-wrapper-{{ ai_gen_id }} plt-media-card__media">
             <div class="collection-card-image-container-{{ ai_gen_id }}">
               {% assign product_count = collection.products.size %}
               {% if product_count > 0 %}
@@ -127,7 +107,6 @@
                       height="600"
                       width="600"
                       loading="lazy"
-                      style="width: 100%; height: auto; max-width: 600px;"
                       class="collection-card-image-{{ ai_gen_id }} {% if forloop.first %}active{% endif %}"
                       alt="{{ product.title | escape }}"
                       sizes="
@@ -162,10 +141,11 @@
               <div class="collection-card-overlay-{{ ai_gen_id }}"></div>
             </div>
           </div>
-          <div class="collection-card-content-{{ ai_gen_id }}">
-            <h3 class="collection-card-title-{{ ai_gen_id }}">{{ collection.title }}</h3>
+          <div class="d-card-body plt-media-card__body collection-card-content-{{ ai_gen_id }} items-center p-4 text-center">
+            <h3 class="d-card-title theme-headline-sm plt-media-card__title collection-card-title-{{ ai_gen_id }} m-0 justify-center text-center">
+              {{ collection.title | escape }}
+            </h3>
           </div>
-        </div>
       </a>
     {% endif %}
   {% endfor %}
@@ -303,118 +283,6 @@
       "default": 20,
       "unit": "px",
       "label": "Section padding"
-    },
-    {
-      "type": "range",
-      "id": "margin",
-      "min": 0,
-      "max": 40,
-      "step": 4,
-      "default": 16,
-      "unit": "px",
-      "label": "Card bottom margin"
-    },
-    {
-      "type": "header",
-      "content": "Card Style"
-    },
-    {
-      "type": "range",
-      "id": "border_radius",
-      "min": 0,
-      "max": 30,
-      "step": 2,
-      "default": 8,
-      "unit": "px",
-      "label": "Border radius"
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_shadow",
-      "label": "Enable shadow",
-      "default": true
-    },
-    {
-      "type": "range",
-      "id": "border_width",
-      "min": 0,
-      "max": 5,
-      "step": 1,
-      "default": 0,
-      "unit": "px",
-      "label": "Border width"
-    },
-    {
-      "type": "header",
-      "content": "Colors"
-    },
-    {
-      "type": "color",
-      "id": "section_bg_color",
-      "label": "Section background",
-      "default": "#ffffff"
-    },
-    {
-      "type": "color",
-      "id": "card_bg_color",
-      "label": "Card background",
-      "default": "#ffffff"
-    },
-    {
-      "type": "color",
-      "id": "border_color",
-      "label": "Border color",
-      "default": "#e5e5e5"
-    },
-    {
-      "type": "header",
-      "content": "Typography"
-    },
-    {
-      "type": "range",
-      "id": "title_size",
-      "min": 12,
-      "max": 30,
-      "step": 1,
-      "default": 18,
-      "unit": "px",
-      "label": "Title size"
-    },
-    {
-      "type": "select",
-      "id": "title_weight",
-      "label": "Title weight",
-      "options": [
-        {
-          "value": "400",
-          "label": "Normal"
-        },
-        {
-          "value": "500",
-          "label": "Medium"
-        },
-        {
-          "value": "600",
-          "label": "Semibold"
-        },
-        {
-          "value": "700",
-          "label": "Bold"
-        }
-      ],
-      "default": "600"
-    },
-    {
-      "type": "color",
-      "id": "title_color",
-      "label": "Title color",
-      "default": "#333333"
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_title_shadow",
-      "label": "Enable title shadow",
-      "default": false
     },
     {
       "type": "header",

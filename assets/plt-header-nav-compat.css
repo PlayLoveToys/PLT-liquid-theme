@@ -1,5 +1,5 @@
 /**
- * Header / navigation parity: Dawn component-menu-drawer + mega-menu assume a ~10px rem root.
+ * Header / navigation parity: Dawn component-menu-drawer assumes a ~10px rem root.
  * Theme settings font_scale_mobile (default 80%) shrinks html before 769px, so rem-based drawer
  * typography and 40rem width read smaller than production. Unlayered (loads after theme.css layers).
  */
@@ -17,22 +17,24 @@
 }
 
 @media screen and (min-width: 990px) {
-  .mega-menu__content {
-    padding-top: 3rem;
-    padding-bottom: 3rem;
-  }
-
-  .mega-menu__link {
-    font-size: max(1.4rem, 14px);
-    line-height: calc(1 + 0.3 / var(--font-body-scale, 1));
-  }
-
-  .mega-menu__link--level-2 {
-    font-size: max(1.6rem, 16px);
-  }
-
   .header__menu-item {
     font-size: max(1.4rem, 14px);
+  }
+
+  /* Keep country, language, and search controls on one centered, evenly spaced row. */
+  .section-header .header__icons--localization {
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .section-header .desktop-localization-wrapper {
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-header .header__icons--localization > .header__search {
+    flex: 0 0 auto;
   }
 }
 

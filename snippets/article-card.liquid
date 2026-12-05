@@ -1,111 +1,91 @@
-{% comment %}
-  Renders an article card using the DS EditorialCard markup
-  (d-card / theme-bordered / theme-elevated / plt-media-card / plt-editorial-card),
-  the same shell as snippets/card-product.liquid so blog and product cards match.
-  Mirrors snippets/plt-article-card.liquid (generated adapter), adding the Shopify-only
-  bits: responsive srcset, date/author/blog meta, translated labels and the search badge.
+{% doc %}
+  Article card for blog grids, featured blog and search results.
+  Thin wrapper over the design-system Editorial Card (snippets/plt-article-card.liquid):
+  it maps a Shopify article to the adapter's plain-text inputs. The adapter owns all markup
+  and escaping, so nothing here may pre-escape or emit HTML into its parameters.
 
-  Accepts:
-  - blog: {Object} Blog object (used for comments_enabled)
-  - article: {Object} Article object
-  - show_image: {Boolean} Show the article image (default: false when omitted)
-  - show_date: {Boolean} Show the publish date
-  - show_author: {Boolean} Show the author
-  - show_blog_title: {Boolean} Show the blog title
-  - show_excerpt: {Boolean} Show the excerpt
-  - show_badge: {Boolean} Show the "Blog" badge (search results)
-  - lazy_load: {Boolean} Lazy load the image. Default: true
-  - media_aspect_ratio / media_height: accepted for backwards compatibility; the media
-    ratio is owned by the DS (.plt-editorial-card → 16 / 9).
+  Image ratio is fixed by the design system (16:9, cover) and the adapter always lazy-loads.
 
-  Usage:
-  {% render 'article-card', blog: blog, article: article, show_image: section.settings.show_image %}
-{% endcomment %}
+  @param {object} article - Article object
+  @param {boolean} [show_image] - Show the article image (default: false)
+  @param {boolean} [show_date] - Add the publish date to the meta line
+  @param {boolean} [show_author] - Add the author to the meta line
+  @param {boolean} [show_blog_title] - Add the blog title to the meta line
+  @param {boolean} [show_badge] - Prefix the meta line with the "Blog" label (search results)
+  @param {boolean} [show_excerpt] - Show the excerpt (falls back to stripped content)
+
+  @example
+  {% render 'article-card', article: article, show_image: true, show_date: true, show_excerpt: true %}
+{% enddoc %}
 
 {%- if article and article != empty -%}
   {%- liquid
-    assign excerpt = ''
+    assign card_image_url = ''
+    assign card_image_width = ''
+    assign card_image_height = ''
+    assign card_image_alt = ''
+    if show_image and article.image
+      assign card_image_url = article.image | image_url: width: 900
+      assign card_image_width = 900
+      assign card_image_height = 900 | divided_by: article.image.aspect_ratio | round
+      assign card_image_alt = article.image.alt | default: article.title
+    endif
+
+    comment
+      Meta line: badge · blog · date · author, joined with a middle dot.
+    endcomment
+    assign card_meta = ''
+    if show_badge
+      assign card_meta = 'blogs.article.blog' | t
+    endif
+    if show_blog_title and article.blog.title != blank
+      if card_meta != ''
+        assign card_meta = card_meta | append: ' · '
+      endif
+      assign card_meta = card_meta | append: article.blog.title
+    endif
+    if show_date
+      assign card_date = article.published_at | date: format: 'date'
+      if card_meta != ''
+        assign card_meta = card_meta | append: ' · '
+      endif
+      assign card_meta = card_meta | append: card_date
+    endif
+    if show_author and article.author != blank
+      if card_meta != ''
+        assign card_meta = card_meta | append: ' · '
+      endif
+      assign card_meta = card_meta | append: article.author
+    endif
+
+    assign card_excerpt = ''
     if show_excerpt
       if article.excerpt.size > 0
-        assign excerpt = article.excerpt | strip_html | truncatewords: 30
-      elsif article.content.size > 0
-        assign excerpt = article.content | strip_html | truncatewords: 30
+        assign card_excerpt = article.excerpt
+      else
+        assign card_excerpt = article.content
       endif
+      comment
+        strip_html keeps HTML entities; the adapter escapes its inputs, so decode the common
+        ones first to avoid rendering "&amp;amp;" or "&amp;nbsp;" as text.
+      endcomment
+      assign card_excerpt = card_excerpt | strip_html | replace: '&nbsp;', ' ' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&' | truncatewords: 30
     endif
-    assign card_blog = blog | default: article.blog
+
+    assign card_title = article.title | truncate: 100
+    assign card_action_label = 'general.read_more' | t
   -%}
-  <div class="article-card-wrapper card-wrapper">
-    <article
-      class="d-card bg-base-100 theme-bordered theme-elevated plt-media-card plt-editorial-card"
-      aria-labelledby="ArticleCard-{{ article.id }}"
-    >
-      {%- if show_image == true and article.image -%}
-        <a class="plt-media-card__media" href="{{ article.url }}" tabindex="-1" aria-hidden="true">
-          {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
-          <img
-            srcset="
-              {%- if article.image.src.width >= 360 -%}{{ article.image.src | image_url: width: 360 }} 360w,{%- endif -%}
-              {%- if article.image.src.width >= 533 -%}{{ article.image.src | image_url: width: 533 }} 533w,{%- endif -%}
-              {%- if article.image.src.width >= 720 -%}{{ article.image.src | image_url: width: 720 }} 720w,{%- endif -%}
-              {%- if article.image.src.width >= 1000 -%}{{ article.image.src | image_url: width: 1000 }} 1000w,{%- endif -%}
-              {{ article.image.src | image_url }} {{ article.image.src.width }}w
-            "
-            src="{{ article.image.src | image_url: width: 533 }}"
-            sizes="(min-width: 990px) 25vw, (min-width: 750px) 50vw, 100vw"
-            alt="{{ article.image.src.alt | default: article.title | escape }}"
-            {% unless lazy_load == false %}
-              loading="lazy"
-            {% endunless %}
-            width="{{ article.image.width }}"
-            height="{{ article.image.height }}"
-          >
-          {% comment %}theme-check-enable ImgLazyLoading{% endcomment %}
-        </a>
-      {%- endif -%}
-
-      <div class="d-card-body plt-media-card__body">
-        {%- if show_badge -%}
-          <span class="d-badge theme-label-bold">{{ 'blogs.article.blog' | t }}</span>
-        {%- endif -%}
-
-        <h3 id="ArticleCard-{{ article.id }}" class="d-card-title theme-headline-sm plt-media-card__title">
-          <a href="{{ article.url }}">{{ article.title | truncate: 100 | escape }}</a>
-        </h3>
-
-        {%- if show_blog_title or show_date or show_author -%}
-          {%- comment -%} div, not p: daisyUI grows every .d-card-body p, which would split the free space between meta and excerpt. {%- endcomment -%}
-          <div class="theme-meta plt-media-card__meta">
-            {%- if show_blog_title -%}
-              <span>{{ article.blog.title | escape }}</span>
-            {%- endif -%}
-            {%- if show_date -%}
-              {%- if show_blog_title %} · {% endif -%}
-              {{ article.published_at | time_tag: format: 'date' }}
-            {%- endif -%}
-            {%- if show_author -%}
-              {%- if show_blog_title or show_date %} · {% endif -%}
-              <span>{{ article.author | escape }}</span>
-            {%- endif -%}
-          </div>
-        {%- endif -%}
-
-        {%- if excerpt != blank -%}
-          <p class="theme-body-lg plt-media-card__description">{{ excerpt }}</p>
-        {%- endif -%}
-
-        <div class="d-card-actions plt-media-card__actions">
-          <a
-            class="d-btn d-btn-ghost theme-label-bold"
-            href="{{ article.url }}"
-            aria-label="{{ 'blogs.article.read_more_title' | t: title: article.title | escape }}"
-          >
-            {{- 'general.read_more' | t -}}
-          </a>
-          {%- if show_excerpt and article.comments_count > 0 and card_blog.comments_enabled? -%}
-            <span class="theme-meta">{{ 'blogs.article.comments' | t: count: article.comments_count }}</span>
-          {%- endif -%}
-        </div>
-      </div>
-    </article>
+  <div class="article-card-wrapper h-full">
+    {%- render 'plt-article-card',
+      title: card_title,
+      url: article.url,
+      image_url: card_image_url,
+      image_width: card_image_width,
+      image_height: card_image_height,
+      image_alt: card_image_alt,
+      meta: card_meta,
+      excerpt: card_excerpt,
+      action_label: card_action_label
+    -%}
   </div>
 {%- endif -%}

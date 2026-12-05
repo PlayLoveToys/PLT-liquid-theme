@@ -40,13 +40,16 @@ const ALPINE_STORE_PATTERNS = [
  */
 const DAWN_IN_MIGRATED = /(?:section|component)-[\w-]+\.css|multicolumn-card|class="button\b/;
 const GUARDED_FILES = {
+  'sections/footer.liquid': /(?:section-footer|component-(?:newsletter|list-menu|list-social|list-payment))\.css|field__|list-menu__item|plt-gradient-background/,
+  'snippets/social-icons.liquid': /list-social/,
   'sections/multicolumn.liquid': DAWN_IN_MIGRATED,
-  'snippets/article-card.liquid': /class="[^"]*(?<![\w-])(?:card__[\w-]+|article-card__[\w-]+|card--[\w-]+|full-unstyled-link)(?![\w-])|\bstyle="/,
+  'sections/main-article.liquid': /field__(?:input|label)|class="button\b/,
   'snippets/buy-buttons.liquid': /button--(?:primary|secondary|full-width)|class="product-form__error-message-wrapper"/,
   'snippets/product-description.liquid': /(?:section|component)-[\w-]+\.css|class="[^"]*\brte\b/,
   'snippets/_plt-ds-token-vars.liquid':
     /--plt-(?:color-(?:primary|secondary|accent|info|success|warning|error)|font-|radius-|border-|shadow-)/,
   'layout/theme.liquid': /settings\.type_(?:body|header)_font/,
+  'snippets/article-card.liquid': /class="[^"]*(?<![\w-])(?:card(?:__|--|-wrapper\b|\s|")|article-card__)|component-article-card\.css/,
   'sections/main-product.liquid': /plt_qty_host_attrs\s*=.*\bclass="[^"]*\bquantity(?=[\s"])/,
 };
 
