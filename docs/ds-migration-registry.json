@@ -1,1 +1,880 @@
-__REGISTRY__
+{
+  "schema_version": 1,
+  "baseline": {
+    "date": "2026-12-03",
+    "theme_commit": "dce62246d21db3f41366a548a2e4f899858af4f2",
+    "ds_pin": "bad8290",
+    "ds_candidate": "22ddc7502f3eae1a15c8e69eb49ab79afb6318d6"
+  },
+  "inventory_complete": false,
+  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137). Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete.",
+  "components": [
+    {
+      "id": "multicolumn",
+      "source": "sections/multicolumn.liquid",
+      "status": "partial",
+      "work_package": "WP-06",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Card",
+          "Button",
+          "Section Header"
+        ]
+      },
+      "legacy_dependencies": [
+        "Dawn SliderComponent (swipe móvil)"
+      ],
+      "consumers": [
+        "templates/404.json",
+        "templates/index.json",
+        "templates/list-collections.json",
+        "templates/metaobject/local_page.json",
+        "templates/metaobject/location_page.json",
+        "templates/metaobject/region.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      },
+      "note": "PR #68/#69; cinco heading_size pendientes"
+    },
+    {
+      "id": "multicolumn-2x2",
+      "source": "sections/multicolumn-2x2.liquid",
+      "status": "pending",
+      "work_package": "WP-06",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Card",
+          "Carousel"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-multicolumn.css",
+        "component-slider.css"
+      ],
+      "consumers": [
+        "templates/metaobject/html_pages.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "main-product",
+      "source": "sections/main-product.liquid",
+      "status": "partial",
+      "work_package": "WP-03",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Product Detail",
+          "Product Gallery",
+          "Variant Picker",
+          "Quantity Selector",
+          "Buy Bar"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-main-product.css",
+        "component-accordion.css",
+        "component-slider.css",
+        "otros: inventariar"
+      ],
+      "consumers": [
+        "templates/product.json",
+        "templates/product.lingerie-product.json",
+        "templates/product.promocional-product.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      },
+      "note": "Quantity host dropped the Dawn .quantity class (double frame found in dev-ai Preview, a17e293). Preview recheck pending."
+    },
+    {
+      "id": "buy-buttons",
+      "source": "snippets/buy-buttons.liquid",
+      "status": "partial",
+      "work_package": "WP-03",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Button",
+          "Alert",
+          "Buy Bar (future sticky integration)"
+        ]
+      },
+      "legacy_dependencies": [
+        "product-form__submit/buttons layout hooks in section-main-product.css",
+        "loading-spinner SVG + legacy animation",
+        "pickup availability CSS",
+        "gift-card recipient and Shopify dynamic checkout surfaces"
+      ],
+      "consumers": [
+        "sections/featured-product.liquid",
+        "sections/main-product.liquid"
+      ],
+      "evidence": {
+        "functional_tests": "PR #77 ordinary CI PASS: 43/43 harness cases; Preview pending",
+        "preview_verified": false
+      },
+      "note": "Primary/outline buttons and error alert use DS; retained Shopify integration and transitional spinner/layout. Sticky Buy Bar is separate."
+    },
+    {
+      "id": "variant-picker",
+      "source": "snippets/product-variant-picker.liquid",
+      "status": "partial",
+      "work_package": "WP-03",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Select",
+          "Button (native radio pills)",
+          "Swatch (radio mode; integrated, Preview pending)",
+          "Variant Picker (plt:variant-change bridge from the migrated Shopify modes, C10; <plt-variant-picker> renderer not adopted)"
+        ]
+      },
+      "legacy_dependencies": [
+        "Dawn product-variant-options"
+      ],
+      "consumers": [
+        "sections/featured-product.liquid",
+        "sections/main-product.liquid"
+      ],
+      "evidence": {
+        "functional_tests": "pdp-variant-bridge harness (C10) + pdp-variant-combined (C11): DS plt:variant-change after Section Rendering (same product) and after combined-listing product swaps, incl. 3-option high-variant payloads; Shopify Preview pending",
+        "preview_verified": false
+      },
+      "note": "Radio swatches consume shared renderer with shape/focal metadata on the adopted DS pin. C10: <variant-selects> emits the DS plt:variant-change contract once Shopify resolves the variant; Shopify variantChange pub/sub unchanged. C11: combined-listing product swaps emit plt:variant-change from the swapped-in connected picker (previousVariantId preserved); high-variant (3-option) products covered by pdp-variant-combined. Pending: plt-variant-picker -> VariantSelects direction (needs an option-value-id mapping) and Preview."
+    },
+    {
+      "id": "featured-product",
+      "source": "sections/featured-product.liquid",
+      "status": "partial",
+      "work_package": "WP-03",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Product Detail"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-featured-product.css",
+        "section-main-product.css"
+      ],
+      "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "header",
+      "source": "sections/header.liquid",
+      "status": "partial",
+      "work_package": "WP-04",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Navbar",
+          "Megamenu",
+          "Predictive Search",
+          "Market Selector"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-list-menu.css",
+        "plt-header-nav-compat.css",
+        "styles/global.css header link adapter",
+        "header-dropdown-menu / header-search Dawn classes"
+      ],
+      "consumers": [
+        "sections/header-group.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      },
+      "note": "plt-gradient-surface and DS buttons (#110); mega menu on plt-megamenu, component-mega-menu.css removed (#116, #132); drawer submenus on d-menu (#131); localization/search alignment (#105, #117, #121, #127). Predictive search not migrated."
+    },
+    {
+      "id": "footer",
+      "source": "sections/footer.liquid",
+      "status": "partial",
+      "work_package": "WP-04",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Footer",
+          "Newsletter"
+        ]
+      },
+      "legacy_dependencies": [],
+      "consumers": [
+        "sections/footer-group.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      },
+      "note": "Rebuilt with d-footer/d-input/d-btn on plt-gradient-surface; section-footer.css removed; guarded in check:no-legacy (#110). Harness footer-newsletter-input."
+    },
+    {
+      "id": "main-collection",
+      "source": "sections/main-collection.liquid",
+      "status": "partial",
+      "work_package": "WP-05",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Product Grid",
+          "Filter Bar",
+          "Sort Select",
+          "Pagination"
+        ]
+      },
+      "legacy_dependencies": [
+        "template-collection.css",
+        "component-card.css",
+        "component-facets.css"
+      ],
+      "consumers": [
+        "templates/collection.json",
+        "templates/collection.lingerie.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "collection-list",
+      "source": "sections/collection-list.liquid",
+      "status": "partial",
+      "work_package": "WP-05",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Collection Card",
+          "Carousel"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-collection-list.css",
+        "component-card.css"
+      ],
+      "consumers": [
+        "templates/404.json",
+        "templates/collection.json",
+        "templates/collection.lingerie.json",
+        "templates/collection.plt.json",
+        "templates/collection.sanity-content-collection.json",
+        "templates/index.json",
+        "templates/list-collections.json",
+        "templates/metaobject/local_page.json",
+        "templates/metaobject/location_page.json",
+        "templates/metaobject/region.json",
+        "templates/page.json",
+        "templates/product.lingerie-product.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      },
+      "note": "Card link contrast fix (#108)."
+    },
+    {
+      "id": "featured-collection",
+      "source": "sections/featured-collection.liquid",
+      "status": "partial",
+      "work_package": "WP-05",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Product Grid",
+          "Product Card"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-card.css",
+        "component-slider.css"
+      ],
+      "consumers": [
+        "templates/404.json",
+        "templates/cart.json",
+        "templates/index.json",
+        "templates/list-collections.json",
+        "templates/metaobject/glossary_term.json",
+        "templates/metaobject/local_page.json",
+        "templates/metaobject/location_page.json",
+        "templates/metaobject/region.json",
+        "templates/metaobject/seo_collection.json",
+        "templates/page.json",
+        "templates/page.test.json",
+        "templates/product.promocional-product.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "related-products",
+      "source": "sections/related-products.liquid",
+      "status": "partial",
+      "work_package": "WP-05",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Product Grid"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-related-products.css",
+        "component-card.css"
+      ],
+      "consumers": [
+        "templates/product.json",
+        "templates/product.lingerie-product.json",
+        "templates/product.promocional-product.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "main-search",
+      "source": "sections/main-search.liquid",
+      "status": "partial",
+      "work_package": "WP-05",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Search Field",
+          "Filter Bar",
+          "Product Grid"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-search.css",
+        "component-facets.css"
+      ],
+      "consumers": [
+        "templates/search.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "product-card",
+      "source": "snippets/card-product.liquid",
+      "status": "partial",
+      "work_package": "WP-05",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Product Card",
+          "Quick View"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-rating.css",
+        "component-volume-pricing.css",
+        "quantity-popover.css"
+      ],
+      "consumers": [
+        "sections/featured-collection.liquid",
+        "sections/main-collection-sanity.liquid",
+        "sections/main-collection.liquid",
+        "sections/main-product.liquid",
+        "sections/main-search.liquid",
+        "sections/related-products.liquid"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "slideshow",
+      "source": "sections/slideshow.liquid",
+      "status": "pending",
+      "work_package": "WP-06",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Carousel"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-image-banner.css",
+        "component-slider.css",
+        "component-slideshow.css"
+      ],
+      "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "image-banner",
+      "source": "sections/image-banner.liquid",
+      "status": "pending",
+      "work_package": "WP-06",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Hero"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-image-banner.css"
+      ],
+      "consumers": [
+        "templates/blog.custom-blog.json",
+        "templates/metaobject/html_pages.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "image-with-text",
+      "source": "sections/image-with-text.liquid",
+      "status": "pending",
+      "work_package": "WP-06",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Split CTA"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-image-with-text.css"
+      ],
+      "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "article-card",
+      "source": "snippets/article-card.liquid",
+      "status": "migrated",
+      "work_package": "WP-08",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Editorial Card"
+        ]
+      },
+      "legacy_dependencies": [],
+      "consumers": [
+        "sections/blog-mansory.liquid",
+        "sections/featured-blog.liquid",
+        "sections/main-blog-mansory.liquid",
+        "sections/main-blog.liquid",
+        "sections/main-search.liquid"
+      ],
+      "evidence": {
+        "functional_tests": "harness article-card verify(): 4 plt-editorial-card shells via plt-article-card adapter, no Dawn card markup, no double-escaped excerpt, badge/date/author meta line, stretched-card meta height",
+        "preview_verified": false,
+        "notes": "Ported in 91786d3 (plt-article-card adapter; component-article-card.css removed). Formal Preview QA pending."
+      }
+    },
+    {
+      "id": "featured-blog",
+      "source": "sections/featured-blog.liquid",
+      "status": "partial",
+      "work_package": "WP-06",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Editorial Card"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-featured-blog.css"
+      ],
+      "consumers": [
+        "templates/collection.json",
+        "templates/collection.lingerie.json",
+        "templates/collection.plt.json",
+        "templates/collection.sanity-content-collection.json",
+        "templates/page.json",
+        "templates/product.lingerie-product.json",
+        "templates/product.promocional-product.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "main-cart-items",
+      "source": "sections/main-cart-items.liquid",
+      "status": "partial",
+      "work_package": "WP-07",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Cart Line",
+          "Quantity Selector"
+        ]
+      },
+      "legacy_dependencies": [
+        "cart-item-b: auditar dependencias transitivas"
+      ],
+      "consumers": [
+        "templates/cart.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "main-cart-footer",
+      "source": "sections/main-cart-footer.liquid",
+      "status": "partial",
+      "work_package": "WP-07",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Cart Summary"
+        ]
+      },
+      "legacy_dependencies": [
+        "auditar dependencias transitivas"
+      ],
+      "consumers": [
+        "templates/cart.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "main-blog",
+      "source": "sections/main-blog.liquid",
+      "status": "partial",
+      "work_package": "WP-08",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Editorial Card"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-main-blog.css"
+      ],
+      "consumers": [
+        "templates/blog.blog-pilar.json",
+        "templates/blog.custom-blog.json",
+        "templates/blog.json",
+        "templates/blog.masonry-blog.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "main-article",
+      "source": "sections/main-article.liquid",
+      "status": "partial",
+      "work_package": "WP-08",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Prose",
+          "Section Header"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-blog-post.css"
+      ],
+      "consumers": [
+        "templates/article.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      },
+      "note": "Comment form on DS components; its section-blog-post.css rules removed; guarded in check:no-legacy (#107)."
+    },
+    {
+      "id": "rich-text",
+      "source": "sections/rich-text.liquid",
+      "status": "pending",
+      "work_package": "WP-08",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Rich Text"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-rich-text.css"
+      ],
+      "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "collapsible-content",
+      "source": "sections/collapsible-content.liquid",
+      "status": "pending",
+      "work_package": "WP-08",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "FAQ"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-accordion.css",
+        "collapsible-content.css"
+      ],
+      "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "contact-form",
+      "source": "sections/contact-form.liquid",
+      "status": "pending",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Form controls"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-contact-form.css"
+      ],
+      "consumers": [
+        "templates/page.collabs.json",
+        "templates/page.contact.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "newsletter",
+      "source": "sections/newsletter.liquid",
+      "status": "partial",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Newsletter"
+        ]
+      },
+      "legacy_dependencies": [],
+      "consumers": [
+        "templates/blog.custom-mansory-blog.json",
+        "templates/page.general-blogs.json",
+        "templates/page.json",
+        "templates/page.test.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      },
+      "note": "Migrated to DS Newsletter markup (plt-newsletter/d-card/d-input/d-btn); Shopify customer form kept; legacy CSS imports removed"
+    },
+    {
+      "id": "main-login",
+      "source": "sections/main-login.liquid",
+      "status": "pending",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Form controls"
+        ]
+      },
+      "legacy_dependencies": [
+        "customer.css"
+      ],
+      "consumers": [
+        "templates/customers/login.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      }
+    },
+    {
+      "id": "product-description",
+      "source": "snippets/product-description.liquid",
+      "status": "partial",
+      "work_package": "WP-03",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "RichText",
+          "plt-prose"
+        ]
+      },
+      "legacy_dependencies": [
+        "product__description / quick-add-hidden integration hooks; PDP shell still loads section-main-product.css"
+      ],
+      "consumers": [
+        "sections/main-product.liquid"
+      ],
+      "evidence": {
+        "functional_tests": "PR #76 CI PASS, Preview pending",
+        "preview_verified": false
+      },
+      "note": "Uses synchronized DS renderer. Merchant HTML preserved; links escaped; collection list punctuation corrected. Verify computed styles and legacy selectors before declaring migrated."
+    },
+    {
+      "id": "product-variant-dropdown-swatch-presentation",
+      "source": "snippets/product-variant-picker.liquid (swatch_dropdown)",
+      "status": "partial",
+      "work_package": "WP-03.3d",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "d-select",
+          "plt-swatch"
+        ],
+        "pin": "1eb678e2996e4d9edcb086f7f687fea6a922e07d"
+      },
+      "legacy_dependencies": [
+        "Shopify native option selection and Section Rendering remain platform-owned"
+      ],
+      "consumers": [
+        "sections/featured-product.liquid",
+        "sections/main-product.liquid"
+      ],
+      "evidence": {
+        "functional_tests": "pdp-variant-dropdown-swatches harness; Shopify Section Rendering not covered by the fixture",
+        "preview_verified": false
+      },
+      "note": "See ds-wp-03-dropdown-swatches.md. Shared VariantPicker bridge remains separate."
+    },
+    {
+      "id": "glossary-related-products",
+      "source": "sections/glossary-related-products.liquid",
+      "status": "partial",
+      "work_package": "glossary",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Product Card"
+        ]
+      },
+      "legacy_dependencies": [
+        "Dawn page-width, title/inline-richtext/h1 and color-scheme/gradient wrapper classes"
+      ],
+      "consumers": [
+        "templates/metaobject/glossary_term.json"
+      ],
+      "evidence": {
+        "functional_tests": "tools/snippet-harness/cases/glossary-related-products.mjs",
+        "preview_verified": false
+      },
+      "note": "Issue #90: rebuilt on DS card markup (d-card/plt-media-card); dropped card-product snippet, component-card.css and Dawn grid classes. Price and sale/sold-out badges come from the shared price snippet. Preview not verified."
+    },
+    {
+      "id": "breadcrumb",
+      "source": "blocks/breadcrumb.liquid",
+      "status": "partial",
+      "work_package": "WP-04",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Breadcrumbs"
+        ]
+      },
+      "legacy_dependencies": [],
+      "consumers": [
+        "templates/404.json",
+        "templates/article.json",
+        "templates/blog.blog-pilar.json",
+        "templates/blog.custom-blog.json",
+        "templates/blog.custom-mansory-blog.json",
+        "templates/blog.json",
+        "templates/blog.masonry-blog.json",
+        "templates/cart.json",
+        "templates/collection.json",
+        "templates/collection.lingerie.json",
+        "templates/collection.plt.json",
+        "templates/collection.sanity-content-collection.json",
+        "templates/index.json",
+        "templates/list-collections.json",
+        "templates/metaobject/glossary_term.json",
+        "templates/metaobject/local_page.json",
+        "templates/metaobject/location_page.json",
+        "templates/metaobject/region.json",
+        "templates/metaobject/seo_collection.json",
+        "templates/page.age-restricted.json",
+        "templates/page.contact.json",
+        "templates/page.general-blogs.json",
+        "templates/page.json",
+        "templates/page.our-locations.json",
+        "templates/page.test.json",
+        "templates/product.json",
+        "templates/product.lingerie-product.json",
+        "templates/product.promocional-product.json",
+        "templates/search.json"
+      ],
+      "evidence": {
+        "functional_tests": "harness breadcrumb",
+        "preview_verified": false
+      },
+      "note": "Aligned with DS breadcrumbs (#119)."
+    },
+    {
+      "id": "masonry-collections",
+      "source": "blocks/masonry-collections.liquid",
+      "status": "partial",
+      "work_package": "WP-05",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Collection Card"
+        ]
+      },
+      "legacy_dependencies": [],
+      "consumers": [
+        "templates/404.json",
+        "templates/list-collections.json"
+      ],
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      },
+      "note": "Cards on DS; per-template overrides removed (#126)."
+    }
+  ],
+  "file_inventory": "ds-file-inventory.json",
+  "current_dependency": {
+    "theme_commit": "b16d66dcd5af33d32156e89ca6f2f5685c4f6984",
+    "ds_pin": "920198bef47ccf61d676c39daa48fc2e20dcdda6",
+    "pr": 137,
+    "ds_pr": "PLT-design-system#32",
+    "preview_verified": false
+  }
+}
