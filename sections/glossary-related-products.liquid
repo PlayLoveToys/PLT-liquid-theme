@@ -1,14 +1,12 @@
 {%- liquid
   assign visible_products = section.settings.products
   assign show_section = false
-  if visible_products != blank
+  if visible_products != blank and visible_products.size > 0
     assign show_section = true
   endif
 -%}
 
 {%- if show_section -%}
-  {{ 'component-card.css' | asset_url | stylesheet_tag }}
-
   {%- style -%}
     .section-{{ section.id }}-padding {
       padding-top: {{ section.settings.padding_top }}px;
@@ -21,15 +19,35 @@
       {%- if section.settings.title != blank -%}
         <h2 class="title inline-richtext h1">{{ section.settings.title }}</h2>
       {%- endif -%}
-      <ul class="grid product-grid contains-card contains-card--product grid--2-col-tablet-down grid--4-col-desktop" role="list">
+      <ul class="grid grid-cols-2 gap-4 list-none p-0 m-0 md:grid-cols-4" role="list">
         {%- for product in visible_products limit: section.settings.products_to_show -%}
-          <li class="grid__item">
-            {% render 'card-product',
-              card_product: product,
-              media_aspect_ratio: 'square',
-              show_vendor: section.settings.show_vendor,
-              section_id: section.id
-            %}
+          <li class="min-w-0">
+            <article class="d-card h-full bg-base-100 theme-bordered theme-elevated plt-media-card plt-product-card">
+              <a class="plt-media-card__media block" href="{{ product.url }}">
+                <figure class="m-0 aspect-square overflow-hidden">
+                  {{
+                    product.featured_image
+                    | image_url: width: 600
+                    | image_tag:
+                      widths: '50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600',
+                      loading: 'lazy',
+                      alt: product.title,
+                      class: 'h-full w-full object-cover'
+                  }}
+                </figure>
+              </a>
+              <div class="d-card-body plt-media-card__body">
+                <h3 class="d-card-title theme-headline-sm plt-media-card__title m-0">
+                  <a href="{{ product.url }}">{{ product.title }}</a>
+                </h3>
+                {%- if section.settings.show_vendor and product.vendor != blank -%}
+                  <p class="theme-meta plt-media-card__meta m-0">{{ product.vendor }}</p>
+                {%- endif -%}
+                <div class="d-card-actions plt-media-card__actions">
+                  <span class="plt-product-card__price">{{ product.price | money }}</span>
+                </div>
+              </div>
+            </article>
           </li>
         {%- endfor -%}
       </ul>
