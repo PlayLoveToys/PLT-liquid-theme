@@ -402,6 +402,23 @@
       }
     },
     {
+      "id": "article-card",
+      "source": "snippets/article-card.liquid",
+      "status": "migrated",
+      "work_package": "WP-08",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": ["Editorial Card"]
+      },
+      "legacy_dependencies": [],
+      "consumers": ["sections/featured-blog.liquid", "sections/main-blog.liquid", "sections/main-blog-mansory.liquid", "sections/blog-mansory.liquid", "sections/main-search.liquid"],
+      "evidence": {
+        "functional_tests": "harness article-card verify(): 4 plt-editorial-card shells via plt-article-card adapter, no Dawn card markup, no double-escaped excerpt, badge/date/author meta line, stretched-card meta height",
+        "preview_verified": false,
+        "notes": "Ported in 91786d3 (plt-article-card adapter; component-article-card.css removed). Formal Preview QA pending."
+      }
+    },
+    {
       "id": "featured-blog",
       "source": "sections/featured-blog.liquid",
       "status": "partial",
@@ -465,7 +482,7 @@
     {
       "id": "main-blog",
       "source": "sections/main-blog.liquid",
-      "status": "pending",
+      "status": "partial",
       "work_package": "WP-08",
       "design_system": {
         "theme": "playlovetoys",
