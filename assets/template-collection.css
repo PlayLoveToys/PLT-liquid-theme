@@ -157,6 +157,13 @@
   display: block;
 }
 
+/* Sale price is current; only the compare-at price should be struck through. */
+#product-grid .plt-product-card .price--on-sale .price-item--regular {
+  color: inherit;
+  font-size: inherit;
+  text-decoration: none;
+}
+
 /* #27: savings % pill + 5-col widescreen (badge Free CSS en pila #38/#39) */
 .price__savings-pill {
   margin-inline-start: 0.35rem;
