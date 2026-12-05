@@ -2,7 +2,7 @@
 
 **Fecha:** 2026-12-05 · **Base:** `dev-ai` en `dd00ac6`, pin DS `920198b` · **Ejecutor:** Claude Code (sesiones cloud / routines).
 
-Este documento trocea el trabajo pendiente del [plan de implementación](ds-implementation-plan.md) en ciclos que un agente puede ejecutar de principio a fin sin intervención humana. No sustituye al plan: el plan define qué y por qué; este documento define en qué unidades se ejecuta.
+Este documento trocea el trabajo pendiente del [plan de implementación](ds-implementation-plan.md) en ciclos que un agente puede ejecutar de principio a fin sin intervención humana. No sustituye al plan: el plan define qué y por qué; este documento define en qué unidades se ejecuta. El prompt de la sesión que ejecuta cada ciclo está en [ds-agent-cycle-prompt.md](ds-agent-cycle-prompt.md).
 
 ## 1. Definición de ciclo y prueba de ejecutabilidad
 
