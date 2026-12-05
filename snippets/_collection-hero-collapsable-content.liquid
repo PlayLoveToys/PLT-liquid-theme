@@ -75,7 +75,7 @@
           </figure>
         {% endif %}
 
-        <div class="flex flex-col gap-4 {{ hero_copy_column_class }}">
+        <div class="flex flex-col gap-4 px-0 {{ hero_copy_column_class }} md:mx-4 md:px-6">
           <h1 class="h1 max-md:text-xl md:text-4xl">
             {{ localized_h1 }}
           </h1>
@@ -87,7 +87,7 @@
           {% endif %}
 
           {% if has_content %}
-            <span class="d-btn d-btn-outline d-btn-link w-fit">
+            <span class="d-btn d-btn-outline d-btn-link collection-hero__cta">
               {% render '_plt-collapse-icons', fold_path: icon_fold_svg, unfold_path: icon_unfold_svg, icon_class: 'inline-flex text-primary' %}
               <span>{{ 'sections.collections.learn_more' | t }}</span>
             </span>
@@ -115,3 +115,10 @@
     </{{ hero_tag }}>
   </div>
 </section>
+
+{% stylesheet %}
+  .collection-hero__cta {
+    align-self: flex-start;
+    width: fit-content;
+  }
+{% endstylesheet %}
