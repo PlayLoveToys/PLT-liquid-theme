@@ -569,7 +569,7 @@
     {
       "id": "newsletter",
       "source": "sections/newsletter.liquid",
-      "status": "pending",
+      "status": "partial",
       "work_package": "WP-09",
       "design_system": {
         "theme": "playlovetoys",
@@ -577,15 +577,13 @@
           "Newsletter"
         ]
       },
-      "legacy_dependencies": [
-        "component-newsletter.css",
-        "newsletter-section.css"
-      ],
+      "legacy_dependencies": [],
       "consumers": "pending inventory",
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
-      }
+      },
+      "note": "Migrated to DS Newsletter markup (plt-newsletter/d-card/d-input/d-btn); Shopify customer form kept; legacy CSS imports removed"
     },
     {
       "id": "main-login",

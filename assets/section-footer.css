@@ -184,26 +184,36 @@
   max-width: 36rem;
 }
 
-/* Footer newsletter: production-like dark field, 72px tall, 12px label (overrides d-input in footer). */
+/* Footer controls use DS colors and inputs; keep the Shopify form and validation semantics. */
 .footer-block__newsletter .newsletter-form__field-wrapper {
   width: 100%;
   max-width: none;
 }
 
 .footer-block__newsletter .field__input.d-input {
-  background-color: rgb(28, 34, 40);
-  color: rgb(250, 247, 242);
-  border: 0;
+  background-color: var(--color-neutral);
+  color: var(--color-neutral-content);
+  border: 1px solid var(--color-base-300);
   box-shadow: none;
   height: 4.5rem;
-  min-height: 4.5rem;
+  min-height: 44px;
   font-size: 1.6rem;
 }
 
-.footer-block__newsletter .field:hover.field:after,
-.footer-block__newsletter .field__input:focus,
-.footer-block__newsletter .field__input:focus-visible {
-  box-shadow: none;
+.footer-block__newsletter .field::before,
+.footer-block__newsletter .field::after {
+  content: none;
+}
+
+.footer-block__newsletter .field__input.d-input:focus-visible {
+  border-color: var(--color-accent);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.footer-block__newsletter .newsletter-form__button.d-btn:not(:focus-visible) {
+  background-color: var(--color-secondary);
+  color: var(--color-secondary-content);
 }
 
 .footer-block__newsletter .field__label {
@@ -295,6 +305,33 @@
 
 .footer__localization:empty {
   display: none;
+}
+
+/* Footer-only DS button treatment; don't alter the header or drawer selectors. */
+.footer__localization .disclosure__button.localization-form__select.d-btn {
+  width: auto;
+  min-height: 44px;
+  height: auto;
+  margin: 1rem 0 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-field);
+  background: transparent;
+  color: var(--color-neutral-content);
+  border-color: currentColor;
+}
+
+.footer__localization .disclosure__button.localization-form__select.d-btn::before,
+.footer__localization .disclosure__button.localization-form__select.d-btn::after {
+  content: none;
+}
+
+.footer__localization .disclosure__button.localization-form__select.d-btn:hover {
+  background-color: var(--color-neutral);
+}
+
+.footer__localization .disclosure__button.localization-form__select.d-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .footer__localization h2 {

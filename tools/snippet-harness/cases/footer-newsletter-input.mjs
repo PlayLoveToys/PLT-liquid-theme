@@ -1,5 +1,5 @@
 /**
- * Footer newsletter field: production-like height and dark background (#14).
+ * Footer newsletter field: DS neutral surface, accessible focus and touch target.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -29,7 +29,7 @@ export default async function build() {
 export async function verify({root}) {
   const htmlPath = harnessOutPath(root, 'footer-newsletter-input');
   const {chromium} = await import('playwright');
-  const browser = await chromium.launch({headless: true});
+  const browser = await chromium.launch({headless: true, executablePath: process.env.PLT_CHROME_PATH || undefined});
   try {
     for (const width of [390, 768, 1440]) {
       const page = await browser.newPage({viewport: {width, height: 800}});
@@ -45,12 +45,19 @@ export async function verify({root}) {
           h: r.height,
           bg: s.backgroundColor,
           border: s.borderWidth,
+          neutral: (() => { const probe = document.createElement('span'); probe.style.backgroundColor = 'var(--color-neutral)'; document.body.append(probe); const color = getComputedStyle(probe).backgroundColor; probe.remove(); return color; })(),
         };
       });
       if (!result.ok) throw new Error(result.reason);
-      if (result.h < 60) {
-        throw new Error(`newsletter input height ${result.h.toFixed(1)}px at viewport ${width} (expected ~72px)`);
+      if (result.h < 44) {
+        throw new Error(`newsletter input height ${result.h.toFixed(1)}px at viewport ${width} (expected >=44px)`);
       }
+      if (result.bg !== result.neutral) {
+        throw new Error(`newsletter input background ${result.bg} does not match DS neutral ${result.neutral}`);
+      }
+      await page.locator('#NewsletterForm--footer').focus();
+      const focus = await page.locator('#NewsletterForm--footer').evaluate((input) => getComputedStyle(input).outlineStyle);
+      if (focus === 'none') throw new Error('newsletter input has no visible focus outline');
       if (result.w < 200 && width >= 390) {
         throw new Error(`newsletter input width ${result.w.toFixed(1)}px too narrow at ${width}`);
       }

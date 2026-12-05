@@ -1,0 +1,80 @@
+{
+    "schemaVersion": 1,
+    "id": "navbar-icon-sizing",
+    "source": "User request: normalize navbar icon sizes on mobile/tablet while preserving desktop styling and 44px action targets.",
+    "runner": {
+        "kind": "playwright-snippet-harness",
+        "command": "npm run test:harness",
+        "testFile": "tools/snippet-harness/cases/header.mjs"
+    },
+    "fixtures": [
+        "isolated Shopify header Liquid harness"
+    ],
+    "policy": {
+        "mutations": "fixture-only",
+        "baselineUpdates": "human-approval"
+    },
+    "scenarios": [
+        {
+            "id": "mobile-tablet-header-icons",
+            "criterion": "Visible header icons use 20x20px CSS glyph boxes and retain 44x44px action targets through 989px.",
+            "setup": "Render header Liquid fixtures with base.css and plt-header-nav-compat.css.",
+            "actions": [
+                "Render the menu, search, account, and cart controls at 390px, 768px, and 788px widths."
+            ],
+            "assertions": [
+                "Each visible icon has a 20x20px computed CSS glyph box; Dawn's state-dependent transforms remain in effect.",
+                "Each tested action target measures 44x44px.",
+                "A 788px-wide header screenshot is captured after the geometry assertions pass."
+            ],
+            "visual": {
+                "checkpoint": "Header icon alignment at 788px viewport width",
+                "comparison": "observation",
+                "viewports": [
+                    {
+                        "width": 390,
+                        "height": 900
+                    },
+                    {
+                        "width": 768,
+                        "height": 900
+                    },
+                    {
+                        "width": 788,
+                        "height": 900
+                    }
+                ]
+            },
+            "evidence": [
+                "harness assertions",
+                "header-icons-788.png",
+                "human visual review"
+            ]
+        },
+        {
+            "id": "desktop-cart-unchanged",
+            "criterion": "The mobile/tablet-only override does not resize the desktop cart glyph.",
+            "setup": "Render the same Shopify header fixture at 1440x900.",
+            "actions": [
+                "Measure the cart glyph at a desktop viewport."
+            ],
+            "assertions": [
+                "The desktop cart glyph remains 44x44px."
+            ],
+            "visual": {
+                "checkpoint": "Desktop cart glyph sizing",
+                "comparison": "observation",
+                "viewports": [
+                    {
+                        "width": 1440,
+                        "height": 900
+                    }
+                ]
+            },
+            "evidence": [
+                "harness assertion",
+                "human visual review"
+            ]
+        }
+    ]
+}
