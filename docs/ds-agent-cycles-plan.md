@@ -1,0 +1,121 @@
+# Plan de trabajo en ciclos autónomos de agente
+
+**Fecha:** 2026-12-05 · **Base:** `dev-ai` en `dd00ac6`, pin DS `920198b` · **Ejecutor:** Claude Code (sesiones cloud / routines).
+
+Este documento trocea el trabajo pendiente del [plan de implementación](ds-implementation-plan.md) en ciclos que un agente puede ejecutar de principio a fin sin intervención humana. No sustituye al plan: el plan define qué y por qué; este documento define en qué unidades se ejecuta.
+
+## 1. Definición de ciclo y prueba de ejecutabilidad
+
+Un ciclo es una sesión de agente que empieza en `origin/dev-ai` y termina con **un PR a `dev-ai` con CI verde**, o con un PR en draft con informe `blocked`. El agente nunca hace merge.
+
+Un ciclo es **ejecutable** solo si su tarjeta cumple las 7 condiciones:
+
+| # | Condición | Por qué |
+| --- | --- | --- |
+| E1 | Un solo repositorio | Un cambio DS + tema requiere un merge humano intermedio |
+| E2 | Entradas completas en la tarjeta: archivos, adaptador DS, caso de harness y criterio de aceptación | Sin decisiones humanas a mitad de ciclo |
+| E3 | Alcance ≤ 1 familia de componentes, ~≤ 8 archivos Liquid, ~≤ 600 líneas de Liquid a reescribir | Cabe en contexto con lectura completa de los archivos |
+| E4 | Toda la verificación corre en la sesión: gates locales + caso de harness | El preview de `dev-ai` solo refleja el código tras el merge |
+| E5 | No depende de un PR sin integrar | Las dependencias entre ciclos son gates de merge |
+| E6 | No edita artefactos sincronizados (`snippets/plt-*.liquid`, bundle DS), salvo los ciclos de pin | Lo imponen `sync:plt` y `check:plt` |
+| E7 | Salida definida: PR + ficha del registro + doc del WP actualizados | Regla de proceso del plan |
+
+Una tarea que falla E1, E3 o E4 se divide o se encadena. Una que falla E2 necesita antes un ciclo de auditoría.
+
+## 2. Tipos de ciclo
+
+| Tipo | Repositorio | Resultado |
+| --- | --- | --- |
+| **I** — Implementación | Tema | Componente migrado a adaptador/primitivas DS |
+| **U** — Upstream | PLT-design-system | PR al DS con la capacidad que falta. Siguiente paso: merge humano |
+| **P** — Pin | Tema | Pin al merge DS, `sync:plt`, `build:css`, gates. Exclusivo: nadie más toca lockfile ni `theme.css` |
+| **V** — Verificación | Tema (solo docs) | Evidencia de Preview sobre el tema `dev-ai`; fichas a `verified` |
+| **A** — Auditoría | Tema | Inventario, scripts y docs; sin cambios de storefront |
+| **R** — Retirada | Tema | Borra un asset Dawn cuyo grafo muestra cero consumidores |
+
+## 3. Protocolo común
+
+1. `git fetch origin dev-ai` y crear la rama `agent/<id>-<slug>` desde `origin/dev-ai`.
+2. Leer la tarjeta, la ficha del [registro](ds-migration-registry.json) y el contrato del adaptador en `node_modules/@playlovetoys/platform/packages/design-system/contracts/components.md`.
+3. Implementar reutilizando `snippets/plt-*.liquid`. Sin CSS visual local nuevo.
+4. Añadir o extender un caso en `tools/snippet-harness/cases/` (patrones: `article-card.mjs`, `pdp-variant-swatches.mjs`; helpers en `tools/snippet-harness/lib/`).
+5. Actualizar la ficha del registro y el doc del WP. Si el componente pasa a `migrated`, añadirlo a `GUARDED_FILES` en `scripts/check-no-legacy.mjs`.
+6. Rebase sobre `origin/dev-ai`. Si el ciclo tocó `styles/global.css`, ejecutar `npm run build:css`.
+7. Gates locales: `check:plt`, `check:theme-css`, `check:theme-schemas`, `check:tailwind-arbitrary`, `check:no-legacy`, `test:templates:ci`, `check:theme-check`, `test:harness`.
+8. Push, PR a `dev-ai` y `gh pr checks --watch`. Hasta 2 intentos de corrección; si CI sigue rojo, dejar el PR en draft con informe `blocked`.
+9. **Parada inmediata**, sin buscar rodeos, si: hace falta un cambio en el DS (abrir tarjeta U), hace falta una decisión de negocio, o un gate solo pasaría subiendo su baseline.
+
+## 4. Prerrequisitos humanos (una sola vez)
+
+- **H1** — URL de preview estable del tema `PLT-liquid-theme/dev-ai`. Las URLs de `tools/verify48-preview.mjs` son de un tema antiguo.
+- **H2** — Acceso del entorno cloud a `PlayLoveToys/PLT-design-system` (`npm ci` instala `github:PlayLoveToys/PLT-design-system#920198b…`) y a la descarga de Chromium de Playwright.
+- **H3** — Merge humano de los PRs a `dev-ai` (el executor de AGOS Core no está verificado) y de los PRs al DS.
+
+## 5. Backlog de ciclos validado
+
+Leyenda: ✓ ejecutable · ✂ dividido para cumplir E3 · ⛓ espera un gate (merge o prerrequisito).
+
+### Ola 0 — Habilitación
+
+| ID | Tipo | Alcance | Prueba | Veredicto |
+| --- | --- | --- | --- | --- |
+| C00 | A | `inventory:ds` sobre HEAD; actualizar [WO-001](ds-inventory-wo-001.md); completar consumidores en las fichas; medir la duración de los gates | Gates + JSON válido | ✓ |
+| C01 | V | `tools/verify-preview.mjs` parametrizado (`PREVIEW_URL`, rutas, locales, viewports 375/768/990/1024/1440) a partir de `tools/verify48-preview.mjs`. Identifica la revisión comparando el hash de `assets/theme.css` servido con el de HEAD; capturas y estilos computados | Ejecución contra el preview; aborta si el hash no coincide | ⛓ H1 |
+
+### Ola 1 — Tema, sin cambios DS (paralelizable entre WPs)
+
+| ID | WP | Alcance | Harness | Veredicto |
+| --- | --- | --- | --- | --- |
+| C10 | 03.3e | Puente `product-variant-picker` ↔ `plt-variant-picker` (`plt:variant-change` ↔ VariantSelects) para los modos ya migrados | `pdp-variant-*` | ✓ |
+| C11 | 03.3e | Combined listings y productos con muchas variantes | nuevo `pdp-variant-combined` | ⛓ C10 |
+| C12a | 03.4 | Galería: imágenes y vídeo con `plt-product-gallery` | `pdp-gallery-mobile-overflow` + nuevo | ✂ ✓ |
+| C12b | 03.4 | Modelos 3D/XR y cambio de media por variante | nuevo | ✂ ⛓ C12a |
+| C13a–d | 03.5 | `main-product` (2319 líneas) por bloques: título/precio, disclosure, complementarios, `featured-product` | `main-product-pdp-shell` | ✂ ✓ cada uno |
+| C20 | 04 | `header-dropdown-menu` a d-menu; retirar `.header__menu-item.link--text` de `styles/global.css` | `header` | ✓ (CSS) |
+| C21 | 04 | `header-search` + `predictive-search` → `plt-predictive-search` | nuevo `predictive-search` | ✓ |
+| C22 | 04 | Retirar `plt-header-nav-compat.css`; header a `migrated` + `GUARDED_FILES` | `header` | ⛓ C20, C21 |
+| C30 | 05 | `card-product` al contrato Product Card | `product-card*`, `price` | ✓ |
+| C31a–c | 05 | Consumidores, uno por ciclo: `main-search`, `featured-collection`, `related-products` | `featured-collection-*`, `collection-product-grid` | ✂ ⛓ C30 |
+| C32 | 05 | Quick view → `plt-quick-view` | `product-card-quick-add` | ⛓ C30 |
+| C40 | 06 | `image-banner` → Hero | nuevo | ✓ |
+| C41 | 06 | `image-with-text` → Split CTA | nuevo | ✓ |
+| C42 | 06 | `slideshow` → `plt-carousel` (953 líneas, mayoría schema) | `carousel` | ✓ (en el límite de E3) |
+| C43 | 06 | `multirow` | nuevo | ✓ |
+| C50 | 07 | `main-cart-items` + `main-cart-footer` → Cart Summary | `cart-page-shell`, `cart-footer-alpine-free` | ✓ |
+| C60 | 08 | `rich-text` + `main-page` → `plt-prose` | nuevo | ✓ |
+| C61 | 08 | `collapsible-content` → Disclosure/FAQ | `collection-seo-faqs` | ✓ |
+| C62 | 08 | Location/región → `plt-location-card` | `location-map-schema` | ✓ |
+| C70 | 09 | login, register, reset y activate (mismo patrón, ~650 líneas) | nuevo `customer-forms` | ✓ |
+| C71 | 09 | `main-addresses` + `main-account` | nuevo | ✓ |
+| C72 | 09 | `contact-form` | nuevo | ✓ |
+
+### Ola U — Requiere cambio en el DS (U → merge humano → P → I)
+
+| ID | Tipo | Alcance | Veredicto |
+| --- | --- | --- | --- |
+| U1 | U | Carrusel solo móvil y 5 tamaños de encabezado en el contrato (hoy ausentes de `components.md`) | ✓ en el DS |
+| P1 | P | Pin al merge de U1 | ⛓ U1 + H3 |
+| C44 | I | `multicolumn` + `multicolumn-2x2`; retirar SliderComponent y `plt-carousel-compat.css` | ⛓ P1 |
+| U2 | U | Variante oscura y superficies semánticas de sección | ✓ en el DS |
+| P2 + C80 | P, I | Pin y retirada de overrides de superficie Shopify | ⛓ U2 + H3 |
+
+### Ciclos recurrentes
+
+- **V-n** — Tras cada lote de merges, ejecutar C01 sobre las fichas `migrated` del lote (4 locales × 5 viewports); adjuntar evidencia y pasar a `verified`. ✓ Solo lectura + PR de docs.
+- **R-n** — Un asset Dawn por ciclo cuando `inventory:ds` muestra cero consumidores; gates + harness. ✓
+- **WP-11 release** — Humano: stage y main requieren aprobación de Alejandro. No es un ciclo de agente.
+
+## 6. Concurrencia
+
+- Los ciclos marcados (CSS) y los de tipo P tienen **escritor único** y no corren a la vez: en #110, #117, #119 y #128 hubo que reconstruir `assets/theme.css` por conflicto.
+- Máximo un ciclo activo por WP, para no chocar en el doc del WP ni en la misma ficha del registro.
+- Todo ciclo que tocó `styles/global.css` reconstruye `theme.css` tras el rebase.
+
+## 7. Propuestas rechazadas en la validación
+
+| Propuesta | Falla | Resolución |
+| --- | --- | --- |
+| «Migrar la PDP completa», «Migrar la homepage» | E3 | Divididas en C12/C13 y C40–C44 |
+| «Multicolumn con 5 tamaños y swipe» | E1 | Cadena U1 → P1 → C44 |
+| «Marcar `verified` al implementar» | E4 | Separado en V-n |
+| «Retirar Dawn de golpe» | E3 y regla de retirada por consumidor | R-n |

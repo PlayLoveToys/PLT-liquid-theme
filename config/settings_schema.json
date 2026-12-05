@@ -121,6 +121,18 @@
         "label": "t:settings_schema.typography.settings.type_header_font.label"
       },
       {
+        "type": "font_picker",
+        "id": "plt_font_display",
+        "default": "fredoka_n6",
+        "label": "Display font (storefront headings)"
+      },
+      {
+        "type": "font_picker",
+        "id": "plt_font_body",
+        "default": "roboto_condensed_n4",
+        "label": "Storefront body font"
+      },
+      {
         "type": "range",
         "id": "heading_scale",
         "min": 100,

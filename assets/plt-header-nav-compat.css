@@ -71,3 +71,15 @@
     height: 20px;
   }
 }
+
+/* Mega menu triggers are buttons, so Dawn's `summary .icon-caret` sizing no longer applies
+   and the inline SVG (viewBox only) collapses to 0x0 as a flex item. */
+.plt-header-mega-menu .header__menu-item .icon-caret {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 0.6rem;
+}
+
+.plt-header-mega-menu .header__menu-item[aria-expanded="true"] .icon-caret {
+  transform: rotate(180deg);
+}
