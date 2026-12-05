@@ -46,6 +46,7 @@ const GUARDED_FILES = {
   'snippets/_plt-ds-token-vars.liquid':
     /--plt-(?:color-(?:primary|secondary|accent|info|success|warning|error)|font-|radius-|border-|shadow-)/,
   'layout/theme.liquid': /settings\.type_(?:body|header)_font/,
+  'sections/main-product.liquid': /plt_qty_host_attrs\s*=.*\bclass="[^"]*\bquantity(?=[\s"])/,
 };
 
 /** Attribute-style directives only (avoids `[x-cloak]` rules in inline CSS). */
