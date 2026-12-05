@@ -265,22 +265,6 @@ article.d-card.plt-legacy-bulma-link-card.plt-collection-carousel-card {
   font-family: inherit;
 }
 
-/* Main: b-button.b-is-link.b-is-dark → hsl(346deg 89% 34%) + b-has-text-white */
-.plt-legacy-bulma-link-card .plt-collection-carousel-card__cta {
-  color: #fff !important;
-  background-color: hsl(346deg 89% 34%);
-  font-family: var(--font-body-family);
-  font-size: clamp(1rem, 0.3883vw + 0.909rem, 1.375rem);
-  font-weight: 500;
-  padding: 0.5em 1em;
-  border-radius: 0.1406rem;
-  text-decoration: none;
-}
-
-.plt-legacy-bulma-link-card .plt-collection-carousel-card__cta:hover {
-  text-decoration: underline;
-}
-
 /* #38 carousel nav: restore borderless chrome (was b-carousel-nav; not PR #30 ds-carousel) */
 button.carousel-nav {
   margin: 0;
