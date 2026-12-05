@@ -28,17 +28,18 @@
 <div class="disclosure">
   <button
     type="button"
-    class="disclosure__button localization-form__select localization-selector link link--text caption-large{% if localPosition == 'FooterCountry' %} d-btn d-btn-outline theme-bordered theme-label-bold{% endif %}"
+    class="disclosure__button localization-form__select localization-selector d-btn theme-label-bold before:hidden after:hidden {% if localPosition contains 'Footer' %}d-btn-outline{% else %}d-btn-ghost{% endif %}"
     aria-expanded="false"
     aria-controls="{{ localPosition }}-country-results"
     aria-describedby="{{ localPosition }}Label"
   >
     <span class="localization-country-label">
       <span class="localization-country-flag" data-country-flag="{{ localization.country.iso_code | escape }}" aria-hidden="true"></span>
-      <span>{{ localization.country.name }} | {{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }}</span>
+      <span class="sr-only">{{ localization.country.name }}</span>
+      <span>{{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }}</span>
     </span>
   </button>
-  <div class="disclosure__list-wrapper country-selector" hidden>
+  <div class="disclosure__list-wrapper plt-surface-reset country-selector" hidden>
     <div class="country-filter{% unless show_country_filter %} country-filter--no-padding{% endunless %}">
       {% if show_country_filter %}
         <div class="field">
@@ -94,7 +95,7 @@
           {%- for country in popular_countries -%}
             <li class="disclosure__item" tabindex="-1">
               <a
-                class="link link--text disclosure__link caption-large focus-inset"
+                class="disclosure__link d-link d-link-hover"
                 href="#"
                 {% if country.iso_code == localization.country.iso_code %}
                   aria-current="true"
@@ -123,7 +124,7 @@
         {%- for country in localization.available_countries -%}
           <li class="disclosure__item" tabindex="-1">
             <a
-              class="link link--text disclosure__link caption-large focus-inset"
+              class="disclosure__link d-link d-link-hover"
               href="#"
               {% if country.iso_code == localization.country.iso_code %}
                 aria-current="true"

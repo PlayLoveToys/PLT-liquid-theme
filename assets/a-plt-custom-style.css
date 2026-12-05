@@ -60,19 +60,6 @@
     display: block;
 }
 
-.plt-gradient-background {
-    background: linear-gradient(115deg,
-            rgba(35, 31, 32, 1) 0%,
-            rgba(83, 50, 120, 1) 50%,
-            rgba(244, 67, 108, 1) 100%) !important;
-    background-size: cover !important;
-    background-repeat: no-repeat !important;
-    background-position: center !important;
-    height: 100%;
-    width: 100%;
-    /* You can set a height and width for the element you apply this to, for example: */
-}
-
 #ProductCount {
     font-size: 0.8rem;
     line-height: calc(1 + 0.5 / var(--font-body-scale));
@@ -263,22 +250,6 @@ article.d-card.plt-legacy-bulma-link-card.plt-collection-carousel-card {
 .plt-legacy-bulma-link-card .plt-collection-carousel-card__body {
   color: #fff;
   font-family: inherit;
-}
-
-/* Main: b-button.b-is-link.b-is-dark → hsl(346deg 89% 34%) + b-has-text-white */
-.plt-legacy-bulma-link-card .plt-collection-carousel-card__cta {
-  color: #fff !important;
-  background-color: hsl(346deg 89% 34%);
-  font-family: var(--font-body-family);
-  font-size: clamp(1rem, 0.3883vw + 0.909rem, 1.375rem);
-  font-weight: 500;
-  padding: 0.5em 1em;
-  border-radius: 0.1406rem;
-  text-decoration: none;
-}
-
-.plt-legacy-bulma-link-card .plt-collection-carousel-card__cta:hover {
-  text-decoration: underline;
 }
 
 /* #38 carousel nav: restore borderless chrome (was b-carousel-nav; not PR #30 ds-carousel) */

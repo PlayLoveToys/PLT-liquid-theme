@@ -40,7 +40,10 @@ const ALPINE_STORE_PATTERNS = [
  */
 const DAWN_IN_MIGRATED = /(?:section|component)-[\w-]+\.css|multicolumn-card|class="button\b/;
 const GUARDED_FILES = {
+  'sections/footer.liquid': /(?:section-footer|component-(?:newsletter|list-menu|list-social|list-payment))\.css|field__|list-menu__item|plt-gradient-background/,
+  'snippets/social-icons.liquid': /list-social/,
   'sections/multicolumn.liquid': DAWN_IN_MIGRATED,
+  'sections/main-article.liquid': /field__(?:input|label)|class="button\b/,
   'snippets/buy-buttons.liquid': /button--(?:primary|secondary|full-width)|class="product-form__error-message-wrapper"/,
   'snippets/product-description.liquid': /(?:section|component)-[\w-]+\.css|class="[^"]*\brte\b/,
   'snippets/_plt-ds-token-vars.liquid':
