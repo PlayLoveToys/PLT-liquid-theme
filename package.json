@@ -19,7 +19,7 @@
     "inventory:ds": "node scripts/inventory-ds.mjs"
   },
   "dependencies": {
-    "@playlovetoys/platform": "github:PlayLoveToys/PLT-design-system#2994124f82b3f07d335ec6bc8a845d00928f75e1",
+    "@playlovetoys/platform": "github:PlayLoveToys/PLT-design-system#c8ac6c54603f357463f2090a96a86c7073ccd5f6",
     "@tailwindcss/cli": "^4.3.2",
     "tailwindcss": "^4.3.2"
   },
