@@ -51,6 +51,9 @@ const GUARDED_FILES = {
   'layout/theme.liquid': /settings\.type_(?:body|header)_font/,
   'snippets/article-card.liquid': /class="[^"]*(?<![\w-])(?:card(?:__|--|-wrapper\b|\s|")|article-card__)|component-article-card\.css/,
   'sections/main-product.liquid': /plt_qty_host_attrs\s*=.*\bclass="[^"]*\bquantity(?=[\s"])/,
+  // C13d: price block on product-detail-price (no Dawn price snippet or sheet), DS view-details link.
+  'sections/featured-product.liquid':
+    /component-price\.css|render\s+'price'|class="[^"]*(?<![\w-])(?:product__view-details|animate-arrow|volume-pricing-note|product__tax)(?=[\s"])/,
   'snippets/product-detail-price.liquid':
     /class="[^"]*(?<![\w-])(?:price(?:--|__|-item)[\w-]*|price|unit-price|caption(?:-large)?|rte|volume-pricing-note)(?=[\s"])|(?:section|component)-[\w-]+\.css/,
   'snippets/product-detail-disclosure.liquid':
