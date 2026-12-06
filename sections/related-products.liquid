@@ -1,5 +1,11 @@
-{{ 'component-card.css' | asset_url | stylesheet_tag }}
-{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{%- comment -%}
+  WP-05, cycle C31c: the recommendations are a DS ProductGrid (`plt-product-grid`) of ProductCard (`card-product`)
+  cells. The card price is the product-card-price adapter since C30 and the wrapper fills the cell with `h-full`
+  since C31a, and the section has no quick add, so it no longer loads the Dawn card and price sheets. The list
+  reset is on DS utilities; the style block only sets the column caps (`columns_mobile` below 750px,
+  `columns_desktop` from 750px). The heading keeps the Dawn heading_size classes and section-related-products.css
+  until the DS has the five heading sizes (U1).
+{%- endcomment -%}
 {{ 'section-related-products.css' | asset_url | stylesheet_tag }}
 
 {% if section.settings.image_shape == 'blob' %}
@@ -21,9 +27,6 @@
 
   #shopify-section-{{ section.id }} .plt-product-grid {
     --plt-product-grid-columns: {{ section.settings.columns_mobile }};
-    list-style: none;
-    margin: 0;
-    padding: 0;
   }
   @media screen and (min-width: 750px) {
     #shopify-section-{{ section.id }} .plt-product-grid {
@@ -44,7 +47,7 @@
         {{ section.settings.heading }}
       </h2>
       <ul
-        class="plt-product-grid"
+        class="plt-product-grid list-none m-0 p-0"
         role="list"
       >
         {% assign skip_card_product_styles = false %}

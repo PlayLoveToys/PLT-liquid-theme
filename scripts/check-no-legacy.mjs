@@ -72,6 +72,10 @@ const GUARDED_FILES = {
   // (indented under its condition). Section stays partial: sliders on Dawn SliderComponent until U1.
   'sections/featured-collection.liquid':
     /^\{\{\s*'component-(?:card|price)\.css'|grid--2-col-tablet-down|class="grid__item\{%/,
+  // C31c: recommendations on the DS ProductGrid, no Dawn card/price sheets and no Dawn grid hooks (section stays
+  // partial: heading sizes and section-related-products.css until U1).
+  'sections/related-products.liquid':
+    /component-(?:card|price)\.css|class="[^"]*(?<![\w-])(?:grid|product-grid|grid__item|grid--[\w-]+)(?=[\s"])/,
   'snippets/header-dropdown-menu.liquid':
     /class="[^"]*(?<![\w-])(?:link--text|link|header__submenu|list-menu--disclosure|list-menu__item--active|global-settings-popup|caption-large|gradient|motion-reduce|focus-inset)(?=[\s"])|color-\{\{/,
 };
