@@ -1,5 +1,12 @@
-{{ 'section-rich-text.css' | asset_url | stylesheet_tag }}
-
+{%- comment -%}
+  WP-08 (C60b): rich-text on DS primitives. The text block goes through the synced RichText adapter (plt-prose),
+  buttons are DS d-btn (primary, or outline with the "secondary" setting), and position and alignment use DS layout
+  primitives (plt-container, plt-measure-long) and Tailwind utilities instead of the Dawn rich-text sheet; long words
+  and URLs wrap anywhere. The padding settings stay (section spacing is Shopify glue the DS leaves to the theme) and
+  color_scheme follows exception EX-1. Partial: the heading block (5 heading_size values) waits for U1 and the caption
+  (text_style × text_size) has no DS variant, so both keep their Dawn classes. A button renders only with both a
+  label and a link.
+{%- endcomment -%}
 {%- style -%}
   .section-{{ section.id }}-padding {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
@@ -14,74 +21,64 @@
   }
 {%- endstyle -%}
 
-<div class="isolate{% unless section.settings.full_width %} page-width{% endunless %}">
-  <div class="rich-text content-container color-{{ section.settings.color_scheme }} gradient{% if section.settings.full_width %} rich-text--full-width content-container--full-width{% endif %} section-{{ section.id }}-padding">
-    <div class="rich-text__wrapper rich-text__wrapper--{{ section.settings.desktop_content_position }}{% if section.settings.full_width %} page-width{% endif %}">
-      <div class="rich-text__blocks {{ section.settings.content_alignment }}">
+{%- liquid
+  case section.settings.desktop_content_position
+    when 'left'
+      assign position = 'items-start'
+    when 'right'
+      assign position = 'items-end'
+    else
+      assign position = 'items-center'
+  endcase
+  case section.settings.content_alignment
+    when 'left'
+      assign align = 'items-start text-left'
+      assign justify = 'justify-start'
+    when 'right'
+      assign align = 'items-end text-right'
+      assign justify = 'justify-end'
+    else
+      assign align = 'items-center text-center'
+      assign justify = 'justify-center'
+  endcase
+-%}
+<div class="isolate{% unless section.settings.full_width %} plt-container{% endunless %}">
+  <div class="color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+    <div class="plt-container flex flex-col {{ position }}">
+      <div class="flex w-full plt-measure-long flex-col gap-8 {{ align }} wrap-anywhere">
         {%- for block in section.blocks -%}
           {%- case block.type -%}
             {%- when 'heading' -%}
-              <h2
-                class="rich-text__heading rte inline-richtext {{ block.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-                {{ block.shopify_attributes }}
-                {% if settings.animations_reveal_on_scroll %}
-                  data-cascade
-                  style="--animation-order: {{ forloop.index }};"
-                {% endif %}
-              >
-                {{ block.settings.heading }}
+              <h2 class="m-0 rte inline-richtext {{ block.settings.heading_size }}" {{ block.shopify_attributes }}>
+                {{- block.settings.heading -}}
               </h2>
             {%- when 'caption' -%}
               <p
-                class="rich-text__caption {{ block.settings.text_style }} {{ block.settings.text_style }}--{{ block.settings.text_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                class="m-0 {{ block.settings.text_style }} {{ block.settings.text_style }}--{{ block.settings.text_size }}"
                 {{ block.shopify_attributes }}
-                {% if settings.animations_reveal_on_scroll %}
-                  data-cascade
-                  style="--animation-order: {{ forloop.index }};"
-                {% endif %}
               >
-                {{ block.settings.caption | escape }}
+                {{- block.settings.caption | escape -}}
               </p>
             {%- when 'text' -%}
-              <div
-                class="rich-text__text rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-                {{ block.shopify_attributes }}
-                {% if settings.animations_reveal_on_scroll %}
-                  data-cascade
-                  style="--animation-order: {{ forloop.index }};"
-                {% endif %}
-              >
-                {{ block.settings.text }}
+              <div {{ block.shopify_attributes }}>
+                {%- if block.settings.text != blank -%}
+                  {%- render 'plt-prose', body: block.settings.text -%}
+                {%- endif -%}
               </div>
             {%- when 'button' -%}
-              <div
-                class="rich-text__buttons{% if block.settings.button_label != blank and block.settings.button_label_2 != blank %} rich-text__buttons--multiple{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-                {{ block.shopify_attributes }}
-                {% if settings.animations_reveal_on_scroll %}
-                  data-cascade
-                  style="--animation-order: {{ forloop.index }};"
-                {% endif %}
-              >
-                {%- if block.settings.button_label != blank -%}
+              <div class="flex flex-wrap gap-4 {{ justify }}" {{ block.shopify_attributes }}>
+                {%- if block.settings.button_label != blank and block.settings.button_link != blank -%}
                   <a
-                    {% if block.settings.button_link == blank %}
-                      role="link" aria-disabled="true"
-                    {% else %}
-                      href="{{ block.settings.button_link }}"
-                    {% endif %}
-                    class="button{% if block.settings.button_style_secondary %} button--secondary{% else %} button--primary{% endif %}"
+                    href="{{ block.settings.button_link }}"
+                    class="d-btn {% if block.settings.button_style_secondary %}d-btn-outline{% else %}d-btn-primary{% endif %} theme-bordered theme-elevated theme-label-bold"
                   >
                     {{- block.settings.button_label | escape -}}
                   </a>
                 {%- endif -%}
-                {%- if block.settings.button_label_2 != blank -%}
+                {%- if block.settings.button_label_2 != blank and block.settings.button_link_2 != blank -%}
                   <a
-                    {% if block.settings.button_link_2 == blank %}
-                      role="link" aria-disabled="true"
-                    {% else %}
-                      href="{{ block.settings.button_link_2 }}"
-                    {% endif %}
-                    class="button{% if block.settings.button_style_secondary_2 %} button--secondary{% else %} button--primary{% endif %}"
+                    href="{{ block.settings.button_link_2 }}"
+                    class="d-btn {% if block.settings.button_style_secondary_2 %}d-btn-outline{% else %}d-btn-primary{% endif %} theme-bordered theme-elevated theme-label-bold"
                   >
                     {{- block.settings.button_label_2 | escape -}}
                   </a>

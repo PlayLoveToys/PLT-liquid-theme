@@ -104,6 +104,11 @@ const GUARDED_FILES = {
     /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:page-width|h[0-6]|cart__[\w-]+|totals[\w-]*|discounts[\w-]*|tax-note|field[\w-]*|button|button--[\w-]+|join|join-item)(?=[\s"])/,
   'snippets/ds-cart-summary.liquid':
     /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:cart__[\w-]+|totals[\w-]*|button|button--[\w-]+|h[0-6])(?=[\s"])/,
+  // C60b: rich-text text block on plt-prose, buttons on d-btn, layout with DS primitives; no Dawn rich-text sheet,
+  // page-width / content-container wrappers, Dawn buttons or scroll animations (section stays partial: heading sizes
+  // until U1, caption styles and color scheme EX-1).
+  'sections/rich-text.liquid':
+    /(?:section|component)-[\w-]+\.css|data-cascade|class="[^"]*(?<![\w-])(?:rich-text[\w-]*|page-width|content-container[\w-]*|button|button--[\w-]+|scroll-trigger|animate--[\w-]+)(?=[\s"])/,
   'snippets/header-dropdown-menu.liquid':
     /class="[^"]*(?<![\w-])(?:link--text|link|header__submenu|list-menu--disclosure|list-menu__item--active|global-settings-popup|caption-large|gradient|motion-reduce|focus-inset)(?=[\s"])|color-\{\{/,
 };
