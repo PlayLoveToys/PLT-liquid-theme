@@ -7,7 +7,7 @@
     "ds_candidate": "22ddc7502f3eae1a15c8e69eb49ab79afb6318d6"
   },
   "inventory_complete": false,
-  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media). C31a (2026-12-06): ficha main-search (ProductGrid DS, sin hojas Dawn de card/price) y product-card actualizadas. C31b (2026-12-06): ficha featured-collection (ProductGrid DS sin slider, sin hojas Dawn de card/price salvo quick add bulk) y product-card actualizadas. C31c (2026-12-06): ficha related-products (ProductGrid DS con utilidades DS, sin hojas Dawn de card/price) y product-card actualizadas. C32 (2026-12-06): ficha product-card-quick-add (quick add standard sobre el botón DS y el Quick View DS); product-card, featured-collection, product-detail-title y product-detail-complementary actualizadas. C40 (2026-12-06): ficha image-banner bloqueada (U6). C41 (2026-12-06): ficha image-with-text bloqueada (U7). C42 (2026-12-06): ficha slideshow bloqueada (U8, con U4 y U6); desbloqueada el mismo día por decisión de WP-06 (alcance recortado, U8 descartada). C42 (2026-12-06): ficha slideshow migrada (Carousel DS + Hero DS vía snippets/ds-hero.liquid, alcance recortado). C43 (2026-12-06): ficha multirow bloqueada (U7, como image-with-text). C41 y C43 (2026-12-06): fichas image-with-text y multirow desbloqueadas por decisión de WP-06 (alcance recortado al SplitCta, U7 descartada). C41 (2026-12-06): ficha image-with-text migrada (SplitCta DS vía el nuevo adaptador snippets/ds-split-cta.liquid, alcance recortado) y ficha ds-split-cta. C43 (2026-12-06): ficha multirow migrada (un SplitCta DS por fila vía snippets/ds-split-cta.liquid, alcance recortado); ds-split-cta con multirow como consumidor.",
+  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media). C31a (2026-12-06): ficha main-search (ProductGrid DS, sin hojas Dawn de card/price) y product-card actualizadas. C31b (2026-12-06): ficha featured-collection (ProductGrid DS sin slider, sin hojas Dawn de card/price salvo quick add bulk) y product-card actualizadas. C31c (2026-12-06): ficha related-products (ProductGrid DS con utilidades DS, sin hojas Dawn de card/price) y product-card actualizadas. C32 (2026-12-06): ficha product-card-quick-add (quick add standard sobre el botón DS y el Quick View DS); product-card, featured-collection, product-detail-title y product-detail-complementary actualizadas. C40 (2026-12-06): ficha image-banner bloqueada (U6). C41 (2026-12-06): ficha image-with-text bloqueada (U7). C42 (2026-12-06): ficha slideshow bloqueada (U8, con U4 y U6); desbloqueada el mismo día por decisión de WP-06 (alcance recortado, U8 descartada). C42 (2026-12-06): ficha slideshow migrada (Carousel DS + Hero DS vía snippets/ds-hero.liquid, alcance recortado). C43 (2026-12-06): ficha multirow bloqueada (U7, como image-with-text). C41 y C43 (2026-12-06): fichas image-with-text y multirow desbloqueadas por decisión de WP-06 (alcance recortado al SplitCta, U7 descartada). C41 (2026-12-06): ficha image-with-text migrada (SplitCta DS vía el nuevo adaptador snippets/ds-split-cta.liquid, alcance recortado) y ficha ds-split-cta. C43 (2026-12-06): ficha multirow migrada (un SplitCta DS por fila vía snippets/ds-split-cta.liquid, alcance recortado); ds-split-cta con multirow como consumidor. C60b (2026-12-06): ficha rich-text parcial (texto en plt-prose, botones d-btn, posición y alineación con primitivas DS; encabezado y antetítulo en Dawn hasta U1).",
   "components": [
     {
       "id": "multicolumn",
@@ -760,22 +760,27 @@
     {
       "id": "rich-text",
       "source": "sections/rich-text.liquid",
-      "status": "pending",
+      "status": "partial",
       "work_package": "WP-08",
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Rich Text"
+          "Rich Text (plt-prose for the text block)",
+          "Button (d-btn d-btn-primary, d-btn-outline with the secondary setting)",
+          "Layout primitives (plt-container, plt-measure-long) and Tailwind utilities for position and alignment"
         ]
       },
       "legacy_dependencies": [
-        "section-rich-text.css"
+        "heading: Dawn rte / inline-richtext / heading_size classes (h2/h1/h0/hxl/hxxl, U1)",
+        "caption: Dawn text_style classes (subtitle / caption-with-letter-spacing × small/medium/large, no DS variant)",
+        "Dawn color-scheme gradient surface (exception EX-1)"
       ],
       "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "rich-text-prose harness (C60b): renders the real section four times with the Dawn root font scale and base.css in the legacy layer (full width centered with every block type, a rich heading with an entity, prose with a link, a list and a long URL, primary + outline buttons; boxed with left position and alignment, a long unbroken word and a button without a link; right position and alignment with a blank text block; editor preset). Schema unchanged; no section-rich-text.css or Dawn rich-text / page-width / content-container / button / animation classes; text verbatim in plt-prose; heading_size and caption classes kept; d-btn primary / outline; no button without a link and no aria-disabled links; editor attributes kept; padding from the settings (0.75 × below 750 px). At 375 and 1440 px: full width surface spans the section, boxed surface inset in the DS container; content inset by the DS gutter; block column no wider than the DS long measure and placed left / center / right; text and button alignment follow content_alignment; blocks 2rem apart; prose links underlined and disc list markers; long words wrap inside the column; no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
-      }
+      },
+      "note": "C60b (2026-12-06): text block on plt-prose, buttons on d-btn, position and alignment with plt-container / plt-measure-long and Tailwind utilities (wrap-anywhere and justify-end added to theme.css); section-rich-text.css and the Dawn scroll animations no longer load here (the sheet has no consumers left: R-n candidate). Schema unchanged. A button now renders only with both a label and a link (Dawn rendered an aria-disabled link). Partial guard in check-no-legacy. Stays partial: heading sizes (U1), caption styles (no DS variant) and the color scheme (EX-1). Findings: the boxed variant (full_width off) loses the Dawn text-box radius; two buttons no longer stretch to equal widths; plt-prose without preflight keeps the browser margins of its first and last paragraph (extra space above and below the text block) and d-btn measures ~24 px high at 375 px under the Dawn root scale (EX-4)."
     },
     {
       "id": "collapsible-content",
