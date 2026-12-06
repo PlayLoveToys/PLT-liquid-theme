@@ -74,7 +74,7 @@ Detalle en [ds-wp-03-pdp.md](ds-wp-03-pdp.md) y [ds-wp-03-dropdown-swatches.md](
 ### WP-04 — Header, navegación y footer
 
 - Hecho: footer reconstruido con d-footer/d-input/d-btn y `section-footer.css` retirado (#110); header y footer con `plt-gradient-surface` (#110); megamenú Shopify sobre plt-megamenu y `component-mega-menu.css` retirado (#116, flechas #132); submenús del drawer bajo d-menu (#131); selectores de país/idioma alineados, país solo con bandera y moneda (#105, #117, #121, #127); alineación de navbar (#112); breadcrumbs DS (#119); menú desplegable (`menu_type_desktop: dropdown`) sobre `details.d-dropdown` + `d-menu d-dropdown-content` con `plt-surface-reset` y submenús `d-menu` anidados, y adaptador `.header__menu-item.link--text` retirado de `styles/global.css` (C20).
-- Pendiente: header-search sin plt-predictive-search (C21); los disparadores del megamenú y del desplegable conservan `header__menu-item`/`header__active-menu-item` y el tamaño de `plt-header-nav-compat.css` hasta retirarlo (C22).
+- Pendiente: header-search sin plt-predictive-search (C21, bloqueado: el PredictiveSearch del DS en `rem` queda a 7,7 px en móvil bajo la escala raíz de Dawn y con enlaces subrayados; espera U5 o la adopción de `scoped-preflight` y la retirada de la escala raíz; parche listo en `docs/agent-patches/`); los disparadores del megamenú y del desplegable conservan `header__menu-item`/`header__active-menu-item` y el tamaño de `plt-header-nav-compat.css` hasta retirarlo (C22).
 - Aceptación: navegación completa en escritorio/móvil; búsqueda con/sin resultados, cambio de mercado, teclado y footer en superficie clara/oscura.
 
 ### WP-05 — Colecciones y búsqueda
