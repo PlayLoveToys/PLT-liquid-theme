@@ -5,6 +5,8 @@
   DS ReviewRating anatomy (no Dawn rating sheet), and `show_secondary_image` lays the second photo over
   the first with the DS `plt-product-card__hover-media` hook. Quick add / ATC via product-form +
   quick-add-modal (no Alpine productCard; C32 moves it to plt-quick-view).
+  C31a: the wrapper takes the grid cell height with `h-full` (the Dawn card sheet set it on `.card-wrapper`), so
+  the cards of a row in a DS ProductGrid line up without component-card.css.
   Collection-only (main-collection): collection_grid_free_badge, show_type, show_savings_percentage,
   pad_color, media_aspect_ratio.
 {%- endcomment -%}
@@ -39,7 +41,7 @@
       assign show_card_badge = true
     endif
   -%}
-  <div class="card-wrapper product-card-wrapper">
+  <div class="card-wrapper product-card-wrapper h-full">
     <article
       class="d-card bg-base-100 theme-bordered theme-elevated plt-media-card plt-product-card{% if horizontal_class %} card--horizontal{% endif %}"
     >
@@ -275,7 +277,7 @@
     </article>
   </div>
 {%- else -%}
-  <div class="card-wrapper product-card-wrapper">
+  <div class="card-wrapper product-card-wrapper h-full">
     <article class="d-card bg-base-100 theme-bordered theme-elevated plt-media-card plt-product-card">
       <div class="plt-media-card__media" aria-hidden="true">
         {%- if placeholder_image -%}
