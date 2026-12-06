@@ -7,7 +7,7 @@
     "ds_candidate": "22ddc7502f3eae1a15c8e69eb49ab79afb6318d6"
   },
   "inventory_complete": false,
-  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media). C31a (2026-12-06): ficha main-search (ProductGrid DS, sin hojas Dawn de card/price) y product-card actualizadas. C31b (2026-12-06): ficha featured-collection (ProductGrid DS sin slider, sin hojas Dawn de card/price salvo quick add bulk) y product-card actualizadas. C31c (2026-12-06): ficha related-products (ProductGrid DS con utilidades DS, sin hojas Dawn de card/price) y product-card actualizadas.",
+  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media). C31a (2026-12-06): ficha main-search (ProductGrid DS, sin hojas Dawn de card/price) y product-card actualizadas. C31b (2026-12-06): ficha featured-collection (ProductGrid DS sin slider, sin hojas Dawn de card/price salvo quick add bulk) y product-card actualizadas. C31c (2026-12-06): ficha related-products (ProductGrid DS con utilidades DS, sin hojas Dawn de card/price) y product-card actualizadas. C32 (2026-12-06): ficha product-card-quick-add (quick add standard sobre el botón DS y el Quick View DS); product-card, featured-collection, product-detail-title y product-detail-complementary actualizadas.",
   "components": [
     {
       "id": "multicolumn",
@@ -312,7 +312,7 @@
       "legacy_dependencies": [
         "component-slider.css + Dawn SliderComponent (global.js) for swipe_on_mobile / enable_desktop_slider, with the Dawn grid / slider classes on the list (until U1)",
         "slider-component wrapper with Dawn page-width / slider-mobile-gutter paddings in both modes; template-collection.css (collection__title, view all, full-width paddings)",
-        "component-card.css + component-price.css only with quick_add 'bulk' (volume pricing popover and modal price, C32)",
+        "component-card.css + component-price.css + quick-add.css + quick-add-bulk.js / quantity-popover.js / price-per-item.js / quick-order-list.js only with quick_add 'bulk' (Dawn quick order list modal and volume pricing popover)",
         "title and description: Dawn title-wrapper / heading_size classes (h2/h1/h0/hxl/hxxl, U1) and rte; view_all_style 'link' on Dawn link underlined-link",
         "mask-blobs.css / mask-arch.svg for image_shape (card-product renders no shape since C30, so the setting has no visible effect)"
       ],
@@ -331,10 +331,10 @@
         "templates/product.promocional-product.json"
       ],
       "evidence": {
-        "functional_tests": "featured-collection-product-grid harness (C31b): real section with the Dawn root font scale, the Dawn page width and grid spacing, base.css in the legacy layer and the sheets the section keeps unlayered (component-slider, template-collection, header component-price), at 375/768/1440 px: 404 / list-collections configuration (5 desktop / 1 mobile, 10 of 12 products, view all), defaults (4 / 2, sale price, long title) and editor placeholder (no collection, 3 columns, mobile cap 2) as a plt-product-grid list without Dawn grid or slider hooks; column caps follow the settings at 990 px (2 columns on phones and tablets and 4 on desktop for the defaults, one column below 990 px only for 1 / 5); every card fills its cell; sale price visible; no Dawn card/price sheet; mobile + desktop slider keeps the Dawn SliderComponent markup (Slider-/Slide- ids, prev/next, counter) on one scrolling row; bulk quick add still loads the Dawn card/price sheets; no horizontal overflow. featured-collection-slider / -tablet-grid cases no longer load component-card.css. Shopify Preview pending",
+        "functional_tests": "featured-collection-product-grid harness (C31b): real section with the Dawn root font scale, the Dawn page width and grid spacing, base.css in the legacy layer and the sheets the section keeps unlayered (component-slider, template-collection, header component-price), at 375/768/1440 px: 404 / list-collections configuration (5 desktop / 1 mobile, 10 of 12 products, view all), defaults (4 / 2, sale price, long title) and editor placeholder (no collection, 3 columns, mobile cap 2) as a plt-product-grid list without Dawn grid or slider hooks; column caps follow the settings at 990 px (2 columns on phones and tablets and 4 on desktop for the defaults, one column below 990 px only for 1 / 5); every card fills its cell; sale price visible; no Dawn card/price sheet; mobile + desktop slider keeps the Dawn SliderComponent markup (Slider-/Slide- ids, prev/next, counter) on one scrolling row; bulk quick add still loads the Dawn card/price sheets; no horizontal overflow. featured-collection-slider / -tablet-grid cases no longer load component-card.css. Shopify Preview pending. C32: quick_add 'standard' loads product-form.js and plt-quick-view-bridge.js, no Dawn quick-add.css / quick-add.js, card/price or bulk sheets, no modal-opener / quick-add-modal markup; 'bulk' keeps quick-add.css and quick-add-bulk.js.",
         "preview_verified": false
       },
-      "note": "C31b (2026-12-06): without a slider (404, list-collections, editor placeholder, and any configuration whose products fit the columns) the list is a DS ProductGrid instead of the Dawn grid classes (grid--N-col-tablet-down / -desktop; the caps keep the Dawn 990px breakpoint, and the DS grid still steps down when cards would be narrower than the DS card minimum). component-card.css and component-price.css are no longer loaded by the section except for the bulk quick add (card-product price is the product-card-price adapter since C30 and its wrapper has h-full since C31a). Partial guard in check-no-legacy. Stays partial: the sliders (swipe_on_mobile, enable_desktop_slider: used by most templates) stay on Dawn SliderComponent until the DS carousel can be limited to small screens (U1), heading sizes (U1), quick add (C32)."
+      "note": "C31b (2026-12-06): without a slider (404, list-collections, editor placeholder, and any configuration whose products fit the columns) the list is a DS ProductGrid instead of the Dawn grid classes (grid--N-col-tablet-down / -desktop; the caps keep the Dawn 990px breakpoint, and the DS grid still steps down when cards would be narrower than the DS card minimum). component-card.css and component-price.css are no longer loaded by the section except for the bulk quick add (card-product price is the product-card-price adapter since C30 and its wrapper has h-full since C31a). Partial guard in check-no-legacy. Stays partial: the sliders (swipe_on_mobile, enable_desktop_slider: used by most templates) stay on Dawn SliderComponent until the DS carousel can be limited to small screens (U1), heading sizes (U1), quick add (C32). C32 (2026-12-06): quick_add 'standard' (templates/cart.json) is the DS Quick View / DS add to cart button: the section loads plt-quick-view-bridge.js instead of quick-add.js and quick-add.css only with 'bulk'. Guard: quick-add.js never again."
     },
     {
       "id": "related-products",
@@ -410,12 +410,12 @@
           "Review Rating (d-rating d-rating-half, d-mask-star-2)",
           "Badge (d-badge)",
           "theme-meta",
-          "Quick View (C32)"
+          "Quick View (plt-quick-view via card-product-quick-add, C32)"
         ]
       },
       "legacy_dependencies": [
-        "component-volume-pricing.css + quick-order-list.css + quantity-popover.css (quick add 'bulk' volume pricing popover, C32)",
-        "snippets/card-product-quick-add.liquid (Dawn product-form / quick-add-modal / snippets/price.liquid in the bulk modal, C32)",
+        "component-volume-pricing.css + quick-order-list.css + quantity-popover.css (quick add 'bulk' volume pricing popover; loaded only with 'bulk' since C32)",
+        "snippets/card-product-quick-add.liquid 'bulk' branch (Dawn quick-add-bulk, modal-dialog + bulk-modal quick order list, snippets/price.liquid in the bulk modal)",
         "assets/a-plt-custom-style.css product card title typography (production parity, WP-01)",
         "assets/template-collection.css Free badge (#38) local colour",
         "component-card.css / component-price.css still loaded by featured-collection only for the bulk quick add (C31b); main-search (C31a) and related-products (C31c) no longer load them"
@@ -429,10 +429,40 @@
         "sections/related-products.liquid"
       ],
       "evidence": {
-        "functional_tests": "product-card harness (C30): real card-product with the Dawn price, card and collection sheets loaded unlayered at 375/1440 px: regular, sale (current price visible in the DS accent font and primary colour, compare struck, Sale badge, 33% OFF savings badge, type), sold out, From price, volume pricing range, unit price, editor placeholder; rating 4.5/3.2/3.8 as a d-rating of half stars lit up to the Dawn-rounded rating in the DS warning colour with the review count; secondary image as the DS hover layer (hidden at rest, shown on hover, empty alt, both aspect ratios, not rendered with one photo or the setting off); no Dawn price/rating hooks; no horizontal overflow. Shopify Preview pending",
+        "functional_tests": "product-card harness (C30): real card-product with the Dawn price, card and collection sheets loaded unlayered at 375/1440 px: regular, sale (current price visible in the DS accent font and primary colour, compare struck, Sale badge, 33% OFF savings badge, type), sold out, From price, volume pricing range, unit price, editor placeholder; rating 4.5/3.2/3.8 as a d-rating of half stars lit up to the Dawn-rounded rating in the DS warning colour with the review count; secondary image as the DS hover layer (hidden at rest, shown on hover, empty alt, both aspect ratios, not rendered with one photo or the setting off); no Dawn price/rating hooks; no horizontal overflow. Shopify Preview pending. product-card-quick-add harness (C32): see the product-card-quick-add record.",
         "preview_verified": false
       },
-      "note": "C30 (2026-12-06): price on the new product-card-price adapter (ProductCard contract price anatomy, no Dawn price* classes), which fixes the sale price hidden by Dawn component-price.css (C13a finding) and lets template-collection.css drop its #37 overrides and the savings pill margin; rating on daisyUI d-rating (half stars with aria-current, Dawn component-rating.css no longer loaded by the card); `show_secondary_image` restored with the DS plt-product-card__hover-media hook (it was passed by featured-collection, main-search and related-products but ignored). Guarded in check-no-legacy. Stays partial: quick add and the bulk volume-pricing popover are Dawn until C32; title typography override and Free badge colour are local. Finding: the DS ReviewRating Liquid renderer marks no star aria-current, so under daisyUI 5 every star keeps opacity 0.2; the theme uses the daisyUI read-only anatomy instead. snippets/price.liquid stays for the quick-add modal, predictive search and glossary related products."
+      "note": "C30 (2026-12-06): price on the new product-card-price adapter (ProductCard contract price anatomy, no Dawn price* classes), which fixes the sale price hidden by Dawn component-price.css (C13a finding) and lets template-collection.css drop its #37 overrides and the savings pill margin; rating on daisyUI d-rating (half stars with aria-current, Dawn component-rating.css no longer loaded by the card); `show_secondary_image` restored with the DS plt-product-card__hover-media hook (it was passed by featured-collection, main-search and related-products but ignored). Guarded in check-no-legacy. Stays partial: quick add and the bulk volume-pricing popover are Dawn until C32; title typography override and Free badge colour are local. Finding: the DS ReviewRating Liquid renderer marks no star aria-current, so under daisyUI 5 every star keeps opacity 0.2; the theme uses the daisyUI read-only anatomy instead. snippets/price.liquid stays for the quick-add modal, predictive search and glossary related products. C32 (2026-12-06): quick add 'standard' on the DS (product-card-quick-add record); the card loads the Dawn volume-pricing / quick-order-list / quantity-popover sheets only with 'bulk' and no longer takes horizontal_quick_add. Stays partial: bulk quick add and its volume-pricing popover, title typography override and Free badge colour."
+    },
+    {
+      "id": "product-card-quick-add",
+      "source": "snippets/card-product-quick-add.liquid",
+      "status": "partial",
+      "work_package": "WP-05",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Product Quick View (plt-quick-view adapter + <plt-quick-view>: d-modal dialog, link trigger, focus/Escape/backdrop/scroll lock)",
+          "Button (d-btn d-btn-outline theme-bordered theme-elevated theme-label-bold) for the trigger and the one-variant add to cart",
+          "Alert (d-alert d-alert-error) for the add to cart error",
+          "Link (d-link d-link-hover theme-label-bold) for view full details"
+        ]
+      },
+      "legacy_dependencies": [
+        "assets/plt-quick-view-bridge.js (theme JS: fetches the product page and injects its product-info with Dawn's quick-add preprocessing; the DS never fetches)",
+        "assets/product-form.js (Dawn cart Ajax; closes plt-quick-view before the cart drawer renders, C32)",
+        "the injected product-info is the PDP (main-product) with its own sheets (section-main-product.css, accordion, slider...) and layout; legacy galleries (stacked / columns templates) show every media item, Dawn's quick add showed only the first",
+        "snippets/loading-spinner.liquid (Dawn loading__spinner, as in buy-buttons)",
+        "'bulk' branch: Dawn quick-add-bulk, modal-opener + modal-dialog.quick-add-modal + bulk-modal (quick order list section), quantity-input, snippets/price.liquid, quick-add.css"
+      ],
+      "consumers": [
+        "snippets/card-product.liquid (sections/featured-collection.liquid quick_add, sections/main-product.liquid complementary enable_quick_add)"
+      ],
+      "evidence": {
+        "functional_tests": "product-card-quick-add harness (C32): real card-product with the Dawn root box sizing and font scale and base.css in the legacy layer; markup: one variant renders product-form + DS button with the quick-add-<section><product> form id, -submit id, aria-labelledby with the card title, product-variant-id input, error and sold-out hooks (sold out disabled); several variants and quantity rules render plt-quick-view (QuickView-<section>-<product>) whose trigger is a link to the product page with the Dawn id / aria-haspopup / aria-labelledby / data-product-url, a labelled dialog, a loading body and a view full details link; no Dawn quick add markup or bulk sheets; bulk still Dawn. verify() at 375 / 1440 px with the real product-form.js and plt-quick-view-bridge.js (Dawn globals stubbed, product page and /cart/add mocked): DS outline buttons inside the card actions with 14 px labels; trigger accessible name 'Choose options <title>'; click opens the dialog and injects product-info with ids prefixed quickadd-, data-original-section, data-update-url=false, no h1 (title linked to the product page), no pickup availability / media modal / quick-add-hidden blocks, gallery list role presentation; focus inside; modal box inside the viewport; Escape closes with focus back on the trigger and the body reset; Enter reopens with a fresh request; backdrop closes; add to cart from the quick view closes it and then the cart drawer host renders, focus target the trigger; add to cart from the card renders the drawer; no horizontal overflow, no page errors. pdp-complementary and featured-collection-product-grid assert the new loading. Shopify Preview, real Section Rendering variant changes inside the quick view and dynamic checkout pending",
+        "preview_verified": false
+      },
+      "note": "C32 (2026-12-06): quick add 'standard' leaves Dawn modal-opener / quick-add-modal / quick-add.js / quick-add.css and the Dawn secondary button. Kept contracts: form ids, button ids and aria-labelledby, data-product-url, product-form error / sold-out hooks, Dawn quick-add preprocessing of the product page. horizontal_quick_add (arrow / plus icons of the retired Dawn horizontal card) is no longer read. Finding: under the Dawn root font scale the DS d-modal close control (d-btn-sm d-btn-circle, as in the gallery lightbox and facets) is about 18 px on phones and its glyph 6.6 px; same root-scale issue as C21, resolved by the WP-01 decision there. Stays partial: 'bulk' (quick order list modal and volume pricing popover) has no DS contract yet."
     },
     {
       "id": "slideshow",
@@ -846,8 +876,7 @@
         ]
       },
       "legacy_dependencies": [
-        "section-main-product.css (.product__title spacing and link hiding)",
-        "quick-add.css (quick-add-modal title toggle, C32)"
+        "section-main-product.css (.product__title spacing and link hiding)"
       ],
       "consumers": [
         "sections/main-product.liquid"
@@ -856,7 +885,7 @@
         "functional_tests": "pdp-title-price harness (C13a): DS display font and size on h1 and linked h2, escaped title, quick-add toggle kept; Shopify Preview pending",
         "preview_verified": false
       },
-      "note": "C13a: typography from the DS; the product__title wrapper and h1/link pair stay as the quick-add contract until Quick View (C32) and the PDP shell spacing are migrated."
+      "note": "C13a: typography from the DS; the product__title wrapper and h1/link pair stay as the quick-add contract until Quick View (C32) and the PDP shell spacing are migrated. C32 (2026-12-06): in the DS Quick View, plt-quick-view-bridge.js replaces the h1 / hidden link pair with an h2 holding a DS link to the product page (Dawn's quick-add.css toggle keyed on the quick-add-modal element, which no longer renders; its title rules in quick-add.css are dead CSS for an R cycle)."
     },
     {
       "id": "product-detail-disclosure",
@@ -899,7 +928,7 @@
         ]
       },
       "legacy_dependencies": [
-        "snippets/card-product.liquid + component-card.css + quick-add.css/quick-add.js (card and quick add internals, C30/C32)",
+        "snippets/card-product.liquid + component-card.css (card internals, C30); quick add on the DS Quick View since C32 (main-product loads plt-quick-view-bridge.js with enable_quick_add)",
         "snippets/icon-accordion.liquid (merchant icon SVGs in the Dawn svg-wrapper span; given fill=currentColor by the adapter)",
         "assets/global.js ProductRecommendations (Section Rendering load; keeps the block by data-complementary-products)",
         "sections/main-product.liquid legacy branch for lists longer than one page: slideshow-component, component-complementary-products.css (until U4)"

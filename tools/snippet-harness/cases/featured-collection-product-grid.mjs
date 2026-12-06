@@ -237,6 +237,16 @@ export default async ({engine}) => {
   const bulk = await render('fc-bulk', {quick_add: 'bulk'}, collection(4));
   assert.match(bulk, /component-card\.css[\s\S]*component-price\.css/, 'bulk: Dawn card/price sheets for the quick add');
   assert.match(bulk, /class="plt-product-grid list-none m-0 p-0"/, 'bulk: ProductGrid');
+  assert.match(bulk, /quick-add\.css[\s\S]*quick-add-bulk\.js/, 'bulk: Dawn quick add sheet and script');
+  assert.doesNotMatch(bulk, /plt-quick-view-bridge\.js/);
+
+  // Standard quick add (C32): DS Quick View bridge, no Dawn quick add sheet/script, no Dawn card/price sheets.
+  const standard = await render('fc-standard', {quick_add: 'standard'}, collection(4));
+  assert.doesNotMatch(standard, DAWN_CARD_SHEETS, 'standard: Dawn card/price sheet loaded');
+  assert.doesNotMatch(standard, /quick-add\.(?:css|js)|quick-add-bulk\.js|component-volume-pricing\.css|quick-order-list\.css|quantity-popover\.css/);
+  assert.match(standard, /<script src="[^"]*product-form\.js" defer="defer"><\/script>/);
+  assert.match(standard, /<script src="[^"]*plt-quick-view-bridge\.js" defer="defer"><\/script>/);
+  assert.doesNotMatch(standard, /modal-opener|quick-add-modal|quick-add__submit|button--secondary/);
 
   const dawn = DAWN_SHEETS.map(
     (file) => `<style data-source="${file}">${fs.readFileSync(path.join(root, 'assets', file), 'utf8')}</style>`,

@@ -3,8 +3,9 @@
   product-card-price adapter (no Dawn `price*` hooks, so the Dawn price sheet, which the header and the
   collection/search sections load, cannot hide the sale price), the rating is the daisyUI d-rating of the
   DS ReviewRating anatomy (no Dawn rating sheet), and `show_secondary_image` lays the second photo over
-  the first with the DS `plt-product-card__hover-media` hook. Quick add / ATC via product-form +
-  quick-add-modal (no Alpine productCard; C32 moves it to plt-quick-view).
+  the first with the DS `plt-product-card__hover-media` hook. Quick add (card-product-quick-add): since C32
+  `standard` is the DS ATC button or the DS Quick View (`plt-quick-view`); `bulk` and its volume-pricing
+  popover stay on Dawn, so the Dawn volume-pricing / quick-order-list / quantity-popover sheets load only for it.
   C31a: the wrapper takes the grid cell height with `h-full` (the Dawn card sheet set it on `.card-wrapper`), so
   the cards of a row in a DS ProductGrid line up without component-card.css.
   Collection-only (main-collection): collection_grid_free_badge, show_type, show_savings_percentage,
@@ -15,7 +16,7 @@
   assign card_section_id = section_id | default: section.id
 -%}
 {%- unless skip_styles -%}
-  {%- if quick_add != 'none' -%}
+  {%- if quick_add == 'bulk' -%}
     {{ 'component-volume-pricing.css' | asset_url | stylesheet_tag }}
     {{ 'quick-order-list.css' | asset_url | stylesheet_tag }}
     {{ 'quantity-popover.css' | asset_url | stylesheet_tag }}
@@ -270,7 +271,6 @@
           card_product: card_product,
           quick_add: quick_add,
           card_section_id: card_section_id,
-          horizontal_quick_add: horizontal_quick_add,
           lazy_load: lazy_load
         %}
       </div>
