@@ -99,6 +99,8 @@ Leyenda: ✓ ejecutable · ✂ dividido para cumplir E3 · ⛓ espera un gate (m
 | U2 | U | Variante oscura y superficies semánticas de sección | ✓ en el DS |
 | P2 + C80 | P, I | Pin y retirada de overrides de superficie Shopify | ⛓ U2 + H3 |
 | U3 | U | Variantes de layout de Product Gallery que hoy solo cubre la galería legacy: rejilla `stacked`/`columns` en escritorio y móvil sin miniaturas o en dos columnas (`main-product`: `product.lingerie-product`, `product.promocional-product`). Propuesta de C12b | ⛓ decisión humana: añadir las variantes al DS o retirar esas opciones del schema/templates |
+| U4 | U | Indicador de página en el Carousel DS (estilos `dots`/`counter`/`numbers` de `pagination_style`) y comportamiento de páginas para listas cargadas por Section Rendering. Propuesta de C13c: `main-product` complementarios con más productos que `products_per_page` siguen con `slideshow-component` y `component-complementary-products.css` | ⛓ decisión humana: añadir el indicador al DS o retirar `pagination_style` del schema |
+| P4 + C13e | P, I | Pin de U4; complementarios de varias páginas sobre el Carousel DS y retirada de `component-complementary-products.css` | ⛓ U4 + H3 |
 | P3 + C12c | P, I | Pin de U3; `main-product` siempre con el adaptador DS y retirada de `product-media-gallery` y sus dependencias (`media-gallery.js`, `product-thumbnail`, `product-media-modal`) | ⛓ U3 + H3 |
 
 ### Ciclos recurrentes
