@@ -7,7 +7,7 @@
     "ds_candidate": "22ddc7502f3eae1a15c8e69eb49ab79afb6318d6"
   },
   "inventory_complete": false,
-  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media). C31a (2026-12-06): ficha main-search (ProductGrid DS, sin hojas Dawn de card/price) y product-card actualizadas.",
+  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media). C31a (2026-12-06): ficha main-search (ProductGrid DS, sin hojas Dawn de card/price) y product-card actualizadas. C31b (2026-12-06): ficha featured-collection (ProductGrid DS sin slider, sin hojas Dawn de card/price salvo quick add bulk) y product-card actualizadas.",
   "components": [
     {
       "id": "multicolumn",
@@ -303,13 +303,18 @@
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Product Grid",
-          "Product Card"
+          "Product Grid (plt-product-grid without a slider, column cap from columns_mobile / columns_desktop at 990px; 2 on mobile for the editor placeholder)",
+          "Product Card (card-product)",
+          "Button (d-btn d-btn-primary / d-btn-outline) for view all",
+          "Carousel (pending U1: mobile-only carousel; the sliders stay on Dawn)"
         ]
       },
       "legacy_dependencies": [
-        "component-card.css",
-        "component-slider.css"
+        "component-slider.css + Dawn SliderComponent (global.js) for swipe_on_mobile / enable_desktop_slider, with the Dawn grid / slider classes on the list (until U1)",
+        "slider-component wrapper with Dawn page-width / slider-mobile-gutter paddings in both modes; template-collection.css (collection__title, view all, full-width paddings)",
+        "component-card.css + component-price.css only with quick_add 'bulk' (volume pricing popover and modal price, C32)",
+        "title and description: Dawn title-wrapper / heading_size classes (h2/h1/h0/hxl/hxxl, U1) and rte; view_all_style 'link' on Dawn link underlined-link",
+        "mask-blobs.css / mask-arch.svg for image_shape (card-product renders no shape since C30, so the setting has no visible effect)"
       ],
       "consumers": [
         "templates/404.json",
@@ -326,9 +331,10 @@
         "templates/product.promocional-product.json"
       ],
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "featured-collection-product-grid harness (C31b): real section with the Dawn root font scale, the Dawn page width and grid spacing, base.css in the legacy layer and the sheets the section keeps unlayered (component-slider, template-collection, header component-price), at 375/768/1440 px: 404 / list-collections configuration (5 desktop / 1 mobile, 10 of 12 products, view all), defaults (4 / 2, sale price, long title) and editor placeholder (no collection, 3 columns, mobile cap 2) as a plt-product-grid list without Dawn grid or slider hooks; column caps follow the settings at 990 px (2 columns on phones and tablets and 4 on desktop for the defaults, one column below 990 px only for 1 / 5); every card fills its cell; sale price visible; no Dawn card/price sheet; mobile + desktop slider keeps the Dawn SliderComponent markup (Slider-/Slide- ids, prev/next, counter) on one scrolling row; bulk quick add still loads the Dawn card/price sheets; no horizontal overflow. featured-collection-slider / -tablet-grid cases no longer load component-card.css. Shopify Preview pending",
         "preview_verified": false
-      }
+      },
+      "note": "C31b (2026-12-06): without a slider (404, list-collections, editor placeholder, and any configuration whose products fit the columns) the list is a DS ProductGrid instead of the Dawn grid classes (grid--N-col-tablet-down / -desktop; the caps keep the Dawn 990px breakpoint, and the DS grid still steps down when cards would be narrower than the DS card minimum). component-card.css and component-price.css are no longer loaded by the section except for the bulk quick add (card-product price is the product-card-price adapter since C30 and its wrapper has h-full since C31a). Partial guard in check-no-legacy. Stays partial: the sliders (swipe_on_mobile, enable_desktop_slider: used by most templates) stay on Dawn SliderComponent until the DS carousel can be limited to small screens (U1), heading sizes (U1), quick add (C32)."
     },
     {
       "id": "related-products",
@@ -408,7 +414,7 @@
         "snippets/card-product-quick-add.liquid (Dawn product-form / quick-add-modal / snippets/price.liquid in the bulk modal, C32)",
         "assets/a-plt-custom-style.css product card title typography (production parity, WP-01)",
         "assets/template-collection.css Free badge (#38) local colour",
-        "component-card.css / component-price.css still loaded by the consumer sections featured-collection and related-products (C31b–c); main-search no longer loads them (C31a)"
+        "component-card.css / component-price.css still loaded by related-products (C31c) and by featured-collection only for the bulk quick add (C31b); main-search no longer loads them (C31a)"
       ],
       "consumers": [
         "sections/featured-collection.liquid",

@@ -68,6 +68,10 @@ const GUARDED_FILES = {
   // C31a: search results on the DS ProductGrid, no Dawn card/price sheets (section stays partial: form, facets, empty states).
   'sections/main-search.liquid':
     /component-(?:card|price)\.css|class="[^"]*(?<![\w-])(?:grid|product-grid|grid__item|grid--[\w-]+)(?=[\s"])/,
+  // C31b: without a slider, products on the DS ProductGrid; Dawn card/price sheets only for the bulk quick add
+  // (indented under its condition). Section stays partial: sliders on Dawn SliderComponent until U1.
+  'sections/featured-collection.liquid':
+    /^\{\{\s*'component-(?:card|price)\.css'|grid--2-col-tablet-down|class="grid__item\{%/,
   'snippets/header-dropdown-menu.liquid':
     /class="[^"]*(?<![\w-])(?:link--text|link|header__submenu|list-menu--disclosure|list-menu__item--active|global-settings-popup|caption-large|gradient|motion-reduce|focus-inset)(?=[\s"])|color-\{\{/,
 };

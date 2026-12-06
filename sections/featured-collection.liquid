@@ -1,5 +1,16 @@
-{{ 'component-card.css' | asset_url | stylesheet_tag }}
-{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{%- comment -%}
+  WP-05, cycle C31b: without a slider, the products are a DS ProductGrid (`plt-product-grid`) of ProductCard
+  (`card-product`) cells, with the column cap of `columns_mobile` below 990px and `columns_desktop` from 990px (the
+  breakpoint of the Dawn grid classes it replaces). The card price is the product-card-price adapter since C30
+  and the wrapper fills the cell with `h-full` since C31a, so the section no longer loads the Dawn card and price
+  sheets; only the bulk quick add still needs them (volume pricing popover and modal price, C32).
+  The mobile and desktop sliders stay on Dawn SliderComponent / component-slider.css until the DS has a carousel
+  that can be limited to small screens (U1), and the wrapper keeps the Dawn page-width paddings for both modes.
+{%- endcomment -%}
+{%- if section.settings.quick_add == 'bulk' -%}
+  {{ 'component-card.css' | asset_url | stylesheet_tag }}
+  {{ 'component-price.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
 
 {{ 'component-slider.css' | asset_url | stylesheet_tag }}
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
@@ -36,6 +47,21 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+
+  {%- comment -%}
+    Column caps for the DS ProductGrid (no slider), at the breakpoint of the Dawn grid classes it replaces. The
+    editor placeholder keeps the two mobile columns of the Dawn markup. The grid still steps down when cards
+    would be narrower than the DS card minimum.
+  {%- endcomment -%}
+  #shopify-section-{{ section.id }} .plt-product-grid {
+    --plt-product-grid-columns: {% if section.settings.collection == blank %}2{% else %}{{ section.settings.columns_mobile }}{% endif %};
+  }
+
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .plt-product-grid {
+      --plt-product-grid-columns: {{ section.settings.columns_desktop }};
+    }
+  }
 {%- endstyle -%}
 
 {%- liquid
@@ -67,6 +93,11 @@
   assign show_desktop_slider = false
   if section.settings.enable_desktop_slider and products_to_display > section.settings.columns_desktop
     assign show_desktop_slider = true
+  endif
+
+  assign show_slider = false
+  if show_mobile_slider or show_desktop_slider
+    assign show_slider = true
   endif
 -%}
 
@@ -102,7 +133,11 @@
       <ul
         id="Slider-{{ section.id }}"
         data-id="{{ section.id }}"
-        class="grid product-grid contains-card contains-card--product{% if settings.card_style == 'standard' %} contains-card--standard{% endif %} grid--{{ section.settings.columns_desktop }}-col-desktop{% if section.settings.collection == blank %} grid--2-col-tablet-down{% else %} grid--{{ section.settings.columns_mobile }}-col-tablet-down{% endif %}{% if show_mobile_slider or show_desktop_slider %} slider{% if show_desktop_slider %} slider--desktop{% endif %}{% if show_mobile_slider %} slider--tablet grid--peek{% endif %}{% endif %}"
+        {% if show_slider %}
+          class="grid product-grid contains-card contains-card--product{% if settings.card_style == 'standard' %} contains-card--standard{% endif %} grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down slider{% if show_desktop_slider %} slider--desktop{% endif %}{% if show_mobile_slider %} slider--tablet grid--peek{% endif %}"
+        {% else %}
+          class="plt-product-grid list-none m-0 p-0"
+        {% endif %}
         role="list"
         aria-label="{{ 'general.slider.name' | t }}"
       >
@@ -117,7 +152,11 @@
               {% endif %}
               <li
                 id="Slide-{{ section.id }}-{{ forloop.index }}"
-                class="grid__item{% if show_mobile_slider or show_desktop_slider %} slider__slide{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                {% if show_slider %}
+                  class="grid__item slider__slide{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                {% elsif settings.animations_reveal_on_scroll %}
+                  class="scroll-trigger animate--slide-in"
+                {% endif %}
                 {% if settings.animations_reveal_on_scroll %}
                   data-cascade
                   style="--animation-order: {{ forloop.index }};"
@@ -145,8 +184,8 @@
         {%- else -%}
           {%- for i in (1..section.settings.columns_desktop) -%}
             <li
-              class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
               {% if settings.animations_reveal_on_scroll %}
+                class="scroll-trigger animate--slide-in"
                 data-cascade
                 style="--animation-order: {{ forloop.index }};"
               {% endif %}

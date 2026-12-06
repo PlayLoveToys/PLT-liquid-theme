@@ -76,7 +76,8 @@ Leyenda: ✓ ejecutable · ✂ dividido para cumplir E3 · ⛓ espera un gate (m
 | C22 | 04 | Retirar `plt-header-nav-compat.css`; header a `migrated` + `GUARDED_FILES` | `header` | ⛓ C20, C21 |
 | C30 | 05 | `card-product` al contrato Product Card. Hecho: precio con el adaptador `product-card-price` (sin clases Dawn `price*`; el precio rebajado ya no lo oculta `component-price.css`), valoración con `d-rating` y medias estrellas, imagen secundaria con `plt-product-card__hover-media`; overrides #37 de `template-collection.css` retirados. Compra rápida y popover de volumen quedan para C32 | `product-card*`, `price` | ✓ |
 | C31a | 05 | `main-search`. Hecho: resultados en `plt-product-grid` (tope de columnas de `columns_mobile`/`columns_desktop` en el corte de 990 px de la rejilla Dawn) con productos, artículos y páginas; sin `component-card.css`/`component-price.css` (el envoltorio de `card-product` lleva `h-full`); guarda parcial en `check-no-legacy`. Formulario, facetas, estados vacíos y la búsqueda predictiva Dawn de la plantilla siguen pendientes | nuevo `main-search-results` | ✓ |
-| C31b–c | 05 | Consumidores, uno por ciclo: `featured-collection`, `related-products` | `featured-collection-*`, `collection-product-grid` | ✂ ⛓ C30 |
+| C31b | 05 | `featured-collection`. Hecho: sin slider (404, list-collections, placeholder del editor), productos en `plt-product-grid` (tope de columnas de `columns_mobile`/`columns_desktop` en el corte de 990 px; 2 en móvil para el placeholder); `component-card.css`/`component-price.css` solo con el quick add `bulk` (C32); guarda parcial en `check-no-legacy`. Los sliders (`swipe_on_mobile`, `enable_desktop_slider`, la mayoría de las plantillas) siguen en SliderComponent de Dawn hasta U1 | nuevo `featured-collection-product-grid`, `featured-collection-*` | ✓ |
+| C31c | 05 | `related-products` (retirar `component-card.css`/`component-price.css`) | `collection-product-grid` | ⛓ C30 |
 | C32 | 05 | Quick view → `plt-quick-view` | `product-card-quick-add` | ⛓ C30 |
 | C40 | 06 | `image-banner` → Hero | nuevo | ✓ |
 | C41 | 06 | `image-with-text` → Split CTA | nuevo | ✓ |
@@ -94,7 +95,7 @@ Leyenda: ✓ ejecutable · ✂ dividido para cumplir E3 · ⛓ espera un gate (m
 
 | ID | Tipo | Alcance | Veredicto |
 | --- | --- | --- | --- |
-| U1 | U | Carrusel solo móvil y 5 tamaños de encabezado en el contrato (hoy ausentes de `components.md`). Consumidores de los 5 tamaños: `multicolumn` (C44) y el bloque `title` de `featured-product` (`heading_size` `h2`/`h1`/`h0`/`hxl`/`hxxl`, pendiente desde C13d) | ✓ en el DS |
+| U1 | U | Carrusel solo móvil y 5 tamaños de encabezado en el contrato (hoy ausentes de `components.md`). Consumidores de los 5 tamaños: `multicolumn` (C44) y el bloque `title` de `featured-product` (`heading_size` `h2`/`h1`/`h0`/`hxl`/`hxxl`, pendiente desde C13d). Consumidor del carrusel solo móvil (y solo escritorio): los sliders de `featured-collection` (`swipe_on_mobile`/`enable_desktop_slider`, pendientes desde C31b) | ✓ en el DS |
 | P1 | P | Pin al merge de U1 | ⛓ U1 + H3 |
 | C44 | I | `multicolumn` + `multicolumn-2x2`; retirar SliderComponent y `plt-carousel-compat.css` | ⛓ P1 |
 | U2 | U | Variante oscura y superficies semánticas de sección | ✓ en el DS |
