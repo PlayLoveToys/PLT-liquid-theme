@@ -93,6 +93,7 @@ Detalle en [ds-wp-03-pdp.md](ds-wp-03-pdp.md) y [ds-wp-03-dropdown-swatches.md](
 
 - Hecho: CTAs de home con botones DS (#109).
 - Pendiente: multicolumn (cinco tamaños de encabezado, carrusel móvil DS); multicolumn-2x2, slideshow, image-banner, image-with-text, multirow; auditar a-logo-motto y a-matrix. No duplicar secciones para Luxury Brands y Our Values.
+- Bloqueado (C40, 2026-12-06): image-banner sobre el Hero DS. El Hero no tiene variantes para los ajustes de presentación de la sección (dos medias, alto `adapt` y alturas, velo 0–100 %, posición y alineación del contenido, caja de texto con esquema, texto bajo la imagen en móvil, animaciones de imagen, estilos de texto, banner solo de imagen sin encabezado) y ninguno de sus dos consumidores (`blog.custom-blog`, `metaobject/html_pages`) cabe en él. Espera U6 en el DS o la decisión de recortar el schema al Hero.
 - Aceptación: 13 logos y enlaces, tres tarjetas de valores, media aspect-ratio, columnas 1..6, swipe móvil, modos de fondo, cinco tamaños de título y todos los templates que consumen multicolumn.
 
 ### WP-07 — Carrito y transacciones
