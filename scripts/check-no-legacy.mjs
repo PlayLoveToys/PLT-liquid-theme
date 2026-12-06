@@ -60,6 +60,11 @@ const GUARDED_FILES = {
     /class="[^"]*(?<![\w-])(?:accordion(?:__[\w-]+)?|product__accordion|summary__title|rte|h[0-6]|inline-richtext)(?=[\s"])|icon-caret|(?:section|component)-[\w-]+\.css/,
   'snippets/product-detail-complementary.liquid':
     /class="[^"]*(?<![\w-])(?:slider[\w-]*|slideshow[\w-]*|complementary-(?:slide|slider|products__container)[\w-]*|grid__item|grid|accordion(?:__[\w-]+)?|product__accordion|summary__title|list-unstyled|h[0-6])(?=[\s"])|slideshow-component|horizontal_(?:class|quick_add)|icon-caret|(?:section|component)-[\w-]+\.css/,  // C20: header dropdown on DS d-dropdown + d-menu (header stays partial until C21/C22).
+  // C30: card price on product-card-price and rating on d-rating (card stays partial until C32 quick add).
+  'snippets/card-product.liquid':
+    /render\s+'price'|component-(?:rating|price)\.css|class="[^"]*(?<![\w-])(?:price(?:--|__|-item)[\w-]*|price|rating(?:-star|-text)?|unit-price)(?=[\s"])/,
+  'snippets/product-card-price.liquid':
+    /class="[^"]*(?<![\w-])(?:price(?:--|__|-item)[\w-]*|price|unit-price|caption(?:-large)?|rte|volume-pricing-note)(?=[\s"])|(?:section|component)-[\w-]+\.css/,
   'snippets/header-dropdown-menu.liquid':
     /class="[^"]*(?<![\w-])(?:link--text|link|header__submenu|list-menu--disclosure|list-menu__item--active|global-settings-popup|caption-large|gradient|motion-reduce|focus-inset)(?=[\s"])|color-\{\{/,
 };
