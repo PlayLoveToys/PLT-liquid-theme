@@ -7,7 +7,7 @@
     "ds_candidate": "22ddc7502f3eae1a15c8e69eb49ab79afb6318d6"
   },
   "inventory_complete": false,
-  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada.",
+  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media).",
   "components": [
     {
       "id": "multicolumn",
@@ -388,14 +388,19 @@
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Product Card",
-          "Quick View"
+          "Product Card (plt-product-card, plt-product-card__price / __compare-price / __hover-media)",
+          "Review Rating (d-rating d-rating-half, d-mask-star-2)",
+          "Badge (d-badge)",
+          "theme-meta",
+          "Quick View (C32)"
         ]
       },
       "legacy_dependencies": [
-        "component-rating.css",
-        "component-volume-pricing.css",
-        "quantity-popover.css"
+        "component-volume-pricing.css + quick-order-list.css + quantity-popover.css (quick add 'bulk' volume pricing popover, C32)",
+        "snippets/card-product-quick-add.liquid (Dawn product-form / quick-add-modal / snippets/price.liquid in the bulk modal, C32)",
+        "assets/a-plt-custom-style.css product card title typography (production parity, WP-01)",
+        "assets/template-collection.css Free badge (#38) local colour",
+        "component-card.css / component-price.css still loaded by the consumer sections (C31a–c)"
       ],
       "consumers": [
         "sections/featured-collection.liquid",
@@ -406,10 +411,10 @@
         "sections/related-products.liquid"
       ],
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "product-card harness (C30): real card-product with the Dawn price, card and collection sheets loaded unlayered at 375/1440 px: regular, sale (current price visible in the DS accent font and primary colour, compare struck, Sale badge, 33% OFF savings badge, type), sold out, From price, volume pricing range, unit price, editor placeholder; rating 4.5/3.2/3.8 as a d-rating of half stars lit up to the Dawn-rounded rating in the DS warning colour with the review count; secondary image as the DS hover layer (hidden at rest, shown on hover, empty alt, both aspect ratios, not rendered with one photo or the setting off); no Dawn price/rating hooks; no horizontal overflow. Shopify Preview pending",
         "preview_verified": false
       },
-      "note": "C13a finding (for C30): with settings.predictive_search_enabled the header loads component-price.css on every page, and its Dawn rule `.price--on-sale .price__regular { display: none }` hides the current price rendered by snippets/price.liquid (the card comment assumes the sheet is not loaded). The PDP and featured-product (C13d) no longer use snippets/price.liquid; cards, predictive search and glossary-related-products still do."
+      "note": "C30 (2026-12-06): price on the new product-card-price adapter (ProductCard contract price anatomy, no Dawn price* classes), which fixes the sale price hidden by Dawn component-price.css (C13a finding) and lets template-collection.css drop its #37 overrides and the savings pill margin; rating on daisyUI d-rating (half stars with aria-current, Dawn component-rating.css no longer loaded by the card); `show_secondary_image` restored with the DS plt-product-card__hover-media hook (it was passed by featured-collection, main-search and related-products but ignored). Guarded in check-no-legacy. Stays partial: quick add and the bulk volume-pricing popover are Dawn until C32; title typography override and Free badge colour are local. Finding: the DS ReviewRating Liquid renderer marks no star aria-current, so under daisyUI 5 every star keeps opacity 0.2; the theme uses the daisyUI read-only anatomy instead. snippets/price.liquid stays for the quick-add modal, predictive search and glossary related products."
     },
     {
       "id": "slideshow",
