@@ -259,29 +259,12 @@
   >
     <div class="plt-footer__bottom">
       <div class="isolate flex flex-wrap gap-4">
-        {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
-          <localization-form>
-            {%- form 'localization', id: 'FooterCountryForm', class: 'localization-form' -%}
-              <div>
-                <h2 class="d-label theme-label-bold mb-1" id="FooterCountryLabel">{{ 'localization.country_label' | t }}</h2>
-                {%- render 'country-localization', localPosition: 'FooterCountry' -%}
-              </div>
-            {%- endform -%}
-          </localization-form>
-        {%- endif -%}
-
-        {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
-          <localization-form>
-            {%- form 'localization', id: 'FooterLanguageForm', class: 'localization-form' -%}
-              <div>
-                <h2 class="d-label theme-label-bold mb-1" id="FooterLanguageLabel">
-                  {{ 'localization.language_label' | t }}
-                </h2>
-                {%- render 'language-localization', localPosition: 'FooterLanguage' -%}
-              </div>
-            {%- endform -%}
-          </localization-form>
-        {%- endif -%}
+        {%- render 'ds-market-selector',
+          id: section.id,
+          show_country: section.settings.enable_country_selector,
+          show_language: section.settings.enable_language_selector,
+          placement: 'top-start'
+        -%}
       </div>
       <div>
         {%- if section.settings.payment_enable -%}

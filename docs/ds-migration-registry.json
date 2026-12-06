@@ -218,7 +218,8 @@
         "theme": "playlovetoys",
         "components": [
           "Footer",
-          "Newsletter"
+          "Newsletter",
+          "MarketSelector"
         ]
       },
       "legacy_dependencies": [],
@@ -229,7 +230,7 @@
         "functional_tests": "pending",
         "preview_verified": false
       },
-      "note": "Rebuilt with d-footer/d-input/d-btn on plt-gradient-surface; section-footer.css removed; guarded in check:no-legacy (#110). Harness footer-newsletter-input."
+      "note": "Rebuilt with d-footer/d-input/d-btn on plt-gradient-surface; section-footer.css removed; guarded in check:no-legacy (#110). The footer reuses MarketSelector with native Shopify localization forms. Harness footer-newsletter-input."
     },
     {
       "id": "main-collection",

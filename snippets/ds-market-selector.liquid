@@ -1,0 +1,69 @@
+{% doc %}
+  Connects the design-system MarketSelector to Shopify Markets.
+
+  @param {string} id - Unique identifier for this selector
+  @param {boolean} show_country - Whether to offer the country selector
+  @param {boolean} show_language - Whether to offer the language selector
+  @param {string} [placement] - MarketSelector dropdown placement
+{% enddoc %}
+{%- if show_country and localization.available_countries.size > 1 -%}
+  {%- assign country_form_id = id | append: '-country' -%}
+  {%- form 'localization', id: country_form_id, class: 'hidden' -%}{%- endform -%}
+  {%- assign country_currency = localization.country.currency.iso_code -%}
+  {%- assign current_country_label = localization.country.iso_code | append: ' · ' | append: country_currency -%}
+  {%- assign country_aria_label = 'localization.country_label' | t
+    | append: ': ' | append: localization.country.name
+    | append: ' (' | append: country_currency | append: ')'
+  -%}
+  {%- capture country_options -%}
+    {%- for country in localization.available_countries -%}
+      <li>
+        <button
+          type="submit"
+          form="{{ country_form_id | escape }}"
+          name="country_code"
+          value="{{ country.iso_code | escape }}"
+          {% if country.iso_code == localization.country.iso_code %}aria-current="true"{% endif %}
+        >
+          {{ country.name | escape }} ({{ country.currency.iso_code | escape }})
+        </button>
+      </li>
+    {%- endfor -%}
+  {%- endcapture -%}
+{%- endif -%}
+
+{%- if show_language and localization.available_languages.size > 1 -%}
+  {%- assign language_form_id = id | append: '-language' -%}
+  {%- form 'localization', id: language_form_id, class: 'hidden' -%}{%- endform -%}
+  {%- assign current_language_label = localization.language.endonym_name | capitalize -%}
+  {%- assign language_aria_label = 'localization.language_label' | t
+    | append: ': ' | append: current_language_label
+  -%}
+  {%- capture language_options -%}
+    {%- for language in localization.available_languages -%}
+      <li>
+        <button
+          type="submit"
+          form="{{ language_form_id | escape }}"
+          name="language_code"
+          value="{{ language.iso_code | escape }}"
+          lang="{{ language.iso_code | escape }}"
+          {% if language.iso_code == localization.language.iso_code %}aria-current="true"{% endif %}
+        >
+          {{ language.endonym_name | capitalize | escape }}
+        </button>
+      </li>
+    {%- endfor -%}
+  {%- endcapture -%}
+{%- endif -%}
+
+{%- render 'plt-market-selector',
+  country_options: country_options,
+  language_options: language_options,
+  country_aria_label: country_aria_label,
+  language_aria_label: language_aria_label,
+  current_country_label: current_country_label,
+  current_language_label: current_language_label,
+  placement: placement,
+  group_name: id
+-%}
