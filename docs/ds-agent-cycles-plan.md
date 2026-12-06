@@ -69,7 +69,7 @@ Leyenda: ✓ ejecutable · ✂ dividido para cumplir E3 · ⛓ espera un gate (m
 | C10 | 03.3e | Puente `product-variant-picker` ↔ `plt-variant-picker` (`plt:variant-change` ↔ VariantSelects) para los modos ya migrados | `pdp-variant-*` | ✓ |
 | C11 | 03.3e | Combined listings y productos con muchas variantes | nuevo `pdp-variant-combined` | ⛓ C10 |
 | C12a | 03.4 | Galería: imágenes y vídeo con `plt-product-gallery` | `pdp-gallery-mobile-overflow` + nuevo | ✂ ✓ |
-| C12b | 03.4 | Modelos 3D/XR y cambio de media por variante en el adaptador `product-gallery` de C12a; conmutar `main-product`/`featured-product` y decidir layouts `stacked`/`columns` (legacy o tarjeta U) | nuevo | ✂ ⛓ C12a |
+| C12b | 03.4 | Modelos 3D/XR y cambio de media por variante en el adaptador `product-gallery` de C12a; conmutar `main-product`/`featured-product` y decidir layouts `stacked`/`columns` (legacy o tarjeta U). **Decisión:** legacy para `stacked`/`columns` y miniaturas móviles `hide`/`columns`; propuesta U3 | `pdp-gallery-media`, nuevo `pdp-gallery-variant-media` | ✂ ⛓ C12a |
 | C13a–d | 03.5 | `main-product` (2319 líneas) por bloques: título/precio, disclosure, complementarios, `featured-product` | `main-product-pdp-shell` | ✂ ✓ cada uno |
 | C20 | 04 | `header-dropdown-menu` a d-menu; retirar `.header__menu-item.link--text` de `styles/global.css` | `header` | ✓ (CSS) |
 | C21 | 04 | `header-search` + `predictive-search` → `plt-predictive-search` | nuevo `predictive-search` | ✓ |
@@ -98,6 +98,8 @@ Leyenda: ✓ ejecutable · ✂ dividido para cumplir E3 · ⛓ espera un gate (m
 | C44 | I | `multicolumn` + `multicolumn-2x2`; retirar SliderComponent y `plt-carousel-compat.css` | ⛓ P1 |
 | U2 | U | Variante oscura y superficies semánticas de sección | ✓ en el DS |
 | P2 + C80 | P, I | Pin y retirada de overrides de superficie Shopify | ⛓ U2 + H3 |
+| U3 | U | Variantes de layout de Product Gallery que hoy solo cubre la galería legacy: rejilla `stacked`/`columns` en escritorio y móvil sin miniaturas o en dos columnas (`main-product`: `product.lingerie-product`, `product.promocional-product`). Propuesta de C12b | ⛓ decisión humana: añadir las variantes al DS o retirar esas opciones del schema/templates |
+| P3 + C12c | P, I | Pin de U3; `main-product` siempre con el adaptador DS y retirada de `product-media-gallery` y sus dependencias (`media-gallery.js`, `product-thumbnail`, `product-media-modal`) | ⛓ U3 + H3 |
 
 ### Ciclos recurrentes
 

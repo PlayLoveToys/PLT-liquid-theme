@@ -93,7 +93,7 @@
         "functional_tests": "pending",
         "preview_verified": false
       },
-      "note": "Quantity host dropped the Dawn .quantity class (double frame found in dev-ai Preview, a17e293). Preview recheck pending."
+      "note": "Quantity host dropped the Dawn .quantity class (double frame found in dev-ai Preview, a17e293). Preview recheck pending. C12b: thumbnail layouts with mobile thumbnails shown render the DS gallery adapter (snippets/product-gallery.liquid), without the legacy media modal, media-gallery.js or product-modal.js; stacked/columns and mobile hide/columns keep product-media-gallery."
     },
     {
       "id": "buy-buttons",
@@ -170,7 +170,8 @@
       "evidence": {
         "functional_tests": "pending",
         "preview_verified": false
-      }
+      },
+      "note": "C12b: renders the DS gallery adapter (limit 1, selected variant media swapped per variant); legacy media modal, media-gallery.js and product-modal.js no longer loaded."
     },
     {
       "id": "header",
@@ -750,7 +751,7 @@
     },
     {
       "id": "product-gallery",
-      "source": "snippets/product-media-gallery.liquid",
+      "source": "snippets/product-gallery.liquid (DS adapter); snippets/product-media-gallery.liquid (legacy, stacked/columns layouts)",
       "status": "partial",
       "work_package": "WP-03",
       "design_system": {
@@ -760,23 +761,19 @@
         ]
       },
       "legacy_dependencies": [
-        "media-gallery.js",
-        "product-thumbnail.liquid",
-        "product-media.liquid",
-        "product-media-modal.liquid",
-        "component-slider.css / slider-component",
-        "section-main-product.css (product__media-*)",
-        "product-info.js updateMedia (variant media change)"
+        "legacy path only (main-product gallery_layout stacked/columns or mobile_thumbnails hide/columns): media-gallery.js, product-thumbnail.liquid, product-media.liquid, product-media-modal.liquid, component-slider.css / slider-component, section-main-product.css (product__media-*)",
+        "product-model.js + DeferredMedia (global.js): Shopify model loader, behaviour only",
+        "component-model-viewer-ui.css (Shopify model-viewer UI controls, third-party surface)"
       ],
       "consumers": [
         "sections/featured-product.liquid",
         "sections/main-product.liquid"
       ],
       "evidence": {
-        "functional_tests": "C12a: pdp-gallery-media harness renders the new adapter snippets/product-gallery.liquid (images, Shopify video, external video, hide_variants, limit 1, zoom modes) and drives the DS element (thumbnails, keys, selectMedia, lightbox, plt:gallery-change); live sections still render the legacy gallery; Shopify Preview pending",
+        "functional_tests": "C12a: pdp-gallery-media renders the adapter (images, Shopify video, external video, hide_variants, limit 1, zoom modes) and drives the DS element (thumbnails, keys, selectMedia, lightbox, plt:gallery-change). C12b: pdp-gallery-media adds 3D models (deferred <product-model> poster through the production product-model.js/DeferredMedia, viewer fills the frame, XR wrapper hidden until Shopify XR clears data-shopify-xr-hidden) and the section switch-over rules; pdp-gallery-variant-media runs VariantSelects + product-info.js Section Rendering at 375/1440 px: same slides -> selectMedia on the live gallery, hide_variants and limit 1 -> server-rendered gallery replaces it and is upgraded. Shopify Preview pending",
         "preview_verified": false
       },
-      "note": "C12a adds the Shopify data adapter snippets/product-gallery.liquid: DS contract markup and data-plt-gallery-* hooks rendered from product.media (the synchronized plt-product-gallery snippet needs normalized objects that Shopify Liquid cannot build; the contract keeps media markup in the frontend). 3D models are excluded and the adapter is not yet rendered by main-product/featured-product: C12b adds models/XR and the variant media change (product-info.js updateMedia -> selectMedia) and then switches the sections over. Gallery layouts stacked/columns and mobile_thumbnails hide have no DS Product Gallery variant yet (decide in C12b: keep legacy for them or open a U card)."
+      "note": "C12a adds the Shopify data adapter snippets/product-gallery.liquid (DS contract markup and data-plt-gallery-* hooks from product.media; the synchronized plt-product-gallery snippet needs normalized objects Shopify Liquid cannot build). C12b adds 3D models (deferred product-model poster with a DS d-btn, one d-btn 'View in your space' button for the first model, unhidden by product-model.js only where Shopify XR is supported) and the variant media change (product-info.js updateDesignSystemGallery: selectMedia, or the server-rendered gallery when the slide set changes), and switches the sections: featured-product always; main-product when gallery_layout is thumbnail/thumbnail_slider and mobile_thumbnails is show (templates/product.json). Legacy kept, by decision of C12b, for gallery_layout stacked/columns (product.lingerie-product) and mobile_thumbnails hide/columns (product.promocional-product): the DS Product Gallery has a single frame plus thumbnail track and no grid or thumbnail-less mobile variant; proposed upstream card U3. Not carried to the DS path: media_fit, constrain_to_viewport and enable_sticky_info on the media column (DS frame governs; sticky media is WP-03.5 shell work)."
     },
     {
       "id": "product-variant-dropdown-swatch-presentation",
