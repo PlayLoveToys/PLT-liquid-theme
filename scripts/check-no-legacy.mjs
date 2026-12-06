@@ -80,6 +80,12 @@ const GUARDED_FILES = {
   // C32: `standard` quick add on the DS button / DS Quick View (plt-quick-view); `bulk` stays Dawn (quick order list).
   'snippets/card-product-quick-add.liquid':
     /<quick-add-modal|data-modal="#QuickAdd-|horizontal_quick_add|card--horizontal__quick-add|product-form__error-message-wrapper/,
+  // C42: slideshow on the DS Carousel (ds-carousel) with one DS Hero (ds-hero) per slide; trimmed schema, no Dawn
+  // slideshow-component, banner/slider sheets or per-slide <style> overrides.
+  'sections/slideshow.liquid':
+    /(?:section-image-banner|component-slider|component-slideshow)\.css|slideshow-component|\{%-?\s*style\b|<style\b|class="[^"]*(?<![\w-])(?:slideshow[\w-]*|slider[\w-]*|banner[\w-]*|button|button--[\w-]+|content-container[\w-]*|gradient|placeholder|inline-richtext|rte|h[0-6]|hxl|hxxl)(?=[\s"])/,
+  'snippets/ds-hero.liquid':
+    /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:banner[\w-]*|button|button--[\w-]+|rte|inline-richtext|h[0-6]|hxl|hxxl)(?=[\s"])/,
   'snippets/header-dropdown-menu.liquid':
     /class="[^"]*(?<![\w-])(?:link--text|link|header__submenu|list-menu--disclosure|list-menu__item--active|global-settings-popup|caption-large|gradient|motion-reduce|focus-inset)(?=[\s"])|color-\{\{/,
 };

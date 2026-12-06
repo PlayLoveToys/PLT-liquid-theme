@@ -7,7 +7,7 @@
     "ds_candidate": "22ddc7502f3eae1a15c8e69eb49ab79afb6318d6"
   },
   "inventory_complete": false,
-  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media). C31a (2026-12-06): ficha main-search (ProductGrid DS, sin hojas Dawn de card/price) y product-card actualizadas. C31b (2026-12-06): ficha featured-collection (ProductGrid DS sin slider, sin hojas Dawn de card/price salvo quick add bulk) y product-card actualizadas. C31c (2026-12-06): ficha related-products (ProductGrid DS con utilidades DS, sin hojas Dawn de card/price) y product-card actualizadas. C32 (2026-12-06): ficha product-card-quick-add (quick add standard sobre el botón DS y el Quick View DS); product-card, featured-collection, product-detail-title y product-detail-complementary actualizadas. C40 (2026-12-06): ficha image-banner bloqueada (U6). C41 (2026-12-06): ficha image-with-text bloqueada (U7). C42 (2026-12-06): ficha slideshow bloqueada (U8, con U4 y U6); desbloqueada el mismo día por decisión de WP-06 (alcance recortado, U8 descartada).",
+  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media). C31a (2026-12-06): ficha main-search (ProductGrid DS, sin hojas Dawn de card/price) y product-card actualizadas. C31b (2026-12-06): ficha featured-collection (ProductGrid DS sin slider, sin hojas Dawn de card/price salvo quick add bulk) y product-card actualizadas. C31c (2026-12-06): ficha related-products (ProductGrid DS con utilidades DS, sin hojas Dawn de card/price) y product-card actualizadas. C32 (2026-12-06): ficha product-card-quick-add (quick add standard sobre el botón DS y el Quick View DS); product-card, featured-collection, product-detail-title y product-detail-complementary actualizadas. C40 (2026-12-06): ficha image-banner bloqueada (U6). C41 (2026-12-06): ficha image-with-text bloqueada (U7). C42 (2026-12-06): ficha slideshow bloqueada (U8, con U4 y U6); desbloqueada el mismo día por decisión de WP-06 (alcance recortado, U8 descartada). C42 (2026-12-06): ficha slideshow migrada (Carousel DS + Hero DS vía snippets/ds-hero.liquid, alcance recortado).",
   "components": [
     {
       "id": "multicolumn",
@@ -467,25 +467,43 @@
     {
       "id": "slideshow",
       "source": "sections/slideshow.liquid",
-      "status": "pending",
+      "status": "migrated",
       "work_package": "WP-06",
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Carousel"
+          "Carousel (snippets/ds-carousel.liquid: plt-carousel, data-plt-carousel without interval, prev/next d-btn with chevron icons; assets/plt-carousel.js)",
+          "Hero (new theme adapter snippets/ds-hero.liquid: renderer anatomy d-hero plt-hero, plt-hero--media, __media/__overlay/__content/__copy/__actions; h2 heading, image_tag)"
         ]
       },
-      "legacy_dependencies": [
-        "section-image-banner.css",
-        "component-slider.css",
-        "component-slideshow.css"
-      ],
+      "legacy_dependencies": [],
       "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "slideshow-carousel harness (C42): renders the real section with three slides as the first section (image + primary action, image + secondary action, no image with an unlinked action and a rich-text heading with an entity), one slide and the editor preset. No slideshow-component, Dawn sheets, inline <style> or Dawn banner/slider classes; carousel root without autoplay interval; region with the accessibility label; each slide a d-hero plt-hero with an h2, group role and 'n of N' label; first image eager (fetchpriority high only on the first section), the rest lazy; rich text reduced to escaped plain text; one slide renders the Hero without carousel controls. At 375 and 1440 px: slides take the full track width, Previous/Next have accessible names and Next brings slide 2 to the start, copy over media is light, no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
       },
-      "note": "C42 decision (2026-12-06, WP-06): no U8. The section is trimmed to the existing DS Carousel (snippets/ds-carousel.liquid, no autoplay, no page indicator) with one DS Hero per slide (new theme adapter snippets/ds-hero.liquid with the renderer anatomy and an h2 heading). Per-slide typography, color, shadow and gradient overrides are removed from the schema, not turned into DS variants, as are slide height, content position/alignment, text box, overlay, image behavior, layout, bottom margin and the unused cloudinary fields. No theme connected to the repo (PLT-liquid-theme main, dev-ai, stage) uses the section in its templates (checked through the Admin API on 2026-12-06). Heights, positions, text box and overlay come back only if U6 lands for image-banner. Earlier block (same day): the DS Carousel lacked a page indicator (U4) and paused autoplay, and each slide carried the Hero gaps (U6)."
+      "note": "C42 (2026-12-06, WP-06 decision: no U8, trimmed scope). The section renders the DS Carousel (snippets/ds-carousel.liquid, interval_ms 0, chevron icons, sections.slideshow.previous_slideshow/next_slideshow labels) with one DS Hero per slide through the new theme adapter snippets/ds-hero.liquid (same anatomy as renderers/liquid/hero.liquid; h2 heading, Shopify image_tag with responsive widths, first image eager with fetchpriority high when the section is first, the rest lazy; alt from image.alt, then the heading). Slides are full width with the w-full utility (the DS track gives children flex: none). A single slide renders the Hero alone, without carousel controls. Schema kept: section accessibility_info (region aria-label); block slide image, heading (Hero heading), subheading (Hero body), button_label + link (primary action, or secondary outline with button_style_secondary; a label without a link renders no action, as in the DS renderer). heading/subheading stay inline_richtext and are rendered as plain text (strip_html, escape_once). Removed: layout, slide_height, slider_visual, auto_rotate, hide_controls, change_slides_speed, image_behavior, show_text_below, bottom_margin; per slide cloudinary_*, image_overlay_opacity, gradient (4), fonts, px sizes, colors, shadows, heading_size, show_text_box, box_align, text alignments and color_scheme; section-image-banner.css, component-slider.css, component-slideshow.css, per-slide <style> blocks and the theme-editor.js include (its slideshow hooks only targeted slideshow-component). The orphan schema translation keys stay in locales/*.schema.json. No theme connected to the repo uses the section (checked through the Admin API on 2026-12-06). Findings (DS, proposed U9): with the playlovetoys theme the Hero heading keeps the DS h1-h4 color (--plt-color-neutral) and the outline action the DS a color, instead of the light Hero content color, so over media they are dark on the image; under Dawn's root scale (WP-01 decision pending since C21) theme-body-lg measures ~9.6 px at 375 px. Heights, positions, text box and overlay come back only if U6 lands for image-banner. Guarded in check-no-legacy (section and adapter)."
+    },
+    {
+      "id": "ds-hero",
+      "source": "snippets/ds-hero.liquid",
+      "status": "migrated",
+      "work_package": "WP-06",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Hero (contracts/components.md § Hero; anatomy of renderers/liquid/hero.liquid: d-hero plt-hero, plt-hero--media, plt-hero__media/__overlay/__content/__copy/__actions, theme-headline-lg, theme-body-lg, d-badge, d-btn primary/outline)"
+        ]
+      },
+      "legacy_dependencies": [],
+      "consumers": [
+        "sections/slideshow.liquid"
+      ],
+      "evidence": {
+        "functional_tests": "slideshow-carousel harness (C42): anatomy, h2 level, media presentation only with an image, eager/lazy image and fetch priority, alt fallback, escaped plain text without double-escaped entities, primary/secondary actions only with label and URL. Shopify Preview pending",
+        "preview_verified": false
+      },
+      "note": "C42: theme adapter for the DS Hero (no synced snippets/plt-hero.liquid exists). Theme additions outside the visual contract: heading_tag (h1 default, h2), Shopify image through image_tag (widths, sizes, loading, fetchpriority), extra root classes and attributes for the container (carousel slide role), escape_once so the entities Shopify rich text keeps after strip_html are not escaped twice, no empty actions row, no heading element when the heading is blank. Candidate consumer for image-banner once U6 or its schema trim is decided (C40). Guarded in check-no-legacy."
     },
     {
       "id": "image-banner",
