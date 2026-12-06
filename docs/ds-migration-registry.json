@@ -198,7 +198,7 @@
         "component-list-menu.css",
         "plt-header-nav-compat.css (trigger font-size and mega caret, until C22)",
         "header__menu-item / header__active-menu-item on the mega and dropdown triggers (until C22)",
-        "header-search / predictive-search Dawn classes (C21)"
+        "header-search / predictive-search Dawn classes (C21, blocked on U5: DS PredictiveSearch illegible under the Dawn root scaling; patch in docs/agent-patches/C21-header-predictive-search.patch)"
       ],
       "consumers": [
         "sections/header-group.json"
