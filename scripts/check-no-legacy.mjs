@@ -86,6 +86,14 @@ const GUARDED_FILES = {
     /(?:section-image-banner|component-slider|component-slideshow)\.css|slideshow-component|\{%-?\s*style\b|<style\b|class="[^"]*(?<![\w-])(?:slideshow[\w-]*|slider[\w-]*|banner[\w-]*|button|button--[\w-]+|content-container[\w-]*|gradient|placeholder|inline-richtext|rte|h[0-6]|hxl|hxxl)(?=[\s"])/,
   'snippets/ds-hero.liquid':
     /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:banner[\w-]*|button|button--[\w-]+|rte|inline-richtext|h[0-6]|hxl|hxxl)(?=[\s"])/,
+  // C50: cart page on the DS CartSummary (ds-cart-summary) and the DS cart line list; no Dawn page-width / heading /
+  // cart sheets or the theme cart-page-shell overrides.
+  'sections/main-cart-items.liquid':
+    /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:page-width|h[0-6]|hxl|hxxl|cart-page[\w-]*|cart__[\w-]+|cart-items?|button|button--[\w-]+|link|underlined-link)(?=[\s"])/,
+  'sections/main-cart-footer.liquid':
+    /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:page-width|h[0-6]|cart__[\w-]+|totals[\w-]*|discounts[\w-]*|tax-note|field[\w-]*|button|button--[\w-]+|join|join-item)(?=[\s"])/,
+  'snippets/ds-cart-summary.liquid':
+    /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:cart__[\w-]+|totals[\w-]*|button|button--[\w-]+|h[0-6])(?=[\s"])/,
   'snippets/header-dropdown-menu.liquid':
     /class="[^"]*(?<![\w-])(?:link--text|link|header__submenu|list-menu--disclosure|list-menu__item--active|global-settings-popup|caption-large|gradient|motion-reduce|focus-inset)(?=[\s"])|color-\{\{/,
 };
