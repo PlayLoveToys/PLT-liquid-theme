@@ -137,3 +137,13 @@
 .plt-megamenu__title.theme-label-bold {
   font-size: 14px;
 }
+
+/*
+ * DS bug: `plt-filter-bar[orientation="vertical"] .plt-filter-bar { display: flex }`
+ * ties the specificity of the fallback-hiding rule and comes later, so the no-JS
+ * form stayed visible over the live one in the facets drawer and swallowed clicks.
+ * shortcut: theme-side override, drop once the DS pin hides it itself.
+ */
+plt-filter-bar:defined > [data-plt-fallback] {
+  display: none !important;
+}
