@@ -41,6 +41,10 @@ export default async function build({engine}) {
     system: {type: 'region'},
     province_code: 'BC',
   });
+  assert.ok(!regionHtml.includes('ai-map-'), 'no legacy ai-map-* classes (C62)');
+  assert.ok(!regionHtml.includes('page-width'), 'no Dawn page-width wrapper (C62)');
+  assert.ok(regionHtml.includes('plt-container'), 'DS plt-container wrapper (C62)');
+  assert.ok(regionHtml.includes('theme-bordered'), 'map embed in a theme-bordered wrapper (C62)');
   const regionSchema = jsonLd(regionHtml);
   assert.equal(regionSchema.areaServed.name, 'British Columbia', 'plain province name in JSON-LD');
   assert.equal(regionSchema.areaServed.address.addressRegion, 'BC');
