@@ -116,6 +116,14 @@ const GUARDED_FILES = {
     /component-accordion\.css|icon-caret|class="[^"]*(?<![\w-])(?:accordion(?:__[\w-]+)?|rte|h4)(?=[\s"])/,
   'snippets/header-dropdown-menu.liquid':
     /class="[^"]*(?<![\w-])(?:link--text|link|header__submenu|list-menu--disclosure|list-menu__item--active|global-settings-popup|caption-large|gradient|motion-reduce|focus-inset)(?=[\s"])|color-\{\{/,
+  // C62: location_map on the DS SectionHeader anatomy + plt-prose + d-btn with a theme-bordered map embed; no
+  // inline <style>, ai-map-* classes or Dawn page-width wrapper (JSON-LD Service schema and url_encode iframe kept).
+  'blocks/location_map.liquid':
+    /\{%\s*style\s*%\}|ai-map-|ai-other_areas-|class="[^"]*(?<![\w-])page-width(?=[\s"])/,
+  // C62: service-area-link-list on SectionHeader + plt-prose + plt-location-card in plt-auto-grid; no inline
+  // <style> or region-locations__* classes.
+  'blocks/service-area-link-list.liquid':
+    /\{%\s*style\s*%\}|region-locations__|ai_gen_id/,
 };
 
 /** Attribute-style directives only (avoids `[x-cloak]` rules in inline CSS). */
