@@ -103,7 +103,8 @@ export default async ({engine}) => {
       <span class="d-badge d-badge-secondary theme-label-bold">Sale</span>
     </div>`;
 
-  // Mirrors sections/main-product.liquid: outer #price-{{ section.id }} is what
+  // Mirrors sections/featured-product.liquid (main-product renders product-detail-price since C13a,
+  // covered by pdp-title-price): outer #price-{{ section.id }} is what
   // assets/product-info.js updates via Section Rendering (innerHTML swap).
   const pdpContract = `
     <div id="price-harness-section" role="status">

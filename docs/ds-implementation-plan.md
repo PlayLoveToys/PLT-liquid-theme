@@ -52,7 +52,7 @@ WP-03..09 avanzan en paralelo por módulos. Serializar cambios del lockfile, bun
 - DS: auditar/implementar variantes clara y oscura, superficies semánticas de sección, mapeo de cinco tamaños de encabezado y carrusel responsive solo móvil si no están cubiertos por el contrato existente. La superficie degradada ya existe (DS #32).
 - Liquid: eliminar overrides de superficies/texto, estilos de botones merchant y otros tokens visuales residuales después de validar reemplazos; retirar el adaptador del header, `plt-header-nav-compat.css` y SliderComponent al migrar sus consumidores.
 - Completar el [registro](ds-migration-registry.json) con todas las secciones, bloques, snippets, templates, assets y dependencias transitivas; distinguir activo, opcional y sin referencias.
-- `GUARDED_FILES` de `check:no-legacy` cubre hoy 10 archivos (footer, social-icons, multicolumn, main-article, buy-buttons, product-description, token-vars, theme.liquid, article-card, main-product). Añadir cada archivo que pase a `migrated`.
+- `GUARDED_FILES` de `check:no-legacy` cubre hoy 11 archivos (footer, social-icons, multicolumn, main-article, buy-buttons, product-description, token-vars, theme.liquid, article-card, main-product, product-detail-price). Añadir cada archivo que pase a `migrated`.
 - Aceptación: DS controla estilos computados en superficies claras/oscuras; no hay overrides no autorizados; cada excepción tiene plan de eliminación y ningún estado verificado carece de evidencia.
 
 ### WP-02 — Actualizar dependencia
@@ -67,7 +67,7 @@ WP-03..09 avanzan en paralelo por módulos. Serializar cambios del lockfile, bun
 Detalle en [ds-wp-03-pdp.md](ds-wp-03-pdp.md) y [ds-wp-03-dropdown-swatches.md](ds-wp-03-dropdown-swatches.md).
 
 - Hecho: 3.1 descripción con plt-prose; 3.2 botones/alertas DS; 3.3a dropdown con d-select; 3.3b pills como radios d-btn; 3.3c swatches de radio con plt-swatch (DS #28); 3.3d swatches de dropdown (#82); marco Dawn del selector de cantidad eliminado (#94).
-- Pendiente: 3.3e puente del Variant Picker con contrato DS (combined listings, muchas variantes); 3.4 galería (plt-product-gallery: adaptador, modelos 3D/XR, media por variante y conmutación hechos en C12a/C12b; layouts `stacked`/`columns` y móvil sin miniaturas siguen en la galería legacy hasta U3); 3.5 shell, título, disclosure, precio, complementarios, featured-product; 3.6 Preview en cuatro locales.
+- Pendiente: 3.3e puente del Variant Picker con contrato DS (combined listings, muchas variantes); 3.4 galería (plt-product-gallery: adaptador, modelos 3D/XR, media por variante y conmutación hechos en C12a/C12b; layouts `stacked`/`columns` y móvil sin miniaturas siguen en la galería legacy hasta U3); 3.5 shell, disclosure, complementarios, featured-product (título y precio hechos en C13a con `product-detail-title`/`product-detail-price`; corrige el precio rebajado oculto por `component-price.css`, que sigue afectando a tarjetas y búsqueda predictiva); 3.6 Preview en cuatro locales.
 - Conservar IDs de variante, eventos, URL, precios dinámicos, agotados, cantidad, inventario, media, checkout dinámico, errores y carrito.
 - Aceptación: producto simple/multivariante/agotado, variante por URL, cambio de media/precio/disponibilidad, añadir al carrito y compra rápida, teclado y responsive; captura de Preview real.
 

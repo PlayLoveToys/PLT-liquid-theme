@@ -1,0 +1,19 @@
+{% doc %}
+  PDP title block adapter (WP-03.5, cycle C13a): DS Product Detail title typography.
+
+  The `product__title` wrapper and its `h1` / linked `h2` pair are the quick-add contract: the
+  product page shows the `h1`; quick-add-modal (quick-add.css) hides it and shows the link back
+  to the product page. Both headings use the DS ProductDetail title style.
+
+  @param {object} product - Shopify product
+  @param {object} block - Shopify block (editor attributes)
+
+  @example
+  {% render 'product-detail-title', product: product, block: block %}
+{% enddoc %}
+<div class="product__title" {{ block.shopify_attributes }}>
+  <h1 class="theme-headline-lg">{{ product.title | escape }}</h1>
+  <a href="{{ product.url }}" class="product__title">
+    <h2 class="theme-headline-lg">{{ product.title | escape }}</h2>
+  </a>
+</div>
