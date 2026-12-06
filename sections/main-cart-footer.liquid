@@ -1,6 +1,16 @@
+{%- liquid
+  assign summary_heading = 'sections.cart.summary' | t
+  assign total_label = 'sections.cart.estimated_total' | t
+  assign total = cart.total_price | money_with_currency
+  assign checkout_label = 'sections.cart.checkout' | t
+  assign checkout_disabled = false
+  if cart.item_count <= 0
+    assign checkout_disabled = true
+  endif
+-%}
 <div
   data-cart-footer
-  class="page-width mx-auto max-w-3xl py-3 px-3"
+  class="mx-auto max-w-3xl py-3 px-3"
   {% if cart == empty %}
     hidden
   {% endif %}
@@ -11,7 +21,7 @@
         {{ 'sections.cart.note' | t }}
       </label>
       <textarea
-        class="d-textarea w-full"
+        class="d-textarea box-border w-full"
         name="note"
         form="cart"
         id="Cart-note"
@@ -20,9 +30,9 @@
     </div>
   {% endif %}
 
-  <div class="d-card mb-5 p-4">
+  {%- capture summary_rows -%}
     {% if cart.cart_level_discount_applications.size > 0 %}
-      <div class="mb-5">
+      <div>
         <h3 class="theme-label-bold mb-2 text-base">Discounts applied</h3>
 
         <ul class="list-disc pl-5">
@@ -53,94 +63,79 @@
         </ul>
       </div>
     {% else %}
-      <div class="mb-5">
-        <h3 class="theme-label-bold mb-2 text-base">Discount code</h3>
-
-        <form action="{{ routes.cart_url }}" method="post">
-          <div class="join flex w-full">
-            <input
-              type="text"
-              name="discount"
-              id="cart-discount-code"
-              class="d-input join-item w-full"
-              placeholder="Enter discount code"
-            >
-            <button type="submit" name="checkout" class="d-btn d-btn-primary join-item">Apply</button>
-          </div>
-        </form>
-      </div>
+      <form action="{{ routes.cart_url }}" method="post">
+        <label for="cart-discount-code" class="theme-label-bold mb-2 block">Discount code</label>
+        <div class="d-join flex w-full">
+          <input
+            type="text"
+            name="discount"
+            id="cart-discount-code"
+            class="d-input d-join-item w-full"
+            placeholder="Enter discount code"
+          >
+          <button type="submit" name="checkout" class="d-btn d-btn-primary d-join-item">Apply</button>
+        </div>
+      </form>
     {% endif %}
-  </div>
+  {%- endcapture -%}
 
-  <div class="d-card mb-5 p-4">
-    <div class="flex items-center justify-between">
-      <span class="text-lg font-semibold">
-        {{ 'sections.cart.estimated_total' | t }}
-      </span>
-
-      <strong class="text-xl" data-cart-total>
-        {{ cart.total_price | money_with_currency }}
-      </strong>
-    </div>
-
-    <p class="mt-2 text-sm text-base-content/70">
-      {% if cart.duties_included and cart.taxes_included %}
-        {% if shop.shipping_policy.body == blank %}
-          {{ 'sections.cart.duties_and_taxes_included_shipping_at_checkout_without_policy' | t }}
-        {% else %}
-          {{
-            'sections.cart.duties_and_taxes_included_shipping_at_checkout_with_policy_html'
-            | t: link: shop.shipping_policy.url
-          }}
-        {% endif %}
-      {% elsif cart.duties_included == false and cart.taxes_included %}
-        {% if shop.shipping_policy.body == blank %}
-          {{ 'sections.cart.taxes_included_shipping_at_checkout_without_policy' | t }}
-        {% else %}
-          {{ 'sections.cart.taxes_included_shipping_at_checkout_with_policy_html' | t: link: shop.shipping_policy.url }}
-        {% endif %}
-      {% elsif cart.duties_included and cart.taxes_included == false %}
-        {% if shop.shipping_policy.body == blank %}
-          {{ 'sections.cart.duties_included_taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
-        {% else %}
-          {{
-            'sections.cart.duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html'
-            | t: link: shop.shipping_policy.url
-          }}
-        {% endif %}
+  {%- capture summary_note -%}
+    {% if cart.duties_included and cart.taxes_included %}
+      {% if shop.shipping_policy.body == blank %}
+        {{ 'sections.cart.duties_and_taxes_included_shipping_at_checkout_without_policy' | t }}
       {% else %}
-        {% if shop.shipping_policy.body == blank %}
-          {{ 'sections.cart.taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
-        {% else %}
-          {{
-            'sections.cart.taxes_at_checkout_shipping_at_checkout_with_policy_html'
-            | t: link: shop.shipping_policy.url
-          }}
-        {% endif %}
+        {{
+          'sections.cart.duties_and_taxes_included_shipping_at_checkout_with_policy_html'
+          | t: link: shop.shipping_policy.url
+        }}
       {% endif %}
-    </p>
-  </div>
-
-  <div class="mt-4">
-    <button
-      type="submit"
-      name="checkout"
-      form="cart"
-      id="checkout"
-      class="d-btn d-btn-block d-btn-lg d-btn-link w-full{% if cart.item_count > 0 %} ring-2 ring-primary{% endif %}"
-      {% if cart.item_count <= 0 %}
-        disabled
+    {% elsif cart.duties_included == false and cart.taxes_included %}
+      {% if shop.shipping_policy.body == blank %}
+        {{ 'sections.cart.taxes_included_shipping_at_checkout_without_policy' | t }}
+      {% else %}
+        {{ 'sections.cart.taxes_included_shipping_at_checkout_with_policy_html' | t: link: shop.shipping_policy.url }}
       {% endif %}
-    >
-      {{ 'sections.cart.checkout' | t }}
-    </button>
+    {% elsif cart.duties_included and cart.taxes_included == false %}
+      {% if shop.shipping_policy.body == blank %}
+        {{ 'sections.cart.duties_included_taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
+      {% else %}
+        {{
+          'sections.cart.duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html'
+          | t: link: shop.shipping_policy.url
+        }}
+      {% endif %}
+    {% else %}
+      {% if shop.shipping_policy.body == blank %}
+        {{ 'sections.cart.taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
+      {% else %}
+        {{
+          'sections.cart.taxes_at_checkout_shipping_at_checkout_with_policy_html'
+          | t: link: shop.shipping_policy.url
+        }}
+      {% endif %}
+    {% endif %}
+  {%- endcapture -%}
 
-    {% if additional_checkout_buttons %}
-      <div class="mt-3">
+  {%- capture summary_extra -%}
+    {%- if additional_checkout_buttons -%}
+      <div class="w-full">
         {{ content_for_additional_checkout_buttons }}
       </div>
-    {% endif %}
-  </div>
+    {%- endif -%}
+  {%- endcapture -%}
+
+  {% render 'ds-cart-summary',
+    heading: summary_heading,
+    subtotal: total,
+    subtotal_label: total_label,
+    subtotal_attributes: 'data-cart-total',
+    rows: summary_rows,
+    note: summary_note,
+    checkout_label: checkout_label,
+    checkout_form: 'cart',
+    checkout_disabled: checkout_disabled,
+    children: summary_extra
+  %}
 </div>
 
 {% schema %}

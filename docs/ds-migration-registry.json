@@ -627,47 +627,68 @@
     {
       "id": "main-cart-items",
       "source": "sections/main-cart-items.liquid",
-      "status": "partial",
+      "status": "migrated",
       "work_package": "WP-07",
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Cart Line",
-          "Quantity Selector"
+          "Cart (style hook plt-cart-lines: unstyled list with the DS 1rem gap; one <plt-cart-line> per Shopify line through snippets/cart-item-b.liquid)",
+          "Cart Line / Quantity Selector (<plt-cart-line> web component; assets/plt-cart-drawer-bridge.js owns /cart/change.js and refreshes the page by Section Rendering)",
+          "Button (d-btn outline / primary) for continue shopping; type scale theme-headline-sm (title) and theme-body-lg (empty text)"
         ]
       },
-      "legacy_dependencies": [
-        "cart-item-b: auditar dependencias transitivas"
-      ],
+      "legacy_dependencies": [],
       "consumers": [
         "templates/cart.json"
       ],
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "cart-page-shell harness (C50): renders main-cart-items and main-cart-footer together under the Dawn root font scale with base.css in the legacy layer and a-plt-custom-style.css unlayered: two lines (image + no image, variant, sale line), empty cart and a cart-level discount with the cart note and dynamic checkout buttons. Markup: no Dawn page-width / h1 / cart-page-shell / cart__ hooks, sheets or inline styles; form#cart around a plt-cart-lines list with one plt-cart-line per line; translated remove label; [data-cart-fragment] hook; empty cart without form. At 375 and 1440 px: title on the DS headline scale, empty text on the DS body scale, list without bullets, margin or padding and lines 1rem apart (no theme margin), plt-cart-line upgrades with its quantity selector and labelled remove buttons, lines and summary share one column, no horizontal overflow, no page errors. Shopify Preview pending (C01)",
         "preview_verified": false
-      }
+      },
+      "note": "C50 (2026-12-06). The shell uses mx-auto max-w-3xl (the footer's column) instead of page-width plus the theme override .cart-page-shell { max-width: 44rem } in a-plt-custom-style.css, so the lines column is 48rem like the summary; the cart page rules of a-plt-custom-style.css (44rem width, h1 clamp, empty text size, list reset, 0.75rem margin between lines on top of the DS gap) are retired. cart-item-b keeps the hand-written <plt-cart-line> markup: the synced plt-cart-line.liquid adapter takes a normalized `line` object that Shopify Liquid cannot build, and its no-JS form would nest inside form#cart. Findings for the next WP-07 cycle: a line without an image loses its media column (Dawn base.css hides the empty div:empty that Lit renders, so title and price shift one column left); no no-JS fallback for the page lines. Guarded in check-no-legacy."
     },
     {
       "id": "main-cart-footer",
       "source": "sections/main-cart-footer.liquid",
-      "status": "partial",
+      "status": "migrated",
       "work_package": "WP-07",
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Cart Summary"
+          "CartSummary (theme adapter snippets/ds-cart-summary.liquid: aside.d-card plt-cart-summary, d-card-title theme-headline-sm, plt-cart-summary__row theme-label-bold, theme-meta note, d-card-actions with the d-btn-primary d-btn-block checkout)",
+          "Textarea (d-textarea) for the cart note; Join + Input + Button (d-join, d-input, d-btn-primary) for the discount code"
         ]
       },
-      "legacy_dependencies": [
-        "auditar dependencias transitivas"
-      ],
+      "legacy_dependencies": [],
       "consumers": [
         "templates/cart.json"
       ],
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "cart-page-shell harness (C50): CartSummary anatomy with the translated heading, estimated total in [data-cart-total], tax / duties note with the shipping policy link, Shopify checkout button (button#checkout type=submit name=checkout form=cart, disabled with an empty cart), labelled discount code form posting to /cart, applied cart-level discounts inside the summary instead of the form, cart note textarea (form=cart) and dynamic checkout buttons after the checkout action; footer hidden with an empty cart ([data-cart-footer] Section Rendering hook kept). At 375 and 1440 px: the checkout button fills the card, the cart note and the summary share the same edges, the summary lines up with the cart lines. cart-footer-alpine-free stays as a smoke render. Shopify Preview pending (C01)",
         "preview_verified": false
-      }
+      },
+      "note": "C50 (2026-12-06). The estimated total, tax note and checkout move from two ad hoc d-card blocks into the DS CartSummary; the discount block renders inside the summary (rows slot) so the heading order is h2 Order summary > h3 Discounts applied; the discount input gets a label (the h3 'Discount code' becomes its <label>) and the unprefixed daisyUI join classes (no effect under the d- prefix) become d-join / d-join-item; the cart note textarea gets box-border (no preflight: it overflowed the column by its padding). New locale key sections.cart.summary (en, es, fr). The checkout is the CartSummary primary block button instead of the d-btn-link with a ring. Pending: the discount strings ('Discount code', 'Enter discount code', 'Apply', 'Discounts applied') are still hard-coded English as before. Guarded in check-no-legacy."
+    },
+    {
+      "id": "ds-cart-summary",
+      "source": "snippets/ds-cart-summary.liquid",
+      "status": "migrated",
+      "work_package": "WP-07",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "CartSummary (contracts/components.md § CartSummary; anatomy of renderers/liquid/cart-summary.liquid)"
+        ]
+      },
+      "legacy_dependencies": [],
+      "consumers": [
+        "sections/main-cart-footer.liquid"
+      ],
+      "evidence": {
+        "functional_tests": "cart-page-shell harness (C50): anatomy, heading, row label and amount attributes, rows slot, trusted note, checkout as a form submit button (id, name, form, disabled) and children after it. Shopify Preview pending",
+        "preview_verified": false
+      },
+      "note": "C50: theme adapter for the DS CartSummary (no synced snippets/plt-cart-summary.liquid exists). Theme additions outside the visual contract: subtotal_label (the renderer hard-codes 'Subtotal'), subtotal_attributes, rows (trusted HTML between heading and amount), note as trusted HTML (Shopify tax sentences carry a link), checkout_form (Shopify's button#checkout submitting form#cart) next to checkout_url, checkout_disabled, attributes. Guarded in check-no-legacy."
     },
     {
       "id": "main-blog",

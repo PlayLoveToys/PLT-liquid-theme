@@ -1,9 +1,9 @@
 <div
-  class="page-width cart-page-shell mx-auto py-3 px-3"
+  class="mx-auto max-w-3xl py-3 px-3"
   data-cart-fragment
 >
   <div class="mb-5 mx-2 flex items-center justify-between">
-    <h1 class="m-0 h1">
+    <h1 class="m-0 theme-headline-sm">
       {{ 'sections.cart.title' | t }}
     </h1>
 
@@ -16,8 +16,8 @@
   </div>
 
   {% if cart == empty %}
-    <div class="cart-page-shell__empty py-6 text-center">
-      <p class="cart-page-shell__empty-text mb-4 text-lg">
+    <div class="py-6 text-center">
+      <p class="theme-body-lg mb-4">
         {{ 'sections.cart.empty' | t }}
       </p>
       <a href="{{ routes.all_products_collection_url }}" class="d-btn d-btn-primary">
@@ -26,7 +26,7 @@
     </div>
   {% else %}
     <form action="{{ routes.cart_url }}" method="post" id="cart">
-      <ul class="plt-cart-lines cart-page__lines">
+      <ul class="plt-cart-lines">
         {% for item in cart.items %}
           {% render 'cart-item-b', item: item %}
         {% endfor %}

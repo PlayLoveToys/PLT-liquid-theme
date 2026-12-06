@@ -103,6 +103,7 @@ Detalle en [ds-wp-03-pdp.md](ds-wp-03-pdp.md) y [ds-wp-03-dropdown-swatches.md](
 ### WP-07 — Carrito y transacciones
 
 - Estado: cart-drawer y cart-item-b ya renderizan plt-cart-drawer/plt-cart-line; falta inventario de dependencias Dawn y Cart Summary/Incentive Bar.
+- Hecho (C50): página de carrito sobre el CartSummary DS (`snippets/ds-cart-summary.liquid`, checkout `button#checkout` de Shopify sobre `form#cart`, descuentos y nota de impuestos en la tarjeta) y la lista de líneas DS sin `page-width`, `h1` Dawn ni las reglas del carrito de `a-plt-custom-style.css`; `main-cart-items` y `main-cart-footer` en `migrated` y guardadas. Pendiente: línea sin imagen bajo `div:empty` de Dawn, alternativa sin JS de las líneas de la página, textos del descuento traducidos, Incentive Bar. Preview pendiente (C01).
 - Mantener Shopify como motor de carrito/checkout; verificar moneda, descuentos, cantidades, eliminar líneas, vacíos, errores, sincronización drawer/página, regalos y checkout.
 
 ### WP-08 — Editorial y contenido

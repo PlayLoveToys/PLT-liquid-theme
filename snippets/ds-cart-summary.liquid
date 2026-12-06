@@ -1,0 +1,68 @@
+{% doc %}
+  PLT Design System CartSummary (contracts/components.md § CartSummary), theme adapter (WP-07, cycle C50).
+
+  Same anatomy as the DS renderer `renderers/liquid/cart-summary.liquid` (`aside.d-card plt-cart-summary` >
+  `d-card-body` > `h2.d-card-title theme-headline-sm`, a `plt-cart-summary__row theme-label-bold` with label and
+  amount, an optional `theme-meta` note and `d-card-actions` with the `d-btn-primary d-btn-block` checkout action
+  followed by `children`). Theme additions, all outside the visual contract: the row label is a parameter (the
+  renderer hard-codes "Subtotal"; the cart shows the estimated total), `rows` is trusted HTML rendered between the
+  heading and the amount row (cart discounts), `note` is trusted HTML (Shopify's tax and shipping sentences carry a
+  policy link), extra attributes go on the amount, and the checkout action can submit a form (`checkout_form`: a
+  `<button type="submit" name="checkout">` with that `form` and `id="checkout"`, as Shopify's cart page expects)
+  instead of linking to `checkout_url`.
+
+  @param {string} subtotal - Formatted amount (required by the DS contract)
+  @param {string} [heading] - Card heading (default: Order summary)
+  @param {string} [subtotal_label] - Amount row label (default: Subtotal)
+  @param {string} [subtotal_attributes] - Extra pre-escaped attributes on the amount
+  @param {string} [rows] - Trusted HTML between the heading and the amount row
+  @param {string} [note] - Trusted HTML note under the amount row
+  @param {string} [checkout_label] - Checkout action label (default: Checkout)
+  @param {string} [checkout_url] - Checkout link (used when checkout_form is blank)
+  @param {string} [checkout_form] - Form id the checkout button submits (Shopify cart form)
+  @param {boolean} [checkout_disabled] - Disable the checkout button
+  @param {string} [children] - Trusted HTML after the checkout action (additional checkout buttons)
+  @param {string} [attributes] - Extra pre-escaped attributes on the root
+
+  @example
+  {% render 'ds-cart-summary', heading: heading, subtotal: amount, subtotal_label: label, checkout_form: 'cart', checkout_label: label %}
+{% enddoc %}
+<aside
+  class="d-card bg-base-100 theme-bordered theme-elevated plt-cart-summary"
+  {%- if attributes != blank %} {{ attributes }}{% endif %}
+>
+  <div class="d-card-body">
+    <h2 class="d-card-title theme-headline-sm">{{ heading | default: 'Order summary' | escape }}</h2>
+    {%- if rows != blank -%}
+      {{ rows }}
+    {%- endif -%}
+    <div class="plt-cart-summary__row theme-label-bold">
+      <span>{{ subtotal_label | default: 'Subtotal' | escape }}</span>
+      <span{% if subtotal_attributes != blank %} {{ subtotal_attributes }}{% endif %}>{{ subtotal | escape }}</span>
+    </div>
+    {%- if note != blank -%}
+      <p class="theme-meta">{{ note }}</p>
+    {%- endif -%}
+    <div class="d-card-actions">
+      {%- if checkout_form != blank -%}
+        <button
+          type="submit"
+          name="checkout"
+          form="{{ checkout_form | escape }}"
+          id="checkout"
+          class="d-btn d-btn-primary d-btn-block theme-bordered theme-elevated theme-label-bold"
+          {%- if checkout_disabled %} disabled{% endif %}
+        >
+          {{- checkout_label | default: 'Checkout' | escape -}}
+        </button>
+      {%- elsif checkout_url != blank -%}
+        <a class="d-btn d-btn-primary d-btn-block theme-bordered theme-elevated theme-label-bold" href="{{ checkout_url | escape }}">
+          {{- checkout_label | default: 'Checkout' | escape -}}
+        </a>
+      {%- endif -%}
+      {%- if children != blank -%}
+        {{ children }}
+      {%- endif -%}
+    </div>
+  </div>
+</aside>
