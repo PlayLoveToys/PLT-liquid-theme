@@ -50,7 +50,8 @@ const GUARDED_FILES = {
     /--plt-(?:color-(?:primary|secondary|accent|info|success|warning|error)|font-|radius-|border-|shadow-)/,
   'layout/theme.liquid': /settings\.type_(?:body|header)_font/,
   'snippets/article-card.liquid': /class="[^"]*(?<![\w-])(?:card(?:__|--|-wrapper\b|\s|")|article-card__)|component-article-card\.css/,
-  'sections/main-product.liquid': /plt_qty_host_attrs\s*=.*\bclass="[^"]*\bquantity(?=[\s"])/,
+  // C32: complementary quick add on the DS Quick View bridge, never Dawn quick-add.css / quick-add.js again.
+  'sections/main-product.liquid': /plt_qty_host_attrs\s*=.*\bclass="[^"]*\bquantity(?=[\s"])|quick-add\.(?:css|js)\b/,
   // C13d: price block on product-detail-price (no Dawn price snippet or sheet), DS view-details link.
   'sections/featured-product.liquid':
     /component-price\.css|render\s+'price'|class="[^"]*(?<![\w-])(?:product__view-details|animate-arrow|volume-pricing-note|product__tax)(?=[\s"])/,
@@ -71,11 +72,14 @@ const GUARDED_FILES = {
   // C31b: without a slider, products on the DS ProductGrid; Dawn card/price sheets only for the bulk quick add
   // (indented under its condition). Section stays partial: sliders on Dawn SliderComponent until U1.
   'sections/featured-collection.liquid':
-    /^\{\{\s*'component-(?:card|price)\.css'|grid--2-col-tablet-down|class="grid__item\{%/,
+    /^\{\{\s*'component-(?:card|price)\.css'|grid--2-col-tablet-down|class="grid__item\{%|quick-add\.js\b/,
   // C31c: recommendations on the DS ProductGrid, no Dawn card/price sheets and no Dawn grid hooks (section stays
   // partial: heading sizes and section-related-products.css until U1).
   'sections/related-products.liquid':
     /component-(?:card|price)\.css|class="[^"]*(?<![\w-])(?:grid|product-grid|grid__item|grid--[\w-]+)(?=[\s"])/,
+  // C32: `standard` quick add on the DS button / DS Quick View (plt-quick-view); `bulk` stays Dawn (quick order list).
+  'snippets/card-product-quick-add.liquid':
+    /<quick-add-modal|data-modal="#QuickAdd-|horizontal_quick_add|card--horizontal__quick-add|product-form__error-message-wrapper/,
   'snippets/header-dropdown-menu.liquid':
     /class="[^"]*(?<![\w-])(?:link--text|link|header__submenu|list-menu--disclosure|list-menu__item--active|global-settings-popup|caption-large|gradient|motion-reduce|focus-inset)(?=[\s"])|color-\{\{/,
 };

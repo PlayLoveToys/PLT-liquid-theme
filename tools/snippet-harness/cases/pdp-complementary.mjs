@@ -163,15 +163,16 @@ export default async ({engine}) => {
     );
     assert.doesNotMatch(out, /slideshow-component|component-complementary-products\.css|icon-caret/, name);
     assert.match(out, /component-card\.css/, `${name}: card sheet still linked (card-product, C30)`);
-    assert.equal(/quick-add__submit/.test(out), b.settings.enable_quick_add, `${name}: quick add follows the setting`);
-    assert.equal(/quick-add\.js/.test(out), b.settings.enable_quick_add, name);
+    assert.equal(/name="add"|data-quick-view-open/.test(out), b.settings.enable_quick_add, `${name}: quick add follows the setting`);
+    assert.equal(/plt-quick-view-bridge\.js/.test(out), b.settings.enable_quick_add, name);
+    assert.doesNotMatch(out, /quick-add\.(?:css|js)|quick-add__submit|modal-opener|quick-add-modal/, `${name}: no Dawn quick add (C32)`);
   }
   assert.match(html.live, new RegExp(`<details id="Details-complementary_live-${SECTION}" class="d-collapse d-collapse-arrow theme-bordered" open>`));
   assert.match(html.live, new RegExp(`class="d-collapse-content" id="ProductAccordion-complementary_live-${SECTION}"`));
   assert.match(html.live, /<h2 class="theme-label-bold m-0">Pairs well with<\/h2>/);
   assert.match(html.live, /<svg fill="currentColor" aria-hidden="true" focusable="false" /, 'merchant icon follows the text colour');
   assert.match(html.live, /Massage &lt;oil&gt; &amp; candle/, 'card title escaped');
-  assert.match(html.live, /modal-opener data-modal="#QuickAdd-3"/, 'multi-variant quick add opens the modal');
+  assert.match(html.live, new RegExp(`<plt-quick-view id="QuickView-${SECTION}-3">`), 'multi-variant quick add opens the DS Quick View (C32)');
   assert.doesNotMatch(html.plain, /<details|d-collapse|<svg fill/, 'plain heading has no disclosure');
   assert.match(html.plain, /<h2 class="theme-headline-sm m-0">Complete &lt;the&gt; look<\/h2>/);
 
@@ -192,8 +193,8 @@ export default async ({engine}) => {
     <span id="probe-label" class="theme-label-bold">x</span>
     <span id="probe-headline" class="theme-headline-sm">x</span>
   </div>`;
-  // quick-add.js extends global.js classes the harness page does not load; the quick-add markup stays.
-  const page = (out) => out.replace(/<script src="[^"]*quick-add\.js"[^>]*><\/script>/g, '');
+  // The quick view bridge is exercised by product-card-quick-add; the quick add markup stays.
+  const page = (out) => out.replace(/<script src="[^"]*plt-quick-view-bridge\.js"[^>]*><\/script>/g, '');
 
   const responses = ['live', 'legacy', 'initial']
     .map((name) => `<template id="response-${name}"><div id="shopify-section-${SECTION}">${page(html[name])}</div></template>`)
@@ -253,7 +254,7 @@ export async function verify({root}) {
               return box.width > 100 && box.left >= listBox.left - 1 && box.right <= listBox.right + 1;
             }),
             images: cards.filter((card) => card.querySelector('.plt-media-card__media img')?.getAttribute('src')).length,
-            quickAdd: root.querySelectorAll('.quick-add__submit').length,
+            quickAdd: root.querySelectorAll('button[name="add"], [data-quick-view-open]').length,
             open: details?.open ?? null,
             summaryCursor: summary ? s(summary).cursor : null,
             arrow: summary ? s(summary, '::after').content : null,

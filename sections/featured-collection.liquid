@@ -3,7 +3,9 @@
   (`card-product`) cells, with the column cap of `columns_mobile` below 990px and `columns_desktop` from 990px (the
   breakpoint of the Dawn grid classes it replaces). The card price is the product-card-price adapter since C30
   and the wrapper fills the cell with `h-full` since C31a, so the section no longer loads the Dawn card and price
-  sheets; only the bulk quick add still needs them (volume pricing popover and modal price, C32).
+  sheets; only the bulk quick add still needs them (volume pricing popover and modal price).
+  C32: the `standard` quick add is the DS Quick View (plt-quick-view + plt-quick-view-bridge.js) and the DS
+  ATC button, without the Dawn quick add sheet and script; `bulk` keeps the Dawn quick add sheet and scripts.
   The mobile and desktop sliders stay on Dawn SliderComponent / component-slider.css until the DS has a carousel
   that can be limited to small screens (U1), and the wrapper keeps the Dawn page-width paddings for both modes.
 {%- endcomment -%}
@@ -20,15 +22,15 @@
 {%- endif -%}
 
 {%- unless section.settings.quick_add == 'none' -%}
-  {{ 'quick-add.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 {%- endunless -%}
 
 {%- if section.settings.quick_add == 'standard' -%}
-  <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'plt-quick-view-bridge.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
 
 {%- if section.settings.quick_add == 'bulk' -%}
+  {{ 'quick-add.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'quick-add-bulk.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
