@@ -77,7 +77,28 @@
       <div class="featured-product product product--{{ section.settings.media_size }} grid grid--1-col gradient color-{{ section.settings.color_scheme }} product--{{ section.settings.media_position }}{% if section.settings.secondary_background == false %} isolate{% endif %} {% if product.media.size > 0 or section.settings.product == blank %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
         <div class="grid__item product__media-wrapper">
           {%- unless placeholder -%}
-            {% render 'product-media-gallery', product: product, variant_images: variant_images, limit: 1 %}
+            {%- liquid
+              case section.settings.media_size
+                when 'large'
+                  assign gallery_vw = 65
+                when 'small'
+                  assign gallery_vw = 45
+                else
+                  assign gallery_vw = 55
+              endcase
+              assign gallery_sizes = '(min-width: 990px) calc(' | append: gallery_vw | append: 'vw - 10rem), (min-width: 750px) calc(100vw - 11.5rem), calc(100vw - 4rem)'
+              assign gallery_id = 'ProductGallery-' | append: section.id
+            -%}
+            {% render 'product-gallery',
+              product: product,
+              variant_images: variant_images,
+              hide_variants: section.settings.hide_variants,
+              limit: 1,
+              image_zoom: section.settings.image_zoom,
+              loop: section.settings.enable_video_looping,
+              sizes: gallery_sizes,
+              gallery_id: gallery_id
+            %}
           {%- else -%}
             <div class="product__media-item">
               <div
@@ -473,7 +494,6 @@
           </section>
         </div>
       </div>
-      {% render 'product-media-modal', product: product, variant_images: variant_images %}
     </div>
   </section>
 
@@ -508,10 +528,6 @@
     </script>
   {%- endif -%}
 
-  {% if product.media.size > 0 %}
-    <script src="{{ 'product-modal.js' | asset_url }}" defer="defer"></script>
-    <script src="{{ 'media-gallery.js' | asset_url }}" defer="defer"></script>
-  {% endif %}
 </product-info>
 
 {% schema %}

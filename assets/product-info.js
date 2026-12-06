@@ -377,6 +377,8 @@ if (!customElements.get('product-info')) {
       updateMedia(html, variantFeaturedMediaId) {
         if (!variantFeaturedMediaId) return;
 
+        if (this.updateDesignSystemGallery(html, variantFeaturedMediaId)) return;
+
         const mediaGallerySource = this.querySelector('media-gallery ul');
         const mediaGalleryDestination = html.querySelector(`media-gallery ul`);
 
@@ -443,6 +445,28 @@ if (!customElements.get('product-info')) {
         const modalContent = this.productModal?.querySelector(`.product-media-modal__content`);
         const newModalContent = html.querySelector(`product-modal .product-media-modal__content`);
         if (modalContent && newModalContent) modalContent.innerHTML = newModalContent.innerHTML;
+      }
+
+      // DS product gallery (snippets/product-gallery.liquid). Same slides: select the variant's
+      // featured media. Different slides (hide_variants, featured-product's single media): take the
+      // server-rendered gallery, which already selects it.
+      updateDesignSystemGallery(html, variantFeaturedMediaId) {
+        const gallery = this.querySelector('plt-product-gallery');
+        if (!gallery) return false;
+
+        const nextGallery = html.querySelector('plt-product-gallery');
+        const slideIds = (element) =>
+          Array.from(element.querySelectorAll('[data-plt-gallery-slide]'), (slide) => slide.dataset.mediaId).join(',');
+
+        if (nextGallery && slideIds(nextGallery) !== slideIds(gallery)) {
+          const replacement = document.importNode(nextGallery, true);
+          gallery.replaceWith(replacement);
+          window.ProductModel?.syncXRButtons?.(replacement);
+          window.ShopifyXR?.setupXRElements?.();
+        } else {
+          gallery.selectMedia?.(String(variantFeaturedMediaId));
+        }
+        return true;
       }
 
       setQuantityBoundries() {

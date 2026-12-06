@@ -67,7 +67,7 @@ WP-03..09 avanzan en paralelo por módulos. Serializar cambios del lockfile, bun
 Detalle en [ds-wp-03-pdp.md](ds-wp-03-pdp.md) y [ds-wp-03-dropdown-swatches.md](ds-wp-03-dropdown-swatches.md).
 
 - Hecho: 3.1 descripción con plt-prose; 3.2 botones/alertas DS; 3.3a dropdown con d-select; 3.3b pills como radios d-btn; 3.3c swatches de radio con plt-swatch (DS #28); 3.3d swatches de dropdown (#82); marco Dawn del selector de cantidad eliminado (#94).
-- Pendiente: 3.3e puente del Variant Picker con contrato DS (combined listings, muchas variantes); 3.4 galería (plt-product-gallery); 3.5 shell, título, disclosure, precio, complementarios, featured-product; 3.6 Preview en cuatro locales.
+- Pendiente: 3.3e puente del Variant Picker con contrato DS (combined listings, muchas variantes); 3.4 galería (plt-product-gallery: adaptador, modelos 3D/XR, media por variante y conmutación hechos en C12a/C12b; layouts `stacked`/`columns` y móvil sin miniaturas siguen en la galería legacy hasta U3); 3.5 shell, título, disclosure, precio, complementarios, featured-product; 3.6 Preview en cuatro locales.
 - Conservar IDs de variante, eventos, URL, precios dinámicos, agotados, cantidad, inventario, media, checkout dinámico, errores y carrito.
 - Aceptación: producto simple/multivariante/agotado, variante por URL, cambio de media/precio/disponibilidad, añadir al carrito y compra rápida, teclado y responsive; captura de Preview real.
 
