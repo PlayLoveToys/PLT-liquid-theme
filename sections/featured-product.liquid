@@ -21,7 +21,6 @@
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
   {{ 'section-featured-product.css' | asset_url | stylesheet_tag }}
   {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
-  {{ 'component-price.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
   {{ 'component-rating.css' | asset_url | stylesheet_tag }}
   {{ 'component-volume-pricing.css' | asset_url | stylesheet_tag }}
@@ -77,7 +76,28 @@
       <div class="featured-product product product--{{ section.settings.media_size }} grid grid--1-col gradient color-{{ section.settings.color_scheme }} product--{{ section.settings.media_position }}{% if section.settings.secondary_background == false %} isolate{% endif %} {% if product.media.size > 0 or section.settings.product == blank %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
         <div class="grid__item product__media-wrapper">
           {%- unless placeholder -%}
-            {% render 'product-media-gallery', product: product, variant_images: variant_images, limit: 1 %}
+            {%- liquid
+              case section.settings.media_size
+                when 'large'
+                  assign gallery_vw = 65
+                when 'small'
+                  assign gallery_vw = 45
+                else
+                  assign gallery_vw = 55
+              endcase
+              assign gallery_sizes = '(min-width: 990px) calc(' | append: gallery_vw | append: 'vw - 10rem), (min-width: 750px) calc(100vw - 11.5rem), calc(100vw - 4rem)'
+              assign gallery_id = 'ProductGallery-' | append: section.id
+            -%}
+            {% render 'product-gallery',
+              product: product,
+              variant_images: variant_images,
+              hide_variants: section.settings.hide_variants,
+              limit: 1,
+              image_zoom: section.settings.image_zoom,
+              loop: section.settings.enable_video_looping,
+              sizes: gallery_sizes,
+              gallery_id: gallery_id
+            %}
           {%- else -%}
             <div class="product__media-item">
               <div
@@ -118,42 +138,12 @@
                     {%- endunless -%}
                   </h2>
                 {%- when 'price' -%}
-                  <div id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
-                    {%- render 'price',
-                      product: product,
-                      placeholder: placeholder,
-                      use_variant: true,
-                      show_badges: true,
-                      price_class: 'price--large'
-                    -%}
-                  </div>
-                  {%- if product.quantity_price_breaks_configured? -%}
-                    <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
-                      <span>{{ 'products.product.volume_pricing.note' | t }}</span>
-                    </div>
-                  {%- endif -%}
-                  {%- if cart.taxes_included or cart.duties_included or shop.shipping_policy.body != blank -%}
-                    <div class="product__tax caption rte">
-                      {%- if cart.duties_included and cart.taxes_included -%}
-                        {{ 'products.product.duties_and_taxes_included' | t }}
-                      {%- elsif cart.taxes_included -%}
-                        {{ 'products.product.taxes_included' | t }}
-                      {%- elsif cart.duties_included -%}
-                        {{ 'products.product.duties_included' | t }}
-                      {%- endif -%}
-                      {%- if shop.shipping_policy.body != blank -%}
-                        {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
-                      {%- endif -%}
-                    </div>
-                  {%- endif -%}
-                  {%- unless placeholder -%}
-                    <div {{ block.shopify_attributes }}>
-                      {%- form 'product', product -%}
-                        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-                        {{ form | payment_terms }}
-                      {%- endform -%}
-                    </div>
-                  {%- endunless -%}
+                  {%- render 'product-detail-price',
+                    product: product,
+                    block: block,
+                    section_id: section.id,
+                    placeholder: placeholder
+                  -%}
                 {%- when 'sku' -%}
                   <p
                     class="product__sku{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.sku.size == 0 %} visibility-hidden{% endif %}"
@@ -459,21 +449,29 @@
                   {% render 'icon-with-text', block: block %}
               {%- endcase -%}
             {%- endfor -%}
+            {%- comment -%}
+              C13d: DS link (d-link) instead of Dawn link / product__view-details / animate-arrow; the
+              arrow keeps the inline asset with its Dawn icon classes dropped and a DS size.
+            {%- endcomment -%}
             <a
               {% if product == blank %}
                 role="link" aria-disabled="true"
               {% else %}
                 href="{{ product.url }}"
               {% endif %}
-              class="link product__view-details animate-arrow"
+              class="d-link d-link-hover theme-label-bold mt-6 inline-flex items-center gap-2"
+              data-plt-view-details
             >
-              {{ 'products.product.view_full_details' | t }}
-              {{- 'icon-arrow.svg' | inline_asset_content -}}
+              {{- 'products.product.view_full_details' | t -}}
+              {{-
+                'icon-arrow.svg'
+                | inline_asset_content
+                | replace: 'class="icon icon-arrow"', 'class="size-4 shrink-0" aria-hidden="true" focusable="false"'
+              -}}
             </a>
           </section>
         </div>
       </div>
-      {% render 'product-media-modal', product: product, variant_images: variant_images %}
     </div>
   </section>
 
@@ -508,10 +506,6 @@
     </script>
   {%- endif -%}
 
-  {% if product.media.size > 0 %}
-    <script src="{{ 'product-modal.js' | asset_url }}" defer="defer"></script>
-    <script src="{{ 'media-gallery.js' | asset_url }}" defer="defer"></script>
-  {% endif %}
 </product-info>
 
 {% schema %}

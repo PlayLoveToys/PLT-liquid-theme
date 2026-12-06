@@ -68,7 +68,7 @@ export default async ({engine}) => {
     items += `<li class="grid__item slider__slide">${card}</li>`;
   }
 
-  const sliderCss = ['component-slider.css', 'component-card.css', 'template-collection.css']
+  const sliderCss = ['component-slider.css', 'template-collection.css']
     .map((file) => {
       const css = fs.readFileSync(path.join(process.cwd(), 'assets', file), 'utf8');
       return `<style data-source="${file}">${css}</style>`;

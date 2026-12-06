@@ -24,6 +24,8 @@ const REQUIRED_MARKERS = [
   'product-review',
   'predictive-search',
   'article-f-pattern',
+  // Header/footer gradient lives only in the DS; a build from a stale node_modules drops it.
+  'plt-gradient-surface',
 ];
 
 const globalCss = fs.readFileSync(globalCssPath, 'utf8');

@@ -1,0 +1,91 @@
+{% doc %}
+  PLT Design System Hero (contracts/components.md § Hero), theme adapter (WP-06, cycle C42).
+
+  Same anatomy as the DS renderer `renderers/liquid/hero.liquid` (`d-hero plt-hero`, `plt-hero--media` when there
+  is an image, `plt-hero__media` / `__overlay` / `__content` / `__copy` / `__actions`). Theme additions, all
+  outside the visual contract: the heading level is a parameter (slides inside a section use `h2`), the image
+  is a Shopify image rendered with `image_tag` (responsive widths, loading and fetch priority), and the root
+  takes extra classes and attributes for its container (carousel slide role and size). Text is escaped as in
+  the renderer (`escape_once`, so the entities that Shopify rich text keeps after `strip_html` are not escaped
+  twice); pass plain text. A blank heading renders the Hero without a heading element.
+
+  @param {string} heading - Hero heading (plain text; required by the DS contract)
+  @param {string} [heading_tag] - h1 (default) or h2
+  @param {string} [eyebrow] - Badge above the heading
+  @param {string} [body] - Body text
+  @param {object} [image] - Shopify image; selects the media presentation
+  @param {string} [image_alt] - Image alt text (default: image.alt, then the heading)
+  @param {string} [image_sizes] - `sizes` attribute (default: 100vw)
+  @param {string} [image_widths] - `widths` for image_tag
+  @param {boolean} [image_lazy] - Lazy-load the image
+  @param {string} [image_fetchpriority] - fetchpriority for an eager image (default: auto)
+  @param {string} [primary_label] - Primary action label (rendered with primary_url)
+  @param {string} [primary_url] - Primary action URL
+  @param {string} [secondary_label] - Secondary (outline) action label (rendered with secondary_url)
+  @param {string} [secondary_url] - Secondary action URL
+  @param {string} [class] - Extra classes on the root
+  @param {string} [attributes] - Extra pre-escaped attributes on the root
+
+  @example
+  {% render 'ds-hero', heading: 'Summer sale', heading_tag: 'h2', image: block.settings.image, primary_label: 'Shop', primary_url: '/collections/all' %}
+{% enddoc %}
+{%- liquid
+  assign tag = 'h1'
+  if heading_tag == 'h2'
+    assign tag = 'h2'
+  endif
+  assign sizes = image_sizes | default: '100vw'
+  assign widths = image_widths | default: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+  assign priority = image_fetchpriority | default: 'auto'
+  assign alt = image_alt | default: image.alt | default: heading
+-%}
+<section
+  class="d-hero plt-hero{% if image != blank %} plt-hero--media{% endif %}{% if class != blank %} {{ class }}{% endif %}"
+  {%- if attributes != blank %} {{ attributes }}{% endif %}
+>
+  {%- if image != blank -%}
+    <div class="plt-hero__media">
+      {%- if image_lazy -%}
+        {{ image | image_url: width: 3840 | image_tag: loading: 'lazy', sizes: sizes, widths: widths, alt: alt }}
+      {%- else -%}
+        {{ image | image_url: width: 3840 | image_tag: sizes: sizes, widths: widths, fetchpriority: priority, alt: alt }}
+      {%- endif -%}
+    </div>
+    <div class="d-hero-overlay plt-hero__overlay" aria-hidden="true"></div>
+  {%- endif -%}
+  <div class="d-hero-content plt-hero__content">
+    <div class="plt-hero__copy">
+      {%- if eyebrow != blank -%}
+        <span class="d-badge d-badge-secondary theme-label-bold">{{ eyebrow | escape_once }}</span>
+      {%- endif -%}
+      {%- if heading != blank -%}
+        <{{ tag }} class="theme-headline-lg">{{ heading | escape_once }}</{{ tag }}>
+      {%- endif -%}
+      {%- if body != blank -%}
+        <div class="theme-body-lg">{{ body | escape_once }}</div>
+      {%- endif -%}
+      {%- assign has_primary = false -%}
+      {%- if primary_label != blank and primary_url != blank -%}
+        {%- assign has_primary = true -%}
+      {%- endif -%}
+      {%- assign has_secondary = false -%}
+      {%- if secondary_label != blank and secondary_url != blank -%}
+        {%- assign has_secondary = true -%}
+      {%- endif -%}
+      {%- if has_primary or has_secondary -%}
+        <div class="plt-hero__actions">
+          {%- if has_primary -%}
+            <a class="d-btn d-btn-primary d-btn-lg theme-bordered theme-elevated theme-label-bold" href="{{ primary_url | escape }}">
+              {{- primary_label | escape_once -}}
+            </a>
+          {%- endif -%}
+          {%- if has_secondary -%}
+            <a class="d-btn d-btn-outline d-btn-lg theme-bordered theme-elevated theme-label-bold" href="{{ secondary_url | escape }}">
+              {{- secondary_label | escape_once -}}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>

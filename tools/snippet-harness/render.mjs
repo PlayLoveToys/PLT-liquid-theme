@@ -213,6 +213,7 @@ const CAROUSEL_HARNESS_CASES = new Set([
   'carousel-collection-card',
   'collection-list-carousel',
   'b-carousel-desktop',
+  'slideshow-carousel',
 ]);
 const carouselExtras = CAROUSEL_HARNESS_CASES.has(name)
   ? [
@@ -220,7 +221,7 @@ const carouselExtras = CAROUSEL_HARNESS_CASES.has(name)
       `<script defer>${readAsset('plt-carousel.js')}</script>`,
     ].join('\n')
   : '';
-const PLT_HEADER_NAV_CASES = new Set(['header']);
+const PLT_HEADER_NAV_CASES = new Set(['header', 'header-dropdown-menu']);
 const pltHeaderNavExtra = PLT_HEADER_NAV_CASES.has(name)
   ? `<style data-source="plt-header-nav-compat.css">${readAsset('plt-header-nav-compat.css')}</style>`
   : '';

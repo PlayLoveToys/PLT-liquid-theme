@@ -211,6 +211,7 @@ if (!customElements.get('product-info')) {
 
           const selector = updateFullPage ? "product-info[id^='MainProduct']" : 'product-info';
           const variant = this.getSelectedVariant(html.querySelector(selector));
+          const previousVariantId = this.getSelectedVariant(this)?.id ?? null;
           this.updateURL(productUrl, variant?.id);
 
           if (updateFullPage) {
@@ -230,6 +231,15 @@ if (!customElements.get('product-info')) {
               this.postProcessHtmlCallbacks
             );
           }
+
+          // DS VariantPicker contract (plt:variant-change) after a combined-listing product swap
+          // (C11): the swapped-in, connected <variant-selects> emits the sibling product's
+          // resolved variant. The Shopify pub/sub contract is unchanged (no variantChange on swaps).
+          const scope = updateFullPage ? document.querySelector('main') : this.parentNode;
+          const swapped = Array.from(
+            scope?.querySelectorAll(`product-info[data-url="${productUrl}"] variant-selects`) ?? []
+          ).find((el) => el.isConnected && el.closest('product-info')?.style.display !== 'none');
+          swapped?.dispatchVariantChange?.(previousVariantId);
         };
       }
 
@@ -284,6 +294,7 @@ if (!customElements.get('product-info')) {
       handleUpdateProductInfo(productUrl) {
         return (html) => {
           const variant = this.getSelectedVariant(html);
+          const previousVariantId = this.getSelectedVariant(this)?.id ?? null;
 
           this.pickupAvailability?.update(variant);
           this.updateOptionValues(html);
@@ -292,6 +303,7 @@ if (!customElements.get('product-info')) {
 
           if (!variant) {
             this.setUnavailable();
+            this.variantSelectors?.dispatchVariantChange?.(previousVariantId);
             return;
           }
 
@@ -328,6 +340,9 @@ if (!customElements.get('product-info')) {
               variant,
             },
           });
+
+          // DS VariantPicker contract (plt:variant-change) for the migrated option modes.
+          this.variantSelectors?.dispatchVariantChange?.(previousVariantId);
         };
       }
 
@@ -361,6 +376,8 @@ if (!customElements.get('product-info')) {
 
       updateMedia(html, variantFeaturedMediaId) {
         if (!variantFeaturedMediaId) return;
+
+        if (this.updateDesignSystemGallery(html, variantFeaturedMediaId)) return;
 
         const mediaGallerySource = this.querySelector('media-gallery ul');
         const mediaGalleryDestination = html.querySelector(`media-gallery ul`);
@@ -428,6 +445,28 @@ if (!customElements.get('product-info')) {
         const modalContent = this.productModal?.querySelector(`.product-media-modal__content`);
         const newModalContent = html.querySelector(`product-modal .product-media-modal__content`);
         if (modalContent && newModalContent) modalContent.innerHTML = newModalContent.innerHTML;
+      }
+
+      // DS product gallery (snippets/product-gallery.liquid). Same slides: select the variant's
+      // featured media. Different slides (hide_variants, featured-product's single media): take the
+      // server-rendered gallery, which already selects it.
+      updateDesignSystemGallery(html, variantFeaturedMediaId) {
+        const gallery = this.querySelector('plt-product-gallery');
+        if (!gallery) return false;
+
+        const nextGallery = html.querySelector('plt-product-gallery');
+        const slideIds = (element) =>
+          Array.from(element.querySelectorAll('[data-plt-gallery-slide]'), (slide) => slide.dataset.mediaId).join(',');
+
+        if (nextGallery && slideIds(nextGallery) !== slideIds(gallery)) {
+          const replacement = document.importNode(nextGallery, true);
+          gallery.replaceWith(replacement);
+          window.ProductModel?.syncXRButtons?.(replacement);
+          window.ShopifyXR?.setupXRElements?.();
+        } else {
+          gallery.selectMedia?.(String(variantFeaturedMediaId));
+        }
+        return true;
       }
 
       setQuantityBoundries() {

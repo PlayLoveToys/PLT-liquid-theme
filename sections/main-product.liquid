@@ -11,7 +11,6 @@
 >
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
   {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
-  {{ 'component-price.css' | asset_url | stylesheet_tag }}
   {{ 'component-slider.css' | asset_url | stylesheet_tag }}
   {{ 'component-rating.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
@@ -73,10 +72,42 @@
   {%- endif -%}
 
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
+  {%- liquid
+    # DS Product Gallery (thumbnail track under one main frame) for the thumbnail layouts with mobile
+    # thumbnails shown. stacked/columns and mobile hide/columns have no DS variant yet: legacy gallery.
+    assign use_ds_gallery = false
+    if section.settings.gallery_layout contains 'thumbnail' and section.settings.mobile_thumbnails == 'show'
+      assign use_ds_gallery = true
+    endif
+  -%}
   <div class="page-width">
     <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
       <div class="grid__item product__media-wrapper">
-        {% render 'product-media-gallery', variant_images: variant_images %}
+        {%- if use_ds_gallery -%}
+          {%- liquid
+            case section.settings.media_size
+              when 'large'
+                assign gallery_vw = 65
+              when 'small'
+                assign gallery_vw = 45
+              else
+                assign gallery_vw = 55
+            endcase
+            assign gallery_sizes = '(min-width: 990px) calc(' | append: gallery_vw | append: 'vw - 10rem), (min-width: 750px) calc(100vw - 11.5rem), calc(100vw - 4rem)'
+            assign gallery_id = 'ProductGallery-' | append: section.id
+          -%}
+          {% render 'product-gallery',
+            product: product,
+            variant_images: variant_images,
+            hide_variants: section.settings.hide_variants,
+            image_zoom: section.settings.image_zoom,
+            loop: section.settings.enable_video_looping,
+            sizes: gallery_sizes,
+            gallery_id: gallery_id
+          %}
+        {%- else -%}
+          {% render 'product-media-gallery', variant_images: variant_images %}
+        {%- endif -%}
       </div>
       <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
         <section
@@ -97,49 +128,9 @@
                   {{- block.settings.text -}}
                 </p>
               {%- when 'title' -%}
-                <div class="product__title" {{ block.shopify_attributes }}>
-                  <h1>{{ product.title | escape }}</h1>
-                  <a href="{{ product.url }}" class="product__title">
-                    <h2 class="h1">
-                      {{ product.title | escape }}
-                    </h2>
-                  </a>
-                </div>
+                {%- render 'product-detail-title', product: product, block: block -%}
               {%- when 'price' -%}
-                <div id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
-                  {%- render 'price',
-                    product: product,
-                    use_variant: true,
-                    show_badges: true,
-                    price_class: 'price--large'
-                  -%}
-                </div>
-                {%- if product.quantity_price_breaks_configured? -%}
-                  <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
-                    <span>{{ 'products.product.volume_pricing.note' | t }}</span>
-                  </div>
-                {%- endif -%}
-                {%- if cart.taxes_included or cart.duties_included or shop.shipping_policy.body != blank -%}
-                  <div class="product__tax caption rte">
-                    {%- if cart.duties_included and cart.taxes_included -%}
-                      {{ 'products.product.duties_and_taxes_included' | t }}
-                    {%- elsif cart.taxes_included -%}
-                      {{ 'products.product.taxes_included' | t }}
-                    {%- elsif cart.duties_included -%}
-                      {{ 'products.product.duties_included' | t }}
-                    {%- endif -%}
-                    {%- if shop.shipping_policy.body != blank -%}
-                      {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
-                    {%- endif -%}
-                  </div>
-                {%- endif -%}
-                <div {{ block.shopify_attributes }}>
-                  {%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
-                  {%- form 'product', product, id: product_form_installment_id, class: 'installment caption-large' -%}
-                    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-                    {{ form | payment_terms }}
-                  {%- endform -%}
-                </div>
+                {%- render 'product-detail-price', product: product, block: block, section_id: section.id -%}
               {%- when 'inventory' -%}
                 <p
                   class="product__inventory{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.inventory_management != 'shopify' %} visibility-hidden{% endif %}"
@@ -206,23 +197,7 @@
               {%- when 'custom_liquid' -%}
                 {{ block.settings.custom_liquid }}
               {%- when 'collapsible_tab' -%}
-                <div class="product__accordion accordion quick-add-hidden" {{ block.shopify_attributes }}>
-                  <details id="Details-{{ block.id }}-{{ section.id }}">
-                    <summary>
-                      <div class="summary__title">
-                        {% render 'icon-accordion', icon: block.settings.icon %}
-                        <h2 class="h4 accordion__title inline-richtext">
-                          {{ block.settings.heading | default: block.settings.page.title | escape }}
-                        </h2>
-                      </div>
-                      {{- 'icon-caret.svg' | inline_asset_content -}}
-                    </summary>
-                    <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
-                      {{ block.settings.content }}
-                      {{ block.settings.page.content }}
-                    </div>
-                  </details>
-                </div>
+                {% render 'product-detail-disclosure', block: block, section_id: section.id %}
               {%- when 'quantity_selector' -%}
                 <div
                   id="Quantity-Form-{{ section.id }}"
@@ -529,9 +504,29 @@
                   data-section-id="{{ section.id }}"
                   data-product-id="{{ product.id }}"
                 >
+                  {%- assign number_of_slides = 0 -%}
                   {%- if recommendations.performed and recommendations.products_count > 0 -%}
+                    {%- assign number_of_slides = recommendations.products_count
+                      | plus: 0.0
+                      | divided_by: block.settings.products_per_page
+                      | ceil
+                    -%}
+                  {%- endif -%}
+                  {%- if number_of_slides == 1 -%}
+                    {% render 'product-detail-complementary',
+                      block: block,
+                      section_id: section.id,
+                      products: recommendations.products
+                    %}
+                  {%- elsif number_of_slides > 1 -%}
+                    {%- comment -%}
+                      Legacy Dawn slideshow for a list longer than one page: the DS Carousel has no page indicator
+                      for pagination_style yet (proposed upstream card U4, cycle C13c).
+                    {%- endcomment -%}
+                    {{ 'component-complementary-products.css' | asset_url | stylesheet_tag }}
                     <aside
                       aria-label="{{ 'accessibility.complementary_products' | t }}"
+                      data-complementary-products
                       {{ block.shopify_attributes -}}
                       {% if block.settings.make_collapsible_row %}
                         class="product__accordion accordion"
@@ -555,11 +550,6 @@
                           </summary>
                         {%- endif -%}
                         <slideshow-component class="slider-mobile-gutter">
-                          {%- assign number_of_slides = recommendations.products_count
-                            | plus: 0.0
-                            | divided_by: block.settings.products_per_page
-                            | ceil
-                          -%}
                           <div
                             id="Slider-{{ block.id }}"
                             class="contains-card contains-card--product complementary-slider grid grid--1-col slider slider--everywhere"
@@ -666,10 +656,8 @@
                     </aside>
                   {%- endif -%}
                   {{ 'component-card.css' | asset_url | stylesheet_tag }}
-                  {{ 'component-complementary-products.css' | asset_url | stylesheet_tag }}
                   {%- if block.settings.enable_quick_add -%}
-                    {{ 'quick-add.css' | asset_url | stylesheet_tag }}
-                    <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+                    <script src="{{ 'plt-quick-view-bridge.js' | asset_url }}" defer="defer"></script>
                   {%- endif -%}
                 </product-recommendations>
               {%- when 'icon-with-text' -%}
@@ -684,7 +672,9 @@
       </div>
     </div>
 
-    {% render 'product-media-modal', variant_images: variant_images %}
+    {%- unless use_ds_gallery -%}
+      {% render 'product-media-modal', variant_images: variant_images %}
+    {%- endunless -%}
 
     {% assign popups = section.blocks | where: 'type', 'popup' %}
     {%- for block in popups -%}
@@ -712,7 +702,7 @@
       </modal-dialog>
     {%- endfor -%}
 
-    {%- if product.media.size > 0 -%}
+    {%- if product.media.size > 0 and use_ds_gallery == false -%}
       <script src="{{ 'product-modal.js' | asset_url }}" defer="defer"></script>
       <script src="{{ 'media-gallery.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
