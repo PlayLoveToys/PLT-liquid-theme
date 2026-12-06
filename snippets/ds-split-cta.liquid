@@ -1,0 +1,82 @@
+{% doc %}
+  PLT Design System SplitCta (contracts/components.md § SplitCta), theme adapter (WP-06, cycle C41).
+
+  Same anatomy as the DS renderer `renderers/liquid/split-cta.liquid` (`plt-split-cta`, `plt-split-cta--media-left`,
+  `plt-split-cta__content` / `__media`, eyebrow `d-badge d-badge-secondary`, `h2.theme-headline-lg`, body
+  `p.theme-body-lg`, one primary `d-btn` action). Theme additions, all outside the visual contract: the image is a
+  Shopify image rendered with `image_tag` (responsive widths, sizes, loading and fetch priority), the root takes extra
+  classes and attributes, and each part can carry the theme editor attributes of the block it comes from. Text is
+  escaped as in the renderer (`escape_once`, so the entities that Shopify rich text keeps after `strip_html` are not
+  escaped twice); pass plain text. A blank heading renders no heading element. Without an image the SplitCta has no
+  media column, and an action renders only with both a label and a URL (as in the renderer).
+
+  @param {string} heading - SplitCta heading (plain text; required by the DS contract)
+  @param {string} [eyebrow] - Badge above the heading
+  @param {string} [body] - Body text
+  @param {object} [image] - Shopify image for the media column
+  @param {string} [image_alt] - Image alt text (default: image.alt, then the heading)
+  @param {string} [image_sizes] - `sizes` attribute (default: (min-width: 768px) 50vw, 100vw)
+  @param {string} [image_widths] - `widths` for image_tag
+  @param {boolean} [image_lazy] - Lazy-load the image
+  @param {string} [image_fetchpriority] - fetchpriority for an eager image (default: auto)
+  @param {string} [action_label] - Primary action label (rendered with action_url)
+  @param {string} [action_url] - Primary action URL
+  @param {boolean} [media_left] - Media column before the content from 48rem up
+  @param {string} [class] - Extra classes on the root
+  @param {string} [attributes] - Extra pre-escaped attributes on the root
+  @param {string} [eyebrow_attributes] - Pre-escaped attributes on the eyebrow (theme editor block)
+  @param {string} [heading_attributes] - Pre-escaped attributes on the heading (theme editor block)
+  @param {string} [body_attributes] - Pre-escaped attributes on the body (theme editor block)
+  @param {string} [action_attributes] - Pre-escaped attributes on the action (theme editor block)
+
+  @example
+  {% render 'ds-split-cta', heading: 'Discreet shipping', body: 'Plain boxes.', image: section.settings.image, media_left: true, action_label: 'Learn more', action_url: '/pages/shipping' %}
+{% enddoc %}
+{%- liquid
+  assign sizes = image_sizes | default: '(min-width: 768px) 50vw, 100vw'
+  assign widths = image_widths | default: '375, 550, 750, 1100, 1500, 1780, 2000'
+  assign priority = image_fetchpriority | default: 'auto'
+  assign alt = image_alt | default: image.alt | default: heading
+-%}
+<section
+  class="plt-split-cta{% if media_left %} plt-split-cta--media-left{% endif %}{% if class != blank %} {{ class }}{% endif %}"
+  {%- if attributes != blank %} {{ attributes }}{% endif %}
+>
+  <div class="plt-split-cta__content">
+    {%- if eyebrow != blank -%}
+      <span class="d-badge d-badge-secondary theme-label-bold"
+        {%- if eyebrow_attributes != blank %} {{ eyebrow_attributes }}{% endif %}>
+        {{- eyebrow | escape_once -}}
+      </span>
+    {%- endif -%}
+    {%- if heading != blank -%}
+      <h2 class="theme-headline-lg"
+        {%- if heading_attributes != blank %} {{ heading_attributes }}{% endif %}>
+        {{- heading | escape_once -}}
+      </h2>
+    {%- endif -%}
+    {%- if body != blank -%}
+      <p class="theme-body-lg"
+        {%- if body_attributes != blank %} {{ body_attributes }}{% endif %}>
+        {{- body | escape_once -}}
+      </p>
+    {%- endif -%}
+    {%- if action_label != blank and action_url != blank -%}
+      <div>
+        <a class="d-btn d-btn-primary theme-bordered theme-elevated theme-label-bold" href="{{ action_url | escape }}"
+          {%- if action_attributes != blank %} {{ action_attributes }}{% endif %}>
+          {{- action_label | escape_once -}}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+  {%- if image != blank -%}
+    <div class="plt-split-cta__media">
+      {%- if image_lazy -%}
+        {{ image | image_url: width: 2000 | image_tag: loading: 'lazy', sizes: sizes, widths: widths, alt: alt }}
+      {%- else -%}
+        {{ image | image_url: width: 2000 | image_tag: sizes: sizes, widths: widths, fetchpriority: priority, alt: alt }}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</section>

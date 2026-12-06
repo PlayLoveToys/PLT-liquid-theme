@@ -86,6 +86,12 @@ const GUARDED_FILES = {
     /(?:section-image-banner|component-slider|component-slideshow)\.css|slideshow-component|\{%-?\s*style\b|<style\b|class="[^"]*(?<![\w-])(?:slideshow[\w-]*|slider[\w-]*|banner[\w-]*|button|button--[\w-]+|content-container[\w-]*|gradient|placeholder|inline-richtext|rte|h[0-6]|hxl|hxxl)(?=[\s"])/,
   'snippets/ds-hero.liquid':
     /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:banner[\w-]*|button|button--[\w-]+|rte|inline-richtext|h[0-6]|hxl|hxxl)(?=[\s"])/,
+  // C41: image-with-text on the DS SplitCta (ds-split-cta); trimmed schema, no Dawn image-with-text sheet, padding
+  // <style> or grid/color-scheme classes.
+  'sections/image-with-text.liquid':
+    /(?:section|component)-[\w-]+\.css|\{%-?\s*style\b|<style\b|class="[^"]*(?<![\w-])(?:image-with-text[\w-]*|grid[\w-]*|content-container[\w-]*|global-media-settings|gradient|color-[\w-]+|placeholder|button|button--[\w-]+|inline-richtext|rte|page-width|h[0-6]|hxl|hxxl)(?=[\s"])|color-\{\{/,
+  'snippets/ds-split-cta.liquid':
+    /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:image-with-text[\w-]*|button|button--[\w-]+|rte|inline-richtext|h[0-6]|hxl|hxxl)(?=[\s"])/,
   // C50: cart page on the DS CartSummary (ds-cart-summary) and the DS cart line list; no Dawn page-width / heading /
   // cart sheets or the theme cart-page-shell overrides.
   'sections/main-cart-items.liquid':
