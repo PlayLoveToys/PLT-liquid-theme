@@ -1231,7 +1231,9 @@ class ProductRecommendations extends HTMLElement {
           this.innerHTML = recommendations.innerHTML;
         }
 
-        if (!this.querySelector('slideshow-component') && this.classList.contains('complementary-products')) {
+        // Complementary products: keep the block only when the response rendered its list
+        // (DS adapter or legacy slideshow, both marked data-complementary-products).
+        if (!this.querySelector('[data-complementary-products]') && this.classList.contains('complementary-products')) {
           this.remove();
         }
 

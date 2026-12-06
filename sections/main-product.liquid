@@ -504,9 +504,29 @@
                   data-section-id="{{ section.id }}"
                   data-product-id="{{ product.id }}"
                 >
+                  {%- assign number_of_slides = 0 -%}
                   {%- if recommendations.performed and recommendations.products_count > 0 -%}
+                    {%- assign number_of_slides = recommendations.products_count
+                      | plus: 0.0
+                      | divided_by: block.settings.products_per_page
+                      | ceil
+                    -%}
+                  {%- endif -%}
+                  {%- if number_of_slides == 1 -%}
+                    {% render 'product-detail-complementary',
+                      block: block,
+                      section_id: section.id,
+                      products: recommendations.products
+                    %}
+                  {%- elsif number_of_slides > 1 -%}
+                    {%- comment -%}
+                      Legacy Dawn slideshow for a list longer than one page: the DS Carousel has no page indicator
+                      for pagination_style yet (proposed upstream card U4, cycle C13c).
+                    {%- endcomment -%}
+                    {{ 'component-complementary-products.css' | asset_url | stylesheet_tag }}
                     <aside
                       aria-label="{{ 'accessibility.complementary_products' | t }}"
+                      data-complementary-products
                       {{ block.shopify_attributes -}}
                       {% if block.settings.make_collapsible_row %}
                         class="product__accordion accordion"
@@ -530,11 +550,6 @@
                           </summary>
                         {%- endif -%}
                         <slideshow-component class="slider-mobile-gutter">
-                          {%- assign number_of_slides = recommendations.products_count
-                            | plus: 0.0
-                            | divided_by: block.settings.products_per_page
-                            | ceil
-                          -%}
                           <div
                             id="Slider-{{ block.id }}"
                             class="contains-card contains-card--product complementary-slider grid grid--1-col slider slider--everywhere"
@@ -641,7 +656,6 @@
                     </aside>
                   {%- endif -%}
                   {{ 'component-card.css' | asset_url | stylesheet_tag }}
-                  {{ 'component-complementary-products.css' | asset_url | stylesheet_tag }}
                   {%- if block.settings.enable_quick_add -%}
                     {{ 'quick-add.css' | asset_url | stylesheet_tag }}
                     <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
