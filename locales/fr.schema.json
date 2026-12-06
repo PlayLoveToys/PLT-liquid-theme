@@ -420,6 +420,12 @@
         },
         "options__5": {
           "label": "Très très grand"
+        },
+        "options__6": {
+          "label": "Très petit"
+        },
+        "options__7": {
+          "label": "Très très petit"
         }
       },
       "image_shape": {
@@ -2005,6 +2011,10 @@
             },
             "pairing_3": {
               "label": "Jumelage 3"
+            },
+            "content": {
+              "label": "Contenu",
+              "info": "Choisissez une icône ou ajoutez une image pour chaque paire"
             }
           }
         },
@@ -3447,5 +3457,82 @@
         "name": "Liste rapide des commandes"
       }
     }
+  },
+  "text_defaults": {
+    "button_label": "Acheter maintenant",
+    "be_bold": "Osez."
+  },
+  "names": {
+    "group": "Groupe",
+    "jumbo_text": "Texte géant",
+    "logo": "Logo"
+  },
+  "settings": {
+    "icon": "Icône",
+    "image_icon": "Image de l’icône",
+    "width": "Largeur",
+    "link": "Lien",
+    "open_new_tab": "Ouvrir dans un nouvel onglet"
+  },
+  "options": {
+    "none": "Aucun",
+    "apple": "Pomme",
+    "arrow": "Flèche",
+    "banana": "Banane",
+    "bottle": "Bouteille",
+    "box": "Boîte",
+    "carrot": "Carotte",
+    "chat_bubble": "Bulle de discussion",
+    "check_box": "Case à cocher",
+    "clipboard": "Presse-papiers",
+    "dairy": "Produits laitiers",
+    "dairy_free": "Sans produits laitiers",
+    "dryer": "Sèche-linge",
+    "eye": "Œil",
+    "fire": "Feu",
+    "gluten_free": "Sans gluten",
+    "heart": "Cœur",
+    "iron": "Fer à repasser",
+    "leaf": "Feuille",
+    "leather": "Cuir",
+    "lightning_bolt": "Éclair",
+    "lipstick": "Rouge à lèvres",
+    "lock": "Cadenas",
+    "map_pin": "Repère de carte",
+    "nut_free": "Sans noix",
+    "pants": "Pantalon",
+    "paw_print": "Empreinte de patte",
+    "pepper": "Poivron",
+    "perfume": "Parfum",
+    "plane": "Avion",
+    "plant": "Plante",
+    "price_tag": "Étiquette de prix",
+    "question_mark": "Point d’interrogation",
+    "recycle": "Recycler",
+    "return": "Retour",
+    "ruler": "Règle",
+    "serving_dish": "Plat de service",
+    "shirt": "Chemise",
+    "shoe": "Chaussure",
+    "silhouette": "Silhouette",
+    "social_bluesky": "Bluesky",
+    "social_facebook": "Facebook",
+    "social_instagram": "Instagram",
+    "social_linkedin": "LinkedIn",
+    "social_pinterest": "Pinterest",
+    "social_snapchat": "Snapchat",
+    "social_spotify": "Spotify",
+    "social_threads": "Threads",
+    "social_tiktok": "TikTok",
+    "social_tumblr": "Tumblr",
+    "social_twitter": "X (Twitter)",
+    "social_vimeo": "Vimeo",
+    "social_youtube": "YouTube",
+    "social_whatsapp": "WhatsApp",
+    "snowflake": "Flocon de neige",
+    "star": "Étoile",
+    "stopwatch": "Chronomètre",
+    "truck": "Camion",
+    "washing": "Lavage"
   }
 }

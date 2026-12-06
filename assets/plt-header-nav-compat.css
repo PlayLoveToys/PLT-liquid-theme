@@ -17,7 +17,9 @@
 }
 
 @media screen and (min-width: 990px) {
-  .header__menu-item {
+  /* Dropdown panel items (DS d-menu, px since EX-4) follow the Dawn trigger size. */
+  .header__menu-item,
+  header-menu .d-dropdown-content.d-menu :where(li > a, li > details > summary) {
     font-size: max(1.4rem, 14px);
   }
 

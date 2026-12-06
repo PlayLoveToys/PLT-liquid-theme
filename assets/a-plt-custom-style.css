@@ -77,7 +77,7 @@ article.plt-legacy-bulma-info-light-card h3 {
   color: inherit;
   font-family: var(--font-body-family);
   font-weight: 700;
-  font-size: clamp(1rem, 0.3883vw + 0.909rem, 1.375rem);
+  font-size: clamp(16px, 0.3883vw + 14.544px, 22px);
   letter-spacing: normal;
 }
 
@@ -131,27 +131,28 @@ article.plt-legacy-bulma-info-light-card .plt-media-card__media {
   min-height: 2.75rem;
 }
 
-/* Product grid cards: match production title typography (no uppercase theme-headline-sm). */
+/* Product grid cards: match production title typography (no uppercase theme-headline-sm).
+   px, not rem: under Dawn's 62.5% root the old .8125rem rendered at ~8px on mobile (EX-4). */
 .plt-product-card .plt-media-card__title.theme-headline-sm,
 .plt-product-card .plt-media-card__title.theme-headline-sm a {
   --plt-heading-transform: none;
   text-transform: none;
   letter-spacing: 0.02em;
-  font-size: 0.8125rem;
+  font-size: 15px;
   line-height: 1.25;
 }
 
 @media screen and (min-width: 750px) {
   .plt-product-card .plt-media-card__title.theme-headline-sm,
   .plt-product-card .plt-media-card__title.theme-headline-sm a {
-    font-size: 0.9625rem;
+    font-size: 16px;
   }
 }
 
 @media screen and (min-width: 990px) {
   .plt-product-card .plt-media-card__title.theme-headline-sm,
   .plt-product-card .plt-media-card__title.theme-headline-sm a {
-    font-size: 1.1875rem;
+    font-size: 19px;
   }
 }
 
@@ -218,7 +219,7 @@ article.d-card.plt-legacy-bulma-link-card.plt-collection-carousel-card {
   color: #fff !important;
   font-family: var(--font-body-family) !important;
   font-weight: 700 !important;
-  font-size: clamp(1rem, 0.3883vw + 0.909rem, 1.375rem) !important;
+  font-size: clamp(16px, 0.3883vw + 14.544px, 22px) !important;
   letter-spacing: normal;
 }
 

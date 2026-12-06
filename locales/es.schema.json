@@ -420,6 +420,12 @@
         },
         "options__5": {
           "label": "Superextragrande"
+        },
+        "options__6": {
+          "label": "Extra pequeño"
+        },
+        "options__7": {
+          "label": "Extra extra pequeño"
         }
       },
       "image_shape": {
@@ -2006,6 +2012,10 @@
             },
             "pairing_3": {
               "label": "Emparejamiento 3"
+            },
+            "content": {
+              "label": "Contenido",
+              "info": "Elige un ícono o agrega una imagen para cada par"
             }
           }
         },
@@ -3447,5 +3457,82 @@
         "name": "Lista de pedidos rápidos"
       }
     }
+  },
+  "text_defaults": {
+    "button_label": "Comprar ahora",
+    "be_bold": "Atrévete."
+  },
+  "names": {
+    "group": "Grupo",
+    "jumbo_text": "Texto gigante",
+    "logo": "Logo"
+  },
+  "settings": {
+    "icon": "Ícono",
+    "image_icon": "Imagen del ícono",
+    "width": "Ancho",
+    "link": "Enlace",
+    "open_new_tab": "Abrir en una pestaña nueva"
+  },
+  "options": {
+    "none": "Ninguno",
+    "apple": "Manzana",
+    "arrow": "Flecha",
+    "banana": "Plátano",
+    "bottle": "Botella",
+    "box": "Caja",
+    "carrot": "Zanahoria",
+    "chat_bubble": "Burbuja de chat",
+    "check_box": "Casilla de verificación",
+    "clipboard": "Portapapeles",
+    "dairy": "Lácteos",
+    "dairy_free": "Sin lácteos",
+    "dryer": "Secadora",
+    "eye": "Ojo",
+    "fire": "Fuego",
+    "gluten_free": "Sin gluten",
+    "heart": "Corazón",
+    "iron": "Plancha",
+    "leaf": "Hoja",
+    "leather": "Cuero",
+    "lightning_bolt": "Rayo",
+    "lipstick": "Lápiz labial",
+    "lock": "Candado",
+    "map_pin": "Marcador de mapa",
+    "nut_free": "Sin frutos secos",
+    "pants": "Pantalones",
+    "paw_print": "Huella",
+    "pepper": "Pimiento",
+    "perfume": "Perfume",
+    "plane": "Avión",
+    "plant": "Planta",
+    "price_tag": "Etiqueta de precio",
+    "question_mark": "Signo de interrogación",
+    "recycle": "Reciclar",
+    "return": "Devolución",
+    "ruler": "Regla",
+    "serving_dish": "Fuente para servir",
+    "shirt": "Camisa",
+    "shoe": "Zapato",
+    "silhouette": "Silueta",
+    "social_bluesky": "Bluesky",
+    "social_facebook": "Facebook",
+    "social_instagram": "Instagram",
+    "social_linkedin": "LinkedIn",
+    "social_pinterest": "Pinterest",
+    "social_snapchat": "Snapchat",
+    "social_spotify": "Spotify",
+    "social_threads": "Threads",
+    "social_tiktok": "TikTok",
+    "social_tumblr": "Tumblr",
+    "social_twitter": "X (Twitter)",
+    "social_vimeo": "Vimeo",
+    "social_youtube": "YouTube",
+    "social_whatsapp": "WhatsApp",
+    "snowflake": "Copo de nieve",
+    "star": "Estrella",
+    "stopwatch": "Cronómetro",
+    "truck": "Camión",
+    "washing": "Lavado"
   }
 }
