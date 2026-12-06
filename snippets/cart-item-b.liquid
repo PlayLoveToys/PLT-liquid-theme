@@ -11,10 +11,11 @@
 {%- capture line_json -%}
 {"id":{{ item.key | json }},"title":{{ item.product.title | json }},"url":{{ item.url | json }},"imageUrl":{% if item.image %}{{ item.image | image_url: width: 160 | json }}{% else %}null{% endif %},"imageAlt":{{ item.image.alt | default: item.product.title | json }},"variantTitle":{% if variant_title != blank %}{{ variant_title | json }}{% else %}null{% endif %},"quantity":{{ item.quantity | json }},"price":{{ item.final_line_price | money | json }},"compareAtPrice":{% if compare != blank %}{{ compare | json }}{% else %}null{% endif %}}
 {%- endcapture -%}
+{%- assign remove_label = 'sections.cart.remove_title' | t: title: '' | strip -%}
 {%- capture labels_json -%}
-{"remove":"Remove","decrease":{{ 'products.product.quantity.decrease' | t: product: item.product.title | json }},"increase":{{ 'products.product.quantity.increase' | t: product: item.product.title | json }},"quantity":{{ 'products.product.quantity.input_label' | t: product: item.product.title | json }}}
+{"remove":{{ remove_label | json }},"decrease":{{ 'products.product.quantity.decrease' | t: product: item.product.title | json }},"increase":{{ 'products.product.quantity.increase' | t: product: item.product.title | json }},"quantity":{{ 'products.product.quantity.input_label' | t: product: item.product.title | json }}}
 {%- endcapture -%}
-<li class="cart-page__line">
+<li>
   <plt-cart-line
     line="{{ line_json | strip | escape }}"
     labels="{{ labels_json | strip | escape }}"

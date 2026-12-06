@@ -1,69 +1,73 @@
 {%- comment -%}
-  Quick-add controls for card-product (Dawn CEs: product-form, quick-add-modal, quick-add-bulk).
-  Cart Ajax + drawer via product-form.js → PltCartDrawerHost (plt-cart-drawer-bridge.js).
+  Quick-add controls for card-product. Cart Ajax + drawer via product-form.js → PltCartDrawerHost
+  (plt-cart-drawer-bridge.js).
+  WP-05, cycle C32: `standard` is DS. A product with one variant and no quantity rules adds to the cart from
+  the card (product-form + DS button, the same contract as buy-buttons); otherwise the DS Quick View
+  (`plt-quick-view`): the trigger is a link to the product page (the path without JavaScript), and once the
+  element upgrades it opens a native modal <dialog> whose body plt-quick-view-bridge.js fills with the
+  product page's product-info, preprocessed as Dawn's quick-add-modal did (section ids prefixed with
+  `quickadd-`, no URL switching, no pickup availability / media modal / `quick-add-hidden` blocks).
+  Contracts kept: `quick-add-<section><product>` form id, `<form id>-submit` trigger/button id, its
+  aria-labelledby with the card title, `data-product-url`, product-form error and sold-out hooks.
+  `bulk` stays on Dawn (quick-add-bulk, modal-dialog + bulk-modal quick order list, quick-add.css).
 {%- endcomment -%}
 {%- liquid
   assign quick_add = quick_add | default: 'none'
   assign card_section_id = card_section_id | default: section.id
-  assign horizontal_quick_add = horizontal_quick_add | default: false
   assign lazy_load = lazy_load | default: true
   assign product_form_id = 'quick-add-' | append: card_section_id | append: card_product.id
 -%}
 {%- if quick_add == 'standard' -%}
-  <div class="quick-add no-js-hidden">
-    {%- liquid
-      assign qty_rules = false
-      if card_product.selected_or_first_available_variant.quantity_rule.min > 1 or card_product.selected_or_first_available_variant.quantity_rule.max != null or card_product.selected_or_first_available_variant.quantity_rule.increment > 1
-        assign qty_rules = true
-      endif
-    -%}
+  {%- liquid
+    assign qty_rules = false
+    if card_product.selected_or_first_available_variant.quantity_rule.min > 1 or card_product.selected_or_first_available_variant.quantity_rule.max != null or card_product.selected_or_first_available_variant.quantity_rule.increment > 1
+      assign qty_rules = true
+    endif
+    assign quick_add_labelledby = product_form_id | append: '-submit title-' | append: card_section_id | append: '-' | append: card_product.id
+  -%}
   <div class="plt-media-card__actions">
     {%- if card_product.variants_count > 1 or qty_rules -%}
-      <modal-opener data-modal="#QuickAdd-{{ card_product.id }}">
-        <button
-          id="{{ product_form_id }}-submit"
-          type="button"
-          name="add"
-          class="quick-add__submit button button--full-width button--secondary{% if horizontal_quick_add %} card--horizontal__quick-add animate-arrow{% endif %}"
-          aria-haspopup="dialog"
-          aria-labelledby="{{ product_form_id }}-submit title-{{ card_section_id }}-{{ card_product.id }}"
-          data-product-url="{{ card_product.url }}"
-        >
-          {{ 'products.product.choose_options' | t }}
-          {%- if horizontal_quick_add -%}
-            <span class="icon-wrap">
-              {{- 'icon-arrow.svg' | inline_asset_content -}}
-            </span>
-          {%- endif -%}
-          {%- render 'loading-spinner' -%}
-        </button>
-      </modal-opener>
-      <quick-add-modal id="QuickAdd-{{ card_product.id }}" class="quick-add-modal">
-        <div
-          role="dialog"
-          aria-label="{{ 'products.product.choose_product_options' | t: product_name: card_product.title | escape }}"
-          aria-modal="true"
-          class="quick-add-modal__content global-settings-popup"
-          tabindex="-1"
-        >
-          <button
-            id="ModalClose-{{ card_product.id }}"
-            type="button"
-            class="quick-add-modal__toggle"
-            aria-label="{{ 'accessibility.close' | t }}"
-          >
-            {{- 'icon-close.svg' | inline_asset_content -}}
-          </button>
-          <div id="QuickAddInfo-{{ card_product.id }}" class="quick-add-modal__content-info"></div>
+      {%- liquid
+        assign quick_view_id = 'QuickView-' | append: card_section_id | append: '-' | append: card_product.id
+        assign quick_view_trigger = 'products.product.choose_options' | t
+        assign quick_view_title = 'products.product.choose_product_options' | t: product_name: card_product.title
+        assign quick_view_close = 'accessibility.close' | t
+        capture quick_view_trigger_attrs
+          echo 'data-quick-view-open id="' | append: product_form_id | append: '-submit" aria-haspopup="dialog"'
+          echo ' aria-labelledby="' | append: quick_add_labelledby | append: '"'
+          echo ' data-product-url="' | append: card_product.url | append: '">'
+        endcapture
+      -%}
+      {%- capture quick_view_body -%}
+        <div class="flex flex-col gap-4">
+          <div data-plt-quick-view-body data-product-url="{{ card_product.url }}" aria-busy="true" class="flex items-center justify-center py-8">
+            {%- render 'loading-spinner', class: 'loading__spinner static' -%}
+            <span class="sr-only">{{ 'accessibility.loading' | t }}</span>
+          </div>
+          <a class="d-link d-link-hover theme-label-bold" href="{{ card_product.url }}">
+            {{- 'products.product.view_full_details' | t -}}
+          </a>
         </div>
-      </quick-add-modal>
+      {%- endcapture -%}
+      {%- capture quick_view -%}
+        {% render 'plt-quick-view',
+          id: quick_view_id,
+          url: card_product.url,
+          content: quick_view_body,
+          title: quick_view_title,
+          trigger_label: quick_view_trigger,
+          trigger_class: 'theme-label-bold',
+          close_label: quick_view_close,
+          script_url: 'none'
+        %}
+      {%- endcapture -%}
+      {{ quick_view | replace: 'data-quick-view-open>', quick_view_trigger_attrs }}
     {%- else -%}
-      <product-form class="product-form" data-section-id="{{ card_section_id }}">
-        <div class="product-form__error-message-wrapper" role="alert" hidden>
-          <span class="svg-wrapper">
-            {{- 'icon-error.svg' | inline_asset_content -}}
-          </span>
-          <span class="product-form__error-message"></span>
+      <product-form data-section-id="{{ card_section_id }}">
+        <div data-plt-product-error role="alert" hidden>
+          <div class="d-alert d-alert-error mb-4">
+            <span class="product-form__error-message"></span>
+          </div>
         </div>
         {%- form 'product',
           card_product,
@@ -85,9 +89,10 @@
             id="{{ product_form_id }}-submit"
             type="submit"
             name="add"
-            class="quick-add__submit button button--full-width button--secondary{% if horizontal_quick_add %} card--horizontal__quick-add{% endif %}"
-            aria-labelledby="{{ product_form_id }}-submit title-{{ card_section_id }}-{{ card_product.id }}"
+            class="d-btn d-btn-outline theme-bordered theme-elevated theme-label-bold"
+            aria-labelledby="{{ quick_add_labelledby }}"
             aria-live="polite"
+            aria-busy="false"
             data-sold-out-message="true"
             {% if card_product.selected_or_first_available_variant.available == false %}
               disabled
@@ -103,17 +108,11 @@
             <span class="sold-out-message hidden">
               {{ 'products.product.sold_out' | t }}
             </span>
-            {%- if horizontal_quick_add -%}
-              <span class="icon-wrap">
-                {{- 'icon-plus.svg' | inline_asset_content -}}
-              </span>
-            {%- endif -%}
-            {%- render 'loading-spinner' -%}
+            {%- render 'loading-spinner', class: 'loading__spinner hidden static' -%}
           </button>
         {%- endform -%}
       </product-form>
     {%- endif -%}
-  </div>
   </div>
 {%- elsif quick_add == 'bulk' -%}
   <div class="quick-add no-js-hidden plt-media-card__actions">

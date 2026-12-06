@@ -1,0 +1,87 @@
+{% doc %}
+  PDP complementary products block adapter (WP-03.5, cycle C13c), for a recommendation list that fits on one
+  page (`recommendations.products_count` ≤ `products_per_page`). The heading and the optional collapsible row
+  use the DS Faq / product-details disclosure anatomy (`.plt-faq`, daisyUI `d-collapse d-collapse-arrow` on a
+  native `<details>`, `d-collapse-title`, `d-collapse-content`), like the collapsible tab (C13b); the products
+  are ProductCard instances (`card-product`) in a DS ProductGrid (`plt-product-grid`) whose column hint is the
+  number of products shown (2–4; the grid steps down in narrow columns).
+
+  A list longer than one page keeps the legacy Dawn slideshow in `main-product` until the DS Carousel has a
+  page indicator for `pagination_style` (dots/counter/numbers): proposed upstream card U4.
+
+  Shopify contracts kept: the `aside` with the complementary-products label and the editor attributes, the
+  `data-complementary-products` hook that `ProductRecommendations` (global.js) uses to keep the block once
+  recommendations load, `Details-<block>-<section>` (open by default, as before) and
+  `ProductAccordion-<block>-<section>` on the panel, the h2 heading (`block_heading`), the merchant icon,
+  `image_ratio` and quick add on every card.
+
+  @param {object} block - Shopify `complementary` block (settings.block_heading, make_collapsible_row, icon, image_ratio, enable_quick_add)
+  @param {string} section_id - Section id used in the element ids and the card ids
+  @param {product[]} products - `recommendations.products`
+
+  @example
+  {% render 'product-detail-complementary', block: block, section_id: section.id, products: recommendations.products %}
+{% enddoc %}
+{%- liquid
+  assign complementary_count = products | size
+  assign complementary_columns = complementary_count
+  if complementary_columns < 2
+    assign complementary_columns = 2
+  elsif complementary_columns > 4
+    assign complementary_columns = 4
+  endif
+  if block.settings.enable_quick_add
+    assign complementary_quick_add = 'standard'
+  else
+    assign complementary_quick_add = 'none'
+  endif
+-%}
+{%- capture complementary_list -%}
+  <ul class="plt-product-grid plt-product-grid--cols-{{ complementary_columns }} list-none m-0 p-0" role="list">
+    {%- assign skip_card_product_styles = false -%}
+    {%- for product in products -%}
+      <li>
+        {% render 'card-product',
+          card_product: product,
+          media_aspect_ratio: block.settings.image_ratio,
+          show_secondary_image: false,
+          lazy_load: false,
+          skip_styles: skip_card_product_styles,
+          quick_add: complementary_quick_add,
+          section_id: section_id
+        %}
+      </li>
+      {%- assign skip_card_product_styles = true -%}
+    {%- endfor -%}
+  </ul>
+{%- endcapture -%}
+<aside
+  aria-label="{{ 'accessibility.complementary_products' | t }}"
+  data-complementary-products
+  {{ block.shopify_attributes }}
+>
+  {%- if block.settings.make_collapsible_row -%}
+    {%- liquid
+      capture complementary_icon
+        render 'icon-accordion', icon: block.settings.icon
+      endcapture
+      assign complementary_icon = complementary_icon | strip | replace: '<svg ', '<svg fill="currentColor" aria-hidden="true" focusable="false" '
+    -%}
+    <div class="plt-faq">
+      <details id="Details-{{ block.id }}-{{ section_id }}" class="d-collapse d-collapse-arrow theme-bordered" open>
+        <summary class="d-collapse-title flex items-center gap-3">
+          {{- complementary_icon -}}
+          <h2 class="theme-label-bold m-0">{{ block.settings.block_heading | escape }}</h2>
+        </summary>
+        <div class="d-collapse-content" id="ProductAccordion-{{ block.id }}-{{ section_id }}">
+          {{- complementary_list -}}
+        </div>
+      </details>
+    </div>
+  {%- else -%}
+    <div class="flex flex-col gap-4">
+      <h2 class="theme-headline-sm m-0">{{ block.settings.block_heading | escape }}</h2>
+      {{- complementary_list -}}
+    </div>
+  {%- endif -%}
+</aside>

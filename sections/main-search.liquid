@@ -1,6 +1,11 @@
+{%- comment -%}
+  WP-05, cycle C31a: the results are a DS ProductGrid (`plt-product-grid`) of ProductCard (`card-product`) and
+  EditorialCard (`article-card` / `plt-article-card`) cells, so the section no longer loads the Dawn card and
+  price sheets (the card price is the product-card-price adapter since C30). The search form, the Dawn predictive
+  search (it renders snippets/price.liquid; the header loads the Dawn price sheet under the same setting), the
+  facets and the empty states stay Dawn.
+{%- endcomment -%}
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
-{{ 'component-card.css' | asset_url | stylesheet_tag }}
-{{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'component-search.css' | asset_url | stylesheet_tag }}
 
 {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
@@ -58,6 +63,21 @@
     .section-{{ section.id }}-padding {
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  {%- comment -%}
+    Column caps for the DS ProductGrid, at the breakpoint of the Dawn grid classes it replaces (mobile count
+    below 990px, desktop count from 990px). The grid still steps down when cards would be narrower than the DS
+    card minimum.
+  {%- endcomment -%}
+  #shopify-section-{{ section.id }} .plt-product-grid {
+    --plt-product-grid-columns: {{ section.settings.columns_mobile }};
+  }
+
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .plt-product-grid {
+      --plt-product-grid-columns: {{ section.settings.columns_desktop }};
     }
   }
 {%- endstyle -%}
@@ -215,10 +235,7 @@
               data-id="{{ section.id }}"
             >
               <div class="loading-overlay gradient"></div>
-              <ul
-                class="grid product-grid  grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop"
-                role="list"
-              >
+              <ul class="plt-product-grid list-none m-0 p-0" role="list">
                 {%- assign skip_card_product_styles = false -%}
                 {%- for item in search.results -%}
                   {% assign lazy_load = false %}
@@ -227,8 +244,8 @@
                   {%- endif -%}
 
                   <li
-                    class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                     {% if settings.animations_reveal_on_scroll %}
+                      class="scroll-trigger animate--slide-in"
                       data-cascade
                     {% endif %}
                   >

@@ -1,0 +1,321 @@
+{% doc %}
+  Shopify data adapter for the DS ProductDetail gallery (<plt-product-gallery>).
+
+  Renders the contract markup and hooks (slides, thumbnails, thumbnail track,
+  zoom/lightbox, no-JS fallback list) straight from `product.media`, using the
+  DS classes and `data-plt-gallery-*` hooks. The synchronized
+  `plt-product-gallery` snippet takes normalized media objects, which Shopify
+  Liquid cannot build, so media markup stays in this frontend as the DS
+  contract allows; the element owns selection, zoom, lightbox and the track.
+
+  Media: images, Shopify-hosted video and external video (YouTube/Vimeo)
+  through Shopify's own media filters (cycle C12a), and 3D models (cycle C12b):
+  a deferred `<product-model>` poster that loads Shopify's model viewer on
+  click, plus one "View in your space" button for the first model, shown only
+  where Shopify XR is supported. The page follows a variant's featured media
+  through `product-info.js` (`selectMedia`, or a fresh gallery when the slide
+  set changes).
+
+  @param {object} product - Shopify product
+  @param {string[]} [variant_images] - `src` of images attached to variants
+  @param {boolean} [hide_variants] - Hide other variants' images (main-product setting)
+  @param {number} [limit] - 1 renders only the selected media (featured-product)
+  @param {string} [image_zoom] - lightbox (default), hover or none
+  @param {boolean} [loop] - Loop videos
+  @param {string} [sizes] - `sizes` attribute for slide images
+  @param {string} [gallery_id] - Optional id for the gallery element; also keys the model poster ids
+{% enddoc %}
+{%- liquid
+  assign selected_media = product.selected_or_first_available_variant.featured_media
+  if selected_media == null
+    for media in product.media
+      if media.media_type != 'model'
+        assign selected_media = media
+        break
+      endif
+    endfor
+  endif
+  if selected_media == null
+    assign selected_media = product.media | first
+  endif
+
+  assign zoom_mode = image_zoom | default: 'lightbox'
+  assign slide_sizes = sizes | default: '(min-width: 990px) calc(55vw - 10rem), (min-width: 750px) calc(100vw - 11.5rem), calc(100vw - 4rem)'
+  assign slide_widths = '246,493,600,713,823,990,1100,1206,1346,1426,1646,1946' | split: ','
+  assign poster_key = gallery_id | default: 'ProductGallery'
+  assign selected_index = 0
+  assign visible_count = 0
+  assign xr_model = null
+
+  for media in product.media
+    if limit == 1 and media.id != selected_media.id
+      continue
+    endif
+    if hide_variants and media.id != selected_media.id and variant_images contains media.src
+      continue
+    endif
+    if media.id == selected_media.id
+      assign selected_index = visible_count
+    endif
+    if media.media_type == 'model' and xr_model == null
+      assign xr_model = media
+    endif
+    assign visible_count = visible_count | plus: 1
+  endfor
+-%}
+{%- if visible_count > 0 -%}
+  <plt-product-gallery
+    {% if gallery_id != blank %}
+      id="{{ gallery_id | escape }}"
+    {% endif %}
+    class="plt-product-detail__gallery"
+    selected-index="{{ selected_index }}"
+    role="region"
+    aria-label="{{ 'products.product.media.gallery_viewer' | t | escape }}"
+  >
+    <div class="plt-product-detail__gallery-main">
+      {%- assign position = 0 -%}
+      {%- for media in product.media -%}
+        {%- liquid
+          if limit == 1 and media.id != selected_media.id
+            continue
+          endif
+          if hide_variants and media.id != selected_media.id and variant_images contains media.src
+            continue
+          endif
+          assign position = position | plus: 1
+          assign media_alt = media.alt | default: product.title
+        -%}
+        <div
+          class="plt-product-detail__slide h-full"
+          data-plt-gallery-slide
+          data-media-id="{{ media.id }}"
+          {% if media.id != selected_media.id %}
+            hidden
+          {% endif %}
+        >
+          {%- case media.media_type -%}
+            {%- when 'video' -%}
+              {{
+                media
+                | video_tag:
+                  image_size: '1946x',
+                  controls: true,
+                  loop: loop,
+                  preload: 'metadata',
+                  class: 'block w-full h-full'
+              }}
+            {%- when 'model' -%}
+              {% comment %}
+                Deferred like the legacy gallery: the poster loads Shopify's model viewer on click
+                (product-model.js, DeferredMedia in global.js).
+              {% endcomment %}
+              <product-model class="relative block w-full h-full" data-media-id="{{ media.id }}">
+                <img
+                  src="{{ media.preview_image | image_url: width: 1946 }}"
+                  alt="{{ media_alt | escape }}"
+                  width="{{ media.preview_image.width }}"
+                  height="{{ media.preview_image.height }}"
+                  loading="lazy"
+                  data-plt-model-poster
+                >
+                <button
+                  id="Deferred-Poster-{{ poster_key | escape }}-{{ media.id }}"
+                  type="button"
+                  class="d-btn d-btn-sm absolute top-2 right-2"
+                  aria-label="{{ 'products.product.media.play_model' | t | escape }}"
+                  data-plt-model-poster
+                >
+                  3D
+                </button>
+                <template>
+                  {{- media | media_tag: image_size: '1946x', toggleable: true -}}
+                </template>
+              </product-model>
+            {%- when 'external_video' -%}
+              {%- liquid
+                if media.host == 'youtube' and loop
+                  assign embed_url = media | external_video_url: enablejsapi: 1, loop: 1, playlist: media.external_id
+                elsif media.host == 'youtube'
+                  assign embed_url = media | external_video_url: enablejsapi: 1
+                else
+                  assign embed_url = media | external_video_url: loop: loop
+                endif
+              -%}
+              <iframe
+                class="block w-full h-full"
+                src="{{ embed_url }}"
+                title="{{ media_alt | escape }}"
+                loading="lazy"
+                allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            {%- else -%}
+              {%- capture slide_image -%}
+                <img
+                  src="{{ media.preview_image | image_url: width: 1946 }}"
+                  srcset="
+                    {%- for width in slide_widths -%}
+                      {%- assign w = width | plus: 0 -%}
+                      {%- if w < media.preview_image.width -%}
+                        {{ media.preview_image | image_url: width: w }} {{ w }}w,
+                      {%- endif -%}
+                    {%- endfor -%}
+                    {{ media.preview_image | image_url: width: media.preview_image.width }} {{ media.preview_image.width }}w
+                  "
+                  sizes="{{ slide_sizes }}"
+                  alt="{{ media_alt | escape }}"
+                  width="{{ media.preview_image.width }}"
+                  height="{{ media.preview_image.height }}"
+                  {% if media.id != selected_media.id %}
+                    loading="lazy"
+                  {% endif %}
+                >
+              {%- endcapture -%}
+              {%- if zoom_mode == 'none' -%}
+                {{ slide_image }}
+              {%- else -%}
+                <a
+                  class="plt-product-detail__zoom-open block h-full"
+                  href="{{ media.preview_image | image_url: width: 3840 }}"
+                  data-plt-gallery-zoom-open
+                  data-zoom-alt="{{ media_alt | escape }}"
+                  aria-label="{{ 'products.product.media.open_media' | t: index: position | escape }}"
+                >
+                  {%- if zoom_mode == 'hover' -%}
+                    <span class="block h-full" data-plt-gallery-zoom>{{ slide_image }}</span>
+                  {%- else -%}
+                    {{ slide_image }}
+                  {%- endif -%}
+                </a>
+              {%- endif -%}
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if visible_count > 1 -%}
+      <div class="plt-product-detail__thumbs-wrap flex items-center gap-2">
+        <button
+          type="button"
+          class="d-btn d-btn-ghost d-btn-sm"
+          data-plt-gallery-thumbs-prev
+          aria-label="{{ 'general.slider.previous_slide' | t | escape }}"
+        >
+          ‹
+        </button>
+        <div
+          class="plt-product-detail__thumbs"
+          data-plt-gallery-thumb-track
+          role="tablist"
+          aria-label="{{ 'products.product.media.gallery_viewer' | t | escape }}"
+        >
+          {%- assign position = 0 -%}
+          {%- for media in product.media -%}
+            {%- liquid
+              if hide_variants and media.id != selected_media.id and variant_images contains media.src
+                continue
+              endif
+              assign position = position | plus: 1
+              assign current = 'false'
+              if media.id == selected_media.id
+                assign current = 'true'
+              endif
+              if media.media_type == 'image'
+                assign thumb_label = 'products.product.media.load_image' | t: index: position
+              elsif media.media_type == 'model'
+                assign thumb_label = 'products.product.media.load_model' | t: index: position
+              else
+                assign thumb_label = 'products.product.media.load_video' | t: index: position
+              endif
+              assign thumb_height = media.preview_image.aspect_ratio | default: 1
+              assign thumb_height = 416 | divided_by: thumb_height | round
+            -%}
+            <button
+              type="button"
+              role="tab"
+              class="plt-product-detail__thumb"
+              data-plt-gallery-thumb
+              data-media-type="{{ media.media_type }}"
+              aria-selected="{{ current }}"
+              aria-current="{{ current }}"
+              aria-label="{{ thumb_label | escape }}"
+            >
+              <img
+                src="{{ media.preview_image | image_url: width: 416 }}"
+                alt=""
+                width="416"
+                height="{{ thumb_height }}"
+                loading="lazy"
+              >
+            </button>
+          {%- endfor -%}
+        </div>
+        <button
+          type="button"
+          class="d-btn d-btn-ghost d-btn-sm"
+          data-plt-gallery-thumbs-next
+          aria-label="{{ 'general.slider.next_slide' | t | escape }}"
+        >
+          ›
+        </button>
+      </div>
+      <ul data-plt-fallback class="plt-product-detail__fallback">
+        {%- assign position = 0 -%}
+        {%- for media in product.media -%}
+          {%- liquid
+            if hide_variants and media.id != selected_media.id and variant_images contains media.src
+              continue
+            endif
+            assign position = position | plus: 1
+          -%}
+          {%- if media.id != selected_media.id -%}
+            <li>
+              <a href="{{ media.preview_image | image_url: width: 3840 }}">
+                {{- 'products.product.media.open_media' | t: index: position | escape -}}
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- if xr_model -%}
+      {% comment %}
+        Shopify XR removes data-shopify-xr-hidden where AR is supported; product-model.js then
+        unhides the wrapper. Without that support the button stays hidden, as in the legacy gallery.
+      {% endcomment %}
+      <div data-plt-xr hidden>
+        <button
+          type="button"
+          class="d-btn d-btn-outline d-btn-block"
+          aria-label="{{ 'products.product.xr_button_label' | t | escape }}"
+          data-shopify-xr
+          data-shopify-model3d-id="{{ xr_model.id }}"
+          data-shopify-title="{{ product.title | escape }}"
+          data-shopify-xr-hidden
+        >
+          {{ 'products.product.xr_button' | t }}
+        </button>
+      </div>
+    {%- endif -%}
+    {%- if zoom_mode != 'none' -%}
+      <dialog
+        class="plt-product-detail__lightbox"
+        data-plt-gallery-lightbox
+        aria-label="{{ 'products.product.media.gallery_viewer' | t | escape }}"
+      >
+        <button
+          type="button"
+          class="d-btn d-btn-sm d-btn-circle d-btn-ghost"
+          data-plt-gallery-lightbox-close
+          aria-label="{{ 'accessibility.close' | t | escape }}"
+        >
+          ✕
+        </button>
+        {% comment %} The closed lightbox has no src; the element supplies the selected image on open. {% endcomment %}
+        {% comment %} theme-check-disable ImgWidthAndHeight {% endcomment %}
+        <img data-plt-gallery-lightbox-image alt="">
+        {% comment %} theme-check-enable ImgWidthAndHeight {% endcomment %}
+      </dialog>
+    {%- endif -%}
+  </plt-product-gallery>
+{%- endif -%}

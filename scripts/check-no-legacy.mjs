@@ -50,7 +50,52 @@ const GUARDED_FILES = {
     /--plt-(?:color-(?:primary|secondary|accent|info|success|warning|error)|font-|radius-|border-|shadow-)/,
   'layout/theme.liquid': /settings\.type_(?:body|header)_font/,
   'snippets/article-card.liquid': /class="[^"]*(?<![\w-])(?:card(?:__|--|-wrapper\b|\s|")|article-card__)|component-article-card\.css/,
-  'sections/main-product.liquid': /plt_qty_host_attrs\s*=.*\bclass="[^"]*\bquantity(?=[\s"])/,
+  // C32: complementary quick add on the DS Quick View bridge, never Dawn quick-add.css / quick-add.js again.
+  'sections/main-product.liquid': /plt_qty_host_attrs\s*=.*\bclass="[^"]*\bquantity(?=[\s"])|quick-add\.(?:css|js)\b/,
+  // C13d: price block on product-detail-price (no Dawn price snippet or sheet), DS view-details link.
+  'sections/featured-product.liquid':
+    /component-price\.css|render\s+'price'|class="[^"]*(?<![\w-])(?:product__view-details|animate-arrow|volume-pricing-note|product__tax)(?=[\s"])/,
+  'snippets/product-detail-price.liquid':
+    /class="[^"]*(?<![\w-])(?:price(?:--|__|-item)[\w-]*|price|unit-price|caption(?:-large)?|rte|volume-pricing-note)(?=[\s"])|(?:section|component)-[\w-]+\.css/,
+  'snippets/product-detail-disclosure.liquid':
+    /class="[^"]*(?<![\w-])(?:accordion(?:__[\w-]+)?|product__accordion|summary__title|rte|h[0-6]|inline-richtext)(?=[\s"])|icon-caret|(?:section|component)-[\w-]+\.css/,
+  'snippets/product-detail-complementary.liquid':
+    /class="[^"]*(?<![\w-])(?:slider[\w-]*|slideshow[\w-]*|complementary-(?:slide|slider|products__container)[\w-]*|grid__item|grid|accordion(?:__[\w-]+)?|product__accordion|summary__title|list-unstyled|h[0-6])(?=[\s"])|slideshow-component|horizontal_(?:class|quick_add)|icon-caret|(?:section|component)-[\w-]+\.css/,  // C20: header dropdown on DS d-dropdown + d-menu (header stays partial until C21/C22).
+  // C30: card price on product-card-price and rating on d-rating (card stays partial until C32 quick add).
+  'snippets/card-product.liquid':
+    /render\s+'price'|component-(?:rating|price)\.css|class="[^"]*(?<![\w-])(?:price(?:--|__|-item)[\w-]*|price|rating(?:-star|-text)?|unit-price)(?=[\s"])/,
+  'snippets/product-card-price.liquid':
+    /class="[^"]*(?<![\w-])(?:price(?:--|__|-item)[\w-]*|price|unit-price|caption(?:-large)?|rte|volume-pricing-note)(?=[\s"])|(?:section|component)-[\w-]+\.css/,
+  // C31a: search results on the DS ProductGrid, no Dawn card/price sheets (section stays partial: form, facets, empty states).
+  'sections/main-search.liquid':
+    /component-(?:card|price)\.css|class="[^"]*(?<![\w-])(?:grid|product-grid|grid__item|grid--[\w-]+)(?=[\s"])/,
+  // C31b: without a slider, products on the DS ProductGrid; Dawn card/price sheets only for the bulk quick add
+  // (indented under its condition). Section stays partial: sliders on Dawn SliderComponent until U1.
+  'sections/featured-collection.liquid':
+    /^\{\{\s*'component-(?:card|price)\.css'|grid--2-col-tablet-down|class="grid__item\{%|quick-add\.js\b/,
+  // C31c: recommendations on the DS ProductGrid, no Dawn card/price sheets and no Dawn grid hooks (section stays
+  // partial: heading sizes and section-related-products.css until U1).
+  'sections/related-products.liquid':
+    /component-(?:card|price)\.css|class="[^"]*(?<![\w-])(?:grid|product-grid|grid__item|grid--[\w-]+)(?=[\s"])/,
+  // C32: `standard` quick add on the DS button / DS Quick View (plt-quick-view); `bulk` stays Dawn (quick order list).
+  'snippets/card-product-quick-add.liquid':
+    /<quick-add-modal|data-modal="#QuickAdd-|horizontal_quick_add|card--horizontal__quick-add|product-form__error-message-wrapper/,
+  // C42: slideshow on the DS Carousel (ds-carousel) with one DS Hero (ds-hero) per slide; trimmed schema, no Dawn
+  // slideshow-component, banner/slider sheets or per-slide <style> overrides.
+  'sections/slideshow.liquid':
+    /(?:section-image-banner|component-slider|component-slideshow)\.css|slideshow-component|\{%-?\s*style\b|<style\b|class="[^"]*(?<![\w-])(?:slideshow[\w-]*|slider[\w-]*|banner[\w-]*|button|button--[\w-]+|content-container[\w-]*|gradient|placeholder|inline-richtext|rte|h[0-6]|hxl|hxxl)(?=[\s"])/,
+  'snippets/ds-hero.liquid':
+    /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:banner[\w-]*|button|button--[\w-]+|rte|inline-richtext|h[0-6]|hxl|hxxl)(?=[\s"])/,
+  // C50: cart page on the DS CartSummary (ds-cart-summary) and the DS cart line list; no Dawn page-width / heading /
+  // cart sheets or the theme cart-page-shell overrides.
+  'sections/main-cart-items.liquid':
+    /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:page-width|h[0-6]|hxl|hxxl|cart-page[\w-]*|cart__[\w-]+|cart-items?|button|button--[\w-]+|link|underlined-link)(?=[\s"])/,
+  'sections/main-cart-footer.liquid':
+    /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:page-width|h[0-6]|cart__[\w-]+|totals[\w-]*|discounts[\w-]*|tax-note|field[\w-]*|button|button--[\w-]+|join|join-item)(?=[\s"])/,
+  'snippets/ds-cart-summary.liquid':
+    /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:cart__[\w-]+|totals[\w-]*|button|button--[\w-]+|h[0-6])(?=[\s"])/,
+  'snippets/header-dropdown-menu.liquid':
+    /class="[^"]*(?<![\w-])(?:link--text|link|header__submenu|list-menu--disclosure|list-menu__item--active|global-settings-popup|caption-large|gradient|motion-reduce|focus-inset)(?=[\s"])|color-\{\{/,
 };
 
 /** Attribute-style directives only (avoids `[x-cloak]` rules in inline CSS). */

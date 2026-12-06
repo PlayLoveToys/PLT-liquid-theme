@@ -93,14 +93,6 @@
 }
 
 /*
- * Temporary Dawn adapter (remove with the header migration, WP-DS-03): the theme's
- * global link colour must not repaint Dawn navigation links on the dark header.
- */
-.header__menu-item.link--text {
-  color: rgb(var(--color-foreground));
-}
-
-/*
  * WCAG AA contrast for collection cards. The design system's unlayered
  * `a { color }` beats the text-* utilities, painting accent pink on primary
  * purple (2.8:1). Unlayered on purpose so these scoped rules win.
@@ -144,4 +136,14 @@
 /* Keep mega-menu column labels at the DS 14px minimum under Dawn root scaling. */
 .plt-megamenu__title.theme-label-bold {
   font-size: 14px;
+}
+
+/*
+ * DS bug: `plt-filter-bar[orientation="vertical"] .plt-filter-bar { display: flex }`
+ * ties the specificity of the fallback-hiding rule and comes later, so the no-JS
+ * form stayed visible over the live one in the facets drawer and swallowed clicks.
+ * shortcut: theme-side override, drop once the DS pin hides it itself.
+ */
+plt-filter-bar:defined > [data-plt-fallback] {
+  display: none !important;
 }

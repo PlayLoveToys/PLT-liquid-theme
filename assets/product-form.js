@@ -83,8 +83,23 @@ if (!customElements.get('product-form')) {
                 CartPerformance.measureFromMarker('add:wait-for-subscribers', startMarker);
               });
             this.error = false;
+            // DS Quick View (C32): close the dialog first, then open the cart drawer.
+            const quickView = this.closest('plt-quick-view');
             const quickAddModal = this.closest('quick-add-modal');
-            if (quickAddModal) {
+            if (quickView?.open) {
+              quickView.addEventListener(
+                'plt:quick-view-close',
+                () => {
+                  setTimeout(() => {
+                    CartPerformance.measure('add:paint-updated-sections', () => {
+                      cart.renderContents(response);
+                    });
+                  });
+                },
+                { once: true }
+              );
+              quickView.close();
+            } else if (quickAddModal) {
               document.body.addEventListener(
                 'modalClosed',
                 () => {

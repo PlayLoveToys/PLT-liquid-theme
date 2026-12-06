@@ -1,6 +1,13 @@
 {%- comment -%}
-  Product card: DS ProductCard markup (plt-product-card). Quick-add / ATC via
-  product-form + quick-add-modal (no Alpine productCard).
+  Product card: DS ProductCard contract (plt-product-card). WP-05, cycle C30: the price is the
+  product-card-price adapter (no Dawn `price*` hooks, so the Dawn price sheet, which the header and the
+  collection/search sections load, cannot hide the sale price), the rating is the daisyUI d-rating of the
+  DS ReviewRating anatomy (no Dawn rating sheet), and `show_secondary_image` lays the second photo over
+  the first with the DS `plt-product-card__hover-media` hook. Quick add (card-product-quick-add): since C32
+  `standard` is the DS ATC button or the DS Quick View (`plt-quick-view`); `bulk` and its volume-pricing
+  popover stay on Dawn, so the Dawn volume-pricing / quick-order-list / quantity-popover sheets load only for it.
+  C31a: the wrapper takes the grid cell height with `h-full` (the Dawn card sheet set it on `.card-wrapper`), so
+  the cards of a row in a DS ProductGrid line up without component-card.css.
   Collection-only (main-collection): collection_grid_free_badge, show_type, show_savings_percentage,
   pad_color, media_aspect_ratio.
 {%- endcomment -%}
@@ -8,16 +15,8 @@
   assign quick_add = quick_add | default: 'none'
   assign card_section_id = section_id | default: section.id
 -%}
-{%- comment -%}
-  component-price.css is loaded by collection/search sections (Dawn legacy). Do not
-  load it here: Dawn `.price--on-sale` rules hide `.price__regular` and break DS
-  plt-product-card__price (sale/sold-out parity with main).
-{%- endcomment -%}
 {%- unless skip_styles -%}
-  {%- if show_rating -%}
-    {{ 'component-rating.css' | asset_url | stylesheet_tag }}
-  {%- endif -%}
-  {%- if quick_add != 'none' -%}
+  {%- if quick_add == 'bulk' -%}
     {{ 'component-volume-pricing.css' | asset_url | stylesheet_tag }}
     {{ 'quick-order-list.css' | asset_url | stylesheet_tag }}
     {{ 'quantity-popover.css' | asset_url | stylesheet_tag }}
@@ -43,7 +42,7 @@
       assign show_card_badge = true
     endif
   -%}
-  <div class="card-wrapper product-card-wrapper">
+  <div class="card-wrapper product-card-wrapper h-full">
     <article
       class="d-card bg-base-100 theme-bordered theme-elevated plt-media-card plt-product-card{% if horizontal_class %} card--horizontal{% endif %}"
     >
@@ -74,6 +73,31 @@
                 loading: 'lazy',
                 alt: card_alt
             }}
+          {%- endif -%}
+          {%- if show_secondary_image and card_product.media[1] != nil -%}
+            <span class="plt-product-card__hover-media" aria-hidden="true">
+              {%- if media_aspect_ratio == 'square' -%}
+                {{
+                  card_product.media[1]
+                  | image_url: width: 600, height: 600, pad_color: image_pad_color
+                  | image_tag:
+                    widths: '300, 350, 400, 450, 500, 550, 600',
+                    preload: false,
+                    loading: 'lazy',
+                    alt: ''
+                }}
+              {%- else -%}
+                {{
+                  card_product.media[1]
+                  | image_url: width: 600, pad_color: image_pad_color
+                  | image_tag:
+                    widths: '300, 350, 400, 450, 500, 550, 600',
+                    preload: false,
+                    loading: 'lazy',
+                    alt: ''
+                }}
+              {%- endif -%}
+            </span>
           {%- endif -%}
           {%- if show_collection_free_badge -%}
             <span class="d-badge plt-product-card__collection-free-badge theme-label-bold inline-flex items-center font-semibold">
@@ -126,28 +150,39 @@
         {%- endif -%}
 
         {%- if show_rating and card_product.metafields.reviews.rating.value != blank -%}
-          {% liquid
-            assign rating_decimal = 0
-            assign decimal = card_product.metafields.reviews.rating.value.rating | modulo: 1
-            if decimal >= 0.3 and decimal <= 0.7
-              assign rating_decimal = 0.5
-            elsif decimal > 0.7
-              assign rating_decimal = 1
+          {%- liquid
+            # Dawn rounding: a fraction from 0.3 to 0.7 shows a half star, above 0.7 a full star.
+            assign rating = card_product.metafields.reviews.rating.value.rating | plus: 0
+            assign rating_max = card_product.metafields.reviews.rating.value.scale_max | plus: 0 | at_most: 10
+            assign rating_halves = rating | floor | times: 2
+            assign rating_decimal = rating | modulo: 1
+            if rating_decimal > 0.7
+              assign rating_halves = rating_halves | plus: 2
+            elsif rating_decimal >= 0.3
+              assign rating_halves = rating_halves | plus: 1
             endif
-          %}
-          <div
-            class="rating"
-            role="img"
-            aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: card_product.metafields.reviews.rating.value, rating_max: card_product.metafields.reviews.rating.value.scale_max }}"
-          >
-            <span
-              aria-hidden="true"
-              class="rating-star"
-              style="--rating: {{ card_product.metafields.reviews.rating.value.rating | floor }}; --rating-max: {{ card_product.metafields.reviews.rating.value.scale_max }}; --rating-decimal: {{ rating_decimal }};"
-            ></span>
-            <span class="rating-text caption">
+            assign rating_halves_max = rating_max | times: 2
+          -%}
+          <div class="flex items-center gap-2" data-plt-rating>
+            <div
+              class="d-rating d-rating-sm d-rating-half"
+              role="img"
+              aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: card_product.metafields.reviews.rating.value, rating_max: card_product.metafields.reviews.rating.value.scale_max }}"
+            >
+              {%- for half in (1..rating_halves_max) -%}
+                {%- assign half_parity = half | modulo: 2 -%}
+                <span
+                  class="d-mask d-mask-star-2 {% if half_parity == 1 %}d-mask-half-1{% else %}d-mask-half-2{% endif %} bg-warning"
+                  aria-hidden="true"
+                  {% if half == rating_halves %}
+                    aria-current="true"
+                  {% endif %}
+                ></span>
+              {%- endfor -%}
+            </div>
+            <span class="theme-meta">
               <span aria-hidden="true">({{ card_product.metafields.reviews.rating_count }})</span>
-              <span class="visually-hidden">
+              <span class="sr-only">
                 {{- card_product.metafields.reviews.rating_count }}
                 {{ 'accessibility.total_reviews' | t -}}
               </span>
@@ -156,12 +191,7 @@
         {%- endif -%}
 
         <div class="d-card-actions plt-media-card__actions">
-          {% render 'price',
-            product: card_product,
-            price_class: '',
-            show_compare_at_price: true,
-            show_savings_percentage: show_savings_percentage
-          %}
+          {% render 'product-card-price', product: card_product, show_savings_percentage: show_savings_percentage %}
         </div>
 
         {%- if card_product.quantity_price_breaks_configured? -%}
@@ -241,14 +271,13 @@
           card_product: card_product,
           quick_add: quick_add,
           card_section_id: card_section_id,
-          horizontal_quick_add: horizontal_quick_add,
           lazy_load: lazy_load
         %}
       </div>
     </article>
   </div>
 {%- else -%}
-  <div class="card-wrapper product-card-wrapper">
+  <div class="card-wrapper product-card-wrapper h-full">
     <article class="d-card bg-base-100 theme-bordered theme-elevated plt-media-card plt-product-card">
       <div class="plt-media-card__media" aria-hidden="true">
         {%- if placeholder_image -%}
@@ -265,7 +294,7 @@
           <p class="theme-meta plt-media-card__meta">{{ 'products.product.vendor' | t }}</p>
         {%- endif -%}
         <div class="d-card-actions plt-media-card__actions">
-          {% render 'price', placeholder: true, show_compare_at_price: true %}
+          {% render 'product-card-price', placeholder: true %}
         </div>
       </div>
     </article>

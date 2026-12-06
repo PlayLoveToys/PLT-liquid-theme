@@ -131,31 +131,6 @@ article.plt-legacy-bulma-info-light-card .plt-media-card__media {
   min-height: 2.75rem;
 }
 
-/* Cart page: Bulma b-is-max-tablet (704px) + empty state spacing */
-.cart-page-shell {
-  max-width: 44rem;
-}
-
-.cart-page-shell .h1 {
-  font-size: clamp(1.5rem, 0.3883vw + 1.409rem, 2rem);
-  font-weight: 600;
-  line-height: 1.125;
-}
-
-.cart-page-shell__empty-text {
-  font-size: 1.25rem;
-}
-
-.cart-page-shell .plt-cart-lines {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.cart-page-shell .cart-page__line + .cart-page__line {
-  margin-top: 0.75rem;
-}
-
 /* Product grid cards: match production title typography (no uppercase theme-headline-sm). */
 .plt-product-card .plt-media-card__title.theme-headline-sm,
 .plt-product-card .plt-media-card__title.theme-headline-sm a {

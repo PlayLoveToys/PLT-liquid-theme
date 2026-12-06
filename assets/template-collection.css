@@ -144,32 +144,8 @@
   }
 }
 
-/* #37 @ 41a719d: main-collection loads Dawn component-price.css; DS card price on sale/sold-out */
-#product-grid .plt-product-card .price.plt-product-card__price {
-  font-size: 0.875rem;
-  letter-spacing: var(--plt-price-tracking);
-  line-height: inherit;
-  color: var(--plt-color-primary);
-}
-
-#product-grid .plt-product-card .price--on-sale .price__regular,
-#product-grid .plt-product-card .price--sold-out .price__regular {
-  display: block;
-}
-
-/* Sale price is current; only the compare-at price should be struck through. */
-#product-grid .plt-product-card .price--on-sale .price-item--regular {
-  color: inherit;
-  font-size: inherit;
-  text-decoration: none;
-}
-
-/* #27: savings % pill + 5-col widescreen (badge Free CSS en pila #38/#39) */
-.price__savings-pill {
-  margin-inline-start: 0.35rem;
-  vertical-align: middle;
-}
-
+/* #27: 5-col widescreen (badge Free CSS en pila #38/#39). The card price and savings badge are the
+ * DS product-card-price adapter since C30, so the #37 overrides of Dawn component-price.css are gone. */
 @media screen and (min-width: 1400px) {
   .product-grid.grid--5-col-widescreen .grid__item {
     width: calc(20% - var(--grid-desktop-horizontal-spacing) * 4 / 5);
