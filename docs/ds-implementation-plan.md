@@ -122,6 +122,7 @@ Detalle en [ds-wp-03-pdp.md](ds-wp-03-pdp.md) y [ds-wp-03-dropdown-swatches.md](
 - Retirado hasta ahora: `section-footer.css`, `component-mega-menu.css`, `component-article-card.css`, reglas del comentario en `section-blog-post.css`, `a-plt-custom-style.css` parcial, overrides de cards de colección en templates.
 - Construir grafo de referencias Liquid/CSS/JS (incluidos imports, assets diferidos y referencias dinámicas) antes de cada retirada. No borrar por nombre.
 - Aceptación: cero CSS visual Dawn activo en superficie controlada; cero excepciones visuales; ningún asset eliminado conserva referencias activas.
+- Último paso (decisión de WP-01, 2026-12-06): pasar la raíz de `layout/theme.liquid` al 100 % (sin `62.5%`) cuando no quede CSS Dawn en `rem`, y retirar los mínimos en px de U5. Cierra la excepción EX-4 de la [arquitectura](ds-architecture.md).
 
 ### WP-11 — QA integral y release
 
