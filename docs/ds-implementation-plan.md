@@ -111,6 +111,7 @@ Detalle en [ds-wp-03-pdp.md](ds-wp-03-pdp.md) y [ds-wp-03-dropdown-swatches.md](
 
 - Hecho: article-card sobre plt-article-card / Editorial Card, `component-article-card.css` retirado (#98, #128); pin DS con fix de flex-grow (#101); grid/masonry opcional del blog con ajustes traducidos (#100).
 - Pendiente: main-article (resto), rich-text, collapsible-content, páginas, FAQ, location/región con plt-prose, plt-location-card, Section Header. Preview de article-card.
+- Bloqueado (C60a, 2026-12-06): `main-page` sobre SectionHeader + `plt-prose`. El `plt-prose` del DS no limita la media sin el preflight de Tailwind, así que al retirar `rte` las imágenes anchas del contenido desbordan en móvil (también afecta ya a la descripción de la PDP). Espera U10 → P10; parche listo en `docs/agent-patches/`. `rich-text` es C60b.
 - Conservar contenido traducido, canonicals/hreflang (glosario corregido en #93), JSON-LD, paginación y enlaces.
 
 ### WP-09 — Formularios y cuentas
