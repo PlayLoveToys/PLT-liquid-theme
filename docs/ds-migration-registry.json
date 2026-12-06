@@ -7,7 +7,7 @@
     "ds_candidate": "22ddc7502f3eae1a15c8e69eb49ab79afb6318d6"
   },
   "inventory_complete": false,
-  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media). C31a (2026-12-06): ficha main-search (ProductGrid DS, sin hojas Dawn de card/price) y product-card actualizadas. C31b (2026-12-06): ficha featured-collection (ProductGrid DS sin slider, sin hojas Dawn de card/price salvo quick add bulk) y product-card actualizadas.",
+  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media). C31a (2026-12-06): ficha main-search (ProductGrid DS, sin hojas Dawn de card/price) y product-card actualizadas. C31b (2026-12-06): ficha featured-collection (ProductGrid DS sin slider, sin hojas Dawn de card/price salvo quick add bulk) y product-card actualizadas. C31c (2026-12-06): ficha related-products (ProductGrid DS con utilidades DS, sin hojas Dawn de card/price) y product-card actualizadas.",
   "components": [
     {
       "id": "multicolumn",
@@ -344,12 +344,15 @@
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Product Grid"
+          "Product Grid (plt-product-grid list-none m-0 p-0, column cap from columns_mobile below 750px / columns_desktop from 750px)",
+          "Product Card (card-product)"
         ]
       },
       "legacy_dependencies": [
-        "section-related-products.css",
-        "component-card.css"
+        "section-related-products.css (product-recommendations display block, heading margin)",
+        "heading: Dawn inline-richtext / heading_size classes (h2/h1/h0/hxl/hxxl, U1)",
+        "Dawn page-width / color-scheme gradient wrapper paddings",
+        "mask-blobs.css / mask-arch.svg for image_shape (card-product renders no shape since C30, so the setting has no visible effect)"
       ],
       "consumers": [
         "templates/product.json",
@@ -357,9 +360,10 @@
         "templates/product.promocional-product.json"
       ],
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "related-products-product-grid harness (C31c): real section with the Dawn root font scale, base.css in the legacy layer and the sheets the section keeps unlayered (section-related-products, header component-price), at 375/768/1440 px, with the settings of templates/product.json (4 / 1), product.lingerie-product.json (5 / 1, vendor), product.promocional-product.json (4 / 1, square) and the schema defaults (4 / 2, sale price, long title): no Dawn card/price sheet; product-recommendations contract unchanged (data-url with the limit, data-section-id, data-product-id; empty element before the recommendations load); plt-product-grid list without bullets, margin, padding or Dawn grid hooks; column caps follow the settings at 750 px (mobile count on phones, desktop count at 1440 px); every card fills its cell; sale price visible; no horizontal overflow. Shopify Preview and the real Section Rendering load pending",
         "preview_verified": false
-      }
+      },
+      "note": "C31c (2026-12-06): the section no longer loads component-card.css and component-price.css (card-product price is the product-card-price adapter since C30, its wrapper has h-full since C31a, and the section has no quick add); the inline list reset moved to DS utilities, so the style block only sets the column caps. Partial guard in check-no-legacy. Stays partial: heading sizes (U1) and section-related-products.css; global.js ProductRecommendations still adds product-recommendations--loaded only when the response has .grid__item (no CSS reads that class)."
     },
     {
       "id": "main-search",
@@ -414,7 +418,7 @@
         "snippets/card-product-quick-add.liquid (Dawn product-form / quick-add-modal / snippets/price.liquid in the bulk modal, C32)",
         "assets/a-plt-custom-style.css product card title typography (production parity, WP-01)",
         "assets/template-collection.css Free badge (#38) local colour",
-        "component-card.css / component-price.css still loaded by related-products (C31c) and by featured-collection only for the bulk quick add (C31b); main-search no longer loads them (C31a)"
+        "component-card.css / component-price.css still loaded by featured-collection only for the bulk quick add (C31b); main-search (C31a) and related-products (C31c) no longer load them"
       ],
       "consumers": [
         "sections/featured-collection.liquid",
