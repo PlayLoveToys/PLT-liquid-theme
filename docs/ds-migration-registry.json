@@ -7,7 +7,7 @@
     "ds_candidate": "22ddc7502f3eae1a15c8e69eb49ab79afb6318d6"
   },
   "inventory_complete": false,
-  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media). C31a (2026-12-06): ficha main-search (ProductGrid DS, sin hojas Dawn de card/price) y product-card actualizadas. C31b (2026-12-06): ficha featured-collection (ProductGrid DS sin slider, sin hojas Dawn de card/price salvo quick add bulk) y product-card actualizadas. C31c (2026-12-06): ficha related-products (ProductGrid DS con utilidades DS, sin hojas Dawn de card/price) y product-card actualizadas. C32 (2026-12-06): ficha product-card-quick-add (quick add standard sobre el botón DS y el Quick View DS); product-card, featured-collection, product-detail-title y product-detail-complementary actualizadas. C40 (2026-12-06): ficha image-banner bloqueada (U6). C41 (2026-12-06): ficha image-with-text bloqueada (U7). C42 (2026-12-06): ficha slideshow bloqueada (U8, con U4 y U6); desbloqueada el mismo día por decisión de WP-06 (alcance recortado, U8 descartada). C42 (2026-12-06): ficha slideshow migrada (Carousel DS + Hero DS vía snippets/ds-hero.liquid, alcance recortado).",
+  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media). C31a (2026-12-06): ficha main-search (ProductGrid DS, sin hojas Dawn de card/price) y product-card actualizadas. C31b (2026-12-06): ficha featured-collection (ProductGrid DS sin slider, sin hojas Dawn de card/price salvo quick add bulk) y product-card actualizadas. C31c (2026-12-06): ficha related-products (ProductGrid DS con utilidades DS, sin hojas Dawn de card/price) y product-card actualizadas. C32 (2026-12-06): ficha product-card-quick-add (quick add standard sobre el botón DS y el Quick View DS); product-card, featured-collection, product-detail-title y product-detail-complementary actualizadas. C40 (2026-12-06): ficha image-banner bloqueada (U6). C41 (2026-12-06): ficha image-with-text bloqueada (U7). C42 (2026-12-06): ficha slideshow bloqueada (U8, con U4 y U6); desbloqueada el mismo día por decisión de WP-06 (alcance recortado, U8 descartada). C42 (2026-12-06): ficha slideshow migrada (Carousel DS + Hero DS vía snippets/ds-hero.liquid, alcance recortado). C43 (2026-12-06): ficha multirow bloqueada (U7, como image-with-text).",
   "components": [
     {
       "id": "multicolumn",
@@ -548,7 +548,28 @@
         "functional_tests": "pending",
         "preview_verified": false
       },
-      "note": "C41 (2026-12-06) blocked on U7: the DS SplitCta (contract: required heading, optional eyebrow/body/one image/one action/media_left; anatomy plt-split-cta with a 1fr 1fr grid from 48rem, fixed --plt-color-warning background, media min-height 25rem, d-badge eyebrow, fixed theme-headline-lg / theme-body-lg, one d-btn-primary action, escaped text) has no variant for the section's presentation settings: height adapt/small/medium/large, desktop_image_width (3), content_layout overlap, desktop_content_position (top/middle/bottom), desktop/mobile content alignment, section_color_scheme + color_scheme, image_behavior, heading_size (5, U1), caption block (2 styles x 3 sizes), richtext text block with 2 styles, repeatable button block with secondary style, and editor-ordered blocks. No template in the repo uses the section (editor-only). Waits for U7 in the DS or a decision to trim the schema to the SplitCta (P7 + C41). multirow (C43) shares component-image-with-text.css."
+      "note": "C41 (2026-12-06) blocked on U7: the DS SplitCta (contract: required heading, optional eyebrow/body/one image/one action/media_left; anatomy plt-split-cta with a 1fr 1fr grid from 48rem, fixed --plt-color-warning background, media min-height 25rem, d-badge eyebrow, fixed theme-headline-lg / theme-body-lg, one d-btn-primary action, escaped text) has no variant for the section's presentation settings: height adapt/small/medium/large, desktop_image_width (3), content_layout overlap, desktop_content_position (top/middle/bottom), desktop/mobile content alignment, section_color_scheme + color_scheme, image_behavior, heading_size (5, U1), caption block (2 styles x 3 sizes), richtext text block with 2 styles, repeatable button block with secondary style, and editor-ordered blocks. No template in the repo uses the section (editor-only). Waits for U7 in the DS or a decision to trim the schema to the SplitCta (P7 + C41). multirow (C43) shares component-image-with-text.css and is blocked on the same U7."
+    },
+    {
+      "id": "multirow",
+      "source": "sections/multirow.liquid",
+      "status": "blocked",
+      "work_package": "WP-06",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Split CTA"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-image-with-text.css"
+      ],
+      "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
+      "evidence": {
+        "functional_tests": "pending",
+        "preview_verified": false
+      },
+      "note": "C43 (2026-12-06) blocked on U7: each row is the image-with-text anatomy. Row fields fit the SplitCta contract (caption -> eyebrow, heading, text -> body, image, button_label/button_link -> one action, alternating image_layout -> media_left per row), but the section presentation settings have no SplitCta variant (DS main 1add464 and dev-ai 6616cfe unchanged: fixed --plt-color-warning background, media min-height 25rem, fixed theme-headline-lg / theme-body-lg, one d-btn-primary action, escaped text): image_height adapt/small/medium/large, desktop_image_width (3), desktop_content_position, desktop/mobile content alignment, section_color_scheme + row_color_scheme, heading_size (5, U1), text_style body/subtitle, secondary button_style (default), inline_richtext heading and richtext text, global text box/media border and shadow settings. No template in the repo uses the section (editor-only). Waits for U7 or a decision to trim the schema to the SplitCta (then C43 after P7)."
     },
     {
       "id": "article-card",
