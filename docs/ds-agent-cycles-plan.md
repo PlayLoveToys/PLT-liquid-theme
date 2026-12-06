@@ -71,7 +71,7 @@ Leyenda: ✓ ejecutable · ✂ dividido para cumplir E3 · ⛓ espera un gate (m
 | C12a | 03.4 | Galería: imágenes y vídeo con `plt-product-gallery` | `pdp-gallery-mobile-overflow` + nuevo | ✂ ✓ |
 | C12b | 03.4 | Modelos 3D/XR y cambio de media por variante en el adaptador `product-gallery` de C12a; conmutar `main-product`/`featured-product` y decidir layouts `stacked`/`columns` (legacy o tarjeta U). **Decisión:** legacy para `stacked`/`columns` y miniaturas móviles `hide`/`columns`; propuesta U3 | `pdp-gallery-media`, nuevo `pdp-gallery-variant-media` | ✂ ⛓ C12a |
 | C13a–d | 03.5 | `main-product` (2319 líneas) por bloques: título/precio, disclosure, complementarios, `featured-product`. C13d migró el precio y el enlace de detalles de `featured-product`; su bloque `title` (5 tamaños de `heading_size`) espera U1 | `main-product-pdp-shell`, `featured-product-price` | ✂ ✓ cada uno |
-| C20 | 04 | `header-dropdown-menu` a d-menu; retirar `.header__menu-item.link--text` de `styles/global.css` | `header` | ✓ (CSS) |
+| C20 | 04 | `header-dropdown-menu` a d-menu; retirar `.header__menu-item.link--text` de `styles/global.css`. Hecho: `details.d-dropdown` + `d-menu d-menu-xl d-dropdown-content plt-surface-reset`; el `a` activo de `d-menu` dentro de `plt-surface-reset` queda neutro sobre neutro por la regla del DS, el tema pone la etiqueta en un `span` `text-neutral-content` | `header`, nuevo `header-dropdown-menu` | ✓ (CSS) |
 | C21 | 04 | `header-search` + `predictive-search` → `plt-predictive-search` | nuevo `predictive-search` | ✓ |
 | C22 | 04 | Retirar `plt-header-nav-compat.css`; header a `migrated` + `GUARDED_FILES` | `header` | ⛓ C20, C21 |
 | C30 | 05 | `card-product` al contrato Product Card | `product-card*`, `price` | ✓ |

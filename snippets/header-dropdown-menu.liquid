@@ -1,20 +1,36 @@
 {% comment %}
-  Renders a standard dropdown style menu for the header.
+  Renders a standard dropdown style menu for the header (menu_type_desktop: dropdown).
+
+  DS anatomy (WP-04, C20): each top-level item with children is a native
+  `details.d-dropdown` whose panel is a `d-menu d-dropdown-content` on the light
+  `plt-surface-reset` surface (same pattern as plt-market-selector); grandchildren
+  nest as `li > details > summary` inside that d-menu (as in the drawer, #131).
+  The current link is DaisyUI's active item (`[aria-current]`: neutral background);
+  its label sits in a `text-neutral-content` span because the DS rule
+  `.plt-gradient-surface .plt-surface-reset :is(a, …)` repaints the link itself neutral.
+  Triggers carry the same classes as the mega menu triggers (header-mega-menu); the
+  top-level list is not a d-menu, so the `<header-menu>` wrapper does not get item styles.
+  The `<header-menu>` wrapper keeps Dawn's close-on-focus-out and sticky-header hooks.
 
   Usage:
   {% render 'header-dropdown-menu' %}
 {% endcomment %}
 
-<nav class="header__inline-menu">
-  <ul class="list-menu list-menu--inline" role="list">
+{%- liquid
+  assign caret_classes = 'class="w-4 h-2.5 shrink-0 group-open:rotate-180" aria-hidden="true" focusable="false"'
+  assign caret = 'icon-caret.svg' | inline_asset_content | replace: 'class="icon icon-caret"', caret_classes
+-%}
+
+<nav class="header__inline-menu" aria-label="{{ 'sections.header.menu' | t | escape }}">
+  <ul class="list-menu list-menu--inline m-0 flex list-none items-center p-0" role="list">
     {%- for link in section.settings.menu.links -%}
       <li>
         {%- if link.links != blank -%}
           <header-menu>
-            <details id="Details-HeaderMenu-{{ forloop.index }}">
+            <details id="Details-HeaderMenu-{{ forloop.index }}" class="d-dropdown group">
               <summary
                 id="HeaderMenu-{{ link.handle }}"
-                class="header__menu-item list-menu__item link focus-inset"
+                class="header__menu-item list-menu__item d-btn d-btn-ghost box-border theme-body-lg"
               >
                 <span
                   {%- if link.child_active %}
@@ -23,11 +39,11 @@
                 >
                   {{- link.title | escape -}}
                 </span>
-                {{- 'icon-caret.svg' | inline_asset_content -}}
+                {{- caret -}}
               </summary>
               <ul
                 id="HeaderMenu-MenuList-{{ forloop.index }}"
-                class="header__submenu list-menu list-menu--disclosure color-{{ section.settings.menu_color_scheme }} gradient caption-large motion-reduce global-settings-popup"
+                class="d-menu d-menu-xl d-dropdown-content plt-surface-reset rounded-box theme-body-lg w-80 shadow"
                 role="list"
                 tabindex="-1"
               >
@@ -37,37 +53,43 @@
                       <a
                         id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
                         href="{{ childlink.url }}"
-                        class="header__menu-item list-menu__item link link--text focus-inset caption-large{% if childlink.current %} list-menu__item--active{% endif %}"
+                        class="no-underline"
                         {% if childlink.current %}
                           aria-current="page"
                         {% endif %}
                       >
-                        {{ childlink.title | escape }}
+                        {%- if childlink.current -%}
+                          <span class="text-neutral-content">{{ childlink.title | escape }}</span>
+                        {%- else -%}
+                          {{ childlink.title | escape }}
+                        {%- endif -%}
                       </a>
                     {%- else -%}
                       <details id="Details-HeaderSubMenu-{{ link.handle }}-{{ childlink.handle }}">
                         <summary
                           id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
-                          class="header__menu-item link link--text list-menu__item focus-inset caption-large"
                         >
-                          <span>{{ childlink.title | escape }}</span>
-                          {{- 'icon-caret.svg' | inline_asset_content -}}
+                          {{ childlink.title | escape }}
                         </summary>
                         <ul
                           id="HeaderMenu-SubMenuList-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
-                          class="header__submenu list-menu motion-reduce"
+                          role="list"
                         >
                           {%- for grandchildlink in childlink.links -%}
                             <li>
                               <a
                                 id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
                                 href="{{ grandchildlink.url }}"
-                                class="header__menu-item list-menu__item link link--text focus-inset caption-large{% if grandchildlink.current %} list-menu__item--active{% endif %}"
+                                class="no-underline"
                                 {% if grandchildlink.current %}
                                   aria-current="page"
                                 {% endif %}
                               >
-                                {{ grandchildlink.title | escape }}
+                                {%- if grandchildlink.current -%}
+                                  <span class="text-neutral-content">{{ grandchildlink.title | escape }}</span>
+                                {%- else -%}
+                                  {{ grandchildlink.title | escape }}
+                                {%- endif -%}
                               </a>
                             </li>
                           {%- endfor -%}
@@ -83,7 +105,7 @@
           <a
             id="HeaderMenu-{{ link.handle }}"
             href="{{ link.url }}"
-            class="header__menu-item list-menu__item link link--text focus-inset"
+            class="header__menu-item list-menu__item d-btn d-btn-ghost box-border theme-body-lg"
             {% if link.current %}
               aria-current="page"
             {% endif %}
