@@ -189,24 +189,25 @@
         "components": [
           "Navbar",
           "Megamenu",
+          "Dropdown + Menu (header-dropdown-menu: C20)",
           "Predictive Search",
           "Market Selector"
         ]
       },
       "legacy_dependencies": [
         "component-list-menu.css",
-        "plt-header-nav-compat.css",
-        "styles/global.css header link adapter",
-        "header-dropdown-menu / header-search Dawn classes"
+        "plt-header-nav-compat.css (trigger font-size and mega caret, until C22)",
+        "header__menu-item / header__active-menu-item on the mega and dropdown triggers (until C22)",
+        "header-search / predictive-search Dawn classes (C21)"
       ],
       "consumers": [
         "sections/header-group.json"
       ],
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "header-dropdown-menu harness (C20): real snippet in the plt-gradient-surface shell with the production cascade (base.css in @layer legacy, plt-header-nav-compat.css and component-list-menu.css unlayered); Shopify ids, <header-menu> and aria-current kept; at 990 and 1440 px white triggers on one row, inline DS caret that flips when open, light plt-surface-reset panel below the trigger with neutral links, d-menu-xl items within 1px of the trigger size, readable active item, nested d-menu submenu, close on focus out, Enter/Tab/Escape with focus return. header harness for mega menu, drawer and icons",
         "preview_verified": false
       },
-      "note": "plt-gradient-surface and DS buttons (#110); mega menu on plt-megamenu, component-mega-menu.css removed (#116, #132); drawer submenus on d-menu (#131); localization/search alignment (#105, #117, #121, #127). Predictive search not migrated."
+      "note": "plt-gradient-surface and DS buttons (#110); mega menu on plt-megamenu, component-mega-menu.css removed (#116, #132); drawer submenus on d-menu (#131); localization/search alignment (#105, #117, #121, #127). Predictive search not migrated. C20: header-dropdown-menu on native details.d-dropdown + d-menu d-dropdown-content plt-surface-reset (Dawn header__submenu/list-menu--disclosure/link--text/caption-large/global-settings-popup removed; menu_color_scheme no longer paints the dropdown panel, as already for the mega menu and drawer); `.header__menu-item.link--text` adapter removed from styles/global.css. DS finding: `.plt-gradient-surface .plt-surface-reset :is(a, …)` repaints a d-menu active link (aria-current) neutral on its neutral background; the theme puts the label in a text-neutral-content span."
     },
     {
       "id": "footer",

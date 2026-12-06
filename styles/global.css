@@ -93,14 +93,6 @@
 }
 
 /*
- * Temporary Dawn adapter (remove with the header migration, WP-DS-03): the theme's
- * global link colour must not repaint Dawn navigation links on the dark header.
- */
-.header__menu-item.link--text {
-  color: rgb(var(--color-foreground));
-}
-
-/*
  * WCAG AA contrast for collection cards. The design system's unlayered
  * `a { color }` beats the text-* utilities, painting accent pink on primary
  * purple (2.8:1). Unlayered on purpose so these scoped rules win.

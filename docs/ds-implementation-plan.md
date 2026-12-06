@@ -24,7 +24,7 @@ Entre el 3 y el 5 de diciembre se integraron en `dev-ai` los PRs #70–#132. Res
 
 - PR [#68](https://github.com/PlayLoveToys/PLT-liquid-theme/pull/68), merge `02946b8`: tema `playlovetoys.css`, multicolumn con d-card/d-btn/Tailwind y carga de Fredoka/Roboto Condensed.
 - PR [#69](https://github.com/PlayLoveToys/PLT-liquid-theme/pull/69), merge `dce6224`: autoridad visual documentada, colores de marca/semánticos del DS, tipografía global, comprobación de compilación exacta y guardas progresivas.
-- Excepciones vigentes (ver [arquitectura](ds-architecture.md)): superficies/texto de Shopify en secciones sin variante oscura DS (navbar y footer ya usan `plt-gradient-surface`); adaptador de enlaces del header en `styles/global.css` (`.header__menu-item.link--text`); `plt-header-nav-compat.css` reducido pero aún cargado por `layout/theme.liquid`; `plt-carousel-compat.css`; SliderComponent de Dawn en multicolumn. Auditar también tokens merchant de botones y ancho de página. El schema multicolumn admite h2/h1/h0/hxl/hxxl, pero el render solo distingue dos tamaños.
+- Excepciones vigentes (ver [arquitectura](ds-architecture.md)): superficies/texto de Shopify en secciones sin variante oscura DS (navbar y footer ya usan `plt-gradient-surface`); `plt-header-nav-compat.css` reducido pero aún cargado por `layout/theme.liquid`; `plt-carousel-compat.css`; SliderComponent de Dawn en multicolumn. Auditar también tokens merchant de botones y ancho de página. El schema multicolumn admite h2/h1/h0/hxl/hxxl, pero el render solo distingue dos tamaños.
 - El inventario de WO-001 (450 archivos al baseline `de6a05f`) no se ha recalculado con la rama actual; varias hojas Dawn se han eliminado desde entonces (`section-footer.css`, `component-mega-menu.css`, `component-article-card.css`, reglas de `section-blog-post.css`).
 
 ## Paquetes y dependencias
@@ -50,7 +50,7 @@ WP-03..09 avanzan en paralelo por módulos. Serializar cambios del lockfile, bun
 ### WP-01 — Completar autoridad visual
 
 - DS: auditar/implementar variantes clara y oscura, superficies semánticas de sección, mapeo de cinco tamaños de encabezado y carrusel responsive solo móvil si no están cubiertos por el contrato existente. La superficie degradada ya existe (DS #32).
-- Liquid: eliminar overrides de superficies/texto, estilos de botones merchant y otros tokens visuales residuales después de validar reemplazos; retirar el adaptador del header, `plt-header-nav-compat.css` y SliderComponent al migrar sus consumidores.
+- Liquid: eliminar overrides de superficies/texto, estilos de botones merchant y otros tokens visuales residuales después de validar reemplazos; retirar `plt-header-nav-compat.css` y SliderComponent al migrar sus consumidores.
 - Completar el [registro](ds-migration-registry.json) con todas las secciones, bloques, snippets, templates, assets y dependencias transitivas; distinguir activo, opcional y sin referencias.
 - `GUARDED_FILES` de `check:no-legacy` cubre hoy 11 archivos (footer, social-icons, multicolumn, main-article, buy-buttons, product-description, token-vars, theme.liquid, article-card, main-product, product-detail-price). Añadir cada archivo que pase a `migrated`.
 - Aceptación: DS controla estilos computados en superficies claras/oscuras; no hay overrides no autorizados; cada excepción tiene plan de eliminación y ningún estado verificado carece de evidencia.
@@ -73,8 +73,8 @@ Detalle en [ds-wp-03-pdp.md](ds-wp-03-pdp.md) y [ds-wp-03-dropdown-swatches.md](
 
 ### WP-04 — Header, navegación y footer
 
-- Hecho: footer reconstruido con d-footer/d-input/d-btn y `section-footer.css` retirado (#110); header y footer con `plt-gradient-surface` (#110); megamenú Shopify sobre plt-megamenu y `component-mega-menu.css` retirado (#116, flechas #132); submenús del drawer bajo d-menu (#131); selectores de país/idioma alineados, país solo con bandera y moneda (#105, #117, #121, #127); alineación de navbar (#112); breadcrumbs DS (#119).
-- Pendiente: header-dropdown-menu y header-search todavía usan clases Dawn (`header__menu-item`); búsqueda predictiva sin plt-predictive-search; retirar el adaptador de enlaces de `styles/global.css` y `plt-header-nav-compat.css`; ficha `header` en el registro.
+- Hecho: footer reconstruido con d-footer/d-input/d-btn y `section-footer.css` retirado (#110); header y footer con `plt-gradient-surface` (#110); megamenú Shopify sobre plt-megamenu y `component-mega-menu.css` retirado (#116, flechas #132); submenús del drawer bajo d-menu (#131); selectores de país/idioma alineados, país solo con bandera y moneda (#105, #117, #121, #127); alineación de navbar (#112); breadcrumbs DS (#119); menú desplegable (`menu_type_desktop: dropdown`) sobre `details.d-dropdown` + `d-menu d-dropdown-content` con `plt-surface-reset` y submenús `d-menu` anidados, y adaptador `.header__menu-item.link--text` retirado de `styles/global.css` (C20).
+- Pendiente: header-search sin plt-predictive-search (C21); los disparadores del megamenú y del desplegable conservan `header__menu-item`/`header__active-menu-item` y el tamaño de `plt-header-nav-compat.css` hasta retirarlo (C22).
 - Aceptación: navegación completa en escritorio/móvil; búsqueda con/sin resultados, cambio de mercado, teclado y footer en superficie clara/oscura.
 
 ### WP-05 — Colecciones y búsqueda
