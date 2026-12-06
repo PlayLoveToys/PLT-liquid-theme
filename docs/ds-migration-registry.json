@@ -785,23 +785,29 @@
     {
       "id": "collapsible-content",
       "source": "sections/collapsible-content.liquid",
-      "status": "pending",
+      "status": "partial",
       "work_package": "WP-08",
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "FAQ"
+          "Faq (renderer faq.liquid anatomy: .plt-faq wrapper, d-collapse d-collapse-arrow theme-bordered on <details>, d-collapse-title summary, theme-label-bold h3, d-collapse-content)",
+          "RichText (plt-prose via snippets/plt-prose.liquid) for row_content + page.content"
         ]
       },
       "legacy_dependencies": [
-        "component-accordion.css",
-        "collapsible-content.css"
+        "collapsible-content.css (section layout only: layouts none/row/section, narrow wrapper, image ratios, image position, header margins; its accordion and summary hover rules were retired in C61)",
+        "header: Dawn caption-with-letter-spacing caption and inline-richtext / heading_size classes (h2/h1/h0/hxl/hxxl, U1)",
+        "image column: Dawn grid / media / global-media-settings classes",
+        "Dawn color-scheme gradient surfaces and content-container text boxes for the section and row layouts (exception EX-1)",
+        "snippets/icon-accordion.liquid (merchant icon SVGs; given fill=currentColor in the section)",
+        "assets/global.js ([id^=\"Details-\"] summary role/aria-expanded/aria-controls and onKeyUpEscape)"
       ],
       "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "collapsible-content-faq harness (C61): renders the real section (layouts none with the first row open, row and section) with base.css in the legacy layer and collapsible-content.css unlayered. Schema unchanged (13 settings, collapsible_row with heading/icon/row_content/page, 44 icons, 4-row preset); no component-accordion.css and no Dawn accordion / rte / h4 / inline-richtext classes or caret icon in the rows; one plt-faq wrapper; Details-/Summary-/CollapsibleAccordion- ids, role=region labelled by its summary, h3 headings, editor attributes, open_first_collapsible_row on the first row only; heading and page-title fallback escaped; rich text before page content; row layout keeps the content-container + container color scheme wrapper. At 375 and 1440 px with the production global.js wiring: DS label typography, plt-faq bottom rule, zero radius, arrow indicator, icon in text colour, no Dawn hover tint or underline, closed panels out of rendering, pointer / Enter / Space toggle with aria-expanded, Escape closes with focus kept in the row, row containers inset the disclosure, no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
-      }
+      },
+      "note": "C61 (2026-12-06): collapsible rows on the DS Faq anatomy (same markup as the DS faq renderer and the PDP disclosure of C13b) with plt-prose bodies; component-accordion.css no longer loads here and the dead accordion / summary-hover rules were removed from collapsible-content.css (only consumer). Shopify contracts kept: Details-/Summary-/CollapsibleAccordion- ids, role=region + aria-labelledby, h3 headings, open first row, editor attributes, schema unchanged. Partial guard in check-no-legacy. Stays partial: header heading sizes (U1), caption, image column and layouts on collapsible-content.css, color schemes (EX-1). Findings: page.content can bring media and tables wider than the column into plt-prose (row_content is a richtext setting and cannot); without preflight they are not contained (U10, same latent gap as product-detail-disclosure; no template uses the section on main, stage or dev-ai); the row layout puts the DS disclosure inside the Dawn text box with a px-4 inset (the plt-faq bottom rule sits just above the box border)."
     },
     {
       "id": "contact-form",

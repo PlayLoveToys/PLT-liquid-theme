@@ -109,6 +109,11 @@ const GUARDED_FILES = {
   // until U1, caption styles and color scheme EX-1).
   'sections/rich-text.liquid':
     /(?:section|component)-[\w-]+\.css|data-cascade|class="[^"]*(?<![\w-])(?:rich-text[\w-]*|page-width|content-container[\w-]*|button|button--[\w-]+|scroll-trigger|animate--[\w-]+)(?=[\s"])/,
+  // C61: collapsible rows on the DS Faq anatomy (plt-faq, d-collapse on <details>, theme-label-bold, plt-prose); no
+  // Dawn accordion sheet, accordion / rte / h4 classes or caret icon (section stays partial: heading sizes until U1,
+  // caption, image and layouts on collapsible-content.css, color schemes EX-1).
+  'sections/collapsible-content.liquid':
+    /component-accordion\.css|icon-caret|class="[^"]*(?<![\w-])(?:accordion(?:__[\w-]+)?|rte|h4)(?=[\s"])/,
   'snippets/header-dropdown-menu.liquid':
     /class="[^"]*(?<![\w-])(?:link--text|link|header__submenu|list-menu--disclosure|list-menu__item--active|global-settings-popup|caption-large|gradient|motion-reduce|focus-inset)(?=[\s"])|color-\{\{/,
 };
