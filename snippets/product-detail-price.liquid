@@ -8,11 +8,16 @@
   Shopify contracts kept: `#price-<section>` (role="status") is what `product-info.js` swaps from the
   Section Rendering response and hides for unavailable combinations; `#Volume-Note-<section>` and the
   `#product-form-installment-<section>` form (variant id input + Shopify payment terms) are updated by
-  `product-info.js` as before. Cards and `featured-product` keep `snippets/price.liquid` (C30, C13d).
+  `product-info.js` as before. Consumers: `main-product` (C13a) and `featured-product` (C13d); cards keep
+  `snippets/price.liquid` (C30).
+
+  `placeholder` (featured-product without a product in the editor) renders Dawn's sample price (1999)
+  with no badge, unit price or installment form.
 
   @param {object} product - Shopify product
   @param {object} block - Shopify block (editor attributes)
   @param {string} section_id - Section id used in the element ids
+  @param {boolean} [placeholder] - Render the sample price for an unset product
 
   @example
   {% render 'product-detail-price', product: product, block: block, section_id: section.id %}
@@ -20,9 +25,14 @@
 {%- liquid
   assign variant = product.selected_or_first_available_variant
   assign volume_pricing = product.quantity_price_breaks_configured?
+  assign price_cents = variant.price
+  if placeholder
+    assign price_cents = 1999
+    assign volume_pricing = false
+  endif
 
   assign on_sale = false
-  if variant.compare_at_price > variant.price and volume_pricing != true
+  if placeholder != true and variant.compare_at_price > variant.price and volume_pricing != true
     assign on_sale = true
   endif
   assign show_compare = on_sale
@@ -31,12 +41,12 @@
   endif
 
   if settings.currency_code_enabled
-    assign money_price = variant.price | money_with_currency
+    assign money_price = price_cents | money_with_currency
     assign money_compare = variant.compare_at_price | money_with_currency
     assign money_min = product.price_min | money_with_currency
     assign money_max = product.price_max | money_with_currency
   else
-    assign money_price = variant.price | money
+    assign money_price = price_cents | money
     assign money_compare = variant.compare_at_price | money
     assign money_min = product.price_min | money
     assign money_max = product.price_max | money
@@ -46,7 +56,8 @@
 -%}
 <div id="price-{{ section_id }}" role="status" {{ block.shopify_attributes }}>
   <div class="flex flex-wrap items-center gap-2">
-    {%- if variant.available == false -%}
+    {%- if placeholder -%}
+    {%- elsif variant.available == false -%}
       <span class="d-badge theme-label-bold" data-plt-price-badge="sold-out">
         {{- 'products.product.sold_out' | t -}}
       </span>
@@ -72,7 +83,7 @@
       {%- endif -%}
     </div>
   </div>
-  {%- if variant.unit_price_measurement -%}
+  {%- if placeholder != true and variant.unit_price_measurement -%}
     <div class="theme-meta mt-1" data-plt-unit-price>
       <span class="sr-only">{{ 'products.product.price.unit_price' | t }}</span>
       <span>{{- variant.unit_price | money -}}</span>
@@ -102,17 +113,20 @@
       {{ 'products.product.duties_included' | t }}
     {%- endif -%}
     {%- if shop.shipping_policy.body != blank -%}
-      {{
-        'products.product.shipping_policy_html'
+      {%- comment -%}Space after the taxes sentence (the whitespace-trimming tags above drop it).{%- endcomment -%}
+      {{ ' ' }}
+      {{- 'products.product.shipping_policy_html'
         | t: link: shop.shipping_policy.url
         | replace: '<a ', '<a class="d-link" '
       }}
     {%- endif -%}
   </div>
 {%- endif -%}
-<div {{ block.shopify_attributes }}>
-  {%- form 'product', product, id: installment_form_id, class: 'installment theme-meta' -%}
-    <input type="hidden" name="id" value="{{ variant.id }}">
-    {{ form | payment_terms }}
-  {%- endform -%}
-</div>
+{%- unless placeholder -%}
+  <div {{ block.shopify_attributes }}>
+    {%- form 'product', product, id: installment_form_id, class: 'installment theme-meta' -%}
+      <input type="hidden" name="id" value="{{ variant.id }}">
+      {{ form | payment_terms }}
+    {%- endform -%}
+  </div>
+{%- endunless -%}

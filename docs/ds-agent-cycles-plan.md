@@ -70,7 +70,7 @@ Leyenda: ✓ ejecutable · ✂ dividido para cumplir E3 · ⛓ espera un gate (m
 | C11 | 03.3e | Combined listings y productos con muchas variantes | nuevo `pdp-variant-combined` | ⛓ C10 |
 | C12a | 03.4 | Galería: imágenes y vídeo con `plt-product-gallery` | `pdp-gallery-mobile-overflow` + nuevo | ✂ ✓ |
 | C12b | 03.4 | Modelos 3D/XR y cambio de media por variante en el adaptador `product-gallery` de C12a; conmutar `main-product`/`featured-product` y decidir layouts `stacked`/`columns` (legacy o tarjeta U). **Decisión:** legacy para `stacked`/`columns` y miniaturas móviles `hide`/`columns`; propuesta U3 | `pdp-gallery-media`, nuevo `pdp-gallery-variant-media` | ✂ ⛓ C12a |
-| C13a–d | 03.5 | `main-product` (2319 líneas) por bloques: título/precio, disclosure, complementarios, `featured-product` | `main-product-pdp-shell` | ✂ ✓ cada uno |
+| C13a–d | 03.5 | `main-product` (2319 líneas) por bloques: título/precio, disclosure, complementarios, `featured-product`. C13d migró el precio y el enlace de detalles de `featured-product`; su bloque `title` (5 tamaños de `heading_size`) espera U1 | `main-product-pdp-shell`, `featured-product-price` | ✂ ✓ cada uno |
 | C20 | 04 | `header-dropdown-menu` a d-menu; retirar `.header__menu-item.link--text` de `styles/global.css` | `header` | ✓ (CSS) |
 | C21 | 04 | `header-search` + `predictive-search` → `plt-predictive-search` | nuevo `predictive-search` | ✓ |
 | C22 | 04 | Retirar `plt-header-nav-compat.css`; header a `migrated` + `GUARDED_FILES` | `header` | ⛓ C20, C21 |
@@ -93,7 +93,7 @@ Leyenda: ✓ ejecutable · ✂ dividido para cumplir E3 · ⛓ espera un gate (m
 
 | ID | Tipo | Alcance | Veredicto |
 | --- | --- | --- | --- |
-| U1 | U | Carrusel solo móvil y 5 tamaños de encabezado en el contrato (hoy ausentes de `components.md`) | ✓ en el DS |
+| U1 | U | Carrusel solo móvil y 5 tamaños de encabezado en el contrato (hoy ausentes de `components.md`). Consumidores de los 5 tamaños: `multicolumn` (C44) y el bloque `title` de `featured-product` (`heading_size` `h2`/`h1`/`h0`/`hxl`/`hxxl`, pendiente desde C13d) | ✓ en el DS |
 | P1 | P | Pin al merge de U1 | ⛓ U1 + H3 |
 | C44 | I | `multicolumn` + `multicolumn-2x2`; retirar SliderComponent y `plt-carousel-compat.css` | ⛓ P1 |
 | U2 | U | Variante oscura y superficies semánticas de sección | ✓ en el DS |

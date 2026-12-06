@@ -316,7 +316,7 @@ export async function verify({root}) {
       const tax = await read('#case-tax-note');
       assert.equal(tax.noteFont, probe.meta, `${width}: tax note uses DS theme-meta`);
       assert.deepEqual(tax.noteLink, {cls: 'd-link', href: '/policies/shipping-policy'});
-      assert.match(await page.locator('#case-tax-note [data-plt-price-tax-note]').textContent(), /Taxes included\.[\s\S]*Shipping[\s\S]*calculated at checkout/);
+      assert.match(await page.locator('#case-tax-note [data-plt-price-tax-note]').textContent(), /Taxes included\. Shipping calculated at checkout/);
 
       // Title: DS ProductDetail headline; the quick-add toggle (h1 here, link in the modal) is kept.
       const title = await page.evaluate(() => {

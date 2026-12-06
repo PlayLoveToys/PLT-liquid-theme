@@ -159,19 +159,25 @@
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Product Detail"
+          "Product Detail (price on snippets/product-detail-price.liquid: C13d)",
+          "Product Gallery (snippets/product-gallery.liquid, limit 1: C12b)",
+          "Link (d-link d-link-hover theme-label-bold) for view full details: C13d",
+          "Variant Picker, Quantity Selector, Buy buttons (shared snippets)"
         ]
       },
       "legacy_dependencies": [
         "section-featured-product.css",
-        "section-main-product.css"
+        "section-main-product.css (grid/shell, product__title, product__text, product__sku, no-media centring)",
+        "component-accordion.css, component-rating.css, component-volume-pricing.css (quantity block price-per-item and volume list), component-deferred-media.css",
+        "title block: Dawn h0/h1/h2/hxl/hxxl classes from heading_size until the DS maps five heading sizes (U1)",
+        "text, sku, share, rating and icon-with-text blocks (no C13 card yet, same as main-product)"
       ],
       "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "featured-product-price harness (C13d): renders the real info column (block loop + view-details link) with text/title/price/sku/variant_picker blocks next to the unlayered Dawn sheets (section-main-product, section-featured-product, component-volume-pricing and component-price.css from the header); sale price visible, compare struck, DS badge, accent font and primary colour, tax note in theme-meta with d-link, installment form with id and payment terms; editor placeholder (sample price, no badge, no installment form, disabled link); view-details link with the DS link colour/font/weight/underline, 16 px arrow; live VariantSelects + product-info.js Section Rendering (sold out, unavailable hides the price, regular) with the installment variant id following the selection; 375/1440 px without overflow. Shopify Preview pending",
         "preview_verified": false
       },
-      "note": "C12b: renders the DS gallery adapter (limit 1, selected variant media swapped per variant); legacy media modal, media-gallery.js and product-modal.js no longer loaded."
+      "note": "C12b: renders the DS gallery adapter (limit 1, selected variant media swapped per variant); legacy media modal, media-gallery.js and product-modal.js no longer loaded. C13d: the price block delegates to snippets/product-detail-price.liquid (placeholder param for the editor sample price); the section no longer renders snippets/price.liquid or loads component-price.css, so the on-sale price is no longer hidden by `.price--on-sale .price__regular`. The installment form now has the id product-form-installment-<section>, so product-info.js updates its variant id (the Dawn form had no id and kept the first variant). View full details is a DS link (d-link d-link-hover theme-label-bold, arrow at size-4) instead of Dawn link/product__view-details/animate-arrow: it no longer floats right of a preceding share button and is not centred in the no-media layout. Title keeps heading_size on Dawn heading classes pending U1 (five heading sizes). Narrow check-no-legacy guard on the price and link (status stays partial)."
     },
     {
       "id": "header",
@@ -402,7 +408,7 @@
         "functional_tests": "pending",
         "preview_verified": false
       },
-      "note": "C13a finding (for C30): with settings.predictive_search_enabled the header loads component-price.css on every page, and its Dawn rule `.price--on-sale .price__regular { display: none }` hides the current price rendered by snippets/price.liquid (the card comment assumes the sheet is not loaded). The PDP no longer uses snippets/price.liquid; cards, predictive search, featured-product and glossary-related-products still do."
+      "note": "C13a finding (for C30): with settings.predictive_search_enabled the header loads component-price.css on every page, and its Dawn rule `.price--on-sale .price__regular { display: none }` hides the current price rendered by snippets/price.liquid (the card comment assumes the sheet is not loaded). The PDP and featured-product (C13d) no longer use snippets/price.liquid; cards, predictive search and glossary-related-products still do."
     },
     {
       "id": "slideshow",
@@ -795,13 +801,14 @@
         "shopify-payment-terms (Shopify installments, third-party surface)"
       ],
       "consumers": [
-        "sections/main-product.liquid"
+        "sections/main-product.liquid",
+        "sections/featured-product.liquid"
       ],
       "evidence": {
-        "functional_tests": "pdp-title-price harness (C13a): regular, sale, sold out, compare suppressed, volume range, currency code, unit price, tax/shipping note with Dawn PDP sheets loaded unlayered; live VariantSelects + product-info.js Section Rendering swap of #price-<section>, unavailable combination hidden, installment variant id; 375/1440 px. Shopify Preview pending",
+        "functional_tests": "pdp-title-price harness (C13a): regular, sale, sold out, compare suppressed, volume range, currency code, unit price, tax/shipping note with Dawn PDP sheets loaded unlayered; live VariantSelects + product-info.js Section Rendering swap of #price-<section>, unavailable combination hidden, installment variant id; 375/1440 px. featured-product-price harness (C13d): same adapter inside featured-product, editor placeholder and live Section Rendering. Shopify Preview pending",
         "preview_verified": false
       },
-      "note": "C13a: replaces snippets/price.liquid on the PDP. Keeps #price-<section> (role=status), #Volume-Note-<section> and #product-form-installment-<section>. Fixes the hidden on-sale price caused by Dawn component-price.css. Guarded in check-no-legacy."
+      "note": "C13a: replaces snippets/price.liquid on the PDP. Keeps #price-<section> (role=status), #Volume-Note-<section> and #product-form-installment-<section>. Fixes the hidden on-sale price caused by Dawn component-price.css. Guarded in check-no-legacy. C13d: also used by featured-product; `placeholder` renders the editor sample price (1999) with no badge, unit price or installment form. Fixed the missing space between the taxes and shipping sentences of the tax note."
     },
     {
       "id": "product-detail-title",
