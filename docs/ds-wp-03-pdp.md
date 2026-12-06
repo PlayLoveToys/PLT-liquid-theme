@@ -119,6 +119,18 @@ Harness `pdp-title-price` renders both adapters with the Dawn PDP sheets loaded 
 
 Not verified: Shopify Preview; real Shop Pay installments rendering; markets with duties.
 
+## WP-03.5 — Collapsible tab (cycle C13b)
+
+`main-product` delegates its `collapsible_tab` block to the Shopify data adapter `snippets/product-detail-disclosure.liquid`; schema, block type and settings (`heading`, `icon`, `content`, `page`) are unchanged.
+
+- Markup: the DS Faq / product-details disclosure anatomy (`renderers/liquid/faq.liquid`, `patterns.css` "FAQ / product details"): `.plt-faq` wrapper, native `<details class="d-collapse d-collapse-arrow theme-bordered">`, `<summary class="d-collapse-title">`, `<div class="d-collapse-content">` with the body in `plt-prose` (rich text, then the page content, as before). The heading stays an `h2` (falling back to the page title, escaped) with the DS `theme-label-bold` style; the daisyUI arrow replaces `icon-caret.svg`. The merchant icon (`icon-accordion`) keeps its 20 px box and gets `fill="currentColor"` and `aria-hidden` on the SVG, so it follows the text colour without the Dawn `.accordion .svg-wrapper` fill. No Dawn `accordion`, `summary__title`, `h4` or `rte` classes; only DS classes and utilities already in `theme.css` (no CSS rebuild).
+- Shopify contracts kept: `Details-<block>-<section>` on the `<details>` and `ProductAccordion-<block>-<section>` on the panel right after the summary, so `global.js` still gives the summary `role="button"`, `aria-expanded` and `aria-controls` and closes it on Escape (`onKeyUpEscape`); `quick-add-hidden` and the editor attributes on the wrapper.
+- `component-accordion.css` and `.product__accordion` rules in `section-main-product.css` stay loaded: the complementary-products block still uses them for its collapsible row (C13c).
+
+Harness `pdp-disclosure` renders the adapter for three blocks (heading + icon + rich text; page-title fallback without icon; rich text + page content with an escaped heading) next to the unlayered Dawn PDP sheets and checks at 375 and 1440 px: DS label font/size/tracking/transform on the heading, plt-faq bottom rule, zero title inset, arrow, icon in the text colour, closed panel out of rendering; then runs the production `global.js` wiring and checks pointer toggle, Enter/Space, Escape with focus return, `aria-expanded`/`aria-controls`, the prose body and no overflow. `snippets/product-detail-disclosure.liquid` is added to `GUARDED_FILES`.
+
+Not verified: Shopify Preview; the complementary-products collapsible row (C13c) and the `collapsible-content` section (C61) keep the Dawn accordion.
+
 ## Status — 2026-12-06
 
-Done: 3.1, 3.2, 3.3a–d, 3.3e bridge (C10 + C11 combined listings and high-variant products), quantity frame, 3.4 gallery (C12a adapter, C12b models/XR, variant media and switch-over; stacked/columns and mobile hide/columns stay legacy pending U3), 3.5 title and price (C13a). Current DS pin is `920198b`. Next: 3.5 disclosure (C13b), complementary (C13c), featured-product (C13d). Blocks not assigned to a C13 card yet: `text`, `sku`, `inventory` (DS Stock contract), `rating`, `share`, `popup`, `icon-with-text`. No PDP component is `verified`; a Preview mapped to the integrated revision is still required.
+Done: 3.1, 3.2, 3.3a–d, 3.3e bridge (C10 + C11 combined listings and high-variant products), quantity frame, 3.4 gallery (C12a adapter, C12b models/XR, variant media and switch-over; stacked/columns and mobile hide/columns stay legacy pending U3), 3.5 title and price (C13a), collapsible tab (C13b). Current DS pin is `920198b`. Next: complementary (C13c), featured-product (C13d). Blocks not assigned to a C13 card yet: `text`, `sku`, `inventory` (DS Stock contract), `rating`, `share`, `popup`, `icon-with-text`. No PDP component is `verified`; a Preview mapped to the integrated revision is still required.

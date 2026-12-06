@@ -53,6 +53,8 @@ const GUARDED_FILES = {
   'sections/main-product.liquid': /plt_qty_host_attrs\s*=.*\bclass="[^"]*\bquantity(?=[\s"])/,
   'snippets/product-detail-price.liquid':
     /class="[^"]*(?<![\w-])(?:price(?:--|__|-item)[\w-]*|price|unit-price|caption(?:-large)?|rte|volume-pricing-note)(?=[\s"])|(?:section|component)-[\w-]+\.css/,
+  'snippets/product-detail-disclosure.liquid':
+    /class="[^"]*(?<![\w-])(?:accordion(?:__[\w-]+)?|product__accordion|summary__title|rte|h[0-6]|inline-richtext)(?=[\s"])|icon-caret|(?:section|component)-[\w-]+\.css/,
 };
 
 /** Attribute-style directives only (avoids `[x-cloak]` rules in inline CSS). */
