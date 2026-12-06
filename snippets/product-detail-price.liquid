@@ -1,0 +1,118 @@
+{% doc %}
+  PDP price block adapter (WP-03.5, cycle C13a): DS Product Detail price for the selected variant.
+
+  Maps the Shopify variant to the DS ProductDetail / Price contract markup (`plt-product-detail__price`,
+  `plt-product-detail__compare`, `d-badge`) with no Dawn `price*` classes, so the Dawn price sheet
+  (still loaded site-wide by the header for predictive search) cannot restyle or hide it.
+
+  Shopify contracts kept: `#price-<section>` (role="status") is what `product-info.js` swaps from the
+  Section Rendering response and hides for unavailable combinations; `#Volume-Note-<section>` and the
+  `#product-form-installment-<section>` form (variant id input + Shopify payment terms) are updated by
+  `product-info.js` as before. Cards and `featured-product` keep `snippets/price.liquid` (C30, C13d).
+
+  @param {object} product - Shopify product
+  @param {object} block - Shopify block (editor attributes)
+  @param {string} section_id - Section id used in the element ids
+
+  @example
+  {% render 'product-detail-price', product: product, block: block, section_id: section.id %}
+{% enddoc %}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign volume_pricing = product.quantity_price_breaks_configured?
+
+  assign on_sale = false
+  if variant.compare_at_price > variant.price and volume_pricing != true
+    assign on_sale = true
+  endif
+  assign show_compare = on_sale
+  if product.price_varies == false and product.compare_at_price_varies
+    assign show_compare = false
+  endif
+
+  if settings.currency_code_enabled
+    assign money_price = variant.price | money_with_currency
+    assign money_compare = variant.compare_at_price | money_with_currency
+    assign money_min = product.price_min | money_with_currency
+    assign money_max = product.price_max | money_with_currency
+  else
+    assign money_price = variant.price | money
+    assign money_compare = variant.compare_at_price | money
+    assign money_min = product.price_min | money
+    assign money_max = product.price_max | money
+  endif
+
+  assign installment_form_id = 'product-form-installment-' | append: section_id
+-%}
+<div id="price-{{ section_id }}" role="status" {{ block.shopify_attributes }}>
+  <div class="flex flex-wrap items-center gap-2">
+    {%- if variant.available == false -%}
+      <span class="d-badge theme-label-bold" data-plt-price-badge="sold-out">
+        {{- 'products.product.sold_out' | t -}}
+      </span>
+    {%- elsif on_sale -%}
+      <span class="d-badge d-badge-secondary theme-label-bold" data-plt-price-badge="sale">
+        {{- 'products.product.on_sale' | t -}}
+      </span>
+    {%- endif -%}
+    <div class="plt-product-detail__price">
+      {%- if volume_pricing -%}
+        <span class="sr-only">{{ 'products.product.price.regular_price' | t }}</span>
+        <span data-plt-price-current>
+          {{- 'products.product.volume_pricing.price_range' | t: minimum: money_min, maximum: money_max -}}
+        </span>
+      {%- elsif show_compare -%}
+        <span class="sr-only">{{ 'products.product.price.sale_price' | t }}</span>
+        <span data-plt-price-current>{{ money_price }}</span>
+        <span class="sr-only">{{ 'products.product.price.regular_price' | t }}</span>
+        <span class="plt-product-detail__compare" data-plt-price-compare>{{ money_compare }}</span>
+      {%- else -%}
+        <span class="sr-only">{{ 'products.product.price.regular_price' | t }}</span>
+        <span data-plt-price-current>{{ money_price }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+  {%- if variant.unit_price_measurement -%}
+    <div class="theme-meta mt-1" data-plt-unit-price>
+      <span class="sr-only">{{ 'products.product.price.unit_price' | t }}</span>
+      <span>{{- variant.unit_price | money -}}</span>
+      <span aria-hidden="true">/</span>
+      <span class="sr-only">&nbsp;{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span>
+      <span>
+        {%- if variant.unit_price_measurement.reference_value != 1 -%}
+          {{- variant.unit_price_measurement.reference_value -}}
+        {%- endif -%}
+        {{ variant.unit_price_measurement.reference_unit }}
+      </span>
+    </div>
+  {%- endif -%}
+</div>
+{%- if volume_pricing -%}
+  <div class="theme-meta" id="Volume-Note-{{ section_id }}">
+    {{- 'products.product.volume_pricing.note' | t -}}
+  </div>
+{%- endif -%}
+{%- if cart.taxes_included or cart.duties_included or shop.shipping_policy.body != blank -%}
+  <div class="theme-meta" data-plt-price-tax-note>
+    {%- if cart.duties_included and cart.taxes_included -%}
+      {{ 'products.product.duties_and_taxes_included' | t }}
+    {%- elsif cart.taxes_included -%}
+      {{ 'products.product.taxes_included' | t }}
+    {%- elsif cart.duties_included -%}
+      {{ 'products.product.duties_included' | t }}
+    {%- endif -%}
+    {%- if shop.shipping_policy.body != blank -%}
+      {{
+        'products.product.shipping_policy_html'
+        | t: link: shop.shipping_policy.url
+        | replace: '<a ', '<a class="d-link" '
+      }}
+    {%- endif -%}
+  </div>
+{%- endif -%}
+<div {{ block.shopify_attributes }}>
+  {%- form 'product', product, id: installment_form_id, class: 'installment theme-meta' -%}
+    <input type="hidden" name="id" value="{{ variant.id }}">
+    {{ form | payment_terms }}
+  {%- endform -%}
+</div>
