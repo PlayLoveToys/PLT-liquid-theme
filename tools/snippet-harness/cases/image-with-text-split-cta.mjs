@@ -14,6 +14,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 
 const CASE = 'image-with-text-split-cta';
@@ -109,6 +110,8 @@ export default async ({engine}) => {
   const source = fs.readFileSync(path.join(root, 'sections/image-with-text.liquid'), 'utf8');
   assert.match(source, /render 'ds-split-cta'/);
   assert.doesNotMatch(source, /component-image-with-text\.css/, 'section still loads component-image-with-text.css');
+  // R2: the Dawn sheet is retired from the theme, not merely unused by this section.
+  assertRetiredAsset(root, 'component-image-with-text.css');
   const schema = JSON.parse(source.match(/\{% schema %\}([\s\S]*)\{% endschema %\}/)[1]);
   assert.deepEqual(
     schema.settings.map((s) => s.id),
