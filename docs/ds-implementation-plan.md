@@ -1,6 +1,6 @@
 # Plan vigente de migración al PLT Design System
 
-**Actualizado:** 2026-12-05 · **Rama de integración:** `dev-ai` · **HEAD revisado:** `dd00ac6` (PR #132) · **Pin DS efectivo:** `920198bef47ccf61d676c39daa48fc2e20dcdda6` (PLT-design-system#32).
+**Actualizado:** 2026-12-05 · **Rama de integración:** `dev-ai` · **HEAD revisado:** `dd00ac6` (PR #132) · **Pin DS efectivo:** `0f7bb36e4f7af89017166bf63248dbb41a4b51dd` (P1, 2026-12-07: `dev-ai` del DS con U1, U2, U5, U10, #43 y #42).
 **Baseline original del plan:** 2026-12-03, `dce62246d21db3f41366a548a2e4f899858af4f2`, pin `bad8290`.
 
 Este documento gobierna el trabajo restante. Sustituye las prioridades operativas del [plan histórico de port](ds-port-plan.md), que conserva el historial. La [arquitectura de presentación](ds-architecture.md) es el contrato normativo y el [registro de migración](ds-migration-registry.json) es la fuente del estado por componente.

@@ -60,7 +60,11 @@
                 {{- block.settings.caption | escape -}}
               </p>
             {%- when 'text' -%}
-              <div {{ block.shopify_attributes }}>
+              {%- comment -%}
+                max-w-full: plt-prose sets its own overflow-wrap (DS U10), so this column flex item must not grow to a
+                long word's width; capped at the column, the word breaks inside it.
+              {%- endcomment -%}
+              <div class="max-w-full" {{ block.shopify_attributes }}>
                 {%- if block.settings.text != blank -%}
                   {%- render 'plt-prose', body: block.settings.text -%}
                 {%- endif -%}
