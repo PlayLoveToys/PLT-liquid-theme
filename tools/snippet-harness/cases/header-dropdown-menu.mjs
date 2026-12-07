@@ -2,8 +2,8 @@
 //
 // Renders the real snippet (snippets/header-dropdown-menu.liquid) inside the production header shell
 // (`header-wrapper plt-gradient-surface`), with the production cascade: base.css in @layer legacy
-// (render.mjs), plt-header-nav-compat.css and component-list-menu.css unlayered, as header.liquid loads
-// them. Checks the Dawn dropdown classes and the `.header__menu-item.link--text` adapter are gone, the
+// (render.mjs) and component-list-menu.css unlayered, as header.liquid loads it (C22a: the bar no longer
+// needs plt-header-nav-compat.css). Checks the Dawn dropdown classes and the `.header__menu-item.link--text` adapter are gone, the
 // Shopify ids and aria-current are kept, and then drives the production behaviour (details-disclosure.js
 // `<header-menu>` and the global.js `[id^="Details-"] summary` wiring) with pointer and keyboard.
 import assert from 'node:assert/strict';
@@ -67,13 +67,13 @@ export default async ({engine}) => {
   // No Dawn dropdown presentation left in the snippet.
   assert.doesNotMatch(
     html,
-    /class="[^"]*(?<![\w-])(?:link--text|link|header__submenu|list-menu--disclosure|list-menu__item--active|global-settings-popup|caption-large|gradient|motion-reduce|focus-inset|icon|icon-caret)(?=[\s"])/,
+    /class="[^"]*(?<![\w-])(?:link--text|link|header__menu-item|header__active-menu-item|list-menu__item|header__submenu|list-menu--disclosure|list-menu__item--active|global-settings-popup|caption-large|gradient|motion-reduce|focus-inset|icon|icon-caret)(?=[\s"])/,
   );
   assert.doesNotMatch(html, /color-scheme-1|color-\{\{/);
   // DS anatomy.
   assert.match(html, /<details id="Details-HeaderMenu-1" class="d-dropdown group">/);
   assert.match(html, /<ul\s+id="HeaderMenu-MenuList-1"\s+class="d-menu d-menu-xl d-dropdown-content plt-surface-reset [^"]*"\s+role="list"\s+tabindex="-1"/);
-  assert.match(html, /<summary\s+id="HeaderMenu-shop"\s+class="header__menu-item list-menu__item d-btn d-btn-ghost box-border theme-body-lg"/);
+  assert.match(html, /<summary\s+id="HeaderMenu-shop"\s+class="d-btn d-btn-ghost box-border theme-body-lg"/);
   assert.match(html, /<svg class="w-4 h-2\.5 shrink-0 group-open:rotate-180" aria-hidden="true" focusable="false" viewBox="0 0 10 6">/);
   // Shopify ids, custom element and aria-current kept.
   for (const id of [
@@ -92,7 +92,7 @@ export default async ({engine}) => {
     assert.match(html, new RegExp(`id="${id}"`), id);
   }
   assert.equal((html.match(/<header-menu>/g) ?? []).length, 1, 'one <header-menu> per item with children');
-  assert.match(html, /href="\/collections\/lingerie"\s+class="no-underline"\s+aria-current="page"\s*><span class="text-neutral-content">Lingerie<\/span><\/a>/);
+  assert.match(html, /href="\/collections\/lingerie"\s+class="theme-body-lg no-underline"\s+aria-current="page"\s*><span class="text-neutral-content">Lingerie<\/span><\/a>/);
   assert.match(html, /href="\/pages\/about"\s+class="[^"]*"\s+aria-current="page"/);
   assert.match(html, /Toys &amp; &lt;more&gt;/, 'titles are escaped');
   assert.equal((html.match(/aria-current="page"/g) ?? []).length, 2);
@@ -239,7 +239,7 @@ export async function verify({root}) {
       assert(Number(st.panelZ) >= 1, `${tag}: panel stacks above the page`);
       assert.equal(st.itemVisible, true);
       assert.equal(st.itemColor, probe.neutral, `${tag}: panel links in DS neutral, not the white bar colour`);
-      // d-menu-xl keeps the panel items legible under Dawn's 62.5% root and close to the triggers' size.
+      // Panel items share the triggers' DS size (theme-body-lg) under Dawn's 62.5% root.
       assert(st.itemFont >= 14 && Math.abs(st.itemFont - st.summaryFont) <= 1, `${tag}: panel item font ${st.itemFont}px vs trigger ${st.summaryFont}px`);
       // DaisyUI active item for aria-current, with a readable label (not neutral on neutral).
       assert.equal(st.currentBg, probe.activeBg, `${tag}: current link on the d-menu active background`);

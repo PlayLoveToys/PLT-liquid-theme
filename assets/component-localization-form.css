@@ -344,7 +344,6 @@
 }
 
 .header-localization .disclosure .localization-form__select {
-  font-size: 1.4rem;
   letter-spacing: 0.06rem;
   height: auto;
   min-height: initial;
@@ -372,7 +371,7 @@
   flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.4rem;
+  gap: 8px;
 }
 
 .desktop-localization-wrapper > localization-form {

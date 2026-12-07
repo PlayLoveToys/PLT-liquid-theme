@@ -3,7 +3,13 @@
 
   The top-level Shopify menu remains the source of truth. Its child links map to
   PLT MegaMenu columns and grandchildren map to links within each column.
+  Triggers are DS ghost buttons (C22a), the same as in header-dropdown-menu.
 {% endcomment %}
+
+{%- liquid
+  assign caret_classes = 'class="w-4 h-2.5 shrink-0 group-aria-expanded:rotate-180" aria-hidden="true" focusable="false"'
+  assign caret = 'icon-caret.svg' | inline_asset_content | replace: 'class="icon icon-caret"', caret_classes
+-%}
 
 <plt-navbar class="plt-header-mega-menu" hover-delay="150">
   <nav class="header__inline-menu" aria-label="{{ 'sections.header.menu' | t | escape }}">
@@ -15,24 +21,24 @@
             <button
               id="HeaderMenu-{{ link.handle }}"
               type="button"
-              class="header__menu-item list-menu__item d-btn d-btn-ghost box-border theme-body-lg"
+              class="group d-btn d-btn-ghost box-border theme-body-lg"
               aria-haspopup="true"
               aria-expanded="false"
               aria-controls="{{ megamenu_id }}"
             >
-              <span{% if link.child_active %} class="header__active-menu-item"{% endif %}>
+              <span{% if link.child_active %} class="underline underline-offset-4"{% endif %}>
                 {{- link.title | escape -}}
               </span>
-              {{- 'icon-caret.svg' | inline_asset_content -}}
+              {{- caret -}}
             </button>
           {%- else -%}
             <a
               id="HeaderMenu-{{ link.handle }}"
               href="{{ link.url }}"
-              class="header__menu-item list-menu__item d-btn d-btn-ghost box-border theme-body-lg"
+              class="d-btn d-btn-ghost box-border theme-body-lg no-underline"
               {% if link.current %}aria-current="page"{% endif %}
             >
-              <span{% if link.current %} class="header__active-menu-item"{% endif %}>
+              <span{% if link.current %} class="underline underline-offset-4"{% endif %}>
                 {{- link.title | escape -}}
               </span>
             </a>
