@@ -18,6 +18,8 @@ const RETIRED_ASSET_FILENAMES = [
   'b-style.source.css',
   // R1: Dawn sheet of sections/rich-text.liquid, without consumers since C60b.
   'section-rich-text.css',
+  // R2: Dawn sheet of image-with-text and multirow, without consumers since C43.
+  'component-image-with-text.css',
 ];
 
 const SKIP_DIR_NAMES = new Set([
