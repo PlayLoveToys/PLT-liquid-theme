@@ -26,6 +26,8 @@ const RETIRED_ASSET_FILENAMES = [
   'component-slideshow.css',
   // R5: Dawn cart page sheet, without consumers (the cart page is on DS anatomy since C50).
   'component-cart.css',
+  // R6: Dawn cart line sheet, without consumers (only a commented-out link in layout/theme.liquid named it).
+  'component-cart-items.css',
 ];
 
 const SKIP_DIR_NAMES = new Set([
