@@ -1,5 +1,12 @@
-{{ 'customer.css' | asset_url | stylesheet_tag }}
-
+{%- comment -%}
+  WP-09 (C71): customer account page on DS primitives. SectionHeader anatomy (h1 theme-headline-lg), log out as a
+  d-btn d-btn-outline, order history in a daisyUI d-table (inside an overflow-x-auto wrapper on narrow screens) and
+  account details with a d-link to the address book, inside the DS page container; no customer.css, Dawn icon or
+  svg-wrapper / visually-hidden / customer__title markup. Shopify contracts kept: routes (logout, addresses, order
+  customer_url), the order table's ids / headers / roles / data-label, the order link aria-label, paginate by 20
+  with the shared DS pagination snippet and the format_address output. The padding settings stay as section glue
+  (the DS leaves section spacing to the theme).
+{%- endcomment -%}
 {%- style -%}
   .section-{{ section.id }}-padding {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
@@ -14,80 +21,94 @@
   }
 {%- endstyle -%}
 
-<div class="customer account section-{{ section.id }}-padding">
-  <div>
-    <h1 class="customer__title">{{ 'customer.account.title' | t }}</h1>
-    <a href="{{ routes.account_logout_url }}">
-      <span class="svg-wrapper">
-        {{- 'icon-account.svg' | inline_asset_content -}}
-      </span>
-      {{ 'customer.log_out' | t }}
-    </a>
-  </div>
+<div class="plt-container plt-section-stack section-{{ section.id }}-padding">
+  <header class="plt-section-header">
+    <h1 class="theme-headline-lg plt-section-header__title">{{ 'customer.account.title' | t }}</h1>
+  </header>
 
-  <div>
-    <div>
-      <h2>{{ 'customer.orders.title' | t }}</h2>
+  <a href="{{ routes.account_logout_url }}" class="d-btn d-btn-outline theme-label-bold self-start">
+    {{ 'customer.log_out' | t }}
+  </a>
+
+  <div class="flex flex-col gap-12 lg:flex-row">
+    <div class="flex flex-col gap-4 min-w-0 lg:flex-1">
+      <h2 class="theme-headline-sm m-0">{{ 'customer.orders.title' | t }}</h2>
 
       {% paginate customer.orders by 20 %}
         {%- if customer.orders.size > 0 -%}
-          <table role="table" class="order-history">
-            <caption class="visually-hidden">
-              {{ 'customer.orders.title' | t }}
-            </caption>
-            <thead role="rowgroup">
-              <tr role="row">
-                <th id="ColumnOrder" scope="col" role="columnheader">{{ 'customer.orders.order_number' | t }}</th>
-                <th id="ColumnDate" scope="col" role="columnheader">{{ 'customer.orders.date' | t }}</th>
-                <th id="ColumnPayment" scope="col" role="columnheader">{{ 'customer.orders.payment_status' | t }}</th>
-                <th id="ColumnFulfillment" scope="col" role="columnheader">
-                  {{ 'customer.orders.fulfillment_status' | t }}
-                </th>
-                <th id="ColumnTotal" scope="col" role="columnheader">{{ 'customer.orders.total' | t }}</th>
-              </tr>
-            </thead>
-            <tbody role="rowgroup">
-              {%- for order in customer.orders -%}
+          <div class="overflow-x-auto">
+            <table role="table" class="d-table border-collapse text-sm">
+              <caption class="sr-only">
+                {{ 'customer.orders.title' | t }}
+              </caption>
+              <thead role="rowgroup" class="text-sm">
                 <tr role="row">
-                  <td
-                    id="RowOrder"
-                    role="cell"
-                    headers="ColumnOrder"
-                    data-label="{{ 'customer.orders.order_number' | t }}"
-                  >
-                    <a
-                      href="{{ order.customer_url }}"
-                      aria-label="{{ 'customer.orders.order_number_link' | t: number: order.name }}"
-                    >
-                      {{ order.name }}
-                    </a>
-                  </td>
-                  <td headers="RowOrder ColumnDate" role="cell" data-label="{{ 'customer.orders.date' | t }}">
-                    {{ order.created_at | time_tag: format: 'date' }}
-                  </td>
-                  <td
-                    headers="RowOrder ColumnPayment"
-                    role="cell"
-                    data-label="{{ 'customer.orders.payment_status' | t }}"
-                  >
-                    {{ order.financial_status_label }}
-                  </td>
-                  <td
-                    headers="RowOrder ColumnFulfillment"
-                    role="cell"
-                    data-label="{{ 'customer.orders.fulfillment_status' | t }}"
-                  >
-                    {{ order.fulfillment_status_label }}
-                  </td>
-                  <td headers="RowOrder ColumnTotal" role="cell" data-label="{{ 'customer.orders.total' | t }}">
-                    {{ order.total_net_amount | money_with_currency }}
-                  </td>
+                  <th id="ColumnOrder" scope="col" role="columnheader" class="text-start">
+                    {{ 'customer.orders.order_number' | t }}
+                  </th>
+                  <th id="ColumnDate" scope="col" role="columnheader" class="text-start">
+                    {{ 'customer.orders.date' | t }}
+                  </th>
+                  <th id="ColumnPayment" scope="col" role="columnheader" class="text-start">
+                    {{ 'customer.orders.payment_status' | t }}
+                  </th>
+                  <th id="ColumnFulfillment" scope="col" role="columnheader" class="text-start">
+                    {{ 'customer.orders.fulfillment_status' | t }}
+                  </th>
+                  <th id="ColumnTotal" scope="col" role="columnheader" class="text-end">
+                    {{ 'customer.orders.total' | t }}
+                  </th>
                 </tr>
-              {%- endfor -%}
-            </tbody>
-          </table>
+              </thead>
+              <tbody role="rowgroup">
+                {%- for order in customer.orders -%}
+                  <tr role="row">
+                    <td
+                      id="RowOrder"
+                      role="cell"
+                      headers="ColumnOrder"
+                      data-label="{{ 'customer.orders.order_number' | t }}"
+                    >
+                      <a
+                        href="{{ order.customer_url }}"
+                        class="d-link font-bold"
+                        aria-label="{{ 'customer.orders.order_number_link' | t: number: order.name }}"
+                      >
+                        {{ order.name }}
+                      </a>
+                    </td>
+                    <td headers="RowOrder ColumnDate" role="cell" data-label="{{ 'customer.orders.date' | t }}">
+                      {{ order.created_at | time_tag: format: 'date' }}
+                    </td>
+                    <td
+                      headers="RowOrder ColumnPayment"
+                      role="cell"
+                      data-label="{{ 'customer.orders.payment_status' | t }}"
+                    >
+                      {{ order.financial_status_label }}
+                    </td>
+                    <td
+                      headers="RowOrder ColumnFulfillment"
+                      role="cell"
+                      data-label="{{ 'customer.orders.fulfillment_status' | t }}"
+                    >
+                      {{ order.fulfillment_status_label }}
+                    </td>
+                    <td
+                      headers="RowOrder ColumnTotal"
+                      role="cell"
+                      class="text-end whitespace-nowrap"
+                      data-label="{{ 'customer.orders.total' | t }}"
+                    >
+                      {{ order.total_net_amount | money_with_currency }}
+                    </td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
         {%- else -%}
-          <p>{{ 'customer.orders.none' | t }}</p>
+          <p class="text-base m-0">{{ 'customer.orders.none' | t }}</p>
         {%- endif -%}
 
         {%- if paginate.pages > 1 -%}
@@ -96,12 +117,14 @@
       {% endpaginate %}
     </div>
 
-    <div>
-      <h2>{{ 'customer.account.details' | t }}</h2>
+    <div class="flex flex-col gap-4 lg:w-1/3 lg:shrink-0">
+      <h2 class="theme-headline-sm m-0">{{ 'customer.account.details' | t }}</h2>
 
-      {{ customer.default_address | format_address }}
+      <div class="text-base">
+        {{ customer.default_address | format_address }}
+      </div>
 
-      <a href="{{ routes.account_addresses_url }}">
+      <a href="{{ routes.account_addresses_url }}" class="d-link text-sm self-start">
         {{ 'customer.account.view_addresses' | t }} ({{ customer.addresses_count }})
       </a>
     </div>
