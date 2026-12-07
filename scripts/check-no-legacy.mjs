@@ -36,6 +36,8 @@ const RETIRED_ASSET_FILENAMES = [
   'component-pagination.css',
   // R10: Dawn progress bar sheet, without consumers (snippets/progress-bar.liquid is styled by the same rules in base.css).
   'component-progress-bar.css',
+  // R11: Dawn "show more" button sheet, without consumers (the volume pricing list of the PDP is styled by component-volume-pricing.css).
+  'component-show-more.css',
 ];
 
 const SKIP_DIR_NAMES = new Set([
