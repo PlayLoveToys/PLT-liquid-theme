@@ -30,11 +30,11 @@
             <details id="Details-HeaderMenu-{{ forloop.index }}" class="d-dropdown group">
               <summary
                 id="HeaderMenu-{{ link.handle }}"
-                class="header__menu-item list-menu__item d-btn d-btn-ghost box-border theme-body-lg"
+                class="d-btn d-btn-ghost box-border theme-body-lg"
               >
                 <span
                   {%- if link.child_active %}
-                    class="header__active-menu-item"
+                    class="underline underline-offset-4"
                   {% endif %}
                 >
                   {{- link.title | escape -}}
@@ -53,7 +53,7 @@
                       <a
                         id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
                         href="{{ childlink.url }}"
-                        class="no-underline"
+                        class="theme-body-lg no-underline"
                         {% if childlink.current %}
                           aria-current="page"
                         {% endif %}
@@ -68,6 +68,7 @@
                       <details id="Details-HeaderSubMenu-{{ link.handle }}-{{ childlink.handle }}">
                         <summary
                           id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
+                          class="theme-body-lg"
                         >
                           {{ childlink.title | escape }}
                         </summary>
@@ -80,7 +81,7 @@
                               <a
                                 id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
                                 href="{{ grandchildlink.url }}"
-                                class="no-underline"
+                                class="theme-body-lg no-underline"
                                 {% if grandchildlink.current %}
                                   aria-current="page"
                                 {% endif %}
@@ -105,14 +106,14 @@
           <a
             id="HeaderMenu-{{ link.handle }}"
             href="{{ link.url }}"
-            class="header__menu-item list-menu__item d-btn d-btn-ghost box-border theme-body-lg"
+            class="d-btn d-btn-ghost box-border theme-body-lg no-underline"
             {% if link.current %}
               aria-current="page"
             {% endif %}
           >
             <span
               {%- if link.current %}
-                class="header__active-menu-item"
+                class="underline underline-offset-4"
               {% endif %}
             >
               {{- link.title | escape -}}

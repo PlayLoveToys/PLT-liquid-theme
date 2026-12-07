@@ -16,6 +16,36 @@ const RETIRED_ASSET_FILENAMES = [
   'alpine-bundle.js',
   'b-style.css',
   'b-style.source.css',
+  // R1: Dawn sheet of sections/rich-text.liquid, without consumers since C60b.
+  'section-rich-text.css',
+  // R2: Dawn sheet of image-with-text and multirow, without consumers since C43.
+  'component-image-with-text.css',
+  // R3: Dawn sheet of sections/contact-form.liquid, without consumers since C72.
+  'section-contact-form.css',
+  // R4: Dawn sheet of sections/slideshow.liquid, without consumers since C42.
+  'component-slideshow.css',
+  // R5: Dawn cart page sheet, without consumers (the cart page is on DS anatomy since C50).
+  'component-cart.css',
+  // R6: Dawn cart line sheet, without consumers (only a commented-out link in layout/theme.liquid named it).
+  'component-cart-items.css',
+  // R7: Dawn cart totals sheet, without consumers (totals are on the DS CartSummary since C50).
+  'component-totals.css',
+  // R8: Dawn cart discounts sheet, without consumers (discounts render inside the DS CartSummary since C50).
+  'component-discounts.css',
+  // R9: Dawn pagination sheet, without consumers (snippets/pagination.liquid delegates to plt-pagination).
+  'component-pagination.css',
+  // R10: Dawn progress bar sheet, without consumers (snippets/progress-bar.liquid is styled by the same rules in base.css).
+  'component-progress-bar.css',
+  // R11: Dawn "show more" button sheet, without consumers (the volume pricing list of the PDP is styled by component-volume-pricing.css).
+  'component-show-more.css',
+  // R12: Dawn payment icon list sheet, without consumers (the footer lists payment icons with utilities since #110).
+  'component-list-payment.css',
+  // R13: Dawn video modal sheet, without consumers (sections/video.liquid plays inline with video-section.css and component-deferred-media.css).
+  'component-modal-video.css',
+  // R14: image grid section sheet, without consumers (no section, block or template uses its image-grid classes).
+  'section-image-grid.css',
+  // R15: deprecated font loading sheet, without consumers (theme.liquid stopped loading it; no file adds the fonts-loaded class).
+  'font-loading.css',
 ];
 
 const SKIP_DIR_NAMES = new Set([
@@ -40,9 +70,13 @@ const ALPINE_STORE_PATTERNS = [
  */
 const DAWN_IN_MIGRATED = /(?:section|component)-[\w-]+\.css|multicolumn-card|class="button\b/;
 const GUARDED_FILES = {
-  'sections/footer.liquid': /(?:section-footer|component-(?:newsletter|list-menu|list-social|list-payment))\.css|field__|list-menu__item|plt-gradient-background/,
+  'sections/footer.liquid': /(?:section-footer|component-(?:newsletter|list-menu|list-social|list-payment))\.css|field__|list-menu__item|plt-gradient-background|<localization-form\b|render\s+['"](?:country|language)-localization['"]/,
   'snippets/social-icons.liquid': /list-social/,
-  'sections/multicolumn.liquid': DAWN_IN_MIGRATED,
+  // C44a: multicolumn on the DS Carousel (ds-carousel, plt-carousel--grid-lg) and the five-size headline scale; no
+  // Dawn SliderComponent, page-width, scroll animations, rte / inline-richtext, Dawn heading sizes or aria-disabled links.
+  'sections/multicolumn.liquid': new RegExp(
+    `${DAWN_IN_MIGRATED.source}|<slider-component|slider-counter|aria-disabled|class="[^"]*(?<![\\w-])(?:page-width|scroll-trigger|animate--[\\w-]+|rte|inline-richtext|h0|hxl|hxxl)(?=[\\s"])`,
+  ),
   'sections/main-article.liquid': /field__(?:input|label)|class="button\b/,
   'snippets/buy-buttons.liquid': /button--(?:primary|secondary|full-width)|class="product-form__error-message-wrapper"/,
   'snippets/product-description.liquid': /(?:section|component)-[\w-]+\.css|class="[^"]*\brte\b/,
@@ -92,6 +126,10 @@ const GUARDED_FILES = {
     /(?:section|component)-[\w-]+\.css|\{%-?\s*style\b|<style\b|class="[^"]*(?<![\w-])(?:image-with-text[\w-]*|grid[\w-]*|content-container[\w-]*|global-media-settings|gradient|color-[\w-]+|placeholder|button|button--[\w-]+|inline-richtext|rte|page-width|h[0-6]|hxl|hxxl)(?=[\s"])|color-\{\{/,
   'snippets/ds-split-cta.liquid':
     /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:image-with-text[\w-]*|button|button--[\w-]+|rte|inline-richtext|h[0-6]|hxl|hxxl)(?=[\s"])/,
+  // C60a: page template with the synced SectionHeader adapter (h1) and plt-prose in the DS narrow container; the
+  // padding {% style %} stays (section glue). No Dawn page sheet, page-width, h0, rte, page title or scroll animations.
+  'sections/main-page.liquid':
+    /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:page-width[\w-]*|h0|rte|main-page-title|page-title|scroll-trigger|animate--[\w-]+)(?=[\s"])/,
   // C43: multirow with one DS SplitCta per row (ds-split-cta); trimmed schema, no Dawn image-with-text sheet, padding
   // <style> or grid/color-scheme classes.
   'sections/multirow.liquid':
@@ -104,8 +142,54 @@ const GUARDED_FILES = {
     /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:page-width|h[0-6]|cart__[\w-]+|totals[\w-]*|discounts[\w-]*|tax-note|field[\w-]*|button|button--[\w-]+|join|join-item)(?=[\s"])/,
   'snippets/ds-cart-summary.liquid':
     /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:cart__[\w-]+|totals[\w-]*|button|button--[\w-]+|h[0-6])(?=[\s"])/,
+  // C60b: rich-text text block on plt-prose, buttons on d-btn, layout with DS primitives; no Dawn rich-text sheet,
+  // page-width / content-container wrappers, Dawn buttons or scroll animations (section stays partial: heading sizes
+  // until U1, caption styles and color scheme EX-1).
+  'sections/rich-text.liquid':
+    /(?:section|component)-[\w-]+\.css|data-cascade|class="[^"]*(?<![\w-])(?:rich-text[\w-]*|page-width|content-container[\w-]*|button|button--[\w-]+|scroll-trigger|animate--[\w-]+)(?=[\s"])/,
+  // C61: collapsible rows on the DS Faq anatomy (plt-faq, d-collapse on <details>, theme-label-bold, plt-prose); no
+  // Dawn accordion sheet, accordion / rte / h4 classes or caret icon (section stays partial: heading sizes until U1,
+  // caption, image and layouts on collapsible-content.css, color schemes EX-1).
+  'sections/collapsible-content.liquid':
+    /component-accordion\.css|icon-caret|class="[^"]*(?<![\w-])(?:accordion(?:__[\w-]+)?|rte|h4)(?=[\s"])/,
   'snippets/header-dropdown-menu.liquid':
-    /class="[^"]*(?<![\w-])(?:link--text|link|header__submenu|list-menu--disclosure|list-menu__item--active|global-settings-popup|caption-large|gradient|motion-reduce|focus-inset)(?=[\s"])|color-\{\{/,
+    /class="[^"]*(?<![\w-])(?:link--text|link|header__menu-item|header__active-menu-item|list-menu__item|header__submenu|list-menu--disclosure|list-menu__item--active|global-settings-popup|caption-large|gradient|motion-reduce|focus-inset)(?=[\s"])|color-\{\{/,
+  // C22a: mega menu triggers are DS ghost buttons, without Dawn's menu item classes.
+  'snippets/header-mega-menu.liquid':
+    /class="[^"]*(?<![\w-])(?:header__menu-item|header__active-menu-item|list-menu__item|link--text|link)(?=[\s"])/,
+  // C62: location_map on the DS SectionHeader anatomy + plt-prose + d-btn with a theme-bordered map embed; no
+  // inline <style>, ai-map-* classes or Dawn page-width wrapper (JSON-LD Service schema and url_encode iframe kept).
+  'blocks/location_map.liquid':
+    /\{%\s*style\s*%\}|ai-map-|ai-other_areas-|class="[^"]*(?<![\w-])page-width(?=[\s"])/,
+  // C62: service-area-link-list on SectionHeader + plt-prose + plt-location-card in plt-auto-grid; no inline
+  // <style> or region-locations__* classes.
+  'blocks/service-area-link-list.liquid':
+    /\{%\s*style\s*%\}|region-locations__|ai_gen_id/,
+  // C70: classic customer forms on DS form controls (SectionHeader anatomy, d-label + d-input, d-btn, d-alert,
+  // d-link) in the DS narrow container; no customer.css, Dawn status icons or Dawn field / form message classes,
+  // and no `hidden` utility (Dawn base.css makes .hidden display: none !important). The padding {% style %} stays.
+  ...Object.fromEntries(
+    ['login', 'register', 'reset-password', 'activate-account'].map((name) => [
+      `sections/main-${name}.liquid`,
+      /'customer\.css'|<style\b|icon-(?:error|success)\.svg|class="[^"]*(?<![\w:-])(?:customer|login|register|activate|reset-password|field[\w-]*|form__[\w-]+|form-status[\w-]*|svg-wrapper|visually-hidden|hidden|button|button--[\w-]+|link|underlined-link|page-width|h[0-6])(?=[\s"])/,
+    ]),
+  ),
+  // C71: account page and address book on DS primitives (SectionHeader anatomy, d-btn, d-table, d-label + d-input /
+  // d-select, d-card, d-link) in the DS containers; no customer.css, Dawn account / caret icons, Dawn field / select /
+  // svg-wrapper / visually-hidden classes, placeholder-as-label, and no `hidden` utility (the add / edit forms toggle
+  // with peer-not-aria-expanded:hidden). The padding {% style %} stays.
+  ...Object.fromEntries(
+    ['account', 'addresses'].map((name) => [
+      `sections/main-${name}.liquid`,
+      /'customer\.css'|<style\b|icon-(?:account|caret)\.svg|placeholder=|class="[^"]*(?<![\w:-])(?:customer|account|addresses|order-history|customer__title|field[\w-]*|select|select__[\w-]+|form__[\w-]+|svg-wrapper|visually-hidden|hidden|button|button--[\w-]+|link|underlined-link|page-width|h[0-6])(?=[\s"])/,
+    ]),
+  ),
+  // C72: contact form on DS form controls (d-label + d-input / d-textarea, d-btn, d-alert, d-link) in the DS narrow
+  // container; no Dawn contact sheet, status icons, floating labels (placeholder-as-label), Dawn field / form message /
+  // contact__ classes or scroll animations (section stays partial: heading sizes until U1, color scheme EX-1). The
+  // padding {% style %} stays.
+  'sections/contact-form.liquid':
+    /section-contact-form\.css|<style\b|icon-(?:error|success)\.svg|placeholder=|class="[^"]*(?<![\w:-])(?:contact|contact__[\w-]+|field[\w-]*|form__[\w-]+|form-status[\w-]*|text-area|svg-wrapper|visually-hidden|button|button--[\w-]+|link|caption-large|page-width[\w-]*|scroll-trigger|animate--[\w-]+)(?=[\s"])/,
 };
 
 /** Attribute-style directives only (avoids `[x-cloak]` rules in inline CSS). */

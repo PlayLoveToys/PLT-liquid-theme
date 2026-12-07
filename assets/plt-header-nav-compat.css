@@ -1,5 +1,5 @@
 /**
- * Header / navigation parity: Dawn component-menu-drawer assumes a ~10px rem root.
+ * Mobile drawer only (until C22c): Dawn component-menu-drawer assumes a ~10px rem root.
  * Theme settings font_scale_mobile (default 80%) shrinks html before 769px, so rem-based drawer
  * typography and 40rem width read smaller than production. Unlayered (loads after theme.css layers).
  */
@@ -14,72 +14,4 @@
   #menu-drawer.menu-drawer {
     width: min(100vw, 640px);
   }
-}
-
-@media screen and (min-width: 990px) {
-  .header__menu-item {
-    font-size: max(1.4rem, 14px);
-  }
-
-  /* Keep country, language, and search controls on one centered, evenly spaced row. */
-  .section-header .header__icons--localization {
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-  }
-
-  .section-header .desktop-localization-wrapper {
-    align-items: center;
-    gap: 8px;
-  }
-
-  .section-header .header__icons--localization > .header__search {
-    flex: 0 0 auto;
-  }
-}
-
-/* Keep the header icons legible on every color scheme; global link accents must not recolor them. */
-.section-header .header__icon {
-  color: rgb(var(--color-foreground));
-}
-
-@media screen and (max-width: 989px) {
-  .section-header .header {
-    padding-top: 13px;
-    padding-bottom: 13px;
-  }
-
-  .header__icon {
-    width: 44px;
-    height: 44px;
-  }
-
-  .header__icon .svg-wrapper {
-    width: 44px;
-    height: 44px;
-  }
-
-  .header__icon .icon,
-  .header__icon--cart .icon {
-    width: 20px;
-    height: 20px;
-  }
-
-  /* The cart SVG has no .icon class; override Dawn's .svg-wrapper > svg { width/height: 100% }. */
-  .header__icon--cart .svg-wrapper > svg {
-    width: 20px;
-    height: 20px;
-  }
-}
-
-/* Mega menu triggers are buttons, so Dawn's `summary .icon-caret` sizing no longer applies
-   and the inline SVG (viewBox only) collapses to 0x0 as a flex item. */
-.plt-header-mega-menu .header__menu-item .icon-caret {
-  flex: 0 0 auto;
-  width: 1rem;
-  height: 0.6rem;
-}
-
-.plt-header-mega-menu .header__menu-item[aria-expanded="true"] .icon-caret {
-  transform: rotate(180deg);
 }

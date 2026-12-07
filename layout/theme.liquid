@@ -323,15 +323,15 @@
       @import url('{{ 'base.css' | asset_url }}') layer(legacy);
     </style>
 
-    {% comment %}
-      <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
-    {% endcomment %}
-
     {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
       {% render 'defer-stylesheet', asset: 'component-localization-form.css' %}
     {%- endif -%}
 
-    {%- if settings.predictive_search_enabled -%}
+    {%- comment -%}
+      C21: the header search is <plt-predictive-search> (plt-predictive-search-bridge.js). The Dawn
+      predictive search sheet and script stay only for sections/main-search.liquid (C31a).
+    {%- endcomment -%}
+    {%- if settings.predictive_search_enabled and template.name == 'search' -%}
       <link
         rel="stylesheet"
         href="{{ 'component-predictive-search.css' | asset_url }}"
@@ -410,6 +410,7 @@
     <script type="module" src="{{ 'plt-web-components.bundle.js' | asset_url }}"></script>
     <script src="{{ 'plt-section-nav.js' | asset_url }}" defer></script>
     <script src="{{ 'plt-cart-drawer-bridge.js' | asset_url }}" defer></script>
+    <script src="{{ 'plt-predictive-search-bridge.js' | asset_url }}" defer></script>
     {{ 'plt-carousel-compat.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'plt-carousel.js' | asset_url }}" defer></script>
 
@@ -455,7 +456,7 @@
       <li id="a11y-new-window-message">{{ 'accessibility.link_messages.new_window' | t }}</li>
     </ul>
 
-    {%- if settings.predictive_search_enabled -%}
+    {%- if settings.predictive_search_enabled and template.name == 'search' -%}
       <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
 

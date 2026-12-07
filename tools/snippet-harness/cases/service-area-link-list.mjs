@@ -32,6 +32,9 @@ export default async function build({engine}) {
   const links = [...html.matchAll(/href="(\/pages\/city-\d+)"/g)].map((m) => m[1]);
   assert.equal(links.length, 120, 'all 120 locations render (no 50-item truncation)');
   assert.ok(html.includes('City 120'));
+  assert.ok(html.includes('plt-location-card'), 'each location renders as a DS LocationCard');
+  assert.ok(!html.includes('region-locations__'), 'no legacy ai-* region classes (C62)');
+  assert.ok(html.includes('plt-section-header'), 'DS SectionHeader anatomy for the title (C62)');
 
   const empty = await engine.parseAndRender(source, {
     ai_gen_id: 'test',

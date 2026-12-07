@@ -1,5 +1,18 @@
-{{ 'customer.css' | asset_url | stylesheet_tag }}
-
+{%- comment -%}
+  WP-09 (C71): customer address book on DS form controls. SectionHeader anatomy (h1 theme-headline-lg), d-label +
+  d-input / d-select fields (box-border, w-full, text-base, as in the C70 customer forms), d-btn actions, saved
+  addresses as d-card theme-bordered and a d-link back to the account, inside the DS narrow container; no
+  customer.css, Dawn floating labels (placeholder + label after the input), caret icons or field / select /
+  svg-wrapper markup. Shopify and customer.js contracts kept: form type customer_address (new and per address, with
+  aria-labelledBy on the new one), field names and ids (Address*New, Address*_{form.id}), autocomplete,
+  data-customer-addresses / data-address containers, the aria-expanded / aria-controls toggle buttons, reset buttons
+  as cancel, data-target / data-confirm-message delete buttons, data-address-country-select / data-form-id and the
+  AddressProvinceContainer* elements that Shopify.CountryProvinceSelector shows and hides, the set-as-default
+  checkbox and paginate by 5 with the shared DS pagination snippet. The add / edit forms stay hidden while their
+  toggle is aria-expanded="false" (the customer.css rule), with the Tailwind peer-not-aria-expanded: variant (not
+  the hidden utility: Dawn base.css sets .hidden to display: none !important in the legacy layer). The padding
+  settings stay as section glue (the DS leaves section spacing to the theme).
+{%- endcomment -%}
 <script src="{{ 'customer.js' | asset_url }}" defer></script>
 
 {%- style -%}
@@ -17,256 +30,262 @@
 {%- endstyle -%}
 
 {%- paginate customer.addresses by 5 -%}
-  <div class="customer addresses section-{{ section.id }}-padding" data-customer-addresses>
-    <h1>{{ 'customer.addresses.title' | t }}</h1>
-    <a href="{{ routes.account_url }}">
+  <div
+    class="plt-container plt-container--narrow plt-section-stack section-{{ section.id }}-padding"
+    data-customer-addresses
+  >
+    <header class="plt-section-header">
+      <h1 class="theme-headline-lg plt-section-header__title">{{ 'customer.addresses.title' | t }}</h1>
+    </header>
+
+    <a href="{{ routes.account_url }}" class="d-link text-sm self-start">
       {{ 'customer.account.return' | t }}
     </a>
 
-    <div data-address>
+    <div data-address class="flex flex-col gap-4">
       <button
         type="button"
+        class="peer d-btn d-btn-primary theme-label-bold self-start"
         aria-expanded="false"
         aria-controls="AddAddress"
       >
         {{ 'customer.addresses.add_new' | t }}
       </button>
-      <div id="AddAddress">
-        <h2 id="AddressNewHeading">{{ 'customer.addresses.add_new' | t }}</h2>
-        {%- form 'customer_address', customer.new_address, aria-labelledBy: 'AddressNewHeading' -%}
-          <div class="field">
+      <div id="AddAddress" class="flex flex-col gap-4 text-base peer-not-aria-expanded:hidden">
+        <h2 id="AddressNewHeading" class="theme-headline-sm m-0">{{ 'customer.addresses.add_new' | t }}</h2>
+        {%- form 'customer_address', customer.new_address, aria-labelledBy: 'AddressNewHeading', class: 'flex flex-col gap-4' -%}
+          <div class="flex flex-col gap-1">
+            <label class="d-label" for="AddressFirstNameNew">{{ 'customer.addresses.first_name' | t }}</label>
             <input
               type="text"
               id="AddressFirstNameNew"
               name="address[first_name]"
+              class="d-input box-border w-full text-base"
               value="{{ form.first_name }}"
               autocomplete="given-name"
-              placeholder="{{ 'customer.addresses.first_name' | t }}"
             >
-            <label for="AddressFirstNameNew">{{ 'customer.addresses.first_name' | t }}</label>
           </div>
-          <div class="field">
+          <div class="flex flex-col gap-1">
+            <label class="d-label" for="AddressLastNameNew">{{ 'customer.addresses.last_name' | t }}</label>
             <input
               type="text"
               id="AddressLastNameNew"
               name="address[last_name]"
+              class="d-input box-border w-full text-base"
               value="{{ form.last_name }}"
               autocomplete="family-name"
-              placeholder="{{ 'customer.addresses.last_name' | t }}"
             >
-            <label for="AddressLastNameNew">{{ 'customer.addresses.last_name' | t }}</label>
           </div>
-          <div class="field">
+          <div class="flex flex-col gap-1">
+            <label class="d-label" for="AddressCompanyNew">{{ 'customer.addresses.company' | t }}</label>
             <input
               type="text"
               id="AddressCompanyNew"
               name="address[company]"
+              class="d-input box-border w-full text-base"
               value="{{ form.company }}"
               autocomplete="organization"
-              placeholder="{{ 'customer.addresses.company' | t }}"
             >
-            <label for="AddressCompanyNew">{{ 'customer.addresses.company' | t }}</label>
           </div>
-          <div class="field">
+          <div class="flex flex-col gap-1">
+            <label class="d-label" for="AddressAddress1New">{{ 'customer.addresses.address1' | t }}</label>
             <input
               type="text"
               id="AddressAddress1New"
               name="address[address1]"
+              class="d-input box-border w-full text-base"
               value="{{ form.address1 }}"
               autocomplete="address-line1"
-              placeholder="{{ 'customer.addresses.address1' | t }}"
             >
-            <label for="AddressAddress1New">{{ 'customer.addresses.address1' | t }}</label>
           </div>
-          <div class="field">
+          <div class="flex flex-col gap-1">
+            <label class="d-label" for="AddressAddress2New">{{ 'customer.addresses.address2' | t }}</label>
             <input
               type="text"
               id="AddressAddress2New"
               name="address[address2]"
+              class="d-input box-border w-full text-base"
               value="{{ form.address2 }}"
               autocomplete="address-line2"
-              placeholder="{{ 'customer.addresses.address2' | t }}"
             >
-            <label for="AddressAddress2New">{{ 'customer.addresses.address2' | t }}</label>
           </div>
-          <div class="field">
+          <div class="flex flex-col gap-1">
+            <label class="d-label" for="AddressCityNew">{{ 'customer.addresses.city' | t }}</label>
             <input
               type="text"
               id="AddressCityNew"
               name="address[city]"
+              class="d-input box-border w-full text-base"
               value="{{ form.city }}"
               autocomplete="address-level2"
-              placeholder="{{ 'customer.addresses.city' | t }}"
             >
-            <label for="AddressCityNew">{{ 'customer.addresses.city' | t }}</label>
           </div>
-          <div>
-            <label for="AddressCountryNew">{{ 'customer.addresses.country' | t }}</label>
-            <div class="select">
-              <select
-                id="AddressCountryNew"
-                name="address[country]"
-                data-default="{{ form.country }}"
-                autocomplete="country"
-              >
-                {{ all_country_option_tags }}
-              </select>
-              <span class="svg-wrapper">
-                {{- 'icon-caret.svg' | inline_asset_content -}}
-              </span>
-            </div>
+          <div class="flex flex-col gap-1">
+            <label class="d-label" for="AddressCountryNew">{{ 'customer.addresses.country' | t }}</label>
+            <select
+              id="AddressCountryNew"
+              name="address[country]"
+              class="d-select box-border w-full text-base"
+              data-default="{{ form.country }}"
+              autocomplete="country"
+            >
+              {{ all_country_option_tags }}
+            </select>
           </div>
-          <div id="AddressProvinceContainerNew" style="display: none">
-            <label for="AddressProvinceNew">{{ 'customer.addresses.province' | t }}</label>
-            <div class="select">
-              <select
-                id="AddressProvinceNew"
-                name="address[province]"
-                data-default="{{ form.province }}"
-                autocomplete="address-level1"
-              ></select>
-              <span class="svg-wrapper">
-                {{- 'icon-caret.svg' | inline_asset_content -}}
-              </span>
-            </div>
+          <div id="AddressProvinceContainerNew" class="flex flex-col gap-1" style="display: none">
+            <label class="d-label" for="AddressProvinceNew">{{ 'customer.addresses.province' | t }}</label>
+            <select
+              id="AddressProvinceNew"
+              name="address[province]"
+              class="d-select box-border w-full text-base"
+              data-default="{{ form.province }}"
+              autocomplete="address-level1"
+            ></select>
           </div>
-          <div class="field">
+          <div class="flex flex-col gap-1">
+            <label class="d-label" for="AddressZipNew">{{ 'customer.addresses.zip' | t }}</label>
             <input
               type="text"
               id="AddressZipNew"
               name="address[zip]"
+              class="d-input box-border w-full text-base"
               value="{{ form.zip }}"
               autocapitalize="characters"
               autocomplete="postal-code"
-              placeholder="{{ 'customer.addresses.zip' | t }}"
             >
-            <label for="AddressZipNew">{{ 'customer.addresses.zip' | t }}</label>
           </div>
-          <div class="field">
+          <div class="flex flex-col gap-1">
+            <label class="d-label" for="AddressPhoneNew">{{ 'customer.addresses.phone' | t }}</label>
             <input
               type="tel"
               id="AddressPhoneNew"
               name="address[phone]"
+              class="d-input box-border w-full text-base"
               value="{{ form.phone }}"
               autocomplete="tel"
-              placeholder="{{ 'customer.addresses.phone' | t }}"
             >
-            <label for="AddressPhoneNew">{{ 'customer.addresses.phone' | t }}</label>
           </div>
-          <div>
+          <div class="flex items-center gap-2 accent-primary">
             {{ form.set_as_default_checkbox }}
-            <label for="address_default_address_new">{{ 'customer.addresses.set_default' | t }}</label>
+            <label class="d-label text-sm" for="address_default_address_new">
+              {{ 'customer.addresses.set_default' | t }}
+            </label>
           </div>
-          <div>
-            <button>{{ 'customer.addresses.add' | t }}</button>
-            <button type="reset">{{ 'customer.addresses.cancel' | t }}</button>
+          <div class="flex flex-wrap gap-2">
+            <button class="d-btn d-btn-primary theme-label-bold">{{ 'customer.addresses.add' | t }}</button>
+            <button type="reset" class="d-btn d-btn-outline theme-label-bold">
+              {{ 'customer.addresses.cancel' | t }}
+            </button>
           </div>
         {%- endform -%}
       </div>
     </div>
 
-    <ul role="list">
+    <ul role="list" class="list-none m-0 p-0 flex flex-col gap-6">
       {%- for address in customer.addresses -%}
-        <li data-address>
-          {%- if address == customer.default_address -%}
-            <h2>{{ 'customer.addresses.default' | t }}</h2>
-          {%- endif -%}
-          {{ address | format_address }}
-          <button
-            type="button"
-            id="EditFormButton_{{ address.id }}"
-            aria-label="{{ 'customer.addresses.edit_address' | t }} {{ forloop.index }}"
-            aria-controls="EditAddress_{{ address.id }}"
-            aria-expanded="false"
-            data-address-id="{{ address.id }}"
-          >
-            {{ 'customer.addresses.edit' | t }}
-          </button>
-          <button
-            type="button"
-            aria-label="{{ 'customer.addresses.delete' | t }} {{ forloop.index }}"
-            data-target="{{ address.url }}"
-            data-confirm-message="{{ 'customer.addresses.delete_confirm' | t }}"
-          >
-            {{ 'customer.addresses.delete' | t }}
-          </button>
-          <div id="EditAddress_{{ address.id }}">
-            <h2>{{ 'customer.addresses.edit_address' | t }}</h2>
-            {%- form 'customer_address', address -%}
-              <div class="field">
-                <input
-                  type="text"
-                  id="AddressFirstName_{{ form.id }}"
-                  name="address[first_name]"
-                  value="{{ form.first_name }}"
-                  autocomplete="given-name"
-                  placeholder="{{ 'customer.addresses.first_name' | t }}"
-                >
-                <label for="AddressFirstName_{{ form.id }}">{{ 'customer.addresses.first_name' | t }}</label>
-              </div>
-              <div class="field">
-                <input
-                  type="text"
-                  id="AddressLastName_{{ form.id }}"
-                  name="address[last_name]"
-                  value="{{ form.last_name }}"
-                  autocomplete="family-name"
-                  placeholder="{{ 'customer.addresses.last_name' | t }}"
-                >
-                <label for="AddressLastName_{{ form.id }}">{{ 'customer.addresses.last_name' | t }}</label>
-              </div>
-              <div class="field">
-                <input
-                  type="text"
-                  id="AddressCompany_{{ form.id }}"
-                  name="address[company]"
-                  value="{{ form.company }}"
-                  autocomplete="organization"
-                  placeholder="{{ 'customer.addresses.company' | t }}"
-                >
-                <label for="AddressCompany_{{ form.id }}">{{ 'customer.addresses.company' | t }}</label>
-              </div>
-              <div class="field">
-                <input
-                  type="text"
-                  id="AddressAddress1_{{ form.id }}"
-                  name="address[address1]"
-                  value="{{ form.address1 }}"
-                  autocomplete="address-line1"
-                  placeholder="{{ 'customer.addresses.address1' | t }}"
-                >
-                <label for="AddressAddress1_{{ form.id }}">{{ 'customer.addresses.address1' | t }}</label>
-              </div>
-              <div class="field">
-                <input
-                  type="text"
-                  id="AddressAddress2_{{ form.id }}"
-                  name="address[address2]"
-                  value="{{ form.address2 }}"
-                  autocomplete="address-line2"
-                  placeholder="{{ 'customer.addresses.address2' | t }}"
-                >
-                <label for="AddressAddress2_{{ form.id }}">{{ 'customer.addresses.address2' | t }}</label>
-              </div>
-              <div class="field">
-                <input
-                  type="text"
-                  id="AddressCity_{{ form.id }}"
-                  name="address[city]"
-                  value="{{ form.city }}"
-                  autocomplete="address-level2"
-                  placeholder="{{ 'customer.addresses.city' | t }}"
-                >
-                <label for="AddressCity_{{ form.id }}">{{ 'customer.addresses.city' | t }}</label>
-              </div>
-              <div>
-                <label for="AddressCountry_{{ form.id }}">
-                  {{ 'customer.addresses.country' | t }}
-                </label>
-                <div class="select">
+        <li data-address class="d-card theme-bordered">
+          <div class="d-card-body flex-row flex-wrap gap-x-2 gap-y-4 text-base">
+            {%- if address == customer.default_address -%}
+              <h2 class="theme-headline-sm m-0 w-full">{{ 'customer.addresses.default' | t }}</h2>
+            {%- endif -%}
+            <div class="text-base w-full">
+              {{ address | format_address }}
+            </div>
+            <button
+              type="button"
+              id="EditFormButton_{{ address.id }}"
+              class="peer d-btn d-btn-outline theme-label-bold"
+              aria-label="{{ 'customer.addresses.edit_address' | t }} {{ forloop.index }}"
+              aria-controls="EditAddress_{{ address.id }}"
+              aria-expanded="false"
+              data-address-id="{{ address.id }}"
+            >
+              {{ 'customer.addresses.edit' | t }}
+            </button>
+            <button
+              type="button"
+              class="d-btn d-btn-outline theme-label-bold"
+              aria-label="{{ 'customer.addresses.delete' | t }} {{ forloop.index }}"
+              data-target="{{ address.url }}"
+              data-confirm-message="{{ 'customer.addresses.delete_confirm' | t }}"
+            >
+              {{ 'customer.addresses.delete' | t }}
+            </button>
+            <div id="EditAddress_{{ address.id }}" class="flex flex-col gap-4 w-full peer-not-aria-expanded:hidden">
+              <h2 class="theme-headline-sm m-0">{{ 'customer.addresses.edit_address' | t }}</h2>
+              {%- form 'customer_address', address, class: 'flex flex-col gap-4' -%}
+                <div class="flex flex-col gap-1">
+                  <label class="d-label" for="AddressFirstName_{{ form.id }}">{{ 'customer.addresses.first_name' | t }}</label>
+                  <input
+                    type="text"
+                    id="AddressFirstName_{{ form.id }}"
+                    name="address[first_name]"
+                    class="d-input box-border w-full text-base"
+                    value="{{ form.first_name }}"
+                    autocomplete="given-name"
+                  >
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="d-label" for="AddressLastName_{{ form.id }}">{{ 'customer.addresses.last_name' | t }}</label>
+                  <input
+                    type="text"
+                    id="AddressLastName_{{ form.id }}"
+                    name="address[last_name]"
+                    class="d-input box-border w-full text-base"
+                    value="{{ form.last_name }}"
+                    autocomplete="family-name"
+                  >
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="d-label" for="AddressCompany_{{ form.id }}">{{ 'customer.addresses.company' | t }}</label>
+                  <input
+                    type="text"
+                    id="AddressCompany_{{ form.id }}"
+                    name="address[company]"
+                    class="d-input box-border w-full text-base"
+                    value="{{ form.company }}"
+                    autocomplete="organization"
+                  >
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="d-label" for="AddressAddress1_{{ form.id }}">{{ 'customer.addresses.address1' | t }}</label>
+                  <input
+                    type="text"
+                    id="AddressAddress1_{{ form.id }}"
+                    name="address[address1]"
+                    class="d-input box-border w-full text-base"
+                    value="{{ form.address1 }}"
+                    autocomplete="address-line1"
+                  >
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="d-label" for="AddressAddress2_{{ form.id }}">{{ 'customer.addresses.address2' | t }}</label>
+                  <input
+                    type="text"
+                    id="AddressAddress2_{{ form.id }}"
+                    name="address[address2]"
+                    class="d-input box-border w-full text-base"
+                    value="{{ form.address2 }}"
+                    autocomplete="address-line2"
+                  >
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="d-label" for="AddressCity_{{ form.id }}">{{ 'customer.addresses.city' | t }}</label>
+                  <input
+                    type="text"
+                    id="AddressCity_{{ form.id }}"
+                    name="address[city]"
+                    class="d-input box-border w-full text-base"
+                    value="{{ form.city }}"
+                    autocomplete="address-level2"
+                  >
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="d-label" for="AddressCountry_{{ form.id }}">{{ 'customer.addresses.country' | t }}</label>
                   <select
                     id="AddressCountry_{{ form.id }}"
                     name="address[country]"
+                    class="d-select box-border w-full text-base"
                     data-address-country-select
                     data-default="{{ form.country }}"
                     data-form-id="{{ form.id }}"
@@ -274,61 +293,54 @@
                   >
                     {{ all_country_option_tags }}
                   </select>
-                  <span class="svg-wrapper">
-                    {{- 'icon-caret.svg' | inline_asset_content -}}
-                  </span>
                 </div>
-              </div>
-              <div id="AddressProvinceContainer_{{ form.id }}" style="display:none;">
-                <label for="AddressProvince_{{ form.id }}">
-                  {{ 'customer.addresses.province' | t }}
-                </label>
-                <div class="select">
+                <div id="AddressProvinceContainer_{{ form.id }}" class="flex flex-col gap-1" style="display: none">
+                  <label class="d-label" for="AddressProvince_{{ form.id }}">{{ 'customer.addresses.province' | t }}</label>
                   <select
                     id="AddressProvince_{{ form.id }}"
                     name="address[province]"
+                    class="d-select box-border w-full text-base"
                     data-default="{{ form.province }}"
                     autocomplete="address-level1"
                   ></select>
-                  <span class="svg-wrapper">
-                    {{- 'icon-caret.svg' | inline_asset_content -}}
-                  </span>
                 </div>
-              </div>
-              <div class="field">
-                <input
-                  type="text"
-                  id="AddressZip_{{ form.id }}"
-                  name="address[zip]"
-                  value="{{ form.zip }}"
-                  autocapitalize="characters"
-                  autocomplete="postal-code"
-                  placeholder="{{ 'customer.addresses.zip' | t }}"
-                >
-                <label for="AddressZip_{{ form.id }}">{{ 'customer.addresses.zip' | t }}</label>
-              </div>
-              <div class="field">
-                <input
-                  type="tel"
-                  id="AddressPhone_{{ form.id }}"
-                  name="address[phone]"
-                  value="{{ form.phone }}"
-                  autocomplete="tel"
-                  placeholder="{{ 'customer.addresses.phone' | t }}"
-                >
-                <label for="AddressPhone_{{ form.id }}">{{ 'customer.addresses.phone' | t }}</label>
-              </div>
-              <div>
-                {{ form.set_as_default_checkbox }}
-                <label for="address_default_address_{{ form.id }}">
-                  {{ 'customer.addresses.set_default' | t }}
-                </label>
-              </div>
-              <div>
-                <button>{{ 'customer.addresses.update' | t }}</button>
-                <button type="reset">{{ 'customer.addresses.cancel' | t }}</button>
-              </div>
-            {%- endform -%}
+                <div class="flex flex-col gap-1">
+                  <label class="d-label" for="AddressZip_{{ form.id }}">{{ 'customer.addresses.zip' | t }}</label>
+                  <input
+                    type="text"
+                    id="AddressZip_{{ form.id }}"
+                    name="address[zip]"
+                    class="d-input box-border w-full text-base"
+                    value="{{ form.zip }}"
+                    autocapitalize="characters"
+                    autocomplete="postal-code"
+                  >
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="d-label" for="AddressPhone_{{ form.id }}">{{ 'customer.addresses.phone' | t }}</label>
+                  <input
+                    type="tel"
+                    id="AddressPhone_{{ form.id }}"
+                    name="address[phone]"
+                    class="d-input box-border w-full text-base"
+                    value="{{ form.phone }}"
+                    autocomplete="tel"
+                  >
+                </div>
+                <div class="flex items-center gap-2 accent-primary">
+                  {{ form.set_as_default_checkbox }}
+                  <label class="d-label text-sm" for="address_default_address_{{ form.id }}">
+                    {{ 'customer.addresses.set_default' | t }}
+                  </label>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button class="d-btn d-btn-primary theme-label-bold">{{ 'customer.addresses.update' | t }}</button>
+                  <button type="reset" class="d-btn d-btn-outline theme-label-bold">
+                    {{ 'customer.addresses.cancel' | t }}
+                  </button>
+                </div>
+              {%- endform -%}
+            </div>
           </div>
         </li>
       {%- endfor -%}
