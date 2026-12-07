@@ -1,7 +1,10 @@
 <link rel="stylesheet" href="{{ 'component-list-menu.css' | asset_url }}" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ 'component-search.css' | asset_url }}" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ 'component-menu-drawer.css' | asset_url }}" media="print" onload="this.media='all'">
 
+{%- comment -%}
+  C21: the header search no longer renders snippets/price.liquid. The sheet still reaches product cards in
+  sections that do not load it themselves; retire it with the card audit (C30).
+{%- endcomment -%}
 {%- if settings.predictive_search_enabled -%}
   <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'">
 {%- endif -%}
@@ -68,7 +71,7 @@
 
 {%- style -%}
   .header {
-    padding: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px 3rem {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px 3rem;
+    padding: 13px 3rem; /* padding_top / padding_bottom apply from 990px */
   }
 
   .section-header {
@@ -230,7 +233,7 @@
       {%- endif -%}
     {%- endif -%}
 
-    <div class="header__icons{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization header-localization{% endif %}">
+    <div class="header__icons{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization header-localization min-[990px]:gap-2{% endif %}">
       <div class="desktop-localization-wrapper">
         {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
           <localization-form class="small-hide medium-hide" data-prevent-hide>
@@ -259,7 +262,7 @@
       {%- if shop.customer_accounts_enabled -%}
         <a
           href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
-          class="header__icon header__icon--account d-btn d-btn-ghost d-btn-square{% if section.settings.menu != blank %} small-hide{% endif %}"
+          class="header__icon header__icon--account plt-navbar__icon-action d-btn d-btn-ghost d-btn-square{% if section.settings.menu != blank %} small-hide{% endif %}"
           rel="nofollow"
         >
           {%- if section.settings.enable_customer_avatar -%}
@@ -292,7 +295,7 @@
         {%- endcase -%}
       {%- endfor -%}
 
-      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart d-btn d-btn-ghost d-btn-square" id="cart-icon-bubble">
+      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart plt-navbar__icon-action d-btn d-btn-ghost d-btn-square" id="cart-icon-bubble">
         <span class="svg-wrapper" aria-hidden="true">
           <svg
             xmlns="http://www.w3.org/2000/svg"

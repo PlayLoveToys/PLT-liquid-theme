@@ -7,7 +7,7 @@
     "ds_candidate": "22ddc7502f3eae1a15c8e69eb49ab79afb6318d6"
   },
   "inventory_complete": false,
-  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media). C31a (2026-12-06): ficha main-search (ProductGrid DS, sin hojas Dawn de card/price) y product-card actualizadas. C31b (2026-12-06): ficha featured-collection (ProductGrid DS sin slider, sin hojas Dawn de card/price salvo quick add bulk) y product-card actualizadas. C31c (2026-12-06): ficha related-products (ProductGrid DS con utilidades DS, sin hojas Dawn de card/price) y product-card actualizadas. C32 (2026-12-06): ficha product-card-quick-add (quick add standard sobre el botón DS y el Quick View DS); product-card, featured-collection, product-detail-title y product-detail-complementary actualizadas. C40 (2026-12-06): ficha image-banner bloqueada (U6). C41 (2026-12-06): ficha image-with-text bloqueada (U7). C42 (2026-12-06): ficha slideshow bloqueada (U8, con U4 y U6); desbloqueada el mismo día por decisión de WP-06 (alcance recortado, U8 descartada). C42 (2026-12-06): ficha slideshow migrada (Carousel DS + Hero DS vía snippets/ds-hero.liquid, alcance recortado). C43 (2026-12-06): ficha multirow bloqueada (U7, como image-with-text). C41 y C43 (2026-12-06): fichas image-with-text y multirow desbloqueadas por decisión de WP-06 (alcance recortado al SplitCta, U7 descartada). C41 (2026-12-06): ficha image-with-text migrada (SplitCta DS vía el nuevo adaptador snippets/ds-split-cta.liquid, alcance recortado) y ficha ds-split-cta.",
+  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media). C31a (2026-12-06): ficha main-search (ProductGrid DS, sin hojas Dawn de card/price) y product-card actualizadas. C31b (2026-12-06): ficha featured-collection (ProductGrid DS sin slider, sin hojas Dawn de card/price salvo quick add bulk) y product-card actualizadas. C31c (2026-12-06): ficha related-products (ProductGrid DS con utilidades DS, sin hojas Dawn de card/price) y product-card actualizadas. C32 (2026-12-06): ficha product-card-quick-add (quick add standard sobre el botón DS y el Quick View DS); product-card, featured-collection, product-detail-title y product-detail-complementary actualizadas. C40 (2026-12-06): ficha image-banner bloqueada (U6). C41 (2026-12-06): ficha image-with-text bloqueada (U7). C42 (2026-12-06): ficha slideshow bloqueada (U8, con U4 y U6); desbloqueada el mismo día por decisión de WP-06 (alcance recortado, U8 descartada). C42 (2026-12-06): ficha slideshow migrada (Carousel DS + Hero DS vía snippets/ds-hero.liquid, alcance recortado). C43 (2026-12-06): ficha multirow bloqueada (U7, como image-with-text). C41 y C43 (2026-12-06): fichas image-with-text y multirow desbloqueadas por decisión de WP-06 (alcance recortado al SplitCta, U7 descartada). C41 (2026-12-06): ficha image-with-text migrada (SplitCta DS vía el nuevo adaptador snippets/ds-split-cta.liquid, alcance recortado) y ficha ds-split-cta. C43 (2026-12-06): ficha multirow migrada (un SplitCta DS por fila vía snippets/ds-split-cta.liquid, alcance recortado); ds-split-cta con multirow como consumidor. C60b (2026-12-06): ficha rich-text parcial (texto en plt-prose, botones d-btn, posición y alineación con primitivas DS; encabezado y antetítulo en Dawn hasta U1). C62 (2026-12-06): ficha location-map migrada (bloques location_map y service-area-link-list sobre SectionHeader/plt-prose/d-btn/plt-location-card; harness location-map-schema y service-area-link-list verdes; schema recortado a contenido; JSON-LD e iframe url_encode conservados). Corrección C62 (2026-12-06): el commit de C62 (#181) truncó este archivo (JSON inválido, 386 líneas borradas desde la ficha rich-text, incluidas las fichas collapsible-content … masonry-collections y current_dependency) y no añadió la ficha location-map que anunciaba; se repone el contenido de d54a053 y se añade la ficha location-map. C70 (2026-12-07): fichas main-login (migrada) y main-register, main-reset-password y main-activate-account (nuevas, migradas): formularios de cliente sobre controles DS; customer.css sigue cargada por main-account, main-addresses y main-order (C71). C71 (2026-12-07): fichas main-account y main-addresses (nuevas, migradas): página de cuenta (d-table, d-btn, d-link) y libreta de direcciones (d-label + d-input / d-select, d-card, d-btn) sobre primitivas DS; customer.css solo la carga main-order (sin ciclo en el backlog). C60a (2026-12-07): ficha main-page (nueva, migrada): título con el adaptador sincronizado plt-section-header (h1) y page.content en plt-prose; desbloqueada por el pin P1 (U10). C21 (2026-12-07): ficha header actualizada (búsqueda predictiva sobre plt-predictive-search). C44a (2026-12-07): ficha multicolumn actualizada (Carousel DS solo móvil, cinco tamaños de encabezado, plt-prose); sigue partial por EX-1. Tarjetas horizontales en móvil (2026-12-07): ficha product-card actualizada (row_mobile, solo colecciones).",
   "components": [
     {
       "id": "multicolumn",
@@ -17,13 +17,16 @@
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Card",
+          "Card (d-card)",
           "Button",
-          "Section Header"
+          "Section Header",
+          "Carousel (ds-carousel with plt-carousel--grid-lg, mobile-only)",
+          "Headline scale (theme-headline-sm/-lg/-xl/-2xl/-3xl, U1)",
+          "RichText (plt-prose) for the column text"
         ]
       },
       "legacy_dependencies": [
-        "Dawn SliderComponent (swipe móvil)"
+        "Dawn color-scheme gradient surface (exception EX-1)"
       ],
       "consumers": [
         "templates/404.json",
@@ -34,10 +37,10 @@
         "templates/metaobject/region.json"
       ],
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "multicolumn-carousel harness (C44a): renders the real section as a five-column mobile swipe (four columns from 64rem, hxxl heading, primary background, section button), a three-column static grid (two on mobile, h2 heading, centered, a column button without a link) and one heading per heading_size. Static: no SliderComponent, Dawn multicolumn/slider sheets, page-width, scroll animations, rte / inline-richtext or aria-disabled; heading_size → five DS headline classes; ds-carousel root with plt-carousel--grid-lg and --plt-carousel-columns; translated nav labels with icons; column text in plt-prose; buttons only with label and link. Browser: at 375 px the track scrolls with 80 % peek slides and Next brings column 2 to the start; at 1440 px a four-column grid with the nav hidden; the static grid follows columns_mobile / columns_desktop; no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
       },
-      "note": "PR #68/#69; cinco heading_size pendientes"
+      "note": "PR #68/#69; cinco heading_size pendientes; C44a (2026-12-07): five heading sizes on the DS headline scale (U1), column text in plt-prose, mobile swipe on the DS Carousel (plt-carousel--grid-lg) instead of Dawn SliderComponent; buttons without a link no longer render. Stays partial for EX-1 (color scheme)."
     },
     {
       "id": "multicolumn-2x2",
@@ -93,7 +96,7 @@
         "functional_tests": "pending",
         "preview_verified": false
       },
-      "note": "Quantity host dropped the Dawn .quantity class (double frame found in dev-ai Preview, a17e293). Preview recheck pending. C12b: thumbnail layouts with mobile thumbnails shown render the DS gallery adapter (snippets/product-gallery.liquid), without the legacy media modal, media-gallery.js or product-modal.js; stacked/columns and mobile hide/columns keep product-media-gallery. C13a: title and price blocks delegate to snippets/product-detail-title.liquid and snippets/product-detail-price.liquid (DS ProductDetail title/price); component-price.css no longer loaded by the section. C13b: the collapsible_tab block delegates to snippets/product-detail-disclosure.liquid (plt-faq + d-collapse on <details>, plt-prose body); component-accordion.css stays loaded for the complementary-products collapsible row until C13c. C13c: a complementary block whose recommendations fit on one page delegates to snippets/product-detail-complementary.liquid (plt-faq disclosure or theme-headline-sm heading, ProductCard instances in plt-product-grid); component-complementary-products.css and the Dawn slideshow only for lists longer than one page (pagination_style needs a DS Carousel page indicator, proposed U4). ProductRecommendations (global.js) keeps the block by its data-complementary-products hook instead of slideshow-component."
+      "note": "Quantity host dropped the Dawn .quantity class (double frame found in dev-ai Preview, a17e293). Preview recheck pending. C12b: thumbnail layouts with mobile thumbnails shown render the DS gallery adapter (snippets/product-gallery.liquid), without the legacy media modal, media-gallery.js or product-modal.js; stacked/columns and mobile hide/columns keep product-media-gallery. C13a: title and price blocks delegate to snippets/product-detail-title.liquid and snippets/product-detail-price.liquid (DS ProductDetail title/price); component-price.css no longer loaded by the section. C13b: the collapsible_tab block delegates to snippets/product-detail-disclosure.liquid (plt-faq + d-collapse on <details>, plt-prose body); component-accordion.css stays loaded for the complementary-products collapsible row until C13c. C13c: a complementary block whose recommendations fit on one page delegates to snippets/product-detail-complementary.liquid (plt-faq disclosure or theme-headline-sm heading, ProductCard instances in plt-product-grid); component-complementary-products.css and the Dawn slideshow only for lists longer than one page (pagination_style needs a DS Carousel page indicator, proposed U4). ProductRecommendations (global.js) keeps the block by its data-complementary-products hook instead of slideshow-component. R11 (2026-12-07): assets/component-show-more.css deleted (inventory:ds: no literal reference, zero consumers; the dynamic loaders defer-stylesheet and avada-defer-css never receive that filename); the volume pricing show-more button keeps component-volume-pricing.css and show-more.js; the sheet joins RETIRED_ASSET_FILENAMES in check-no-legacy and the pdp-title-price harness asserts that no theme file names it."
     },
     {
       "id": "buy-buttons",
@@ -196,18 +199,18 @@
       },
       "legacy_dependencies": [
         "component-list-menu.css",
-        "plt-header-nav-compat.css (trigger font-size and mega caret, until C22)",
-        "header__menu-item / header__active-menu-item on the mega and dropdown triggers (until C22)",
-        "header-search / predictive-search Dawn classes (C21, blocked on U5: DS PredictiveSearch illegible under the Dawn root scaling; patch in docs/agent-patches/C21-header-predictive-search.patch)"
+        "component-menu-drawer.css and plt-header-nav-compat.css (drawer only, until C22c)",
+        "component-localization-form.css, country-localization and language-localization (until C22b)",
+        "base.css header grid, logo and search modal shell, and the section inline styles (until C22d)"
       ],
       "consumers": [
         "sections/header-group.json"
       ],
       "evidence": {
-        "functional_tests": "header-dropdown-menu harness (C20): real snippet in the plt-gradient-surface shell with the production cascade (base.css in @layer legacy, plt-header-nav-compat.css and component-list-menu.css unlayered); Shopify ids, <header-menu> and aria-current kept; at 990 and 1440 px white triggers on one row, inline DS caret that flips when open, light plt-surface-reset panel below the trigger with neutral links, d-menu-xl items within 1px of the trigger size, readable active item, nested d-menu submenu, close on focus out, Enter/Tab/Escape with focus return. header harness for mega menu, drawer and icons",
+        "functional_tests": "header-dropdown-menu harness (C20): real snippet in the plt-gradient-surface shell with the production cascade (base.css in @layer legacy, component-list-menu.css unlayered); Shopify ids, <header-menu> and aria-current kept; at 990 and 1440 px white triggers on one row, inline DS caret that flips when open, light plt-surface-reset panel below the trigger with neutral links, d-menu-xl items within 1px of the trigger size, readable active item, nested d-menu submenu, close on focus out, Enter/Tab/Escape with focus return. header harness for mega menu, drawer and icons. header-bar harness (C22a): real section with both inline menu types at 375/768/990/1440 px",
         "preview_verified": false
       },
-      "note": "plt-gradient-surface and DS buttons (#110); mega menu on plt-megamenu, component-mega-menu.css removed (#116, #132); drawer submenus on d-menu (#131); localization/search alignment (#105, #117, #121, #127). Predictive search not migrated. C20: header-dropdown-menu on native details.d-dropdown + d-menu d-dropdown-content plt-surface-reset (Dawn header__submenu/list-menu--disclosure/link--text/caption-large/global-settings-popup removed; menu_color_scheme no longer paints the dropdown panel, as already for the mega menu and drawer); `.header__menu-item.link--text` adapter removed from styles/global.css. DS finding: `.plt-gradient-surface .plt-surface-reset :is(a, …)` repaints a d-menu active link (aria-current) neutral on its neutral background; the theme puts the label in a text-neutral-content span."
+      "note": "plt-gradient-surface and DS buttons (#110); mega menu on plt-megamenu, component-mega-menu.css removed (#116, #132); drawer submenus on d-menu (#131); localization/search alignment (#105, #117, #121, #127). Predictive search on plt-predictive-search since C21 (2026-12-07). C20: header-dropdown-menu on native details.d-dropdown + d-menu d-dropdown-content plt-surface-reset (Dawn header__submenu/list-menu--disclosure/link--text/caption-large/global-settings-popup removed; menu_color_scheme no longer paints the dropdown panel, as already for the mega menu and drawer); `.header__menu-item.link--text` adapter removed from styles/global.css. DS finding: `.plt-gradient-surface .plt-surface-reset :is(a, …)` repaints a d-menu active link (aria-current) neutral on its neutral background; the theme puts the label in a text-neutral-content span. C21 (2026-12-07): header-search on <plt-predictive-search> with Section Rendering results (sections/plt-predictive-search-results.liquid) and assets/plt-predictive-search-bridge.js; the header no longer loads component-search.css and the Dawn predictive search sheet and script load only on the search template. Harness predictive-search. C22a (2026-12-07): icon actions on plt-navbar__icon-action and mega/dropdown triggers as DS ghost buttons (theme-body-lg, 16px) without Dawn menu item classes; plt-header-nav-compat.css keeps only the drawer rules. C22 was split into C22a-d; status stays partial until C22d. C22b bloqueado (2026-12-07): el MarketSelector del DS no cubre bandera/moneda con símbolo en el resumen ni el filtro de países del header; se propuso la tarjeta U11 en el plan de ciclos. Los selectores siguen en `country-localization`/`language-localization` hasta U11 + P."
     },
     {
       "id": "footer",
@@ -218,7 +221,8 @@
         "theme": "playlovetoys",
         "components": [
           "Footer",
-          "Newsletter"
+          "Newsletter",
+          "MarketSelector"
         ]
       },
       "legacy_dependencies": [],
@@ -229,7 +233,7 @@
         "functional_tests": "pending",
         "preview_verified": false
       },
-      "note": "Rebuilt with d-footer/d-input/d-btn on plt-gradient-surface; section-footer.css removed; guarded in check:no-legacy (#110). Harness footer-newsletter-input."
+      "note": "Rebuilt with d-footer/d-input/d-btn on plt-gradient-surface; section-footer.css removed; guarded in check:no-legacy (#110). The footer reuses MarketSelector with native Shopify localization forms. Harness footer-newsletter-input. R12: assets/component-list-payment.css deleted (no consumers); the payment icon list keeps its utilities and the harness asserts the retirement."
     },
     {
       "id": "main-collection",
@@ -432,7 +436,7 @@
         "functional_tests": "product-card harness (C30): real card-product with the Dawn price, card and collection sheets loaded unlayered at 375/1440 px: regular, sale (current price visible in the DS accent font and primary colour, compare struck, Sale badge, 33% OFF savings badge, type), sold out, From price, volume pricing range, unit price, editor placeholder; rating 4.5/3.2/3.8 as a d-rating of half stars lit up to the Dawn-rounded rating in the DS warning colour with the review count; secondary image as the DS hover layer (hidden at rest, shown on hover, empty alt, both aspect ratios, not rendered with one photo or the setting off); no Dawn price/rating hooks; no horizontal overflow. Shopify Preview pending. product-card-quick-add harness (C32): see the product-card-quick-add record.",
         "preview_verified": false
       },
-      "note": "C30 (2026-12-06): price on the new product-card-price adapter (ProductCard contract price anatomy, no Dawn price* classes), which fixes the sale price hidden by Dawn component-price.css (C13a finding) and lets template-collection.css drop its #37 overrides and the savings pill margin; rating on daisyUI d-rating (half stars with aria-current, Dawn component-rating.css no longer loaded by the card); `show_secondary_image` restored with the DS plt-product-card__hover-media hook (it was passed by featured-collection, main-search and related-products but ignored). Guarded in check-no-legacy. Stays partial: quick add and the bulk volume-pricing popover are Dawn until C32; title typography override and Free badge colour are local. Finding: the DS ReviewRating Liquid renderer marks no star aria-current, so under daisyUI 5 every star keeps opacity 0.2; the theme uses the daisyUI read-only anatomy instead. snippets/price.liquid stays for the quick-add modal, predictive search and glossary related products. C32 (2026-12-06): quick add 'standard' on the DS (product-card-quick-add record); the card loads the Dawn volume-pricing / quick-order-list / quantity-popover sheets only with 'bulk' and no longer takes horizontal_quick_add. Stays partial: bulk quick add and its volume-pricing popover, title typography override and Free badge colour."
+      "note": "C30 (2026-12-06): price on the new product-card-price adapter (ProductCard contract price anatomy, no Dawn price* classes), which fixes the sale price hidden by Dawn component-price.css (C13a finding) and lets template-collection.css drop its #37 overrides and the savings pill margin; rating on daisyUI d-rating (half stars with aria-current, Dawn component-rating.css no longer loaded by the card); `show_secondary_image` restored with the DS plt-product-card__hover-media hook (it was passed by featured-collection, main-search and related-products but ignored). Guarded in check-no-legacy. Stays partial: quick add and the bulk volume-pricing popover are Dawn until C32; title typography override and Free badge colour are local. Finding: the DS ReviewRating Liquid renderer marks no star aria-current, so under daisyUI 5 every star keeps opacity 0.2; the theme uses the daisyUI read-only anatomy instead. snippets/price.liquid stays for the quick-add modal, predictive search and glossary related products. C32 (2026-12-06): quick add 'standard' on the DS (product-card-quick-add record); the card loads the Dawn volume-pricing / quick-order-list / quantity-popover sheets only with 'bulk' and no longer takes horizontal_quick_add. Stays partial: bulk quick add and its volume-pricing popover, title typography override and Free badge colour. Row variant (2026-12-07): card-product takes row_mobile and renders the DS plt-product-card--row modifier; used only by the collection grids (main-collection, main-collection-sanity) through their row_cards_mobile setting (default on)."
     },
     {
       "id": "product-card-quick-add",
@@ -462,7 +466,7 @@
         "functional_tests": "product-card-quick-add harness (C32): real card-product with the Dawn root box sizing and font scale and base.css in the legacy layer; markup: one variant renders product-form + DS button with the quick-add-<section><product> form id, -submit id, aria-labelledby with the card title, product-variant-id input, error and sold-out hooks (sold out disabled); several variants and quantity rules render plt-quick-view (QuickView-<section>-<product>) whose trigger is a link to the product page with the Dawn id / aria-haspopup / aria-labelledby / data-product-url, a labelled dialog, a loading body and a view full details link; no Dawn quick add markup or bulk sheets; bulk still Dawn. verify() at 375 / 1440 px with the real product-form.js and plt-quick-view-bridge.js (Dawn globals stubbed, product page and /cart/add mocked): DS outline buttons inside the card actions with 14 px labels; trigger accessible name 'Choose options <title>'; click opens the dialog and injects product-info with ids prefixed quickadd-, data-original-section, data-update-url=false, no h1 (title linked to the product page), no pickup availability / media modal / quick-add-hidden blocks, gallery list role presentation; focus inside; modal box inside the viewport; Escape closes with focus back on the trigger and the body reset; Enter reopens with a fresh request; backdrop closes; add to cart from the quick view closes it and then the cart drawer host renders, focus target the trigger; add to cart from the card renders the drawer; no horizontal overflow, no page errors. pdp-complementary and featured-collection-product-grid assert the new loading. Shopify Preview, real Section Rendering variant changes inside the quick view and dynamic checkout pending",
         "preview_verified": false
       },
-      "note": "C32 (2026-12-06): quick add 'standard' leaves Dawn modal-opener / quick-add-modal / quick-add.js / quick-add.css and the Dawn secondary button. Kept contracts: form ids, button ids and aria-labelledby, data-product-url, product-form error / sold-out hooks, Dawn quick-add preprocessing of the product page. horizontal_quick_add (arrow / plus icons of the retired Dawn horizontal card) is no longer read. Finding: under the Dawn root font scale the DS d-modal close control (d-btn-sm d-btn-circle, as in the gallery lightbox and facets) is about 18 px on phones and its glyph 6.6 px; same root-scale issue as C21, resolved by the WP-01 decision there. Stays partial: 'bulk' (quick order list modal and volume pricing popover) has no DS contract yet."
+      "note": "C32 (2026-12-06): quick add 'standard' leaves Dawn modal-opener / quick-add-modal / quick-add.js / quick-add.css and the Dawn secondary button. Kept contracts: form ids, button ids and aria-labelledby, data-product-url, product-form error / sold-out hooks, Dawn quick-add preprocessing of the product page. horizontal_quick_add (arrow / plus icons of the retired Dawn horizontal card) is no longer read. Finding: under the Dawn root font scale the DS d-modal close control (d-btn-sm d-btn-circle, as in the gallery lightbox and facets) is about 18 px on phones and its glyph 6.6 px; same root-scale issue as C21, resolved by the WP-01 decision there. Stays partial: 'bulk' (quick order list modal and volume pricing popover) has no DS contract yet. R10 (2026-12-07): assets/component-progress-bar.css deleted (inventory:ds: no literal reference, zero consumers; the dynamic loaders defer-stylesheet and avada-defer-css never receive that filename); the bulk progress bar (snippets/progress-bar.liquid) keeps the identical rules in base.css; the sheet joins RETIRED_ASSET_FILENAMES in check-no-legacy and the harness asserts that no theme file names it."
     },
     {
       "id": "slideshow",
@@ -482,7 +486,7 @@
         "functional_tests": "slideshow-carousel harness (C42): renders the real section with three slides as the first section (image + primary action, image + secondary action, no image with an unlinked action and a rich-text heading with an entity), one slide and the editor preset. No slideshow-component, Dawn sheets, inline <style> or Dawn banner/slider classes; carousel root without autoplay interval; region with the accessibility label; each slide a d-hero plt-hero with an h2, group role and 'n of N' label; first image eager (fetchpriority high only on the first section), the rest lazy; rich text reduced to escaped plain text; one slide renders the Hero without carousel controls. At 375 and 1440 px: slides take the full track width, Previous/Next have accessible names and Next brings slide 2 to the start, copy over media is light, no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
       },
-      "note": "C42 (2026-12-06, WP-06 decision: no U8, trimmed scope). The section renders the DS Carousel (snippets/ds-carousel.liquid, interval_ms 0, chevron icons, sections.slideshow.previous_slideshow/next_slideshow labels) with one DS Hero per slide through the new theme adapter snippets/ds-hero.liquid (same anatomy as renderers/liquid/hero.liquid; h2 heading, Shopify image_tag with responsive widths, first image eager with fetchpriority high when the section is first, the rest lazy; alt from image.alt, then the heading). Slides are full width with the w-full utility (the DS track gives children flex: none). A single slide renders the Hero alone, without carousel controls. Schema kept: section accessibility_info (region aria-label); block slide image, heading (Hero heading), subheading (Hero body), button_label + link (primary action, or secondary outline with button_style_secondary; a label without a link renders no action, as in the DS renderer). heading/subheading stay inline_richtext and are rendered as plain text (strip_html, escape_once). Removed: layout, slide_height, slider_visual, auto_rotate, hide_controls, change_slides_speed, image_behavior, show_text_below, bottom_margin; per slide cloudinary_*, image_overlay_opacity, gradient (4), fonts, px sizes, colors, shadows, heading_size, show_text_box, box_align, text alignments and color_scheme; section-image-banner.css, component-slider.css, component-slideshow.css, per-slide <style> blocks and the theme-editor.js include (its slideshow hooks only targeted slideshow-component). The orphan schema translation keys stay in locales/*.schema.json. No theme connected to the repo uses the section (checked through the Admin API on 2026-12-06). Findings (DS, proposed U9): with the playlovetoys theme the Hero heading keeps the DS h1-h4 color (--plt-color-neutral) and the outline action the DS a color, instead of the light Hero content color, so over media they are dark on the image; under Dawn's root scale (WP-01 decision pending since C21) theme-body-lg measures ~9.6 px at 375 px. Heights, positions, text box and overlay come back only if U6 lands for image-banner. Guarded in check-no-legacy (section and adapter)."
+      "note": "C42 (2026-12-06, WP-06 decision: no U8, trimmed scope). The section renders the DS Carousel (snippets/ds-carousel.liquid, interval_ms 0, chevron icons, sections.slideshow.previous_slideshow/next_slideshow labels) with one DS Hero per slide through the new theme adapter snippets/ds-hero.liquid (same anatomy as renderers/liquid/hero.liquid; h2 heading, Shopify image_tag with responsive widths, first image eager with fetchpriority high when the section is first, the rest lazy; alt from image.alt, then the heading). Slides are full width with the w-full utility (the DS track gives children flex: none). A single slide renders the Hero alone, without carousel controls. Schema kept: section accessibility_info (region aria-label); block slide image, heading (Hero heading), subheading (Hero body), button_label + link (primary action, or secondary outline with button_style_secondary; a label without a link renders no action, as in the DS renderer). heading/subheading stay inline_richtext and are rendered as plain text (strip_html, escape_once). Removed: layout, slide_height, slider_visual, auto_rotate, hide_controls, change_slides_speed, image_behavior, show_text_below, bottom_margin; per slide cloudinary_*, image_overlay_opacity, gradient (4), fonts, px sizes, colors, shadows, heading_size, show_text_box, box_align, text alignments and color_scheme; section-image-banner.css, component-slider.css, component-slideshow.css, per-slide <style> blocks and the theme-editor.js include (its slideshow hooks only targeted slideshow-component). The orphan schema translation keys stay in locales/*.schema.json. No theme connected to the repo uses the section (checked through the Admin API on 2026-12-06). Findings (DS, proposed U9): with the playlovetoys theme the Hero heading keeps the DS h1-h4 color (--plt-color-neutral) and the outline action the DS a color, instead of the light Hero content color, so over media they are dark on the image; under Dawn's root scale (WP-01 decision pending since C21) theme-body-lg measures ~9.6 px at 375 px. Heights, positions, text box and overlay come back only if U6 lands for image-banner. Guarded in check-no-legacy (section and adapter). R4 (2026-12-07): assets/component-slideshow.css deleted (inventory:ds: 0 consumers, no dynamic loader receives the name); it is in RETIRED_ASSET_FILENAMES and the slideshow-carousel case asserts it stays deleted and unreferenced."
     },
     {
       "id": "ds-hero",
@@ -546,7 +550,7 @@
         "functional_tests": "image-with-text-split-cta harness (C41): renders the real section five times (image first with the four blocks as the first section with eager loading and the button block before the heading; text first with a rich-text heading holding an entity and a two-paragraph body; no image; blank heading; editor preset). Trimmed schema (section image, image_loading_eager, layout; one caption/heading/text/button block each); no component-image-with-text.css, inline <style> or Dawn image-with-text/grid/color-scheme/button classes; SplitCta anatomy in DS order (eyebrow d-badge, h2, theme-body-lg body, d-btn-primary action) whatever the block order, with the block editor attributes; image_first → plt-split-cta--media-left, text_first without it; no media column without an image; no h2 for a blank heading; rich text as escaped plain text with the entity not escaped twice; image lazy unless image_loading_eager (fetchpriority high only when eager on the first section); alt from image.alt, then the heading; no action without a link. At 1440 px two equal columns side by side with the media on the left only with image_first; at 375 px content above full-width media; DS surface painted; no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
       },
-      "note": "C41 (2026-12-06, WP-06 decision: no U7, trimmed scope). The section renders one DS SplitCta through the new theme adapter snippets/ds-split-cta.liquid (same anatomy as renderers/liquid/split-cta.liquid; Shopify image_tag with sizes (min-width: 768px) 50vw, 100vw; alt from image.alt, then the heading; escape_once text; no h2 for a blank heading; no media column without an image; the action only with label and URL, as in the renderer). Schema kept: image, image_loading_eager (eager image, fetchpriority high on the first section; otherwise lazy) and layout (image_first → media_left); blocks caption → eyebrow, heading → heading, text → body, button (button_label + button_link) → primary action, each limit 1; the painted order is the SplitCta anatomy, not the editor block order; each part keeps its block's shopify_attributes. heading (inline_richtext) and text (richtext; paragraphs joined with a space) are painted as plain text (strip_html, escape_once). Removed: height, desktop_image_width, image_behavior, content_layout, desktop_content_position, desktop/mobile content alignment, section_color_scheme, color_scheme, padding_top/bottom and their <style>; per block heading_size, text_style, text_size and button_style_secondary; component-image-with-text.css in the section (multirow still loads it until C43). The orphan schema translation keys stay in locales/*.schema.json. No theme connected to the repo (main, dev-ai, stage) uses the section in its templates (checked on 2026-12-06). Instances created from the editor now take the SplitCta warning surface. Not verified: Shopify Preview (C01); body size on mobile under Dawn's root scale (EX-4). Earlier block (same day): the SplitCta had no variant for those settings (U7, discarded). Guarded in check-no-legacy (section and adapter)."
+      "note": "C41 (2026-12-06, WP-06 decision: no U7, trimmed scope). The section renders one DS SplitCta through the new theme adapter snippets/ds-split-cta.liquid (same anatomy as renderers/liquid/split-cta.liquid; Shopify image_tag with sizes (min-width: 768px) 50vw, 100vw; alt from image.alt, then the heading; escape_once text; no h2 for a blank heading; no media column without an image; the action only with label and URL, as in the renderer). Schema kept: image, image_loading_eager (eager image, fetchpriority high on the first section; otherwise lazy) and layout (image_first → media_left); blocks caption → eyebrow, heading → heading, text → body, button (button_label + button_link) → primary action, each limit 1; the painted order is the SplitCta anatomy, not the editor block order; each part keeps its block's shopify_attributes. heading (inline_richtext) and text (richtext; paragraphs joined with a space) are painted as plain text (strip_html, escape_once). Removed: height, desktop_image_width, image_behavior, content_layout, desktop_content_position, desktop/mobile content alignment, section_color_scheme, color_scheme, padding_top/bottom and their <style>; per block heading_size, text_style, text_size and button_style_secondary; component-image-with-text.css in the section (multirow still loads it until C43). The orphan schema translation keys stay in locales/*.schema.json. No theme connected to the repo (main, dev-ai, stage) uses the section in its templates (checked on 2026-12-06). Instances created from the editor now take the SplitCta warning surface. Not verified: Shopify Preview (C01); body size on mobile under Dawn's root scale (EX-4). Earlier block (same day): the SplitCta had no variant for those settings (U7, discarded). Guarded in check-no-legacy (section and adapter). R2 (2026-12-07): assets/component-image-with-text.css deleted (inventory:ds: no literal reference, zero consumers; the dynamic loaders defer-stylesheet and avada-defer-css never receive that filename); it joins RETIRED_ASSET_FILENAMES in check-no-legacy and the harness asserts that no theme file names it."
     },
     {
       "id": "ds-split-cta",
@@ -561,34 +565,33 @@
       },
       "legacy_dependencies": [],
       "consumers": [
-        "sections/image-with-text.liquid"
+        "sections/image-with-text.liquid",
+        "sections/multirow.liquid"
       ],
       "evidence": {
-        "functional_tests": "image-with-text-split-cta harness (C41): anatomy and DS order, media_left modifier, media column only with an image, eager/lazy image and fetch priority, sizes, alt fallback, escaped plain text without double-escaped entities, action only with label and URL, editor attributes per part, two columns at 1440 px and stacked at 375 px. Shopify Preview pending",
+        "functional_tests": "image-with-text-split-cta harness (C41): anatomy and DS order, media_left modifier, media column only with an image, eager/lazy image and fetch priority, sizes, alt fallback, escaped plain text without double-escaped entities, action only with label and URL, editor attributes per part, two columns at 1440 px and stacked at 375 px. multirow-split-cta harness (C43): one SplitCta per row, editor attributes on the root, stacked rows. Shopify Preview pending",
         "preview_verified": false
       },
-      "note": "C41: theme adapter for the DS SplitCta (no synced snippets/plt-split-cta.liquid exists). Theme additions outside the visual contract: Shopify image through image_tag (widths, sizes, loading, fetchpriority), extra root classes and attributes, per-part pre-escaped attributes for the theme editor blocks (eyebrow_attributes, heading_attributes, body_attributes, action_attributes), escape_once so the entities Shopify rich text keeps after strip_html are not escaped twice, no heading element when the heading is blank. Next consumer: multirow (C43, one SplitCta per row). Guarded in check-no-legacy."
+      "note": "C41: theme adapter for the DS SplitCta (no synced snippets/plt-split-cta.liquid exists). Theme additions outside the visual contract: Shopify image through image_tag (widths, sizes, loading, fetchpriority), extra root classes and attributes, per-part pre-escaped attributes for the theme editor blocks (eyebrow_attributes, heading_attributes, body_attributes, action_attributes), escape_once so the entities Shopify rich text keeps after strip_html are not escaped twice, no heading element when the heading is blank. C43: multirow renders one SplitCta per row with the root attributes carrying the row block editor attributes. Guarded in check-no-legacy."
     },
     {
       "id": "multirow",
       "source": "sections/multirow.liquid",
-      "status": "pending",
+      "status": "migrated",
       "work_package": "WP-06",
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Split CTA"
+          "Split CTA, one per row (theme adapter snippets/ds-split-cta.liquid from C41: plt-split-cta, plt-split-cta--media-left, __content/__media; d-badge d-badge-secondary eyebrow, h2.theme-headline-lg, p.theme-body-lg, d-btn d-btn-primary action, image_tag)"
         ]
       },
-      "legacy_dependencies": [
-        "component-image-with-text.css"
-      ],
+      "legacy_dependencies": [],
       "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "multirow-split-cta harness (C43): renders the real section four times with three rows (alternate-left as the first section, then alternate-right, align-left and align-right; row 2 with a rich-text heading holding an entity and a two-paragraph body and no caption; row 3 without an image or a button link). Trimmed schema (section image_layout with its four options; row block image, caption, heading, text, button_label, button_link); no component-image-with-text.css, inline <style> or Dawn multirow/image-with-text/grid/color-scheme/button classes; one plt-split-cta per row with an h2 and the row's editor attributes on the root; SplitCta anatomy in DS order (eyebrow d-badge, h2, theme-body-lg body, d-btn-primary action); plt-split-cta--media-left on rows 1 and 3 with alternate-left, row 2 with alternate-right, every row with align-left, none with align-right; no media column without an image; no action without a link; rich text as escaped plain text with the entity not escaped twice; alt from image.alt, then the heading; first row image eager (fetchpriority high only on the first section), the rest lazy. At 1440 px each row has two equal columns side by side with the media on the expected side; at 375 px content above full-width media; rows stacked full width; DS surface painted; no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
       },
-      "note": "C43 decision (2026-12-06, WP-06): no U7. Each row block renders one DS SplitCta through snippets/ds-split-cta.liquid (from C41); image_layout maps to media_left per row (alternate-left/right, align-left/right). Kept per row: image, caption -> eyebrow, heading, text -> body, button label and link -> primary action. Removed: image height, desktop image width, heading size, text style, button style (secondary default becomes the primary SplitCta action), content position and alignment, section and row color schemes, padding. No theme connected to the repo uses the section in its templates (checked on 2026-12-06). Runs after C41. Earlier block (same day): same U7 gap as image-with-text."
+      "note": "C43 (2026-12-06, WP-06 decision: no U7, trimmed scope). Each row block renders one DS SplitCta through snippets/ds-split-cta.liquid (from C41, unchanged) with the block's shopify_attributes on the SplitCta root. image_layout maps to media_left per row: alternate-left (odd rows), alternate-right (even rows), align-left (all), align-right (none), the same sides as the Dawn grid--reverse logic. Kept per row: image, caption -> eyebrow, heading (inline_richtext, strip_html + escape_once) -> h2, text (richtext, paragraphs joined with a space) -> body, button_label + button_link -> primary action (only with both, as in the renderer; Dawn rendered an aria-disabled link without a URL). The first row's image is eager (fetchpriority high when the section is the first one), the rest lazy; sizes (min-width: 768px) 50vw, 100vw. Rows stack as full-width SplitCta bands separated by the SplitCta bottom border. Removed: image_height, desktop_image_width, heading_size, text_style, button_style (the secondary default becomes the primary SplitCta action), desktop_content_position, desktop/mobile content alignment, section_color_scheme, row_color_scheme, padding_top/bottom and their <style>, the settings headers, component-image-with-text.css and the Dawn scroll-reveal classes. The orphan schema translation keys stay in locales/*.schema.json. No theme connected to the repo (main, dev-ai, stage) uses the section in its templates (checked on 2026-12-06). component-image-with-text.css has no consumer left (candidate for an R cycle). Not verified: Shopify Preview (C01); body size on mobile under Dawn's root scale (EX-4). Earlier block (same day): same U7 gap as image-with-text (U7 discarded). Guarded in check-no-legacy. R2 (2026-12-07): assets/component-image-with-text.css deleted (inventory:ds: no literal reference, zero consumers; the dynamic loaders defer-stylesheet and avada-defer-css never receive that filename); it joins RETIRED_ASSET_FILENAMES in check-no-legacy and the harness asserts that no theme file names it."
     },
     {
       "id": "article-card",
@@ -664,7 +667,7 @@
         "functional_tests": "cart-page-shell harness (C50): renders main-cart-items and main-cart-footer together under the Dawn root font scale with base.css in the legacy layer and a-plt-custom-style.css unlayered: two lines (image + no image, variant, sale line), empty cart and a cart-level discount with the cart note and dynamic checkout buttons. Markup: no Dawn page-width / h1 / cart-page-shell / cart__ hooks, sheets or inline styles; form#cart around a plt-cart-lines list with one plt-cart-line per line; translated remove label; [data-cart-fragment] hook; empty cart without form. At 375 and 1440 px: title on the DS headline scale, empty text on the DS body scale, list without bullets, margin or padding and lines 1rem apart (no theme margin), plt-cart-line upgrades with its quantity selector and labelled remove buttons, lines and summary share one column, no horizontal overflow, no page errors. Shopify Preview pending (C01)",
         "preview_verified": false
       },
-      "note": "C50 (2026-12-06). The shell uses mx-auto max-w-3xl (the footer's column) instead of page-width plus the theme override .cart-page-shell { max-width: 44rem } in a-plt-custom-style.css, so the lines column is 48rem like the summary; the cart page rules of a-plt-custom-style.css (44rem width, h1 clamp, empty text size, list reset, 0.75rem margin between lines on top of the DS gap) are retired. cart-item-b keeps the hand-written <plt-cart-line> markup: the synced plt-cart-line.liquid adapter takes a normalized `line` object that Shopify Liquid cannot build, and its no-JS form would nest inside form#cart. Findings for the next WP-07 cycle: a line without an image loses its media column (Dawn base.css hides the empty div:empty that Lit renders, so title and price shift one column left); no no-JS fallback for the page lines. Guarded in check-no-legacy."
+      "note": "C50 (2026-12-06). The shell uses mx-auto max-w-3xl (the footer's column) instead of page-width plus the theme override .cart-page-shell { max-width: 44rem } in a-plt-custom-style.css, so the lines column is 48rem like the summary; the cart page rules of a-plt-custom-style.css (44rem width, h1 clamp, empty text size, list reset, 0.75rem margin between lines on top of the DS gap) are retired. cart-item-b keeps the hand-written <plt-cart-line> markup: the synced plt-cart-line.liquid adapter takes a normalized `line` object that Shopify Liquid cannot build, and its no-JS form would nest inside form#cart. Findings for the next WP-07 cycle: a line without an image loses its media column (Dawn base.css hides the empty div:empty that Lit renders, so title and price shift one column left); no no-JS fallback for the page lines. Guarded in check-no-legacy. R5 (2026-12-07): the Dawn cart page sheet assets/component-cart.css, without consumers, is retired from the theme (RETIRED_ASSET_FILENAMES; cart-page-shell asserts it). R6 (2026-12-07): the Dawn cart line sheet assets/component-cart-items.css is retired the same way, together with the commented-out link in layout/theme.liquid that was its only mention."
     },
     {
       "id": "main-cart-footer",
@@ -686,7 +689,7 @@
         "functional_tests": "cart-page-shell harness (C50): CartSummary anatomy with the translated heading, estimated total in [data-cart-total], tax / duties note with the shipping policy link, Shopify checkout button (button#checkout type=submit name=checkout form=cart, disabled with an empty cart), labelled discount code form posting to /cart, applied cart-level discounts inside the summary instead of the form, cart note textarea (form=cart) and dynamic checkout buttons after the checkout action; footer hidden with an empty cart ([data-cart-footer] Section Rendering hook kept). At 375 and 1440 px: the checkout button fills the card, the cart note and the summary share the same edges, the summary lines up with the cart lines. cart-footer-alpine-free stays as a smoke render. Shopify Preview pending (C01)",
         "preview_verified": false
       },
-      "note": "C50 (2026-12-06). The estimated total, tax note and checkout move from two ad hoc d-card blocks into the DS CartSummary; the discount block renders inside the summary (rows slot) so the heading order is h2 Order summary > h3 Discounts applied; the discount input gets a label (the h3 'Discount code' becomes its <label>) and the unprefixed daisyUI join classes (no effect under the d- prefix) become d-join / d-join-item; the cart note textarea gets box-border (no preflight: it overflowed the column by its padding). New locale key sections.cart.summary (en, es, fr). The checkout is the CartSummary primary block button instead of the d-btn-link with a ring. Pending: the discount strings ('Discount code', 'Enter discount code', 'Apply', 'Discounts applied') are still hard-coded English as before. Guarded in check-no-legacy."
+      "note": "C50 (2026-12-06). The estimated total, tax note and checkout move from two ad hoc d-card blocks into the DS CartSummary; the discount block renders inside the summary (rows slot) so the heading order is h2 Order summary > h3 Discounts applied; the discount input gets a label (the h3 'Discount code' becomes its <label>) and the unprefixed daisyUI join classes (no effect under the d- prefix) become d-join / d-join-item; the cart note textarea gets box-border (no preflight: it overflowed the column by its padding). New locale key sections.cart.summary (en, es, fr). The checkout is the CartSummary primary block button instead of the d-btn-link with a ring. Pending: the discount strings ('Discount code', 'Enter discount code', 'Apply', 'Discounts applied') are still hard-coded English as before. Guarded in check-no-legacy. R7 (2026-12-07): the Dawn cart totals sheet assets/component-totals.css, without consumers, is retired from the theme (RETIRED_ASSET_FILENAMES; cart-page-shell asserts it). R8 (2026-12-07): the Dawn cart discounts sheet assets/component-discounts.css is retired the same way."
     },
     {
       "id": "ds-cart-summary",
@@ -761,66 +764,110 @@
     {
       "id": "rich-text",
       "source": "sections/rich-text.liquid",
-      "status": "pending",
+      "status": "partial",
       "work_package": "WP-08",
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Rich Text"
+          "Rich Text (plt-prose for the text block)",
+          "Button (d-btn d-btn-primary, d-btn-outline with the secondary setting)",
+          "Layout primitives (plt-container, plt-measure-long) and Tailwind utilities for position and alignment"
         ]
       },
       "legacy_dependencies": [
-        "section-rich-text.css"
+        "heading: Dawn rte / inline-richtext / heading_size classes (h2/h1/h0/hxl/hxxl, U1)",
+        "caption: Dawn text_style classes (subtitle / caption-with-letter-spacing × small/medium/large, no DS variant)",
+        "Dawn color-scheme gradient surface (exception EX-1)"
       ],
       "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "rich-text-prose harness (C60b): renders the real section four times with the Dawn root font scale and base.css in the legacy layer (full width centered with every block type, a rich heading with an entity, prose with a link, a list and a long URL, primary + outline buttons; boxed with left position and alignment, a long unbroken word and a button without a link; right position and alignment with a blank text block; editor preset). Schema unchanged; no section-rich-text.css or Dawn rich-text / page-width / content-container / button / animation classes; text verbatim in plt-prose; heading_size and caption classes kept; d-btn primary / outline; no button without a link and no aria-disabled links; editor attributes kept; padding from the settings (0.75 × below 750 px). At 375 and 1440 px: full width surface spans the section, boxed surface inset in the DS container; content inset by the DS gutter; block column no wider than the DS long measure and placed left / center / right; text and button alignment follow content_alignment; blocks 2rem apart; prose links underlined and disc list markers; long words wrap inside the column; no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
-      }
+      },
+      "note": "C60b (2026-12-06): text block on plt-prose, buttons on d-btn, position and alignment with plt-container / plt-measure-long and Tailwind utilities (wrap-anywhere and justify-end added to theme.css); section-rich-text.css and the Dawn scroll animations no longer load here (the sheet has no consumers left: R-n candidate). Schema unchanged. A button now renders only with both a label and a link (Dawn rendered an aria-disabled link). Partial guard in check-no-legacy. Stays partial: heading sizes (U1), caption styles (no DS variant) and the color scheme (EX-1). Findings: the boxed variant (full_width off) loses the Dawn text-box radius; two buttons no longer stretch to equal widths; plt-prose without preflight keeps the browser margins of its first and last paragraph (extra space above and below the text block) and d-btn measures ~24 px high at 375 px under the Dawn root scale (EX-4). R1 (2026-12-07): assets/section-rich-text.css deleted — inventory:ds reports no literal reference and zero consumers, and the only dynamic asset_url loaders (defer-stylesheet, avada-defer-css) never receive that filename; the sheet joins RETIRED_ASSET_FILENAMES in check-no-legacy and the rich-text-prose harness asserts it is gone from assets/blocks/config/layout/sections/snippets/templates. Status unchanged (partial)."
     },
     {
       "id": "collapsible-content",
       "source": "sections/collapsible-content.liquid",
-      "status": "pending",
+      "status": "partial",
       "work_package": "WP-08",
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "FAQ"
+          "Faq (renderer faq.liquid anatomy: .plt-faq wrapper, d-collapse d-collapse-arrow theme-bordered on <details>, d-collapse-title summary, theme-label-bold h3, d-collapse-content)",
+          "RichText (plt-prose via snippets/plt-prose.liquid) for row_content + page.content"
         ]
       },
       "legacy_dependencies": [
-        "component-accordion.css",
-        "collapsible-content.css"
+        "collapsible-content.css (section layout only: layouts none/row/section, narrow wrapper, image ratios, image position, header margins; its accordion and summary hover rules were retired in C61)",
+        "header: Dawn caption-with-letter-spacing caption and inline-richtext / heading_size classes (h2/h1/h0/hxl/hxxl, U1)",
+        "image column: Dawn grid / media / global-media-settings classes",
+        "Dawn color-scheme gradient surfaces and content-container text boxes for the section and row layouts (exception EX-1)",
+        "snippets/icon-accordion.liquid (merchant icon SVGs; given fill=currentColor in the section)",
+        "assets/global.js ([id^=\"Details-\"] summary role/aria-expanded/aria-controls and onKeyUpEscape)"
       ],
       "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "collapsible-content-faq harness (C61): renders the real section (layouts none with the first row open, row and section) with base.css in the legacy layer and collapsible-content.css unlayered. Schema unchanged (13 settings, collapsible_row with heading/icon/row_content/page, 44 icons, 4-row preset); no component-accordion.css and no Dawn accordion / rte / h4 / inline-richtext classes or caret icon in the rows; one plt-faq wrapper; Details-/Summary-/CollapsibleAccordion- ids, role=region labelled by its summary, h3 headings, editor attributes, open_first_collapsible_row on the first row only; heading and page-title fallback escaped; rich text before page content; row layout keeps the content-container + container color scheme wrapper. At 375 and 1440 px with the production global.js wiring: DS label typography, plt-faq bottom rule, zero radius, arrow indicator, icon in text colour, no Dawn hover tint or underline, closed panels out of rendering, pointer / Enter / Space toggle with aria-expanded, Escape closes with focus kept in the row, row containers inset the disclosure, no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
-      }
+      },
+      "note": "C61 (2026-12-06): collapsible rows on the DS Faq anatomy (same markup as the DS faq renderer and the PDP disclosure of C13b) with plt-prose bodies; component-accordion.css no longer loads here and the dead accordion / summary-hover rules were removed from collapsible-content.css (only consumer). Shopify contracts kept: Details-/Summary-/CollapsibleAccordion- ids, role=region + aria-labelledby, h3 headings, open first row, editor attributes, schema unchanged. Partial guard in check-no-legacy. Stays partial: header heading sizes (U1), caption, image column and layouts on collapsible-content.css, color schemes (EX-1). Findings: page.content can bring media and tables wider than the column into plt-prose (row_content is a richtext setting and cannot); without preflight they are not contained (U10, same latent gap as product-detail-disclosure; no template uses the section on main, stage or dev-ai); the row layout puts the DS disclosure inside the Dawn text box with a px-4 inset (the plt-faq bottom rule sits just above the box border)."
+    },
+    {
+      "id": "location-map",
+      "source": "blocks/location_map.liquid",
+      "status": "migrated",
+      "work_package": "WP-08",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "SectionHeader anatomy (plt-section-header, h2 theme-headline-lg plt-section-header__title, h3 theme-headline-sm)",
+          "RichText (plt-prose) for the text / description",
+          "Button (d-btn d-btn-primary) for the CTA",
+          "LocationCard (snippets/plt-location-card.liquid: title, url, meta), one per location in plt-auto-grid (blocks/service-area-link-list.liquid)",
+          "Layout primitives (plt-container) and theme-bordered theme-elevated for the map embed"
+        ]
+      },
+      "legacy_dependencies": [],
+      "consumers": [
+        "templates/metaobject/location_page.json",
+        "templates/metaobject/local_page.json",
+        "templates/metaobject/region.json",
+        "templates/page.our-locations.json"
+      ],
+      "evidence": {
+        "functional_tests": "location-map-schema harness (C62 assertions): map iframe keeps url_encode, JSON-LD Service areaServed emits plain names; no ai-map-* classes or page-width wrapper; plt-container and theme-bordered wrapper present. service-area-link-list harness (C62 assertions): one plt-location-card per location, plt-section-header for the title, no region-locations__* classes. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C62 (2026-12-06, PR #181). Covers blocks/location_map.liquid and blocks/service-area-link-list.liquid. location_map: SectionHeader anatomy, plt-prose, d-btn d-btn-primary CTA (only with label and link), Google Maps embed in a theme-bordered theme-elevated wrapper (url_encode query, zoom, key and height kept), JSON-LD Service areaServed unchanged; no inline <style>, ai-map-* classes or page-width. Schema trimmed to title, subtitle, text, button_text, button_link, show_map, map_height, map_zoom, City, Province, Country, GoogleMapsAPIKey, schema_area_served. service-area-link-list: title in SectionHeader, description in plt-prose, region as a linked h3 theme-headline-sm, one plt-location-card per location in plt-auto-grid; paginate 250 and both empty states kept; schema trimmed to title, description, region. Both blocks guarded in check-no-legacy. Finding (registry fix, 2026-12-06): unlike C41/C42/C43, these blocks are used by four templates (metaobject location_page, local_page, region and page.our-locations), whose JSON still stores values for the removed presentation settings (colors, sizes, radii, shadows, widths, columns, margins); they are no longer painted, and their cleanup or the Shopify behavior on push is not verified here. The empty-state texts stay hard-coded in English. Not verified: Shopify Preview (C01)."
     },
     {
       "id": "contact-form",
       "source": "sections/contact-form.liquid",
-      "status": "pending",
+      "status": "partial",
       "work_package": "WP-09",
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Form controls"
+          "Form controls (d-label above d-input / d-textarea with box-border w-full text-base, as C70)",
+          "Button (d-btn d-btn-primary theme-label-bold submit)",
+          "Alert (d-alert d-alert-success / d-alert-error d-alert-soft messages) and d-link to the invalid field",
+          "Layout primitives (plt-container plt-container--narrow plt-section-stack)"
         ]
       },
       "legacy_dependencies": [
-        "section-contact-form.css"
+        "heading: Dawn title / title-wrapper--no-top-margin / inline-richtext / heading_size classes (h2/h1/h0/hxl/hxxl, U1)",
+        "Dawn color-scheme gradient surface for the section (exception EX-1)"
       ],
       "consumers": [
         "templates/page.collabs.json",
         "templates/page.contact.json"
       ],
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "contact-form harness (C72): renders the real section (default with an h2 heading, logged-in customer without heading, posted success, email error with posted values) with base.css in the legacy layer and Dawn's root scale (EX-4). Schema unchanged (heading, 5 heading sizes, color_scheme, paddings); no Dawn contact sheet, inline <style>, status icons, placeholders or Dawn contact / field / form message / button / visually-hidden / animation classes; Shopify contact form id ContactForm; field names contact[Name] / contact[email] / contact[Phone number] / contact[Comment], ids, autocomplete, tel pattern, customer and posted prefill; aria-required, aria-invalid / aria-describedby on the email error; role=alert + autofocus on the error summary, autofocus on the success message; sr-only heading fallback; labels tied to their fields. At 375 and 1440 px: DS input, textarea, button, label, alerts and error colour equal to DS probes; fields ≥ 16 px and messages / labels / button ≥ 14 px; name and email stacked on mobile and in two equal columns from 768 px; phone and comment fill the narrow form column; the submit keeps its own width; no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
-      }
+      },
+      "note": "C72 (2026-12-07): contact form on DS form controls in the DS narrow container (same controls as C70): d-label above d-input / d-textarea, d-btn d-btn-primary submit, success and error messages in d-alert-soft (error summary keeps role=alert and links to the email field with d-link), field error as text-error with an sr-only 'Error' prefix. section-contact-form.css no longer loads (no other consumer: R-n candidate); Dawn floating labels and placeholders, status icons, field / form__message / contact__ classes, the isolate wrapper and the scroll-reveal animations are gone. Shopify contracts kept: contact form id ContactForm, field names and ids, autocomplete, tel pattern, customer / posted prefill, aria wiring, schema unchanged. Name and email go side by side from Tailwind md (768 px; Dawn used 750 px). Partial guard in check-no-legacy. Stays partial: heading sizes (U1) and color scheme (EX-1). Findings: without Tailwind preflight (no font: inherit on form controls) d-textarea paints the browser's monospace font and d-input the browser's form font instead of the body font; Dawn gave them the body font through field__input. The same gap already affects the cart note (C50) and the blog comment form (#107); fixing it in the theme would be local CSS, so it is left for a DS card (same root cause as U10); the error summary still lists only the email error, as Dawn did. Not verified: Shopify Preview (C01). R3 (2026-12-07): assets/section-contact-form.css deleted (inventory:ds: no literal reference, zero consumers; the dynamic loaders defer-stylesheet and avada-defer-css never receive that filename); it joins RETIRED_ASSET_FILENAMES in check-no-legacy and the harness asserts that no theme file names it."
     },
     {
       "id": "newsletter",
@@ -849,24 +896,152 @@
     {
       "id": "main-login",
       "source": "sections/main-login.liquid",
-      "status": "pending",
+      "status": "migrated",
       "work_package": "WP-09",
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Form controls"
+          "SectionHeader anatomy (plt-section-header, h1 theme-headline-lg plt-section-header__title, theme-body-lg plt-section-header__description)",
+          "Form controls (daisyUI d-label + d-input with box-border, w-full and text-base; no DS Form contract in components.md, same controls as the blog comment form #107)",
+          "Button (d-btn d-btn-primary theme-label-bold; d-btn-outline for secondary actions)",
+          "Alert (d-alert d-alert-error / d-alert-success d-alert-soft with text-sm) and d-link links",
+          "Layout primitives (plt-container plt-container--narrow plt-section-stack) and Tailwind utilities"
         ]
       },
-      "legacy_dependencies": [
-        "customer.css"
-      ],
+      "legacy_dependencies": [],
       "consumers": [
         "templates/customers/login.json"
       ],
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "customer-forms harness (C70): renders main-login (default with Shop login and guest login; errors with a posted recover and the Shop button hidden), main-register (errors and posted values), main-reset-password (confirmation error) and main-activate-account (default and errors) with Dawn base.css in the legacy layer, the Dawn root scale of layout/theme.liquid and the EX-4 token floors. Static: schema unchanged; form types; field names, ids, autocomplete, aria-invalid / aria-describedby; autofocus error summary; labels tied to inputs (no placeholder-as-label); #recover / #login targets; Shop login button, guest login, decline button; no customer.css, Dawn status icons or Dawn field / form message classes. Browser at 375 and 1440 px: recover panel hidden until it is the URL target, then the login panel hides (forgot-password and cancel links switch them; guest block stays); DS input, button, outline button, alert, headline and error colour equal DS probes; inputs and buttons fill the form column in the narrow container; input text ≥ 16 px and labels, links, buttons, errors and messages ≥ 14 px; no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
-      }
+      },
+      "note": "C70 (2026-12-07): classic customer form on DS form controls in the DS narrow container; schema unchanged; the padding_top / padding_bottom {% style %} stays as section glue. customer.css, the Dawn floating labels (placeholder + label after the input), field / form__message / svg-wrapper classes and the icon-error / icon-success icons are gone; labels sit above the inputs. Form text uses the floored Tailwind size tokens (text-base in inputs, text-sm in errors and messages), because the DS theme-label-* roles are fixed rem and measure 7.5–8.75 px on mobile under Dawn's root scale (EX-4). Findings: d-input is content-box without preflight, so w-full needs box-border (as in the cart note); d-input height ~25 px at 375 px under the root scale (EX-4); the DS error colour as text (field errors, soft error alert) is ~2.8:1 on the light surface; links inside the error alert take the unlayered DS `a` accent colour (U2/U9 cause), which is why the alert uses the soft variant. Guarded in check-no-legacy. Not verified: Shopify Preview (C01), Shopify's real error payloads and the Shop login button. Login: the #recover / #login :target toggle of customer.css is kept with the Tailwind not-target: / peer-target: variants (the hidden utility cannot be used: Dawn base.css .hidden is display: none !important in the legacy layer); ids RecoverEmail, CustomerEmail, CustomerPassword, default_errors, Shop login button and guest login unchanged."
+    },
+    {
+      "id": "main-register",
+      "source": "sections/main-register.liquid",
+      "status": "migrated",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "SectionHeader anatomy (plt-section-header, h1 theme-headline-lg plt-section-header__title, theme-body-lg plt-section-header__description)",
+          "Form controls (daisyUI d-label + d-input with box-border, w-full and text-base; no DS Form contract in components.md, same controls as the blog comment form #107)",
+          "Button (d-btn d-btn-primary theme-label-bold; d-btn-outline for secondary actions)",
+          "Alert (d-alert d-alert-error / d-alert-success d-alert-soft with text-sm) and d-link links",
+          "Layout primitives (plt-container plt-container--narrow plt-section-stack) and Tailwind utilities"
+        ]
+      },
+      "legacy_dependencies": [],
+      "consumers": [
+        "templates/customers/register.json"
+      ],
+      "evidence": {
+        "functional_tests": "customer-forms harness (C70): renders main-login (default with Shop login and guest login; errors with a posted recover and the Shop button hidden), main-register (errors and posted values), main-reset-password (confirmation error) and main-activate-account (default and errors) with Dawn base.css in the legacy layer, the Dawn root scale of layout/theme.liquid and the EX-4 token floors. Static: schema unchanged; form types; field names, ids, autocomplete, aria-invalid / aria-describedby; autofocus error summary; labels tied to inputs (no placeholder-as-label); #recover / #login targets; Shop login button, guest login, decline button; no customer.css, Dawn status icons or Dawn field / form message classes. Browser at 375 and 1440 px: recover panel hidden until it is the URL target, then the login panel hides (forgot-password and cancel links switch them; guest block stays); DS input, button, outline button, alert, headline and error colour equal DS probes; inputs and buttons fill the form column in the narrow container; input text ≥ 16 px and labels, links, buttons, errors and messages ≥ 14 px; no horizontal overflow. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C70 (2026-12-07): classic customer form on DS form controls in the DS narrow container; schema unchanged; the padding_top / padding_bottom {% style %} stays as section glue. customer.css, the Dawn floating labels (placeholder + label after the input), field / form__message / svg-wrapper classes and the icon-error / icon-success icons are gone; labels sit above the inputs. Form text uses the floored Tailwind size tokens (text-base in inputs, text-sm in errors and messages), because the DS theme-label-* roles are fixed rem and measure 7.5–8.75 px on mobile under Dawn's root scale (EX-4). Findings: d-input is content-box without preflight, so w-full needs box-border (as in the cart note); d-input height ~25 px at 375 px under the root scale (EX-4); the DS error colour as text (field errors, soft error alert) is ~2.8:1 on the light surface; links inside the error alert take the unlayered DS `a` accent colour (U2/U9 cause), which is why the alert uses the soft variant. Guarded in check-no-legacy. Not verified: Shopify Preview (C01), Shopify's real error payloads and the Shop login button. Register: RegisterForm-* ids and the error links unchanged; the password input gains autocomplete=\"new-password\"."
+    },
+    {
+      "id": "main-reset-password",
+      "source": "sections/main-reset-password.liquid",
+      "status": "migrated",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "SectionHeader anatomy (plt-section-header, h1 theme-headline-lg plt-section-header__title, theme-body-lg plt-section-header__description)",
+          "Form controls (daisyUI d-label + d-input with box-border, w-full and text-base; no DS Form contract in components.md, same controls as the blog comment form #107)",
+          "Button (d-btn d-btn-primary theme-label-bold; d-btn-outline for secondary actions)",
+          "Alert (d-alert d-alert-error / d-alert-success d-alert-soft with text-sm) and d-link links",
+          "Layout primitives (plt-container plt-container--narrow plt-section-stack) and Tailwind utilities"
+        ]
+      },
+      "legacy_dependencies": [],
+      "consumers": [
+        "templates/customers/reset_password.json"
+      ],
+      "evidence": {
+        "functional_tests": "customer-forms harness (C70): renders main-login (default with Shop login and guest login; errors with a posted recover and the Shop button hidden), main-register (errors and posted values), main-reset-password (confirmation error) and main-activate-account (default and errors) with Dawn base.css in the legacy layer, the Dawn root scale of layout/theme.liquid and the EX-4 token floors. Static: schema unchanged; form types; field names, ids, autocomplete, aria-invalid / aria-describedby; autofocus error summary; labels tied to inputs (no placeholder-as-label); #recover / #login targets; Shop login button, guest login, decline button; no customer.css, Dawn status icons or Dawn field / form message classes. Browser at 375 and 1440 px: recover panel hidden until it is the URL target, then the login panel hides (forgot-password and cancel links switch them; guest block stays); DS input, button, outline button, alert, headline and error colour equal DS probes; inputs and buttons fill the form column in the narrow container; input text ≥ 16 px and labels, links, buttons, errors and messages ≥ 14 px; no horizontal overflow. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C70 (2026-12-07): classic customer form on DS form controls in the DS narrow container; schema unchanged; the padding_top / padding_bottom {% style %} stays as section glue. customer.css, the Dawn floating labels (placeholder + label after the input), field / form__message / svg-wrapper classes and the icon-error / icon-success icons are gone; labels sit above the inputs. Form text uses the floored Tailwind size tokens (text-base in inputs, text-sm in errors and messages), because the DS theme-label-* roles are fixed rem and measure 7.5–8.75 px on mobile under Dawn's root scale (EX-4). Findings: d-input is content-box without preflight, so w-full needs box-border (as in the cart note); d-input height ~25 px at 375 px under the root scale (EX-4); the DS error colour as text (field errors, soft error alert) is ~2.8:1 on the light surface; links inside the error alert take the unlayered DS `a` accent colour (U2/U9 cause), which is why the alert uses the soft variant. Guarded in check-no-legacy. Not verified: Shopify Preview (C01), Shopify's real error payloads and the Shop login button. Reset password: ids password / password_confirmation and the error links unchanged."
+    },
+    {
+      "id": "main-activate-account",
+      "source": "sections/main-activate-account.liquid",
+      "status": "migrated",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "SectionHeader anatomy (plt-section-header, h1 theme-headline-lg plt-section-header__title, theme-body-lg plt-section-header__description)",
+          "Form controls (daisyUI d-label + d-input with box-border, w-full and text-base; no DS Form contract in components.md, same controls as the blog comment form #107)",
+          "Button (d-btn d-btn-primary theme-label-bold; d-btn-outline for secondary actions)",
+          "Alert (d-alert d-alert-error / d-alert-success d-alert-soft with text-sm) and d-link links",
+          "Layout primitives (plt-container plt-container--narrow plt-section-stack) and Tailwind utilities"
+        ]
+      },
+      "legacy_dependencies": [],
+      "consumers": [
+        "templates/customers/activate_account.json"
+      ],
+      "evidence": {
+        "functional_tests": "customer-forms harness (C70): renders main-login (default with Shop login and guest login; errors with a posted recover and the Shop button hidden), main-register (errors and posted values), main-reset-password (confirmation error) and main-activate-account (default and errors) with Dawn base.css in the legacy layer, the Dawn root scale of layout/theme.liquid and the EX-4 token floors. Static: schema unchanged; form types; field names, ids, autocomplete, aria-invalid / aria-describedby; autofocus error summary; labels tied to inputs (no placeholder-as-label); #recover / #login targets; Shop login button, guest login, decline button; no customer.css, Dawn status icons or Dawn field / form message classes. Browser at 375 and 1440 px: recover panel hidden until it is the URL target, then the login panel hides (forgot-password and cancel links switch them; guest block stays); DS input, button, outline button, alert, headline and error colour equal DS probes; inputs and buttons fill the form column in the narrow container; input text ≥ 16 px and labels, links, buttons, errors and messages ≥ 14 px; no horizontal overflow. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C70 (2026-12-07): classic customer form on DS form controls in the DS narrow container; schema unchanged; the padding_top / padding_bottom {% style %} stays as section glue. customer.css, the Dawn floating labels (placeholder + label after the input), field / form__message / svg-wrapper classes and the icon-error / icon-success icons are gone; labels sit above the inputs. Form text uses the floored Tailwind size tokens (text-base in inputs, text-sm in errors and messages), because the DS theme-label-* roles are fixed rem and measure 7.5–8.75 px on mobile under Dawn's root scale (EX-4). Findings: d-input is content-box without preflight, so w-full needs box-border (as in the cart note); d-input height ~25 px at 375 px under the root scale (EX-4); the DS error colour as text (field errors, soft error alert) is ~2.8:1 on the light surface; links inside the error alert take the unlayered DS `a` accent colour (U2/U9 cause), which is why the alert uses the soft variant. Guarded in check-no-legacy. Not verified: Shopify Preview (C01), Shopify's real error payloads and the Shop login button. Activate account: the name=\"decline\" button is a d-btn-outline; the confirmation field's aria-invalid now follows its own error (Dawn tested the password error)."
+    },
+    {
+      "id": "main-account",
+      "source": "sections/main-account.liquid",
+      "status": "migrated",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "SectionHeader anatomy (plt-section-header, h1 theme-headline-lg plt-section-header__title; h2 theme-headline-sm for the blocks)",
+          "Button (d-btn d-btn-outline theme-label-bold for log out)",
+          "Table (daisyUI d-table with border-collapse and text-sm, inside overflow-x-auto; no DS Table contract in components.md, account layout stays in the storefront per docs/storefront-component-inventory.md)",
+          "Pagination (shared snippets/pagination.liquid on plt-pagination)",
+          "d-link links; layout primitives (plt-container plt-section-stack) and Tailwind utilities"
+        ]
+      },
+      "legacy_dependencies": [],
+      "consumers": [
+        "templates/customers/account.json"
+      ],
+      "evidence": {
+        "functional_tests": "customer-account harness (C71): renders main-account (orders with two pages; no orders and no address) and main-addresses (two addresses, one default, plus the new-address form) with fixtures for Shopify's form object, format_address, all_country_option_tags, time_tag and money_with_currency, Dawn base.css in the legacy layer, the Dawn root scale of layout/theme.liquid and the EX-4 token floors. Static: schema unchanged; form type customer_address (new with aria-labelledBy, one per address); field names, ids (Address*New, Address*_{id}), autocomplete and labels tied to inputs (no placeholder-as-label); customer.js hooks (data-customer-addresses, data-address, aria-expanded / aria-controls toggles, reset cancel buttons, data-target / data-confirm-message delete buttons, data-address-country-select / data-form-id, AddressProvinceContainer*); set-as-default checkbox; order table ids, headers, roles, data-label and link aria-label; logout / addresses / account routes; pagination on the shared DS snippet; empty order history; no customer.css, Dawn icons or Dawn customer / field / select / svg-wrapper / visually-hidden classes. Browser at 375 and 1440 px running the real assets/customer.js against a Shopify.CountryProvinceSelector / postLink stub: add and edit forms hidden until their toggle is expanded, cancel hides and resets them, each edit button opens only its own form, delete confirms and posts _method=delete, provinces shown only for a country with provinces; DS input, select, primary / outline button, card, table cell and headline styles equal DS probes; inputs ≥ 16 px and labels, buttons, links and table text ≥ 14 px; inputs and selects fill the form column; account columns side by side at 1440 px and stacked at 375 px; no horizontal page overflow (the order table scrolls inside its wrapper on phones). Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C71 (2026-12-07): account page on DS primitives in the DS page container; schema unchanged; the padding_top / padding_bottom {% style %} stays as section glue. customer.css, the icon-account.svg log out icon, customer__title / order-history / visually-hidden classes are gone. Log out is a d-btn-outline; order history is a daisyUI d-table (row rules need border-collapse without preflight; text-sm and text-start / text-end because the d-table sizes are rem and th centres by default) that scrolls inside an overflow-x-auto wrapper on phones instead of Dawn's stacked label/value rows (data-label kept); orders and account details stack until 1024 px and sit side by side (2/3 + 1/3) above. Order ids, headers, roles, aria-label and routes unchanged; the order link is a d-link font-bold instead of Dawn's bordered chip. Guarded in check-no-legacy. Not verified: Shopify Preview (C01), Shopify's real CountryProvinceSelector (stubbed with the same show / hide contract), real orders and addresses, and the Shopify set_as_default_checkbox markup."
+    },
+    {
+      "id": "main-addresses",
+      "source": "sections/main-addresses.liquid",
+      "status": "migrated",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "SectionHeader anatomy (plt-section-header, h1 theme-headline-lg plt-section-header__title; h2 theme-headline-sm for the blocks)",
+          "Form controls (daisyUI d-label + d-input / d-select with box-border, w-full and text-base, as in the C70 customer forms; no DS Form contract in components.md)",
+          "Button (d-btn d-btn-primary / d-btn-outline theme-label-bold)",
+          "Card (d-card theme-bordered with d-card-body for each saved address)",
+          "d-link links; layout primitives (plt-container plt-container--narrow plt-section-stack) and Tailwind utilities (peer-not-aria-expanded:hidden, accent-primary)"
+        ]
+      },
+      "legacy_dependencies": [],
+      "consumers": [
+        "templates/customers/addresses.json"
+      ],
+      "evidence": {
+        "functional_tests": "customer-account harness (C71): renders main-account (orders with two pages; no orders and no address) and main-addresses (two addresses, one default, plus the new-address form) with fixtures for Shopify's form object, format_address, all_country_option_tags, time_tag and money_with_currency, Dawn base.css in the legacy layer, the Dawn root scale of layout/theme.liquid and the EX-4 token floors. Static: schema unchanged; form type customer_address (new with aria-labelledBy, one per address); field names, ids (Address*New, Address*_{id}), autocomplete and labels tied to inputs (no placeholder-as-label); customer.js hooks (data-customer-addresses, data-address, aria-expanded / aria-controls toggles, reset cancel buttons, data-target / data-confirm-message delete buttons, data-address-country-select / data-form-id, AddressProvinceContainer*); set-as-default checkbox; order table ids, headers, roles, data-label and link aria-label; logout / addresses / account routes; pagination on the shared DS snippet; empty order history; no customer.css, Dawn icons or Dawn customer / field / select / svg-wrapper / visually-hidden classes. Browser at 375 and 1440 px running the real assets/customer.js against a Shopify.CountryProvinceSelector / postLink stub: add and edit forms hidden until their toggle is expanded, cancel hides and resets them, each edit button opens only its own form, delete confirms and posts _method=delete, provinces shown only for a country with provinces; DS input, select, primary / outline button, card, table cell and headline styles equal DS probes; inputs ≥ 16 px and labels, buttons, links and table text ≥ 14 px; inputs and selects fill the form column; account columns side by side at 1440 px and stacked at 375 px; no horizontal page overflow (the order table scrolls inside its wrapper on phones). Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C71 (2026-12-07): address book on DS form controls in the DS narrow container; schema unchanged; the padding {% style %} stays as section glue; assets/customer.js unchanged. customer.css, the Dawn floating labels (placeholder + label after the input), the select wrapper with icon-caret.svg and the field / select / svg-wrapper classes are gone; labels sit above the fields and the forms stack in one column (Dawn put first and last name side by side from 750 px). The customer.css rule that hides a form while its toggle is aria-expanded=\"false\" is kept with the Tailwind peer-not-aria-expanded:hidden variant (the hidden utility cannot be used: Dawn base.css .hidden is display: none !important), so the toggle buttons are the peer and precede their form as siblings; each saved address is a d-card theme-bordered whose body wraps (address full width, Edit / Delete inline, form full width) and sets text-base (d-card-body is .875rem, ~8.75 px under the Dawn root scale). Shopify's set_as_default_checkbox markup cannot take a class, so it stays a native checkbox tinted with accent-primary. The province containers keep the inline style=\"display: none\" that CountryProvinceSelector toggles. Dawn showed no form errors on this page and neither does this one. Guarded in check-no-legacy. Not verified: Shopify Preview (C01), Shopify's real CountryProvinceSelector (stubbed with the same show / hide contract), real orders and addresses, and the Shopify set_as_default_checkbox markup."
     },
     {
       "id": "product-description",
@@ -1143,14 +1318,42 @@
         "preview_verified": false
       },
       "note": "Cards on DS; per-template overrides removed (#126)."
+    },
+    {
+      "id": "main-page",
+      "source": "sections/main-page.liquid",
+      "status": "migrated",
+      "work_package": "WP-08",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "SectionHeader (synced adapter snippets/plt-section-header.liquid, h1)",
+          "RichText (plt-prose) for page.content",
+          "Layout primitives (plt-container plt-container--narrow plt-section-stack)"
+        ]
+      },
+      "legacy_dependencies": [],
+      "consumers": [
+        "templates/page.age-restricted.json",
+        "templates/page.contact.json",
+        "templates/page.general-blogs.json",
+        "templates/page.json",
+        "templates/page.our-locations.json",
+        "templates/page.test.json"
+      ],
+      "evidence": {
+        "functional_tests": "main-page-prose harness (C60a): renders the real section with a title holding an ampersand and merchant HTML (h2, paragraphs, link, list, 800 px image) and with empty content and zero bottom padding. Static: no section-main-page.css or Dawn page-width / h0 / rte / page-title / scroll-trigger classes; one h1 escaped once; content verbatim in plt-prose; no empty prose wrapper; padding from the settings (0.75 × below 750 px). At 375 and 1440 px: DS container centered with a gutter and at most 48rem wide; title above the prose with the DS headline typography; prose links underlined; disc list markers; the merchant image stays inside the prose column (U10); no horizontal overflow. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C60a (2026-12-07): unblocked by the P1 pin (U10 contains media and tables inside plt-prose without preflight). The title uses the SectionHeader adapter the DS now syncs (snippets/plt-section-header.liquid) instead of the theme copy the original patch added. sections/page.liquid still loads section-main-page.css. Guarded in check-no-legacy. Not verified: Shopify Preview (C01)."
     }
   ],
   "file_inventory": "ds-file-inventory.json",
   "current_dependency": {
-    "theme_commit": "b16d66dcd5af33d32156e89ca6f2f5685c4f6984",
-    "ds_pin": "920198bef47ccf61d676c39daa48fc2e20dcdda6",
-    "pr": 137,
-    "ds_pr": "PLT-design-system#32",
+    "theme_commit": "5ad8ca207d4bad49a13318eefbfc0dfc67f719dc",
+    "ds_pin": "0f7bb36e4f7af89017166bf63248dbb41a4b51dd",
+    "pr": "P1",
+    "ds_pr": "PLT-design-system#42",
     "preview_verified": false
   }
 }

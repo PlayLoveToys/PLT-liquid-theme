@@ -12,6 +12,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 
 const CASE = 'product-card-quick-add';
@@ -122,6 +123,14 @@ const DAWN_ROOT = `<style data-harness="dawn-root">
 const DAWN_QUICK_ADD = /modal-opener|quick-add-modal|quick-add__submit|button--(?:secondary|full-width)|no-js-hidden|card--horizontal__quick-add|product-form__error-message-wrapper/;
 
 export default async ({engine}) => {
+  // R10: the Dawn progress bar sheet is retired; the bulk quick add progress bar keeps the base.css rules.
+  assertRetiredAsset(process.cwd(), 'component-progress-bar.css');
+  assert.match(
+    fs.readFileSync(path.join(process.cwd(), 'assets/base.css'), 'utf8'),
+    /\.progress-bar-value \{[^}]*animation: indeterminateAnimation/,
+    'base.css must keep the progress bar rules used by snippets/progress-bar.liquid',
+  );
+
   engine.registerFilter('money', money);
   engine.registerFilter('money_with_currency', (cents) => `${money(cents)} USD`);
   engine.registerFilter('image_url', (source) => {

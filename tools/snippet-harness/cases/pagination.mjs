@@ -1,3 +1,5 @@
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
+
 // Shopify's `paginate.parts`: the current page is a non-link part, gaps are "&hellip;".
 const paginateFor = (current, total) => {
   const parts = [];
@@ -25,6 +27,9 @@ const paginateFor = (current, total) => {
 };
 
 export default async ({engine}) => {
+  // R9: the Dawn pagination sheet is retired from the theme, not merely unused by the shared snippet.
+  assertRetiredAsset(process.cwd(), 'component-pagination.css');
+
   let body = '';
   for (const [current, total] of [[1, 12], [5, 12], [12, 12], [2, 3]]) {
     const paginate = paginateFor(current, total);
