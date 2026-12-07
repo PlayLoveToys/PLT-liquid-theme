@@ -124,6 +124,15 @@ const GUARDED_FILES = {
   // <style> or region-locations__* classes.
   'blocks/service-area-link-list.liquid':
     /\{%\s*style\s*%\}|region-locations__|ai_gen_id/,
+  // C70: classic customer forms on DS form controls (SectionHeader anatomy, d-label + d-input, d-btn, d-alert,
+  // d-link) in the DS narrow container; no customer.css, Dawn status icons or Dawn field / form message classes,
+  // and no `hidden` utility (Dawn base.css makes .hidden display: none !important). The padding {% style %} stays.
+  ...Object.fromEntries(
+    ['login', 'register', 'reset-password', 'activate-account'].map((name) => [
+      `sections/main-${name}.liquid`,
+      /'customer\.css'|<style\b|icon-(?:error|success)\.svg|class="[^"]*(?<![\w:-])(?:customer|login|register|activate|reset-password|field[\w-]*|form__[\w-]+|form-status[\w-]*|svg-wrapper|visually-hidden|hidden|button|button--[\w-]+|link|underlined-link|page-width|h[0-6])(?=[\s"])/,
+    ]),
+  ),
 };
 
 /** Attribute-style directives only (avoids `[x-cloak]` rules in inline CSS). */
