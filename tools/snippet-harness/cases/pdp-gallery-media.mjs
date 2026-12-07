@@ -16,6 +16,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 
 const svg = (w, h, fill) =>
@@ -73,6 +74,13 @@ const product = (featured, items = media) => ({
 const named = (args) => Object.fromEntries(args.filter(Array.isArray));
 
 export default async ({engine}) => {
+  // R13: the Dawn video modal sheet is retired; sections/video.liquid plays inline with its own sheets.
+  assertRetiredAsset(process.cwd(), 'component-modal-video.css');
+  const videoSection = fs.readFileSync(path.join(process.cwd(), 'sections', 'video.liquid'), 'utf8');
+  for (const sheet of ['video-section.css', 'component-deferred-media.css']) {
+    assert.ok(videoSection.includes(`{{ '${sheet}' | asset_url | stylesheet_tag }}`), `sections/video.liquid must load ${sheet}`);
+  }
+
   engine.registerFilter('image_url', (img, ...args) => {
     const {width} = named(args);
     return `${img.preview_image?.src ?? img.src}#w=${width ?? 'orig'}`;
