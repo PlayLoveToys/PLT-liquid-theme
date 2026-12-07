@@ -15,6 +15,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 
 const CASE = 'slideshow-carousel';
@@ -115,6 +116,8 @@ export default async ({engine}) => {
   const source = fs.readFileSync(path.join(root, 'sections/slideshow.liquid'), 'utf8');
   assert.match(source, /render 'ds-carousel'/);
   assert.match(source, /render 'ds-hero'/);
+  // R4: the Dawn sheet is retired from the theme, not merely unused by this section.
+  assertRetiredAsset(root, 'component-slideshow.css');
   const liquid = source.replace(/\{% schema %\}[\s\S]*/, '');
 
   const render = (id, index, blocks) =>
