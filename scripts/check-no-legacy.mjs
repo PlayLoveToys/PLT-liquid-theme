@@ -133,6 +133,16 @@ const GUARDED_FILES = {
       /'customer\.css'|<style\b|icon-(?:error|success)\.svg|class="[^"]*(?<![\w:-])(?:customer|login|register|activate|reset-password|field[\w-]*|form__[\w-]+|form-status[\w-]*|svg-wrapper|visually-hidden|hidden|button|button--[\w-]+|link|underlined-link|page-width|h[0-6])(?=[\s"])/,
     ]),
   ),
+  // C71: account page and address book on DS primitives (SectionHeader anatomy, d-btn, d-table, d-label + d-input /
+  // d-select, d-card, d-link) in the DS containers; no customer.css, Dawn account / caret icons, Dawn field / select /
+  // svg-wrapper / visually-hidden classes, placeholder-as-label, and no `hidden` utility (the add / edit forms toggle
+  // with peer-not-aria-expanded:hidden). The padding {% style %} stays.
+  ...Object.fromEntries(
+    ['account', 'addresses'].map((name) => [
+      `sections/main-${name}.liquid`,
+      /'customer\.css'|<style\b|icon-(?:account|caret)\.svg|placeholder=|class="[^"]*(?<![\w:-])(?:customer|account|addresses|order-history|customer__title|field[\w-]*|select|select__[\w-]+|form__[\w-]+|svg-wrapper|visually-hidden|hidden|button|button--[\w-]+|link|underlined-link|page-width|h[0-6])(?=[\s"])/,
+    ]),
+  ),
 };
 
 /** Attribute-style directives only (avoids `[x-cloak]` rules in inline CSS). */
