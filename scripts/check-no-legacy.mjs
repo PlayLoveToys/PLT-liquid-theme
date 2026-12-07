@@ -109,8 +109,46 @@ const GUARDED_FILES = {
   // until U1, caption styles and color scheme EX-1).
   'sections/rich-text.liquid':
     /(?:section|component)-[\w-]+\.css|data-cascade|class="[^"]*(?<![\w-])(?:rich-text[\w-]*|page-width|content-container[\w-]*|button|button--[\w-]+|scroll-trigger|animate--[\w-]+)(?=[\s"])/,
+  // C61: collapsible rows on the DS Faq anatomy (plt-faq, d-collapse on <details>, theme-label-bold, plt-prose); no
+  // Dawn accordion sheet, accordion / rte / h4 classes or caret icon (section stays partial: heading sizes until U1,
+  // caption, image and layouts on collapsible-content.css, color schemes EX-1).
+  'sections/collapsible-content.liquid':
+    /component-accordion\.css|icon-caret|class="[^"]*(?<![\w-])(?:accordion(?:__[\w-]+)?|rte|h4)(?=[\s"])/,
   'snippets/header-dropdown-menu.liquid':
     /class="[^"]*(?<![\w-])(?:link--text|link|header__submenu|list-menu--disclosure|list-menu__item--active|global-settings-popup|caption-large|gradient|motion-reduce|focus-inset)(?=[\s"])|color-\{\{/,
+  // C62: location_map on the DS SectionHeader anatomy + plt-prose + d-btn with a theme-bordered map embed; no
+  // inline <style>, ai-map-* classes or Dawn page-width wrapper (JSON-LD Service schema and url_encode iframe kept).
+  'blocks/location_map.liquid':
+    /\{%\s*style\s*%\}|ai-map-|ai-other_areas-|class="[^"]*(?<![\w-])page-width(?=[\s"])/,
+  // C62: service-area-link-list on SectionHeader + plt-prose + plt-location-card in plt-auto-grid; no inline
+  // <style> or region-locations__* classes.
+  'blocks/service-area-link-list.liquid':
+    /\{%\s*style\s*%\}|region-locations__|ai_gen_id/,
+  // C70: classic customer forms on DS form controls (SectionHeader anatomy, d-label + d-input, d-btn, d-alert,
+  // d-link) in the DS narrow container; no customer.css, Dawn status icons or Dawn field / form message classes,
+  // and no `hidden` utility (Dawn base.css makes .hidden display: none !important). The padding {% style %} stays.
+  ...Object.fromEntries(
+    ['login', 'register', 'reset-password', 'activate-account'].map((name) => [
+      `sections/main-${name}.liquid`,
+      /'customer\.css'|<style\b|icon-(?:error|success)\.svg|class="[^"]*(?<![\w:-])(?:customer|login|register|activate|reset-password|field[\w-]*|form__[\w-]+|form-status[\w-]*|svg-wrapper|visually-hidden|hidden|button|button--[\w-]+|link|underlined-link|page-width|h[0-6])(?=[\s"])/,
+    ]),
+  ),
+  // C71: account page and address book on DS primitives (SectionHeader anatomy, d-btn, d-table, d-label + d-input /
+  // d-select, d-card, d-link) in the DS containers; no customer.css, Dawn account / caret icons, Dawn field / select /
+  // svg-wrapper / visually-hidden classes, placeholder-as-label, and no `hidden` utility (the add / edit forms toggle
+  // with peer-not-aria-expanded:hidden). The padding {% style %} stays.
+  ...Object.fromEntries(
+    ['account', 'addresses'].map((name) => [
+      `sections/main-${name}.liquid`,
+      /'customer\.css'|<style\b|icon-(?:account|caret)\.svg|placeholder=|class="[^"]*(?<![\w:-])(?:customer|account|addresses|order-history|customer__title|field[\w-]*|select|select__[\w-]+|form__[\w-]+|svg-wrapper|visually-hidden|hidden|button|button--[\w-]+|link|underlined-link|page-width|h[0-6])(?=[\s"])/,
+    ]),
+  ),
+  // C72: contact form on DS form controls (d-label + d-input / d-textarea, d-btn, d-alert, d-link) in the DS narrow
+  // container; no Dawn contact sheet, status icons, floating labels (placeholder-as-label), Dawn field / form message /
+  // contact__ classes or scroll animations (section stays partial: heading sizes until U1, color scheme EX-1). The
+  // padding {% style %} stays.
+  'sections/contact-form.liquid':
+    /section-contact-form\.css|<style\b|icon-(?:error|success)\.svg|placeholder=|class="[^"]*(?<![\w:-])(?:contact|contact__[\w-]+|field[\w-]*|form__[\w-]+|form-status[\w-]*|text-area|svg-wrapper|visually-hidden|button|button--[\w-]+|link|caption-large|page-width[\w-]*|scroll-trigger|animate--[\w-]+)(?=[\s"])/,
 };
 
 /** Attribute-style directives only (avoids `[x-cloak]` rules in inline CSS). */
