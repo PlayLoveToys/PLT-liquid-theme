@@ -186,7 +186,8 @@ export async function verify({root}) {
             img: box.querySelector('.plt-prose img') && rect(box.querySelector('.plt-prose img')),
           };
         }, id);
-        assert.ok(m.box.width <= 48 * m.rem + 1, `${at} ${id}: container wider than 48rem`);
+        // EX-4: compiled DS lengths use 16px/rem, independent of Dawn root scaling.
+        assert.ok(m.box.width <= 48 * 16 + 1, `${at} ${id}: container wider than 48rem`);
         assert.ok(m.box.width < m.host.width, `${at} ${id}: container without a gutter`);
         assert.ok(Math.abs(m.box.left - m.host.left - (m.host.right - m.box.right)) <= 1, `${at} ${id}: container not centered`);
         const factor = width < 750 ? 0.75 : 1;

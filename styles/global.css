@@ -147,3 +147,9 @@
 plt-filter-bar:defined > [data-plt-fallback] {
   display: none !important;
 }
+
+/* Shopify custom-element hosts must shrink inside the DS card action row. */
+.plt-media-card__actions > :is(plt-quick-view, product-form) {
+  min-width: 0;
+  max-width: 100%;
+}

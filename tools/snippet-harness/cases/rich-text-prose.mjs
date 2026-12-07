@@ -314,8 +314,8 @@ export async function verify({root}) {
         assert.equal(m.paddingTop, Math.round(settings.padding_top * factor), `${at} ${id}: padding top`);
         assert.equal(m.paddingBottom, Math.round(settings.padding_bottom * factor), `${at} ${id}: padding bottom`);
 
-        // Block column: DS long measure, inside the container, placed by desktop_content_position.
-        assert.ok(m.column.width <= Math.min(m.container.width, 48 * m.rootPx) + 1, `${at} ${id}: column wider than the measure`);
+        // Block column: DS long measure (EX-4: 16px/rem), inside the container, placed by desktop_content_position.
+        assert.ok(m.column.width <= Math.min(m.container.width, 48 * 16) + 1, `${at} ${id}: column wider than the measure`);
         assert.ok(m.column.left >= m.container.left - 1 && m.column.right <= m.container.right + 1, `${at} ${id}: column outside the container`);
         const pos = settings.desktop_content_position;
         if (m.column.width < m.container.width - 8) {
@@ -340,7 +340,8 @@ export async function verify({root}) {
         assert.equal(m.children.length, visible, `${at} ${id}: visible blocks (blank text hidden)`);
         for (let i = 1; i < m.children.length; i += 1) {
           const gap = m.children[i].top - m.children[i - 1].bottom;
-          assert.ok(Math.abs(gap - 2 * m.rootPx) <= 1, `${at} ${id}: gap ${gap} between blocks`);
+          // gap-8 is 32px after the EX-4 compilation step.
+          assert.ok(Math.abs(gap - 32) <= 1, `${at} ${id}: gap ${gap} between blocks`);
         }
         assert.ok(m.widest <= m.column.right + 1, `${at} ${id}: content past the column (${m.widest} > ${m.column.right})`);
 
