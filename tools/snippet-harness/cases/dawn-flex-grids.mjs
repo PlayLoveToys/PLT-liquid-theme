@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 import {countDistinctTops, itemsPerRowEstimate} from '../lib/grid-layout.mjs';
 
@@ -17,6 +18,9 @@ function gridItems(count, label = 'Block') {
 }
 
 export default async () => {
+  // R14: the image grid section sheet is retired; no theme file uses its classes.
+  assertRetiredAsset(process.cwd(), 'section-image-grid.css');
+
   const sliderCss = ['component-slider.css', 'section-multicolumn.css']
     .map((file) => {
       const css = fs.readFileSync(path.join(process.cwd(), 'assets', file), 'utf8');
