@@ -84,7 +84,7 @@ const legacyCartBubble = `
 const drawerMarkup = (open = true) => `
   <header-drawer data-breakpoint="tablet">
     <details id="Details-menu-drawer-container" class="menu-drawer-container"${open ? ' open' : ''}>
-      <summary class="header__icon header__icon--menu header__icon--summary link focus-inset" aria-label="Menu">
+      <summary class="header__icon header__icon--menu header__icon--summary plt-navbar__icon-action link focus-inset" aria-label="Menu">
         <span aria-hidden="true">
           <svg class="icon icon-hamburger" viewBox="0 0 18 16"><path d="M1 2h16M1 8h16M1 14h16" stroke="currentColor" stroke-width="1"/></svg>
           <svg class="icon icon-close" viewBox="0 0 18 17"><path d="M1 1l16 15M17 1L1 16" stroke="currentColor" stroke-width="1"/></svg>
@@ -112,7 +112,7 @@ export default async ({engine}) => {
 
   const renderCartAnchor = async (cart) => {
     const tpl = `
-      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
+      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart plt-navbar__icon-action link focus-inset" id="cart-icon-bubble">
         <span class="svg-wrapper" aria-hidden="true">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
             <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/>
@@ -159,14 +159,14 @@ export default async ({engine}) => {
 
   const mobileHeaderShell = (caseId, drawerOpen = true) => `
   <div class="shopify-section section-header" data-harness-case="${caseId}">
-      <header class="header header--middle-left header--mobile-center drawer-menu page-width header--has-menu" style="--color-foreground:255,255,255;background:linear-gradient(100deg,#26232d 0%,#533278 65%,#f4436c 100%)">
+      <header class="header header--middle-left header--mobile-center drawer-menu page-width header--has-menu" style="--plt-navbar-icon-color:#ffffff;background:linear-gradient(100deg,#26232d 0%,#533278 65%,#f4436c 100%)">
         ${drawerMarkup(drawerOpen)}
       <a href="/" class="header__heading-link link link--text focus-inset">
         <div class="header__heading-logo-wrapper" style="width:130px;height:32px;background:#eee" aria-hidden="true"></div>
       </a>
       <div class="header__icons">
         ${searchModal}
-        <a href="/account" class="header__icon header__icon--account small-hide link focus-inset" aria-label="Account">
+        <a href="/account" class="header__icon header__icon--account plt-navbar__icon-action small-hide link focus-inset" aria-label="Account">
           <span class="svg-wrapper" aria-hidden="true"><svg class="icon icon-account" viewBox="0 0 18 19"><path d="M9 9a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9c0-4 3-7 8-7s8 3 8 7" fill="none" stroke="currentColor"/></svg></span>
         </a>
         ${bubble3}
@@ -353,7 +353,7 @@ export async function verify({root}) {
           }
           await assertHeaderIcons(page, 'header-desktop-icons-1440', true, 'rgb(255, 255, 255)', false);
           await page.locator('[data-harness-case="header-desktop-icons-1440"] .header')
-            .evaluate((el) => el.style.setProperty('--color-foreground', '35,31,32'));
+            .evaluate((el) => el.style.setProperty('--plt-navbar-icon-color', 'rgb(35, 31, 32)'));
           await assertHeaderIcons(page, 'header-desktop-icons-1440', true, 'rgb(35, 31, 32)', false);
         },
       ],

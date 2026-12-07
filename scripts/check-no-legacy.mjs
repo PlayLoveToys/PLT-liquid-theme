@@ -153,7 +153,10 @@ const GUARDED_FILES = {
   'sections/collapsible-content.liquid':
     /component-accordion\.css|icon-caret|class="[^"]*(?<![\w-])(?:accordion(?:__[\w-]+)?|rte|h4)(?=[\s"])/,
   'snippets/header-dropdown-menu.liquid':
-    /class="[^"]*(?<![\w-])(?:link--text|link|header__submenu|list-menu--disclosure|list-menu__item--active|global-settings-popup|caption-large|gradient|motion-reduce|focus-inset)(?=[\s"])|color-\{\{/,
+    /class="[^"]*(?<![\w-])(?:link--text|link|header__menu-item|header__active-menu-item|list-menu__item|header__submenu|list-menu--disclosure|list-menu__item--active|global-settings-popup|caption-large|gradient|motion-reduce|focus-inset)(?=[\s"])|color-\{\{/,
+  // C22a: mega menu triggers are DS ghost buttons, without Dawn's menu item classes.
+  'snippets/header-mega-menu.liquid':
+    /class="[^"]*(?<![\w-])(?:header__menu-item|header__active-menu-item|list-menu__item|link--text|link)(?=[\s"])/,
   // C62: location_map on the DS SectionHeader anatomy + plt-prose + d-btn with a theme-bordered map embed; no
   // inline <style>, ai-map-* classes or Dawn page-width wrapper (JSON-LD Service schema and url_encode iframe kept).
   'blocks/location_map.liquid':
