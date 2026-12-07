@@ -14,6 +14,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 
 const CASE = 'contact-form';
@@ -116,6 +117,8 @@ export default async ({engine}) => {
     'heading sizes kept until U1',
   );
   assert.doesNotMatch(source, /section-contact-form\.css|stylesheet_tag|<style\b/, 'Dawn contact sheet or inline <style>');
+  // R3: the Dawn sheet is retired from the theme, not merely unused by this section.
+  assertRetiredAsset(process.cwd(), 'section-contact-form.css');
   assert.doesNotMatch(source, /icon-(?:error|success)\.svg|inline_asset_content/, 'Dawn status icons');
   assert.match(source, /\{%- form 'contact', id: 'ContactForm', class: 'flex flex-col gap-4' -%\}/, 'Shopify contact form');
   assert.match(
