@@ -110,6 +110,7 @@ Detalle en [ds-wp-03-pdp.md](ds-wp-03-pdp.md) y [ds-wp-03-dropdown-swatches.md](
 - Hecho (R5): `assets/component-cart.css` retirada del tema. Sin consumidores (`inventory:ds`: `no-literal-reference`, 0 consumidores) y sin referencia dinámica (`defer-stylesheet` solo carga `component-localization-form.css`; `avada-defer-css` no tiene llamadas). La hoja entra en `RETIRED_ASSET_FILENAMES` de `check-no-legacy` y el caso `cart-page-shell` comprueba que no existe ni se referencia en el árbol del tema. Las fichas siguen `migrated`.
 - Hecho (R6): `assets/component-cart-items.css` retirada del tema, junto con el `<link>` comentado de `layout/theme.liquid` que era su única mención. Misma revisión que R5 y mismas guardas (`RETIRED_ASSET_FILENAMES`, `cart-page-shell`). Las fichas siguen `migrated`.
 - Hecho (R7): `assets/component-totals.css` retirada del tema. Sin consumidores; misma revisión que R5 y mismas guardas (`RETIRED_ASSET_FILENAMES`, `cart-page-shell`). Las fichas siguen `migrated`.
+- Hecho (R8): `assets/component-discounts.css` retirada del tema. Sin consumidores; misma revisión que R5 y mismas guardas (`RETIRED_ASSET_FILENAMES`, `cart-page-shell`). Las fichas siguen `migrated`.
 - Mantener Shopify como motor de carrito/checkout; verificar moneda, descuentos, cantidades, eliminar líneas, vacíos, errores, sincronización drawer/página, regalos y checkout.
 
 ### WP-08 — Editorial y contenido
