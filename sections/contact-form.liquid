@@ -1,5 +1,11 @@
-{{ 'section-contact-form.css' | asset_url | stylesheet_tag }}
-
+{%- comment -%}
+  WP-09 (C72): contact form on DS form controls (d-label + d-input / d-textarea, d-btn, d-alert messages, d-link)
+  inside the DS narrow container; no Dawn contact sheet, floating labels, status icons or field /
+  form__message / contact__ markup. The Shopify contact form (id ContactForm), field names, ids, autocomplete,
+  pattern, customer prefill and the aria-invalid / aria-describedby wiring are unchanged. Partial: the heading keeps
+  the five Dawn heading_size classes until U1, and the color scheme wrapper follows EX-1. The padding settings stay
+  as section glue.
+{%- endcomment -%}
 {%- style -%}
   .section-{{ section.id }}-padding {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
@@ -15,61 +21,60 @@
 {%- endstyle -%}
 
 <div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="contact page-width page-width--narrow section-{{ section.id }}-padding">
+  <div class="plt-container plt-container--narrow plt-section-stack section-{{ section.id }}-padding">
     {%- if section.settings.heading != blank -%}
-      <h2 class="title title-wrapper--no-top-margin inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+      <h2 class="title title-wrapper--no-top-margin inline-richtext {{ section.settings.heading_size }}">
         {{ section.settings.heading }}
       </h2>
     {%- else -%}
-      <h2 class="visually-hidden">{{ 'templates.contact.form.title' | t }}</h2>
+      <h2 class="sr-only">{{ 'templates.contact.form.title' | t }}</h2>
     {%- endif -%}
-    {%- liquid
-      assign contact_form_class = 'isolate'
-      if settings.animations_reveal_on_scroll
-        assign contact_form_class = 'isolate scroll-trigger animate--slide-in'
-      endif
-    -%}
-    {%- form 'contact', id: 'ContactForm', class: contact_form_class -%}
+    {%- form 'contact', id: 'ContactForm', class: 'flex flex-col gap-4' -%}
       {%- if form.posted_successfully? -%}
-        <h2 class="form-status form-status-list form__message" tabindex="-1" autofocus>
-          {{- 'icon-success.svg' | inline_asset_content -}}
-          {{ 'templates.contact.form.post_success' | t }}
-        </h2>
-      {%- elsif form.errors -%}
-        <div class="form__message">
-          <h2 class="form-status caption-large text-body" role="alert" tabindex="-1" autofocus>
-            {{- 'icon-error.svg' | inline_asset_content -}}
-            {{ 'templates.contact.form.error_heading' | t }}
+        <div class="d-alert d-alert-success d-alert-soft text-sm">
+          <h2 class="text-sm font-bold m-0" tabindex="-1" autofocus>
+            {{ 'templates.contact.form.post_success' | t }}
           </h2>
         </div>
-        <ul class="form-status-list caption-large" role="list">
-          <li>
-            <a href="#ContactForm-email" class="link">
-              {{ form.errors.translated_fields.email | capitalize }}
-              {{ form.errors.messages.email }}
-            </a>
-          </li>
-        </ul>
+      {%- elsif form.errors -%}
+        <div class="d-alert d-alert-error d-alert-soft text-sm">
+          <div>
+            <h2 class="text-sm font-bold m-0" role="alert" tabindex="-1" autofocus>
+              {{ 'templates.contact.form.error_heading' | t }}
+            </h2>
+            <ul class="list-disc pl-5 m-0 mt-2" role="list">
+              <li>
+                <a href="#ContactForm-email" class="d-link">
+                  {{ form.errors.translated_fields.email | capitalize }}
+                  {{ form.errors.messages.email }}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
       {%- endif -%}
-      <div class="contact__fields">
-        <div class="field">
+      <div class="flex flex-col gap-4 md:flex-row">
+        <div class="flex flex-col gap-1 flex-1 min-w-0">
+          <label class="d-label" for="ContactForm-name">{{ 'templates.contact.form.name' | t }}</label>
           <input
-            class="field__input"
+            class="d-input box-border w-full text-base"
             autocomplete="name"
             type="text"
             id="ContactForm-name"
             name="contact[{{ 'templates.contact.form.name' | t }}]"
             value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
-            placeholder="{{ 'templates.contact.form.name' | t }}"
           >
-          <label class="field__label" for="ContactForm-name">{{ 'templates.contact.form.name' | t }}</label>
         </div>
-        <div class="field field--with-error">
+        <div class="flex flex-col gap-1 flex-1 min-w-0">
+          <label class="d-label" for="ContactForm-email">
+            {{- 'templates.contact.form.email' | t }}
+            <span aria-hidden="true">*</span></label
+          >
           <input
             autocomplete="email"
             type="email"
             id="ContactForm-email"
-            class="field__input"
+            class="d-input box-border w-full text-base"
             name="contact[email]"
             spellcheck="false"
             autocapitalize="off"
@@ -79,58 +84,44 @@
               aria-invalid="true"
               aria-describedby="ContactForm-email-error"
             {% endif %}
-            placeholder="{{ 'templates.contact.form.email' | t }}"
-          >
-          <label class="field__label" for="ContactForm-email">
-            {{- 'templates.contact.form.email' | t }}
-            <span aria-hidden="true">*</span></label
           >
           {%- if form.errors contains 'email' -%}
-            <small class="contact__field-error" id="ContactForm-email-error">
-              <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
-              <span class="form__message">
-                <span class="svg-wrapper">
-                  {{- 'icon-error.svg' | inline_asset_content -}}
-                </span>
-                {{- form.errors.translated_fields.email | capitalize }}
-                {{ form.errors.messages.email -}}
-              </span>
-            </small>
+            <p id="ContactForm-email-error" class="text-error text-sm m-0">
+              <span class="sr-only">{{ 'accessibility.error' | t }} </span>
+              {{- form.errors.translated_fields.email | capitalize }}
+              {{ form.errors.messages.email -}}
+            </p>
           {%- endif -%}
         </div>
       </div>
-      <div class="field">
+      <div class="flex flex-col gap-1">
+        <label class="d-label" for="ContactForm-phone">{{ 'templates.contact.form.phone' | t }}</label>
         <input
           type="tel"
           id="ContactForm-phone"
-          class="field__input"
+          class="d-input box-border w-full text-base"
           autocomplete="tel"
           name="contact[{{ 'templates.contact.form.phone' | t }}]"
           pattern="[0-9\-]*"
           value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
-          placeholder="{{ 'templates.contact.form.phone' | t }}"
         >
-        <label class="field__label" for="ContactForm-phone">{{ 'templates.contact.form.phone' | t }}</label>
       </div>
-      <div class="field">
+      <div class="flex flex-col gap-1">
+        <label class="d-label" for="ContactForm-body">
+          {{- 'templates.contact.form.comment' | t -}}
+        </label>
         <textarea
           rows="10"
           id="ContactForm-body"
-          class="text-area field__input"
+          class="d-textarea box-border w-full text-base"
           name="contact[{{ 'templates.contact.form.comment' | t }}]"
-          placeholder="{{ 'templates.contact.form.comment' | t }}"
         >
           {{- form.body -}}
         </textarea>
-        <label class="form__label field__label" for="ContactForm-body">
-          {{- 'templates.contact.form.comment' | t -}}
-        </label>
       </div>
-      <div class="contact__button">
-        <button type="submit" class="button">
-          {{ 'templates.contact.form.send' | t }}
-        </button>
-      </div>
+      <button type="submit" class="d-btn d-btn-primary theme-label-bold self-start">
+        {{ 'templates.contact.form.send' | t }}
+      </button>
     {%- endform -%}
   </div>
 </div>

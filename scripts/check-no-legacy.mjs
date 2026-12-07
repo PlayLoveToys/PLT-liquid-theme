@@ -143,6 +143,12 @@ const GUARDED_FILES = {
       /'customer\.css'|<style\b|icon-(?:account|caret)\.svg|placeholder=|class="[^"]*(?<![\w:-])(?:customer|account|addresses|order-history|customer__title|field[\w-]*|select|select__[\w-]+|form__[\w-]+|svg-wrapper|visually-hidden|hidden|button|button--[\w-]+|link|underlined-link|page-width|h[0-6])(?=[\s"])/,
     ]),
   ),
+  // C72: contact form on DS form controls (d-label + d-input / d-textarea, d-btn, d-alert, d-link) in the DS narrow
+  // container; no Dawn contact sheet, status icons, floating labels (placeholder-as-label), Dawn field / form message /
+  // contact__ classes or scroll animations (section stays partial: heading sizes until U1, color scheme EX-1). The
+  // padding {% style %} stays.
+  'sections/contact-form.liquid':
+    /section-contact-form\.css|<style\b|icon-(?:error|success)\.svg|placeholder=|class="[^"]*(?<![\w:-])(?:contact|contact__[\w-]+|field[\w-]*|form__[\w-]+|form-status[\w-]*|text-area|svg-wrapper|visually-hidden|button|button--[\w-]+|link|caption-large|page-width[\w-]*|scroll-trigger|animate--[\w-]+)(?=[\s"])/,
 };
 
 /** Attribute-style directives only (avoids `[x-cloak]` rules in inline CSS). */
