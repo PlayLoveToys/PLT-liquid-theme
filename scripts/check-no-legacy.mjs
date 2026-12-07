@@ -24,6 +24,8 @@ const RETIRED_ASSET_FILENAMES = [
   'section-contact-form.css',
   // R4: Dawn sheet of sections/slideshow.liquid, without consumers since C42.
   'component-slideshow.css',
+  // R5: Dawn cart page sheet, without consumers (the cart page is on DS anatomy since C50).
+  'component-cart.css',
 ];
 
 const SKIP_DIR_NAMES = new Set([
