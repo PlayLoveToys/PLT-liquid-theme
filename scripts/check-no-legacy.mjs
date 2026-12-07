@@ -28,6 +28,8 @@ const RETIRED_ASSET_FILENAMES = [
   'component-cart.css',
   // R6: Dawn cart line sheet, without consumers (only a commented-out link in layout/theme.liquid named it).
   'component-cart-items.css',
+  // R7: Dawn cart totals sheet, without consumers (totals are on the DS CartSummary since C50).
+  'component-totals.css',
 ];
 
 const SKIP_DIR_NAMES = new Set([
