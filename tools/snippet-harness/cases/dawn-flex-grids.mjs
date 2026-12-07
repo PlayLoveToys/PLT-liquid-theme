@@ -20,6 +20,8 @@ function gridItems(count, label = 'Block') {
 export default async () => {
   // R14: the image grid section sheet is retired; no theme file uses its classes.
   assertRetiredAsset(process.cwd(), 'section-image-grid.css');
+  // R15: the deprecated font loading sheet is retired; theme.liquid no longer loads it.
+  assertRetiredAsset(process.cwd(), 'font-loading.css');
 
   const sliderCss = ['component-slider.css', 'section-multicolumn.css']
     .map((file) => {
