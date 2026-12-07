@@ -89,13 +89,20 @@
                   {%- if forloop.index > 2 -%}
                     {%- assign lazy_load = true -%}
                   {%- endif -%}
-                  <li class="grid__item">
+                  {%- liquid
+                    assign row_cards_mobile = true
+                    if section.settings.row_cards_mobile == false
+                      assign row_cards_mobile = false
+                    endif
+                  -%}
+                  <li class="grid__item{% if row_cards_mobile %} max-sm:w-full max-sm:max-w-full{% endif %}">
                     {% render 'card-product',
                       card_product: product,
                       show_vendor: true,
                       media_aspect_ratio: 'square',
                       collection_grid_free_badge: true,
                       lazy_load: lazy_load,
+                      row_mobile: row_cards_mobile,
                       skip_styles: skip_card_product_styles
                     %}
                     {%- assign skip_card_product_styles = true -%}
@@ -219,6 +226,17 @@
       "type": "image_picker",
       "id": "logo",
       "label": "Logo"
+    },
+    {
+      "type": "header",
+      "content": "Product grid"
+    },
+    {
+      "type": "checkbox",
+      "id": "row_cards_mobile",
+      "label": "Horizontal product cards on mobile",
+      "info": "Below 640px: one card per row, photo on the left and details on the right (DS ProductCard row variant).",
+      "default": true
     },
     {
       "type": "header",

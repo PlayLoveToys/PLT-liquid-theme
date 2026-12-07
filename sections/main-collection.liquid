@@ -5,6 +5,11 @@
 
 {%- paginate collection.products by 20 -%}
   {%- liquid
+    # Horizontal cards on phones (DS plt-product-card--row). Unset (sections saved before the setting) = on.
+    assign row_cards_mobile = true
+    if section.settings.row_cards_mobile == false
+      assign row_cards_mobile = false
+    endif
     assign collection_sort_by = collection.sort_by | default: collection.default_sort_by
     assign collection_sort_label = 'products.facets.sort_by_label' | t
   -%}
@@ -72,7 +77,7 @@
                 {%- if forloop.index > 2 -%}
                   {%- assign lazy_load = true -%}
                 {%- endif -%}
-                <li class="grid__item">
+                <li class="grid__item{% if row_cards_mobile %} max-sm:w-full max-sm:max-w-full{% endif %}">
                   {%- comment -%}
                     Colección: flags de paridad con legacy sanity solo aquí. Precios vía snippet
                     price.liquid (money vs money_with_currency según settings.currency_code_enabled).
@@ -86,6 +91,7 @@
                     media_aspect_ratio: 'square',
                     pad_color: 'ffffff',
                     lazy_load: lazy_load,
+                    row_mobile: row_cards_mobile,
                     skip_styles: skip_card_product_styles
                   %}
                   {%- assign skip_card_product_styles = true -%}
@@ -107,6 +113,15 @@
 {
   "name": "Collection Product Grid",
   "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "row_cards_mobile",
+      "label": "Horizontal product cards on mobile",
+      "info": "Below 640px: one card per row, photo on the left and details on the right (DS ProductCard row variant).",
+      "default": true
+    }
+  ],
   "presets": [
     {
       "category": "Collections",
