@@ -73,7 +73,7 @@ export default async ({engine}) => {
   // DS anatomy.
   assert.match(html, /<details id="Details-HeaderMenu-1" class="d-dropdown group">/);
   assert.match(html, /<ul\s+id="HeaderMenu-MenuList-1"\s+class="d-menu d-dropdown-content plt-surface-reset [^"]*"\s+role="list"\s+tabindex="-1"/);
-  assert.match(html, /<summary\s+id="HeaderMenu-shop"\s+class="d-btn d-btn-ghost box-border theme-body-lg px-2 xl:px-4"/);
+  assert.match(html, /<summary\s+id="HeaderMenu-shop"\s+class="d-btn d-btn-ghost box-border theme-body-lg px-1 lg:px-2 xl:px-4"/);
   assert.match(html, /<svg class="w-4 h-2\.5 shrink-0 group-open:rotate-180" aria-hidden="true" focusable="false" viewBox="0 0 10 6">/);
   // Shopify ids, custom element and aria-current kept.
   for (const id of [

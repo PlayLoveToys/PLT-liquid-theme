@@ -13,7 +13,7 @@
 
 <plt-navbar class="plt-header-mega-menu" hover-delay="150">
   <nav class="header__inline-menu" aria-label="{{ 'sections.header.menu' | t | escape }}">
-    <ul class="list-menu list-menu--inline m-0 flex list-none items-center p-0" role="list">
+    <ul class="m-0 flex flex-nowrap list-none items-center p-0" role="list">
       {%- for link in section.settings.menu.links -%}
         <li>
           {%- if link.links != blank -%}
@@ -21,7 +21,7 @@
             <button
               id="HeaderMenu-{{ link.handle }}"
               type="button"
-              class="group d-btn d-btn-ghost box-border theme-body-lg px-2 xl:px-4"
+              class="group d-btn d-btn-ghost box-border theme-body-lg px-1 lg:px-2 xl:px-4"
               aria-haspopup="true"
               aria-expanded="false"
               aria-controls="{{ megamenu_id }}"
@@ -35,7 +35,7 @@
             <a
               id="HeaderMenu-{{ link.handle }}"
               href="{{ link.url }}"
-              class="d-btn d-btn-ghost box-border theme-body-lg px-2 xl:px-4 no-underline"
+              class="d-btn d-btn-ghost box-border theme-body-lg px-1 lg:px-2 xl:px-4 no-underline"
               {% if link.current %}aria-current="page"{% endif %}
             >
               <span{% if link.current %} class="underline underline-offset-4"{% endif %}>
