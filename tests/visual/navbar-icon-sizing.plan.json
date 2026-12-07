@@ -18,7 +18,7 @@
         {
             "id": "mobile-tablet-header-icons",
             "criterion": "Visible header icons use 20x20px CSS glyph boxes and retain 44x44px action targets through 989px.",
-            "setup": "Render header Liquid fixtures with base.css and plt-header-nav-compat.css.",
+            "setup": "Render header Liquid fixtures with base.css and the DS plt-navbar__icon-action class.",
             "actions": [
                 "Render the menu, search, account, and cart controls at 390px, 768px, and 788px widths."
             ],
