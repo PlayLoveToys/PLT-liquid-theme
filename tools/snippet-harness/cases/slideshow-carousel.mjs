@@ -10,8 +10,8 @@
 // the first image is eager (fetchpriority high only on the first section) and the rest lazy; the region keeps the
 // accessibility label; rich text is reduced to escaped plain text. Browser checks at 375 and 1440 px: slides take
 // the full track width, Previous/Next have accessible names and Next brings slide 2 to the start of the track,
-// copy over media is light (DS rule) and the heading keeps the DS heading color
-// (not Dawn's), and nothing overflows the page horizontally.
+// copy over media is light (DS rule): body, heading and outline action are white (DS U2/U9, from pin P1/P9),
+// and nothing overflows the page horizontally.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -228,6 +228,10 @@ export async function verify({root}) {
             neutral,
             mediaBody: media ? getComputedStyle(media.querySelector('.theme-body-lg')).color : null,
             mediaHeading: media ? getComputedStyle(media.querySelector('h2')).color : null,
+            mediaOutline: (() => {
+              const outline = host.querySelector('.plt-hero--media .d-btn-outline');
+              return outline ? getComputedStyle(outline).color : null;
+            })(),
           };
         }, id);
         assert.ok(layout.slides.length >= 2, `${at} ${id}: slides`);
@@ -243,10 +247,12 @@ export async function verify({root}) {
         );
         assert.ok(layout.nav.every((b) => b.visible), `${at} ${id}: nav hidden`);
         if (id === 'ss-three') {
-          // DS rules, not Dawn's: light copy over media (.plt-hero--media .plt-hero__content) and the DS heading
-          // color (playlovetoys h1–h4 → --plt-color-neutral), which the DS also applies inside the Hero (proposed U9).
+          // DS rules, not Dawn's: light copy over media (.plt-hero--media .plt-hero__content). Since U2/U9 the
+          // heading and the outline action follow it instead of the element rules for h1–h4 and a (P9).
           assert.equal(layout.mediaBody, 'rgb(255, 255, 255)', `${at} ${id}: body over media`);
-          assert.equal(layout.mediaHeading, layout.neutral, `${at} ${id}: heading color is not the DS heading color`);
+          assert.equal(layout.mediaHeading, 'rgb(255, 255, 255)', `${at} ${id}: heading over media`);
+          assert.notEqual(layout.mediaHeading, layout.neutral, `${at} ${id}: heading over media keeps the neutral color`);
+          assert.equal(layout.mediaOutline, 'rgb(255, 255, 255)', `${at} ${id}: outline action over media`);
         }
 
         await tab.click(`#shopify-section-${id} [data-plt-carousel-next]`);

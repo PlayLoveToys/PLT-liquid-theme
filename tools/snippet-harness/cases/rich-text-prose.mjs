@@ -198,11 +198,11 @@ export default async ({engine}) => {
       } else if (b.type === 'text') {
         if (b.settings.text) {
           assert.ok(
-            out.replace(/>\s+</g, '><').includes(`<div data-shopify-editor-block="${b.id}"><div class="plt-prose">${b.settings.text}</div></div>`),
+            out.replace(/>\s+</g, '><').includes(`<div class="max-w-full" data-shopify-editor-block="${b.id}"><div class="plt-prose">${b.settings.text}</div></div>`),
             `${id}: text ${b.id} verbatim in plt-prose`,
           );
         } else {
-          assert.ok(out.includes(`<div data-shopify-editor-block="${b.id}"></div>`), `${id}: blank text block`);
+          assert.ok(out.includes(`<div class="max-w-full" data-shopify-editor-block="${b.id}"></div>`), `${id}: blank text block`);
         }
       } else if (b.type === 'button') {
         assert.match(out, new RegExp(`<div class="flex flex-wrap gap-4 ${justify}" data-shopify-editor-block="${b.id}">`), `${id}: button row`);

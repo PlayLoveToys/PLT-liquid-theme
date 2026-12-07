@@ -1319,10 +1319,10 @@
   ],
   "file_inventory": "ds-file-inventory.json",
   "current_dependency": {
-    "theme_commit": "b16d66dcd5af33d32156e89ca6f2f5685c4f6984",
-    "ds_pin": "920198bef47ccf61d676c39daa48fc2e20dcdda6",
-    "pr": 137,
-    "ds_pr": "PLT-design-system#32",
+    "theme_commit": "5ad8ca207d4bad49a13318eefbfc0dfc67f719dc",
+    "ds_pin": "0f7bb36e4f7af89017166bf63248dbb41a4b51dd",
+    "pr": "P1",
+    "ds_pr": "PLT-design-system#42",
     "preview_verified": false
   }
 }
