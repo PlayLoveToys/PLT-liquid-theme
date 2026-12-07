@@ -230,7 +230,7 @@
         "functional_tests": "pending",
         "preview_verified": false
       },
-      "note": "Rebuilt with d-footer/d-input/d-btn on plt-gradient-surface; section-footer.css removed; guarded in check:no-legacy (#110). The footer reuses MarketSelector with native Shopify localization forms. Harness footer-newsletter-input."
+      "note": "Rebuilt with d-footer/d-input/d-btn on plt-gradient-surface; section-footer.css removed; guarded in check:no-legacy (#110). The footer reuses MarketSelector with native Shopify localization forms. Harness footer-newsletter-input. R12: assets/component-list-payment.css deleted (no consumers); the payment icon list keeps its utilities and the harness asserts the retirement."
     },
     {
       "id": "main-collection",
