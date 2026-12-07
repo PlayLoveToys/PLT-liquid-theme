@@ -60,7 +60,7 @@
         <div class="grid grid-cols-1 items-center gap-6 md:grid-cols-12">
       {% endif %}
         {% if has_image %}
-          <figure class="w-full md:col-span-4">
+          <figure class="m-0 w-full md:col-span-4">
             {% assign alt_text = collection.title | append: ' - ' | append: 'hero image' %}
             {{
               image
