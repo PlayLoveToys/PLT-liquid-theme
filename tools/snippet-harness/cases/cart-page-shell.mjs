@@ -15,6 +15,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {Drop} from 'liquidjs';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 
 const CASE = 'cart-page-shell';
@@ -115,6 +116,11 @@ export default async ({engine}) => {
   );
 
   const root = process.cwd();
+  // R5, R6, R7, R8: the Dawn cart sheets are retired from the theme, not merely unused by these sections.
+  assertRetiredAsset(root, 'component-cart.css');
+  assertRetiredAsset(root, 'component-cart-items.css');
+  assertRetiredAsset(root, 'component-totals.css');
+  assertRetiredAsset(root, 'component-discounts.css');
   const read = (file) => fs.readFileSync(path.join(root, file), 'utf8').replace(/\{% schema %\}[\s\S]*/, '');
   const items = read('sections/main-cart-items.liquid');
   const footer = read('sections/main-cart-footer.liquid');

@@ -1,5 +1,11 @@
-{{ 'customer.css' | asset_url | stylesheet_tag }}
-
+{%- comment -%}
+  WP-09 (C70): customer login + password recovery on DS form controls. SectionHeader anatomy (h1
+  theme-headline-lg), d-label + d-input fields, d-btn actions, d-alert messages and d-link links inside the DS
+  narrow container; no customer.css or Dawn field / form__message / svg-wrapper markup. Shopify contracts kept:
+  form types, field names and ids (RecoverEmail, CustomerEmail, CustomerPassword), autocomplete, aria-invalid /
+  aria-describedby, autofocus on errors, the #recover / #login targets, the Shop login button and guest login.
+  The padding settings stay as section glue (the DS leaves section spacing to the theme).
+{%- endcomment -%}
 {%- style -%}
   .section-{{ section.id }}-padding {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
@@ -18,23 +24,29 @@
   {%- assign hide_shop_login_button = true -%}
 {%- endif -%}
 
-<div class="customer login section-{{ section.id }}-padding">
-  <h1 id="recover" tabindex="-1">
-    {{ 'customer.recover_password.title' | t }}
-  </h1>
-  <div>
-    <p>
-      {{ 'customer.recover_password.subtext' | t }}
-    </p>
+<div class="plt-container plt-container--narrow plt-section-stack section-{{ section.id }}-padding">
+  {%- comment -%}
+    #recover stays hidden until it is the URL target (/account/login#recover, the "forgot password" link or
+    Shopify's redirect after a recover post); then the login panel that follows it is hidden. Same :target
+    toggle as Dawn's customer.css, with the Tailwind not-target: / peer-target: variants (not the hidden utility:
+    Dawn base.css sets .hidden to display: none !important in the legacy layer, which wins over any layer).
+  {%- endcomment -%}
+  <div id="recover" tabindex="-1" class="peer flex flex-col gap-6 not-target:hidden scroll-mt-40">
+    <header class="plt-section-header">
+      <h1 class="theme-headline-lg plt-section-header__title">{{ 'customer.recover_password.title' | t }}</h1>
+      <p class="theme-body-lg plt-section-header__description">{{ 'customer.recover_password.subtext' | t }}</p>
+    </header>
 
-    {%- form 'recover_customer_password' -%}
+    {%- form 'recover_customer_password', class: 'flex flex-col gap-4' -%}
       {% assign recover_success = form.posted_successfully? %}
-      <div class="field">
+      <div class="flex flex-col gap-1">
+        <label class="d-label" for="RecoverEmail">{{ 'customer.login_page.email' | t }}</label>
         <input
           type="email"
           value=""
           name="email"
           id="RecoverEmail"
+          class="d-input box-border w-full text-base"
           autocorrect="off"
           autocapitalize="off"
           autocomplete="email"
@@ -43,125 +55,115 @@
             aria-describedby="RecoverEmail-email-error"
             autofocus
           {% endif %}
-          placeholder="{{ 'customer.login_page.email' | t }}"
         >
-        <label for="RecoverEmail">
-          {{ 'customer.login_page.email' | t }}
-        </label>
+        {%- if form.errors -%}
+          <p id="RecoverEmail-email-error" class="text-error text-sm m-0">
+            {{ form.errors.messages.form }}
+          </p>
+        {%- endif -%}
       </div>
-      {%- if form.errors -%}
-        <small id="RecoverEmail-email-error" class="form__message">
-          <span class="svg-wrapper">
-            {{- 'icon-error.svg' | inline_asset_content -}}
-          </span>
-          {{ form.errors.messages.form }}
-        </small>
-      {%- endif -%}
 
-      <button>
+      <button class="d-btn d-btn-primary theme-label-bold">
         {{ 'customer.login_page.submit' | t }}
       </button>
 
-      <a href="#login">
+      <a href="#login" class="d-link self-center">
         {{ 'customer.login_page.cancel' | t }}
       </a>
     {%- endform -%}
   </div>
 
-  <h1 id="login" tabindex="-1">
-    {{ 'customer.login_page.title' | t }}
-  </h1>
-  <div>
+  <div id="login" tabindex="-1" class="flex flex-col gap-6 peer-target:hidden scroll-mt-40">
+    <header class="plt-section-header">
+      <h1 class="theme-headline-lg plt-section-header__title">{{ 'customer.login_page.title' | t }}</h1>
+    </header>
+
     {%- if recover_success == true -%}
-      <h3 class="form__message" tabindex="-1" autofocus>
-        <span class="svg-wrapper">
-          {{- 'icon-success.svg' | inline_asset_content -}}
-        </span>
-        {{ 'customer.recover_password.success' | t }}
-      </h3>
+      <div class="d-alert d-alert-success d-alert-soft text-sm">
+        <h3 class="text-sm font-bold m-0" tabindex="-1" autofocus>
+          {{ 'customer.recover_password.success' | t }}
+        </h3>
+      </div>
     {%- endif -%}
-    {%- form 'customer_login', novalidate: 'novalidate' -%}
+
+    {%- form 'customer_login', novalidate: 'novalidate', class: 'flex flex-col gap-4' -%}
       {%- if form.errors -%}
-        <h2 class="form__message" tabindex="-1" autofocus>
-          <span class="visually-hidden">{{ 'accessibility.error' | t }} </span>
-          <span class="svg-wrapper">
-            {{- 'icon-error.svg' | inline_asset_content -}}
-          </span>
-          {{ 'templates.contact.form.error_heading' | t }}
-        </h2>
-        {{ form.errors | default_errors }}
+        <div class="d-alert d-alert-error d-alert-soft text-sm">
+          <div>
+            <h2 class="text-sm font-bold m-0" tabindex="-1" autofocus>
+              <span class="sr-only">{{ 'accessibility.error' | t }} </span>
+              {{ 'templates.contact.form.error_heading' | t }}
+            </h2>
+            {{ form.errors | default_errors }}
+          </div>
+        </div>
       {%- endif -%}
 
       {%- if shop.features.login_with_shop_classic_customer_accounts? -%}
-        <section name="sign-in-with-shop-provider">
+        <section name="sign-in-with-shop-provider" class="flex flex-col gap-4">
           {{ shop | login_button: hide_button: hide_shop_login_button }}
 
           {%- unless hide_shop_login_button -%}
-            <p>
+            <p class="text-sm m-0 text-center">
               {{ 'customer.login_page.alternate_provider_separator' | t }}
             </p>
           {%- endunless -%}
         </section>
       {%- endif -%}
 
-      <div class="field">
+      <div class="flex flex-col gap-1">
+        <label class="d-label" for="CustomerEmail">{{ 'customer.login_page.email' | t }}</label>
         <input
           type="email"
           name="customer[email]"
           id="CustomerEmail"
+          class="d-input box-border w-full text-base"
           autocomplete="email"
           autocorrect="off"
           autocapitalize="off"
           {% if form.errors contains 'form' %}
             aria-invalid="true"
           {% endif %}
-          placeholder="{{ 'customer.login_page.email' | t }}"
         >
-        <label for="CustomerEmail">
-          {{ 'customer.login_page.email' | t }}
-        </label>
       </div>
 
       {%- if form.password_needed -%}
-        <div class="field">
+        <div class="flex flex-col gap-1">
+          <label class="d-label" for="CustomerPassword">{{ 'customer.login_page.password' | t }}</label>
           <input
             type="password"
             value=""
             name="customer[password]"
             id="CustomerPassword"
+            class="d-input box-border w-full text-base"
             autocomplete="current-password"
             {% if form.errors contains 'form' %}
               aria-invalid="true"
             {% endif %}
-            placeholder="{{ 'customer.login_page.password' | t }}"
           >
-          <label for="CustomerPassword">
-            {{ 'customer.login_page.password' | t }}
-          </label>
         </div>
 
-        <a href="#recover">
+        <a href="#recover" class="d-link self-start">
           {{ 'customer.login_page.forgot_password' | t }}
         </a>
       {%- endif -%}
 
-      <button>
+      <button class="d-btn d-btn-primary theme-label-bold">
         {{ 'customer.login_page.sign_in' | t }}
       </button>
 
-      <a href="{{ routes.account_register_url }}">
+      <a href="{{ routes.account_register_url }}" class="d-link self-center">
         {{ 'customer.login_page.create_account' | t }}
       </a>
     {%- endform -%}
   </div>
 
   {%- if shop.checkout.guest_login -%}
-    <div>
-      <hr>
-      <h2>{{ 'customer.login_page.guest_title' | t }}</h2>
+    <div class="flex flex-col gap-4 border-t border-base-300 pt-6">
+      <h2 class="theme-headline-sm m-0">{{ 'customer.login_page.guest_title' | t }}</h2>
 
-      {%- form 'guest_login' -%}
-        <button>
+      {%- form 'guest_login', class: 'flex flex-col' -%}
+        <button class="d-btn d-btn-outline theme-label-bold">
           {{ 'customer.login_page.guest_continue' | t }}
         </button>
       {%- endform -%}

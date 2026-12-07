@@ -10,6 +10,8 @@
   @param {boolean} [nav_overlay] — absolute side nav (Bulma carousel parity on mobile)
   @param {string} [track_class] — extra classes on the track (e.g. b-carousel)
   @param {number} [interval_ms] — autoplay interval; 0 disables
+  @param {string} [class] — extra classes on the root (e.g. plt-carousel--grid-lg for a mobile-only carousel)
+  @param {number} [columns] — sets --plt-carousel-columns on the root (columns of plt-carousel--grid-lg from 64rem)
 {% endcomment %}
 {%- liquid
   assign prev_l = prev_label | default: 'Previous'
@@ -28,7 +30,8 @@
   {%- endcapture -%}
 {%- endif -%}
 <section
-  class="plt-carousel{% if nav_overlay %} plt-carousel--overlay-nav{% endif %}"
+  class="plt-carousel{% if nav_overlay %} plt-carousel--overlay-nav{% endif %}{% if class != blank %} {{ class | escape }}{% endif %}"
+  {% if columns != blank %}style="--plt-carousel-columns: {{ columns | plus: 0 }};"{% endif %}
   data-plt-carousel
   {% if interval > 0 %}data-plt-carousel-interval="{{ interval }}"{% endif %}
 >

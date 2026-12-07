@@ -10,6 +10,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 
 const ORIGIN = 'https://harness.test';
@@ -84,6 +85,14 @@ const STATIC = {
 const DAWN_PDP_SHEETS = ['section-main-product.css', 'component-price.css', 'component-volume-pricing.css', 'quick-add.css'];
 
 export default async ({engine}) => {
+  // R11: the Dawn "show more" sheet is retired; the PDP volume pricing button keeps component-volume-pricing.css.
+  assertRetiredAsset(process.cwd(), 'component-show-more.css');
+  assert.match(
+    fs.readFileSync(path.join(process.cwd(), 'assets/component-volume-pricing.css'), 'utf8'),
+    /volume-pricing show-more-button \{/,
+    'component-volume-pricing.css must keep the show-more-button rules used by the PDP volume pricing list',
+  );
+
   engine.registerFilter('money', money);
   engine.registerFilter('money_with_currency', (cents) => `${money(cents)} USD`);
   engine.registerFilter('payment_terms', () => '<shopify-payment-terms data-harness-terms></shopify-payment-terms>');

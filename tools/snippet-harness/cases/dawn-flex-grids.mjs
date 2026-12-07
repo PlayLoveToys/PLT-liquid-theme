@@ -2,9 +2,11 @@
  * Dawn flex grids: search, related-products, footer, multicolumn, PDP 2-col, mobile gallery nowrap.
  * LEGACY_LAYER=import (default in run-harness-cases via render).
  */
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 import {countDistinctTops, itemsPerRowEstimate} from '../lib/grid-layout.mjs';
 
@@ -17,6 +19,20 @@ function gridItems(count, label = 'Block') {
 }
 
 export default async () => {
+  // R14: the image grid section sheet is retired; no theme file uses its classes.
+  assertRetiredAsset(process.cwd(), 'section-image-grid.css');
+  // R15: the deprecated font loading sheet is retired; theme.liquid no longer loads it.
+  assertRetiredAsset(process.cwd(), 'font-loading.css');
+
+  // Standard (2026-12-07): every media background is the DS --plt-media-background (white by default), also in the
+  // Dawn base.css rules that still wrap theme media.
+  const baseCss = fs.readFileSync(path.join(process.cwd(), 'assets', 'base.css'), 'utf8');
+  for (const selector of ['.media', '.global-media-settings']) {
+    const rules = [...baseCss.matchAll(new RegExp(`(?:^|\\n)${selector.replace('.', '\\.')} \\{([^}]*)\\}`, 'g'))].map((m) => m[1]);
+    const backgrounds = rules.flatMap((body) => body.match(/background(?:-color)?:[^;]+;/g) ?? []);
+    assert.deepEqual(backgrounds, ['background-color: var(--plt-media-background, #fff);'], `base.css ${selector}: white media background`);
+  }
+
   const sliderCss = ['component-slider.css', 'section-multicolumn.css']
     .map((file) => {
       const css = fs.readFileSync(path.join(process.cwd(), 'assets', file), 'utf8');
