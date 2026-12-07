@@ -120,7 +120,8 @@ Detalle en [ds-wp-03-pdp.md](ds-wp-03-pdp.md) y [ds-wp-03-dropdown-swatches.md](
 ### WP-09 — Formularios y cuentas
 
 - Hecho: formulario de comentarios del blog con componentes DS (#107); input de newsletter del footer (#110).
-- Pendiente: recalcular inventario (31 archivos era cifra histórica); login, registro, reset, direcciones, contacto y cuentas.
+- Hecho (C70): login (con recuperar contraseña), registro, reset y activación de cuenta sobre controles DS (SectionHeader, `d-label` + `d-input`, `d-btn`, `d-alert-soft`, `d-link`) en el contenedor estrecho del DS; sin `customer.css` ni las etiquetas flotantes de Dawn; schema, nombres, ids, `autocomplete`, cableado ARIA, `autofocus`, botón de Shop, invitado y destinos `#recover`/`#login` conservados. El texto del formulario usa `text-base`/`text-sm` (con los mínimos de EX-4) porque los roles `theme-label-*` del DS miden 7,5–8,75 px en móvil bajo la escala raíz de Dawn. Hallazgos: `d-input` necesita `box-border` sin preflight; alto de campo ~25 px a 375 px (EX-4); rojo de error como texto ~2,8:1; enlaces dentro de un aviso de error con el acento de la regla `a` (U2/U9). Preview pendiente (C01).
+- Pendiente: recalcular inventario (31 archivos era cifra histórica); direcciones, cuenta y pedido (C71, que retira `customer.css`) y contacto (C72).
 - Mantener nombres de campos, accesibilidad, endpoints, validaciones nativas y comportamiento Shopify.
 
 ### WP-10 — Retirar Dawn progresivamente
