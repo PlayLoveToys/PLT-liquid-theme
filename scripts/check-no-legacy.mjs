@@ -16,6 +16,8 @@ const RETIRED_ASSET_FILENAMES = [
   'alpine-bundle.js',
   'b-style.css',
   'b-style.source.css',
+  // R1: Dawn sheet of sections/rich-text.liquid, without consumers since C60b.
+  'section-rich-text.css',
 ];
 
 const SKIP_DIR_NAMES = new Set([

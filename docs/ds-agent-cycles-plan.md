@@ -123,6 +123,11 @@ Leyenda: ✓ ejecutable · ✂ dividido para cumplir E3 · ⛓ espera un gate (m
 
 - **V-n** — Tras cada lote de merges, ejecutar C01 sobre las fichas `migrated` del lote (4 locales × 5 viewports); adjuntar evidencia y pasar a `verified`. ✓ Solo lectura + PR de docs.
 - **R-n** — Un asset Dawn por ciclo cuando `inventory:ds` muestra cero consumidores; gates + harness. ✓
+
+| ID | Asset | Alcance | Harness | Veredicto |
+| --- | --- | --- | --- | --- |
+| R1 | `assets/section-rich-text.css` | **Hecho (R1, 2026-12-07):** hoja Dawn de `sections/rich-text.liquid`, sin consumidores desde C60b. `inventory:ds` la da como `no-literal-reference` con 0 consumidores y los dos únicos cargadores dinámicos de CSS (`snippets/defer-stylesheet.liquid`, solo con `component-localization-form.css`, y `snippets/avada-defer-css.liquid`, sin llamadas) nunca reciben ese nombre; no hay concatenación de nombres de asset en Liquid. Se borra el archivo, se añade a `RETIRED_ASSET_FILENAMES` en `scripts/check-no-legacy.mjs` (trinquete: no puede volver a `assets/` ni a `layout/theme.liquid`) y el caso `rich-text-prose` comprueba que no existe ni se referencia en `assets`, `blocks`, `config`, `layout`, `sections`, `snippets` ni `templates`. La ficha `rich-text` sigue `partial` (encabezado U1, antetítulo sin variante DS, EX-1) y `docs/ds-file-inventory.json` no se toca: es el censo del baseline `de6a05f`. **No se verifica:** Preview (C01); que ningún tema conectado cargue la hoja por una referencia fuera del repo | `rich-text-prose` extendido | ✓ |
+| R2… | `assets/component-image-with-text.css`, `assets/section-contact-form.css`, `assets/component-slideshow.css`, `assets/component-cart*.css`, `assets/component-totals.css`, `assets/component-discounts.css`, `assets/component-pagination.css`, `assets/component-progress-bar.css`, `assets/component-show-more.css`, `assets/component-list-payment.css`, `assets/component-modal-video.css`, `assets/section-image-grid.css`, `assets/font-loading.css` | Candidatos con 0 consumidores en `inventory:ds` (2026-12-07), uno por ciclo y con revisión manual de referencias dinámicas | el caso de la familia | ⛓ un ciclo cada uno |
 - **WP-11 release** — Humano: stage y main requieren aprobación de Alejandro. No es un ciclo de agente.
 
 ## 6. Concurrencia

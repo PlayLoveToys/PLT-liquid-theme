@@ -124,6 +124,26 @@ export default async ({engine}) => {
   const source = fs.readFileSync(path.join(root, 'sections/rich-text.liquid'), 'utf8');
   assert.match(source, /render 'plt-prose'/);
   assert.doesNotMatch(source, /section-rich-text\.css/, 'section still loads section-rich-text.css');
+  // R1: the Dawn sheet is retired from the theme, not merely unused by this section.
+  assert.equal(
+    fs.existsSync(path.join(root, 'assets/section-rich-text.css')),
+    false,
+    'assets/section-rich-text.css must stay deleted',
+  );
+  for (const dir of ['assets', 'blocks', 'config', 'layout', 'sections', 'snippets', 'templates']) {
+    const base = path.join(root, dir);
+    if (!fs.existsSync(base)) continue;
+    for (const entry of fs.readdirSync(base, {recursive: true, withFileTypes: true})) {
+      if (!entry.isFile()) continue;
+      const file = path.join(entry.parentPath ?? entry.path, entry.name);
+      if (!/\.(?:liquid|json|js|css)$/.test(entry.name)) continue;
+      assert.doesNotMatch(
+        fs.readFileSync(file, 'utf8'),
+        /section-rich-text\.css/,
+        `${path.relative(root, file)} still references section-rich-text.css`,
+      );
+    }
+  }
   const schema = JSON.parse(source.match(/\{% schema %\}([\s\S]*)\{% endschema %\}/)[1]);
   // The schema is unchanged: saved content keeps working.
   assert.deepEqual(
