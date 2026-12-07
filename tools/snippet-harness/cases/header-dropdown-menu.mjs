@@ -72,8 +72,8 @@ export default async ({engine}) => {
   assert.doesNotMatch(html, /color-scheme-1|color-\{\{/);
   // DS anatomy.
   assert.match(html, /<details id="Details-HeaderMenu-1" class="d-dropdown group">/);
-  assert.match(html, /<ul\s+id="HeaderMenu-MenuList-1"\s+class="d-menu d-menu-xl d-dropdown-content plt-surface-reset [^"]*"\s+role="list"\s+tabindex="-1"/);
-  assert.match(html, /<summary\s+id="HeaderMenu-shop"\s+class="d-btn d-btn-ghost box-border theme-body-lg"/);
+  assert.match(html, /<ul\s+id="HeaderMenu-MenuList-1"\s+class="d-menu d-dropdown-content plt-surface-reset [^"]*"\s+role="list"\s+tabindex="-1"/);
+  assert.match(html, /<summary\s+id="HeaderMenu-shop"\s+class="header__menu-item list-menu__item d-btn d-btn-ghost box-border theme-body-lg"/);
   assert.match(html, /<svg class="w-4 h-2\.5 shrink-0 group-open:rotate-180" aria-hidden="true" focusable="false" viewBox="0 0 10 6">/);
   // Shopify ids, custom element and aria-current kept.
   for (const id of [
@@ -239,7 +239,7 @@ export async function verify({root}) {
       assert(Number(st.panelZ) >= 1, `${tag}: panel stacks above the page`);
       assert.equal(st.itemVisible, true);
       assert.equal(st.itemColor, probe.neutral, `${tag}: panel links in DS neutral, not the white bar colour`);
-      // Panel items share the triggers' DS size (theme-body-lg) under Dawn's 62.5% root.
+      // Panel items follow the trigger size via plt-header-nav-compat.css (the DS d-menu is in px since EX-4).
       assert(st.itemFont >= 14 && Math.abs(st.itemFont - st.summaryFont) <= 1, `${tag}: panel item font ${st.itemFont}px vs trigger ${st.summaryFont}px`);
       // DaisyUI active item for aria-current, with a readable label (not neutral on neutral).
       assert.equal(st.currentBg, probe.activeBg, `${tag}: current link on the d-menu active background`);

@@ -438,6 +438,12 @@
         },
         "options__5": {
           "label": "Extra extra large"
+        },
+        "options__6": {
+          "label": "Extra small"
+        },
+        "options__7": {
+          "label": "Extra extra small"
         }
       },
       "image_shape": {
@@ -2368,6 +2374,10 @@
             "heading_3": {
               "label": "Heading",
               "default": "Heading"
+            },
+            "content": {
+              "label": "Content",
+              "info": "Choose an icon or add an image for each pairing"
             }
           }
         }
@@ -3447,5 +3457,82 @@
         "name": "Collapsible content"
       }
     }
+  },
+  "text_defaults": {
+    "button_label": "Shop now",
+    "be_bold": "Be bold."
+  },
+  "names": {
+    "group": "Group",
+    "jumbo_text": "Jumbo text",
+    "logo": "Logo"
+  },
+  "settings": {
+    "icon": "Icon",
+    "image_icon": "Image icon",
+    "width": "Width",
+    "link": "Link",
+    "open_new_tab": "Open in new tab"
+  },
+  "options": {
+    "none": "None",
+    "apple": "Apple",
+    "arrow": "Arrow",
+    "banana": "Banana",
+    "bottle": "Bottle",
+    "box": "Box",
+    "carrot": "Carrot",
+    "chat_bubble": "Chat bubble",
+    "check_box": "Check box",
+    "clipboard": "Clipboard",
+    "dairy": "Dairy",
+    "dairy_free": "Dairy free",
+    "dryer": "Dryer",
+    "eye": "Eye",
+    "fire": "Fire",
+    "gluten_free": "Gluten free",
+    "heart": "Heart",
+    "iron": "Iron",
+    "leaf": "Leaf",
+    "leather": "Leather",
+    "lightning_bolt": "Lightning bolt",
+    "lipstick": "Lipstick",
+    "lock": "Lock",
+    "map_pin": "Map pin",
+    "nut_free": "Nut free",
+    "pants": "Pants",
+    "paw_print": "Paw print",
+    "pepper": "Pepper",
+    "perfume": "Perfume",
+    "plane": "Plane",
+    "plant": "Plant",
+    "price_tag": "Price tag",
+    "question_mark": "Question mark",
+    "recycle": "Recycle",
+    "return": "Return",
+    "ruler": "Ruler",
+    "serving_dish": "Serving dish",
+    "shirt": "Shirt",
+    "shoe": "Shoe",
+    "silhouette": "Silhouette",
+    "social_bluesky": "Bluesky",
+    "social_facebook": "Facebook",
+    "social_instagram": "Instagram",
+    "social_linkedin": "LinkedIn",
+    "social_pinterest": "Pinterest",
+    "social_snapchat": "Snapchat",
+    "social_spotify": "Spotify",
+    "social_threads": "Threads",
+    "social_tiktok": "TikTok",
+    "social_tumblr": "Tumblr",
+    "social_twitter": "X (Twitter)",
+    "social_vimeo": "Vimeo",
+    "social_youtube": "YouTube",
+    "social_whatsapp": "WhatsApp",
+    "snowflake": "Snowflake",
+    "star": "Star",
+    "stopwatch": "Stopwatch",
+    "truck": "Truck",
+    "washing": "Washing"
   }
 }

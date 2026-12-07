@@ -2318,11 +2318,6 @@
       "review": "unreviewed"
     },
     {
-      "path": "templates/search.avada-seo.liquid",
-      "kind": "templates",
-      "review": "unreviewed"
-    },
-    {
       "path": "templates/search.json",
       "kind": "templates",
       "review": "unreviewed"

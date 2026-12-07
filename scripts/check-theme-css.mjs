@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { remToPx } from './ds-rem-to-px.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const globalCssPath = path.join(root, 'styles', 'global.css');
@@ -61,7 +62,7 @@ try {
     ['-i', 'styles/global.css', '-o', fresh, '--minify'],
     {cwd: root, stdio: 'ignore'},
   );
-  if (fs.readFileSync(fresh, 'utf8') !== themeCss) {
+  if (remToPx(fs.readFileSync(fresh, 'utf8')) !== themeCss) {
     process.stderr.write(
       'check-theme-css: assets/theme.css differs from a fresh build. Run: npm run build:css\n',
     );

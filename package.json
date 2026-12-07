@@ -2,7 +2,7 @@
   "name": "plt-liquid-theme",
   "private": true,
   "scripts": {
-    "build:css": "tailwindcss -i styles/global.css -o assets/theme.css --minify",
+    "build:css": "tailwindcss -i styles/global.css -o assets/theme.css --minify && node scripts/ds-rem-to-px.mjs assets/theme.css",
     "watch:css": "tailwindcss -i styles/global.css -o assets/theme.css --watch",
     "sync:plt": "node scripts/sync-plt.mjs",
     "check:plt": "node scripts/sync-plt.mjs --check",

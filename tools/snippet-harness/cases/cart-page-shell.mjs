@@ -8,7 +8,7 @@
 // translated remove label; the footer renders the DS CartSummary (ds-cart-summary) with the Shopify checkout button
 // (`button#checkout[type=submit][name=checkout][form=cart]`), the estimated total in [data-cart-total] and the
 // Section Rendering hooks ([data-cart-fragment], [data-cart-footer]). At 375 and 1440 px: the title, the lines and
-// the summary share one column; the DS line list is unstyled with its 1rem gap (no theme margin on top); the title
+// the summary share one column; the DS line list is unstyled with its 16px gap (the DS 1rem, compiled to px since EX-4; no theme margin on top); the title
 // and empty text use the DS type scale; the checkout button fills the summary; the cart lines upgrade to the web
 // component; no horizontal overflow and no page errors.
 import assert from 'node:assert/strict';
@@ -237,7 +237,6 @@ export async function verify({root}) {
 
       const result = await tab.evaluate(() => {
         const px = (el, prop) => Number.parseFloat(getComputedStyle(el)[prop]);
-        const rem = px(document.documentElement, 'fontSize');
         const probe = (cls) => {
           const el = document.createElement('span');
           el.className = cls;
@@ -255,7 +254,6 @@ export async function verify({root}) {
         const checkout = summary.querySelector('#checkout');
         const empty = document.querySelector('[data-case="empty"]');
         return {
-          rem,
           headline: probe('theme-headline-sm'),
           body: probe('theme-body-lg'),
           title: {size: px(title, 'fontSize'), left: box(title).left},
@@ -300,7 +298,7 @@ export async function verify({root}) {
       assert.equal(result.list.style, 'none', `${at}: list bullets`);
       assert.equal(result.list.margin, '0px', `${at}: list margin`);
       assert.equal(result.list.padding, '0px', `${at}: list padding`);
-      assert.ok(Math.abs(result.list.gap - result.rem) < 0.5, `${at}: DS line gap ${result.list.gap}px (1rem = ${result.rem}px)`);
+      assert.ok(Math.abs(result.list.gap - 16) < 0.5, `${at}: DS line gap ${result.list.gap}px (want the DS 16px)`);
       assert.equal(result.list.marginTop, 0, `${at}: theme margin between lines`);
       assert.ok(Math.abs(result.list.gapBetween - result.list.gap) < 1, `${at}: lines ${result.list.gapBetween}px apart`);
       assert.ok(result.list.upgraded, `${at}: plt-cart-line did not upgrade`);

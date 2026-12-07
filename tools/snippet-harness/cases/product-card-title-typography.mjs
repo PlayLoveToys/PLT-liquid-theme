@@ -1,5 +1,5 @@
 /**
- * Product card title typography (#13): no uppercase, ~19px desktop scale.
+ * Product card title typography (#13): no uppercase, ~19px desktop scale, >= 14px on mobile.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,21 +28,25 @@ export async function verify({root}) {
   const {chromium} = await import('playwright');
   const browser = await chromium.launch({headless: true});
   try {
-    const page = await browser.newPage({viewport: {width: 1440, height: 900}});
-    await page.goto(pathToFileURL(path.resolve(htmlPath)).href, {waitUntil: 'load'});
-    const result = await page.evaluate(() => {
-      const link = document.querySelector('#zone-product-card-title a');
-      if (!link) return {ok: false, reason: 'missing card title link'};
-      const s = getComputedStyle(link);
-      const fs = parseFloat(s.fontSize);
-      return {ok: true, fs, tt: s.textTransform, td: s.textDecorationLine};
-    });
-    if (!result.ok) throw new Error(result.reason);
-    if (result.tt === 'uppercase') {
-      throw new Error(`card title still uppercase (${result.tt})`);
-    }
-    if (result.fs > 22 || result.fs < 16) {
-      throw new Error(`card title font-size ${result.fs}px outside ~19px desktop band`);
+    // Mobile must stay readable too: rem titles rendered at ~8px under Dawn's root (EX-4).
+    for (const [width, min, max] of [[375, 14, 18], [1440, 16, 22]]) {
+      const page = await browser.newPage({viewport: {width, height: 900}});
+      await page.goto(pathToFileURL(path.resolve(htmlPath)).href, {waitUntil: 'load'});
+      const result = await page.evaluate(() => {
+        const link = document.querySelector('#zone-product-card-title a');
+        if (!link) return {ok: false, reason: 'missing card title link'};
+        const s = getComputedStyle(link);
+        const fs = parseFloat(s.fontSize);
+        return {ok: true, fs, tt: s.textTransform, td: s.textDecorationLine};
+      });
+      if (!result.ok) throw new Error(result.reason);
+      if (result.tt === 'uppercase') {
+        throw new Error(`card title still uppercase (${result.tt})`);
+      }
+      if (result.fs > max || result.fs < min) {
+        throw new Error(`${width}px: card title font-size ${result.fs}px outside ${min}-${max}px`);
+      }
+      await page.close();
     }
   } finally {
     await browser.close();
