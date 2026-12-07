@@ -22,6 +22,10 @@ Estado al 2026-12-06 (pin DS `920198b`). Responsable funcional de todas: Alejand
 
 Los selectores de fuente del editor de Shopify ya no tienen efecto en `layout/theme.liquid`.
 
+## Estándares
+
+- **Fondo de las imágenes** (Alejandro, 2026-12-07): blanco por defecto en todo el tema. Toda media se pinta sobre el token `--plt-media-background` del DS (`#ffffff` por defecto; el tema `playlovetoys` no lo cambia), también en las partes que siguen en Dawn (`.media` y `.global-media-settings` de `assets/base.css`). Un componente nuevo no fija otro fondo para su media.
+
 ## Criterios para dar un componente por migrado
 
 1. Usa componentes, primitivas o tokens del DS.

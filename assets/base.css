@@ -1119,7 +1119,8 @@ summary::-webkit-details-marker {
 /* component-media */
 .media {
   display: block;
-  background-color: rgba(var(--color-foreground), 0.1);
+  /* Standard (Alejandro, 2026-12-07): media sit on the DS media background, white by default. */
+  background-color: var(--plt-media-background, #fff);
   position: relative;
   overflow: hidden;
 }
@@ -3012,7 +3013,8 @@ details-disclosure>details {
   border: var(--media-border-width) solid rgba(var(--color-foreground), var(--media-border-opacity));
   border-radius: var(--media-radius);
   overflow: visible !important;
-  background-color: rgb(var(--color-background));
+  /* Standard (Alejandro, 2026-12-07): media sit on the DS media background, white by default. */
+  background-color: var(--plt-media-background, #fff);
 }
 
 .global-media-settings:after {
