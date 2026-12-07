@@ -42,6 +42,8 @@ const RETIRED_ASSET_FILENAMES = [
   'component-list-payment.css',
   // R13: Dawn video modal sheet, without consumers (sections/video.liquid plays inline with video-section.css and component-deferred-media.css).
   'component-modal-video.css',
+  // R14: image grid section sheet, without consumers (no section, block or template uses its image-grid classes).
+  'section-image-grid.css',
 ];
 
 const SKIP_DIR_NAMES = new Set([
