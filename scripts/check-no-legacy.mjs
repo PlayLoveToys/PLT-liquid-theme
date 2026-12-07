@@ -40,6 +40,8 @@ const RETIRED_ASSET_FILENAMES = [
   'component-show-more.css',
   // R12: Dawn payment icon list sheet, without consumers (the footer lists payment icons with utilities since #110).
   'component-list-payment.css',
+  // R13: Dawn video modal sheet, without consumers (sections/video.liquid plays inline with video-section.css and component-deferred-media.css).
+  'component-modal-video.css',
 ];
 
 const SKIP_DIR_NAMES = new Set([
