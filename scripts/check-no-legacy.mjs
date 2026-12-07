@@ -30,6 +30,8 @@ const RETIRED_ASSET_FILENAMES = [
   'component-cart-items.css',
   // R7: Dawn cart totals sheet, without consumers (totals are on the DS CartSummary since C50).
   'component-totals.css',
+  // R8: Dawn cart discounts sheet, without consumers (discounts render inside the DS CartSummary since C50).
+  'component-discounts.css',
 ];
 
 const SKIP_DIR_NAMES = new Set([
