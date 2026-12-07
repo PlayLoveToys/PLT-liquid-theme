@@ -1,0 +1,102 @@
+{% comment %}
+  WP-04 (C21): predictive search results for <plt-predictive-search> as JSON (PredictiveSearch results
+  contract, contracts/components.md). Rendered through the Section Rendering API by
+  assets/plt-predictive-search-bridge.js:
+    {{ routes.predictive_search_url }}?q=<terms>&section_id=plt-predictive-search-results
+  Liquid keeps the Shopify-specific parts: translated group labels, money format (currency code setting),
+  vendor/price settings, image URLs and the search URL with options[prefix]=last.
+  Groups follow the Dawn section (sections/predictive-search.liquid, still used by main-search):
+  suggestions (queries + collections), products, pages (pages + articles).
+  `labels` carries the live-region text for this response; `{query}` is filled by the element.
+{% endcomment %}
+{%- if predictive_search.performed -%}
+  {%- liquid
+    assign resources = predictive_search.resources
+    assign suggestion_count = resources.queries.size | plus: resources.collections.size
+    assign page_count = resources.pages.size | plus: resources.articles.size
+    assign product_count = resources.products.size
+    assign total_results = suggestion_count | plus: page_count | plus: product_count
+    assign view_all_url = predictive_search.terms | url_encode | prepend: '?q=' | prepend: routes.search_url | append: '&options%5Bprefix%5D=last'
+    assign view_all_label = 'templates.search.search_for' | t: terms: '{query}' | replace: '{query}', predictive_search.terms
+    assign empty_label = 'templates.search.no_results' | t: terms: '{query}'
+  -%}
+  {%- capture count_label -%}
+    {%- liquid
+      if total_results > 0
+        echo 'templates.search.results_with_count' | t: count: total_results | append: ': '
+        if suggestion_count > 0
+          echo 'templates.search.results_suggestions_with_count' | t: count: suggestion_count | append: ', '
+        endif
+        if page_count > 0
+          echo 'templates.search.results_pages_with_count' | t: count: page_count | append: ', '
+        endif
+        if product_count > 0
+          echo 'templates.search.results_products_with_count' | t: count: product_count
+        endif
+      endif
+    -%}
+  {%- endcapture -%}
+  {%- capture suggestion_items -%}
+    {%- for query in resources.queries -%}
+      {%- unless forloop.first %},{% endunless -%}
+      {"id":{{ 'query-' | append: forloop.index | json }},"title":{{ query.text | json }},"url":{{ query.url | json }}}
+    {%- endfor -%}
+    {%- for collection in resources.collections -%}
+      {%- unless forloop.first and resources.queries.size == 0 %},{% endunless -%}
+      {"id":{{ 'collection-' | append: collection.id | json }},"title":{{ collection.title | json }},"url":{{ collection.url | json }}}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- capture product_items -%}
+    {%- for product in resources.products -%}
+      {%- liquid
+        unless forloop.first
+          echo ','
+        endunless
+        assign variant = product.selected_or_first_available_variant
+        if settings.currency_code_enabled
+          assign product_price = variant.price | money_with_currency
+        else
+          assign product_price = variant.price | money
+        endif
+      -%}
+      {"id":{{ 'product-' | append: product.id | json }},"title":{{ product.title | json }},"url":{{ product.url | json }}
+      {%- if product.featured_media != blank -%}
+        ,"imageUrl":{{ product.featured_media | image_url: width: 150 | json }},"imageAlt":{{ product.featured_media.alt | default: '' | json }}
+      {%- endif -%}
+      {%- if settings.predictive_search_show_vendor and product.vendor != blank -%}
+        ,"meta":{{ product.vendor | json }}
+      {%- endif -%}
+      {%- if settings.predictive_search_show_price -%}
+        ,"price":{{ product_price | json }}
+      {%- endif -%}
+      }
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- capture page_items -%}
+    {%- for page in resources.pages -%}
+      {%- unless forloop.first %},{% endunless -%}
+      {"id":{{ 'page-' | append: page.id | json }},"title":{{ page.title | json }},"url":{{ page.url | json }}}
+    {%- endfor -%}
+    {%- for article in resources.articles -%}
+      {%- unless forloop.first and resources.pages.size == 0 %},{% endunless -%}
+      {"id":{{ 'article-' | append: article.id | json }},"title":{{ article.title | json }},"url":{{ article.url | json }}}
+    {%- endfor -%}
+  {%- endcapture -%}
+  <script type="application/json" data-plt-predictive-search-results>
+    {
+      "results": {
+        "groups": [
+          {"id":"queries","label":{{ 'templates.search.suggestions' | t | json }},"items":[{{ suggestion_items }}]},
+          {"id":"products","label":{{ 'templates.search.products' | t | json }},"items":[{{ product_items }}]},
+          {"id":"pages","label":{{ 'templates.search.pages' | t | json }},"items":[{{ page_items }}]}
+        ],
+        "viewAllUrl": {{ view_all_url | json }}
+      },
+      "labels": {
+        "count": {{ count_label | strip | json }},
+        "empty": {{ empty_label | json }},
+        "viewAll": {{ view_all_label | json }}
+      }
+    }
+  </script>
+{%- endif -%}
