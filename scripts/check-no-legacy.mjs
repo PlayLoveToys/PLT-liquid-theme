@@ -34,6 +34,8 @@ const RETIRED_ASSET_FILENAMES = [
   'component-discounts.css',
   // R9: Dawn pagination sheet, without consumers (snippets/pagination.liquid delegates to plt-pagination).
   'component-pagination.css',
+  // R10: Dawn progress bar sheet, without consumers (snippets/progress-bar.liquid is styled by the same rules in base.css).
+  'component-progress-bar.css',
 ];
 
 const SKIP_DIR_NAMES = new Set([
