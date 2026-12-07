@@ -116,8 +116,9 @@ export default async ({engine}) => {
   );
 
   const root = process.cwd();
-  // R5: the Dawn cart sheet is retired from the theme, not merely unused by these sections.
+  // R5, R6: the Dawn cart sheets are retired from the theme, not merely unused by these sections.
   assertRetiredAsset(root, 'component-cart.css');
+  assertRetiredAsset(root, 'component-cart-items.css');
   const read = (file) => fs.readFileSync(path.join(root, file), 'utf8').replace(/\{% schema %\}[\s\S]*/, '');
   const items = read('sections/main-cart-items.liquid');
   const footer = read('sections/main-cart-footer.liquid');
