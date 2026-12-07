@@ -38,6 +38,8 @@ const RETIRED_ASSET_FILENAMES = [
   'component-progress-bar.css',
   // R11: Dawn "show more" button sheet, without consumers (the volume pricing list of the PDP is styled by component-volume-pricing.css).
   'component-show-more.css',
+  // R12: Dawn payment icon list sheet, without consumers (the footer lists payment icons with utilities since #110).
+  'component-list-payment.css',
 ];
 
 const SKIP_DIR_NAMES = new Set([

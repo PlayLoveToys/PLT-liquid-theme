@@ -1,12 +1,22 @@
 /**
  * Footer newsletter field: DS white field on the gradient surface, accessible focus and touch target.
  */
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 
 export default async function build() {
+  // R12: the Dawn payment icon sheet is retired; the footer lists the payment icons with utilities.
+  assertRetiredAsset(process.cwd(), 'component-list-payment.css');
+  assert.match(
+    fs.readFileSync(path.join(process.cwd(), 'sections', 'footer.liquid'), 'utf8'),
+    /<ul class="m-0 flex list-none flex-wrap gap-2 p-0" role="list">\s*\{%- for type in shop\.enabled_payment_types -%\}/,
+    'sections/footer.liquid must keep the payment icon list on utilities',
+  );
+
   const themeCss = fs.readFileSync(path.join(process.cwd(), 'assets', 'theme.css'), 'utf8');
   const baseSnippet = fs.readFileSync(path.join(process.cwd(), 'assets', 'base.css'), 'utf8').slice(0, 2500);
   return `
