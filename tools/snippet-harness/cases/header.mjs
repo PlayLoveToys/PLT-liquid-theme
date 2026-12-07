@@ -143,7 +143,6 @@ export default async ({engine}) => {
     'base.css',
     'component-list-menu.css',
     'component-menu-drawer.css',
-    'component-search.css',
     'plt-header-nav-compat.css',
     'theme.css',
   ]
