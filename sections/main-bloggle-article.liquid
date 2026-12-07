@@ -362,7 +362,15 @@
   <div id="bloggle_article" >
       <div id="article" class="flex-column-reverse">
       {% if article.image %}
-      <img class="bloggle--blog-item-img lazybloggle" data-src="{{ article.image | img_url:'1200x' }}" alt="{{ article.image.alt }}">
+      {%- assign hero_alt = article.image.alt | default: article.title -%}
+      {{- article.image | image_url: width: 1200 | image_tag:
+        class: 'bloggle--blog-item-img',
+        alt: hero_alt,
+        widths: '400, 800, 1200',
+        sizes: '(min-width: 1200px) 1200px, 100vw',
+        loading: 'eager',
+        fetchpriority: 'high'
+      -}}
       {% endif %}
     <div id="article-header" class="text__center">
       

@@ -1,5 +1,7 @@
 /**
- * Harness: collection PDP grid shell (main-collection.liquid pattern) with DS card-product cells.
+ * Harness: collection PDP grid shell (main-collection.liquid pattern) with DS card-product cells, plus the
+ * row_cards_mobile variant (DS plt-product-card--row): one horizontal card per row below 40rem, vertical cards
+ * in the Dawn grid on desktop.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -82,6 +84,38 @@ export default async ({engine}) => {
     })),
   };
 
+  // The real collection sections pass the row variant to the cards and cap the cells at full width below 40rem.
+  for (const file of ['sections/main-collection.liquid', 'sections/main-collection-sanity.liquid']) {
+    const source = fs.readFileSync(path.join(process.cwd(), file), 'utf8');
+    if (!/row_mobile: row_cards_mobile/.test(source)) throw new Error(`${file}: card-product without row_mobile`);
+    if (!/<li class="grid__item\{% if row_cards_mobile %\} max-sm:w-full max-sm:max-w-full\{% endif %\}">/.test(source)) {
+      throw new Error(`${file}: grid cell without the mobile full-width cap`);
+    }
+    if (!/"id": "row_cards_mobile"[\s\S]*?"default": true/.test(source)) throw new Error(`${file}: row_cards_mobile setting`);
+  }
+
+  const rowCards = [];
+  for (const product of data.products.slice(0, 4)) {
+    rowCards.push(
+      await engine.parseAndRender(
+        `{% render 'card-product',
+          card_product: product,
+          show_vendor: true,
+          show_type: true,
+          collection_grid_free_badge: true,
+          show_savings_percentage: true,
+          media_aspect_ratio: 'square',
+          pad_color: 'ffffff',
+          row_mobile: true
+        %}`,
+        {product, settings: data.settings, section: data.section, ...collectionFlags},
+      ),
+    );
+  }
+  if (!rowCards.every((html) => /class="d-card [^"]*plt-product-card plt-product-card--row"/.test(html))) {
+    throw new Error('row_mobile: card without plt-product-card--row');
+  }
+
   const cards = [];
   for (const product of data.products) {
     cards.push(
@@ -128,6 +162,17 @@ export default async ({engine}) => {
           ${cards.map((html) => `<li class="grid__item">${html}</li>`).join('\n')}
         </ul>
       </div>
+    </section>
+    <section class="case">
+      <h3>Collection grid with horizontal cards on mobile (row_cards_mobile)</h3>
+      <div class="collection collection--rows" style="max-width:72rem;margin:0 auto">
+        <ul
+          class="grid product-grid contains-card contains-card--product grid--2-col-tablet-down grid--4-col-desktop grid--5-col-widescreen"
+          role="list"
+        >
+          ${rowCards.map((html) => `<li class="grid__item max-sm:w-full max-sm:max-w-full">${html}</li>`).join('\n')}
+        </ul>
+      </div>
     </section>`;
 };
 
@@ -142,6 +187,50 @@ export async function verify({root}) {
     ]) {
       const page = await browser.newPage({viewport});
       await page.goto(pathToFileURL(htmlPath).href, {waitUntil: 'load'});
+      const rows = await page.evaluate(() => {
+        const ul = document.querySelector('.collection--rows ul.grid');
+        const ulBox = ul.getBoundingClientRect();
+        const cards = [...ul.querySelectorAll('.plt-product-card--row')].map((card) => {
+          const box = card.getBoundingClientRect();
+          const mediaBox = card.querySelector('.plt-media-card__media').getBoundingClientRect();
+          const bodyBox = card.querySelector('.plt-media-card__body').getBoundingClientRect();
+          return {
+            display: getComputedStyle(card).display,
+            top: Math.round(box.top),
+            width: box.width,
+            mediaRight: mediaBox.right,
+            mediaWidth: mediaBox.width,
+            bodyLeft: bodyBox.left,
+            bodyTop: bodyBox.top,
+            mediaTop: mediaBox.top,
+            right: box.right,
+          };
+        });
+        return {cards, ulWidth: ulBox.width, ulRight: ulBox.right, overflow: document.documentElement.scrollWidth > window.innerWidth + 1};
+      });
+      if (rows.overflow) throw new Error(`[${label}] horizontal page overflow`);
+      if (rows.cards.length !== 4) throw new Error(`[${label}] expected 4 row cards, got ${rows.cards.length}`);
+      const rowTops = new Set(rows.cards.map((c) => c.top));
+      if (label === 'mobile') {
+        if (rowTops.size !== rows.cards.length) throw new Error(`[${label}] row cards: expected one card per row`);
+        for (const [i, c] of rows.cards.entries()) {
+          if (c.display !== 'grid') throw new Error(`[${label}] row card ${i + 1}: display=${c.display}, expected grid`);
+          if (c.mediaRight > c.bodyLeft + 1) throw new Error(`[${label}] row card ${i + 1}: photo is not left of the details`);
+          if (Math.abs(c.mediaTop - c.bodyTop) > 1) throw new Error(`[${label}] row card ${i + 1}: photo and details not side by side`);
+          if (c.width < rows.ulWidth * 0.95) throw new Error(`[${label}] row card ${i + 1}: ${c.width.toFixed(0)}px of ${rows.ulWidth.toFixed(0)}px`);
+          if (c.right > rows.ulRight + 1) throw new Error(`[${label}] row card ${i + 1}: past the grid`);
+          if (c.mediaWidth < c.width * 0.3 || c.mediaWidth > c.width * 0.5) {
+            throw new Error(`[${label}] row card ${i + 1}: photo column ${c.mediaWidth.toFixed(0)}px of ${c.width.toFixed(0)}px`);
+          }
+        }
+      } else {
+        if (rowTops.size !== 1) throw new Error(`[${label}] row cards: expected the four cards on one row`);
+        for (const [i, c] of rows.cards.entries()) {
+          if (c.display === 'grid') throw new Error(`[${label}] row card ${i + 1}: still horizontal on desktop`);
+          if (c.bodyTop < c.mediaTop + 10) throw new Error(`[${label}] row card ${i + 1}: details not below the photo`);
+        }
+      }
+
       const result = await page.evaluate(() => {
         const ul = document.querySelector('.collection ul.grid');
         const display = getComputedStyle(ul).display;
