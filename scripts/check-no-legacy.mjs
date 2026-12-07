@@ -122,6 +122,10 @@ const GUARDED_FILES = {
     /(?:section|component)-[\w-]+\.css|\{%-?\s*style\b|<style\b|class="[^"]*(?<![\w-])(?:image-with-text[\w-]*|grid[\w-]*|content-container[\w-]*|global-media-settings|gradient|color-[\w-]+|placeholder|button|button--[\w-]+|inline-richtext|rte|page-width|h[0-6]|hxl|hxxl)(?=[\s"])|color-\{\{/,
   'snippets/ds-split-cta.liquid':
     /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:image-with-text[\w-]*|button|button--[\w-]+|rte|inline-richtext|h[0-6]|hxl|hxxl)(?=[\s"])/,
+  // C60a: page template with the synced SectionHeader adapter (h1) and plt-prose in the DS narrow container; the
+  // padding {% style %} stays (section glue). No Dawn page sheet, page-width, h0, rte, page title or scroll animations.
+  'sections/main-page.liquid':
+    /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:page-width[\w-]*|h0|rte|main-page-title|page-title|scroll-trigger|animate--[\w-]+)(?=[\s"])/,
   // C43: multirow with one DS SplitCta per row (ds-split-cta); trimmed schema, no Dawn image-with-text sheet, padding
   // <style> or grid/color-scheme classes.
   'sections/multirow.liquid':
