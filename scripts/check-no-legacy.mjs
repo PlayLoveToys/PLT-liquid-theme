@@ -44,6 +44,8 @@ const RETIRED_ASSET_FILENAMES = [
   'component-modal-video.css',
   // R14: image grid section sheet, without consumers (no section, block or template uses its image-grid classes).
   'section-image-grid.css',
+  // R15: deprecated font loading sheet, without consumers (theme.liquid stopped loading it; no file adds the fonts-loaded class).
+  'font-loading.css',
 ];
 
 const SKIP_DIR_NAMES = new Set([
