@@ -1,9 +1,11 @@
 /**
  * PDP shell: `.product.grid.grid--2-col-tablet`, galería móvil (14 slides), ATC y share.
  */
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 import {countDistinctTops} from '../lib/grid-layout.mjs';
 
@@ -60,6 +62,18 @@ export default async ({engine}) => {
 };
 
 export async function verify({root}) {
+  // R23: Dawn's copy icon is retired. snippets/icon-accordion.liquid builds file names from the merchant's icon setting
+  // (copy -> icon-copy.svg), so no section, block, snippet or template may offer or save that value.
+  assertRetiredAsset(root, 'icon-copy.svg');
+  for (const dir of ['sections', 'blocks', 'snippets', 'templates']) {
+    for (const file of fs.readdirSync(path.join(root, dir), {recursive: true})) {
+      if (!/\.(?:liquid|json)$/.test(file)) continue;
+      assert.doesNotMatch(fs.readFileSync(path.join(root, dir, file), 'utf8'), /['"]copy['"]/, `${dir}/${file}`);
+    }
+  }
+  const share = fs.readFileSync(path.join(root, 'snippets/share-button.liquid'), 'utf8');
+  assert.match(share, /class="share-button__copy">[\s\S]*?'share-hub-icon\.svg' \| inline_asset_content/);
+
   const htmlPath = harnessOutPath(root, 'main-product-pdp-shell');
   const {chromium} = await import('playwright');
   const browser = await chromium.launch({headless: true});
