@@ -50,6 +50,8 @@ const RETIRED_ASSET_FILENAMES = [
   'section-multicolumn.css',
   // R17: Dawn quick add modal script, without consumers since C32 (`standard` uses plt-quick-view-bridge.js; `bulk` uses modal-dialog and quick-add-bulk.js).
   'quick-add.js',
+  // R18: Dawn cart page script, without consumers (the lines are <plt-cart-line> and plt-cart-drawer-bridge.js owns the mutations).
+  'cart.js',
 ];
 
 const SKIP_DIR_NAMES = new Set([
@@ -276,8 +278,10 @@ function collectViolations() {
   const themeLiquid = path.join(root, 'layout', 'theme.liquid');
   if (fs.existsSync(themeLiquid)) {
     const body = fs.readFileSync(themeLiquid, 'utf8');
+    // Shopify's Ajax endpoint /cart.js and templates/cart.json are not the retired asset cart.js.
+    const loads = body.replace(/(?<!assets)\/cart\.js\b|cart\.json\b/g, '');
     for (const name of RETIRED_ASSET_FILENAMES) {
-      if (body.includes(name)) {
+      if (loads.includes(name)) {
         violations.push({
           kind: 'retired-asset-load',
           file: 'layout/theme.liquid',
