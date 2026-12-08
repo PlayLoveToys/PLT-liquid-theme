@@ -11,8 +11,10 @@ export function assertRetiredAsset(root, filename) {
     for (const entry of fs.readdirSync(path.join(root, dir), {recursive: true, withFileTypes: true})) {
       if (!entry.isFile() || !/\.(?:liquid|json|js|css)$/.test(entry.name)) continue;
       const file = path.join(entry.parentPath ?? entry.path, entry.name);
+      // Shopify's Ajax endpoint /cart.js and templates/cart.json are not the retired asset cart.js (R18).
+      const source = fs.readFileSync(file, 'utf8').replace(/(?<!assets)\/cart\.js\b|cart\.json\b/g, '');
       assert.ok(
-        !fs.readFileSync(file, 'utf8').includes(filename),
+        !source.includes(filename),
         `${path.relative(root, file)} still references ${filename}`,
       );
     }

@@ -48,7 +48,6 @@
         "image": "shopify://shop_images/cloudinary__dv0xafomh__image__upload__we-vibe-toys-1q0r2uvFYIs-unsplash_pdeviz__cld.jpg",
         "image_overlay_opacity": 0,
         "image_height": "adapt",
-        "image_behavior": "none",
         "desktop_content_position": "middle-center",
         "desktop_content_alignment": "center",
         "show_text_box": true,

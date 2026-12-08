@@ -121,6 +121,15 @@ export default async ({engine}) => {
   assertRetiredAsset(root, 'component-cart-items.css');
   assertRetiredAsset(root, 'component-totals.css');
   assertRetiredAsset(root, 'component-discounts.css');
+  // R18: the Dawn cart page script is retired and nothing renders its elements (plt-cart-drawer-bridge.js owns the lines).
+  assertRetiredAsset(root, 'cart.js');
+  for (const dir of ['assets', 'blocks', 'layout', 'sections', 'snippets', 'templates']) {
+    for (const file of fs.readdirSync(path.join(root, dir), {recursive: true})) {
+      if (!/\.(?:liquid|json|js)$/.test(file)) continue;
+      const source = fs.readFileSync(path.join(root, dir, file), 'utf8');
+      assert.doesNotMatch(source, /<cart-(?:items|remove-button|note)\b/, `${dir}/${file} must not render the Dawn cart elements`);
+    }
+  }
   const read = (file) => fs.readFileSync(path.join(root, file), 'utf8').replace(/\{% schema %\}[\s\S]*/, '');
   const items = read('sections/main-cart-items.liquid');
   const footer = read('sections/main-cart-footer.liquid');

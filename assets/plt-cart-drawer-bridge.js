@@ -212,7 +212,7 @@
 
   /**
    * Drop-in replacement for the Dawn cart-notification host API used by
-   * product-form.js, quick-add.js and Alpine product cards.
+   * product-form.js and Alpine product cards.
    */
   const host = {
     getSectionsToRender() {
