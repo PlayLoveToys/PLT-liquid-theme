@@ -118,6 +118,15 @@ export default async ({engine}) => {
   assert.match(source, /render 'ds-hero'/);
   // R4: the Dawn sheet is retired from the theme, not merely unused by this section.
   assertRetiredAsset(root, 'component-slideshow.css');
+  // R25: Dawn's pause icon is retired. snippets/icon-accordion.liquid builds file names from the merchant's icon setting
+  // (pause -> icon-pause.svg), so no section, block, snippet or template may offer or save that value.
+  assertRetiredAsset(root, 'icon-pause.svg');
+  for (const dir of ['sections', 'blocks', 'snippets', 'templates']) {
+    for (const file of fs.readdirSync(path.join(root, dir), {recursive: true})) {
+      if (!/\.(?:liquid|json)$/.test(file)) continue;
+      assert.doesNotMatch(fs.readFileSync(path.join(root, dir, file), 'utf8'), /['"]pause['"]/, `${dir}/${file}`);
+    }
+  }
   const liquid = source.replace(/\{% schema %\}[\s\S]*/, '');
 
   const render = (id, index, blocks) =>
