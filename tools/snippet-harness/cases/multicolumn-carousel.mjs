@@ -73,6 +73,20 @@ const SECTIONS = {
 
 const SIZES = {h2: 'theme-headline-sm', h1: 'theme-headline-lg', h0: 'theme-headline-xl', hxl: 'theme-headline-2xl', hxxl: 'theme-headline-3xl'};
 
+const COLOR_SCHEME_IDS = [
+  'scheme-1', 'scheme-2', 'scheme-3', 'scheme-4', 'scheme-5',
+  'scheme-ad2f8c43-2813-482e-bb3a-201fafbcf40d',
+  'scheme-95e7720f-18c1-4aad-ba85-bed2b4548b6f',
+  'scheme-017ef066-9f36-43bb-9764-26433e015017',
+  'scheme-1e7e173b-b749-44af-a53f-9042e23e8bdb',
+  'scheme-c7269ae3-b1ed-4d51-be73-28de21787971',
+  'scheme-eb90073b-7795-4229-b2f9-489412848175',
+  'scheme-72dbd1b9-59d4-47c2-b35f-de7ef472dd48',
+];
+const COLOR_SCHEMES = Object.fromEntries(COLOR_SCHEME_IDS.map((id) => [id, {
+  settings: {background_gradient: /^(scheme-017|scheme-c726|scheme-eb900|scheme-72db)/.test(id) ? 'linear-gradient(90deg, #000, #fff)' : ''},
+}]));
+
 export const DAWN_ROOT = `<style data-harness="dawn-root-type">
   :root { --font-body-scale: 1.1; --font-scale-mobile: 0.8; --font-scale-tablet: 1; --font-scale-desktop: 1.1; --font-scale-widescreen: 1.2; --font-scale-fullhd: 1.3; --page-width: 160rem; }
   html { font-size: calc(var(--font-body-scale) * var(--font-scale-mobile) * 62.5%); }
@@ -132,7 +146,7 @@ export default async ({engine}) => {
   const render = (id, settings, blocks) =>
     engine.parseAndRender(liquid, {
       section: {id, blocks, settings},
-      settings: {animations_reveal_on_scroll: true},
+      settings: {animations_reveal_on_scroll: true, color_schemes: COLOR_SCHEMES},
     });
 
   const html = {};
@@ -179,6 +193,25 @@ export default async ({engine}) => {
     const out = await render(`mc-size-${size}`, {...base, heading_size: size}, [column(1)]);
     assert.match(out, new RegExp(`<h2 class="${cls} m-0">`), `heading_size ${size} → ${cls}`);
   }
+
+  // C80a: Shopify schemes map to the five semantic DS surfaces. Existing Shopify gradients remain layered.
+  const surfaceCases = [
+    ['scheme-1', 'muted'], ['scheme-2', 'base'], ['scheme-3', 'muted'],
+    ['scheme-4', 'inverse'], ['scheme-5', 'inverse'],
+    ['scheme-ad2f8c43-2813-482e-bb3a-201fafbcf40d', 'accent'],
+    ['scheme-95e7720f-18c1-4aad-ba85-bed2b4548b6f', 'info'],
+    ['scheme-017ef066-9f36-43bb-9764-26433e015017', 'inverse'],
+    ['scheme-1e7e173b-b749-44af-a53f-9042e23e8bdb', 'muted'],
+    ['scheme-c7269ae3-b1ed-4d51-be73-28de21787971', 'base'],
+    ['scheme-eb90073b-7795-4229-b2f9-489412848175', 'base'],
+    ['scheme-72dbd1b9-59d4-47c2-b35f-de7ef472dd48', 'base'],
+  ];
+  for (const [scheme, surface] of surfaceCases) {
+    const out = await render(`mc-surface-${surface}`, {...base, color_scheme: scheme}, [column(1)]);
+    assert.match(out, new RegExp(`data-plt-surface=\"${surface}\"`), `${scheme} → ${surface}`);
+  }
+  const gradientSurface = await render('mc-gradient-surface', {...base, color_scheme: 'scheme-017ef066-9f36-43bb-9764-26433e015017'}, [column(1)]);
+  assert.match(gradientSurface, /background-image: var\(--gradient-background\)/, 'Shopify gradient is preserved over the DS surface');
 
   const section = (id, title, body) =>
     `<div class="case"><h3>${title}</h3><section id="shopify-section-${id}" class="shopify-section section">${body}</section></div>`;
