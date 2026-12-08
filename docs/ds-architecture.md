@@ -11,14 +11,28 @@ PLT-design-system y se integra aquí.
 
 ## Excepciones temporales
 
-Estado al 2026-12-06 (pin DS `920198b`). Responsable funcional de todas: Alejandro (decide variantes y recortes de schema); cada ciclo ejecuta su retirada.
+Estado al 2026-12-08 (pin DS `9c560b6`). Responsable funcional de las decisiones de variantes y recortes de schema: Alejandro.
 
 | ID | Excepción | Motivo | Retirada | Prueba de cierre | Estado |
 | --- | --- | --- | --- | --- | --- |
-| EX-1 | Superficie y texto siguen el color scheme de Shopify (`snippets/_plt-ds-token-vars.liquid`, `scope: 'color_scheme'`) | El DS no tiene superficies de sección (header y footer ya usan `plt-gradient-surface`, #110) | U2 → P2 → C80a..n (WP-01, por familia de secciones) | `git grep 'color-{{'` sin resultados; rama `color_scheme` y bucle de `layout/theme.liquid` borrados | Abierta |
+| EX-1 | Las secciones aún no migradas conservan superficie y texto del color scheme Shopify (`snippets/_plt-ds-token-vars.liquid`) | La migración de 34 familias se divide por E3 | U2 → P2 → C80a..n (WP-01, por familia) | `git grep 'color-{{'` sin resultados; rama `color_scheme` y bucle de `layout/theme.liquid` borrados | Parcial: C80a (`multicolumn`) migrado; C80b..n pendientes |
 | EX-2 | `assets/plt-header-nav-compat.css` (tipografía y ancho del drawer móvil) | `header-drawer` sigue en `component-menu-drawer.css` (la barra se migró en C20, C21 y C22a) | C22c (WP-04) | El asset sin consumidores y borrado (R-n) | Abierta; el adaptador de `styles/global.css` se retiró en C20 |
 | EX-3 | `multicolumn` con `SliderComponent` de Dawn (`swipe_on_mobile`) y `plt-carousel-compat.css` cargado | El DS no tiene carrusel solo móvil ni 5 tamaños de encabezado | U1 → P1 → C44 (WP-06), sobre `ds-carousel` | `multicolumn*` sin `<slider-component`; `plt-carousel-compat.css` sin consumidores | Abierta: `multicolumn` (C44a, 2026-12-07) y `multicolumn-2x2` (C44b, 2026-12-08) cerrados; queda `plt-carousel-compat.css`, que usan los carruseles con navegación superpuesta |
 | EX-4 | Escala raíz de Dawn: `html` usa el mayor valor entre `62.5%` y `62.5% × escala`. Mientras siga activa, `layout/theme.liquid` aplica mínimos a `--text-xs`, `--text-sm`, `--text-base` y `--text-lg` (12, 14, 16 y 18 px) y a los tokens `--plt-text-body`, `--plt-text-subtitle`, `--plt-text-title`, `--plt-text-heading` y `--plt-text-display` (16, 18, 22, 20 y 36 px). Los valores fluidos del DS se aplican cuando superan esos mínimos. U5 aporta mínimos adicionales desde el DS. | Subir la raíz al 100 % agranda el CSS Dawn en `rem` aún cargado. | Pasar la raíz al 100 % y retirar los mínimos de compatibilidad del tema y de U5 al cerrar WP-10. | `html` sin `62.5%`, cero CSS Dawn en `rem`, bloque `shortcut:` de tipografía del tema y `shortcut:` de U5 retirados. | Abierta (decisión 2026-12-06) |
+
+### Mapeo de `color_scheme` a superficies DS (decisión C80a, 2026-12-08)
+
+`sections/multicolumn.liquid` aplica `data-plt-surface` mediante `snippets/_plt-surface.liquid`. La identidad del esquema determina su rol semántico; el comerciante puede seguir editando sus colores. El fallback de esquemas nuevos es `base`.
+
+| Shopify `color_scheme` | Superficie DS | Uso semántico |
+|---|---|---|
+| `scheme-1`, `scheme-3`, `scheme-1e7e173b-b749-44af-a53f-9042e23e8bdb` | `muted` | Fondos neutros gris claro |
+| `scheme-2`, `scheme-c7269ae3-b1ed-4d51-be73-28de21787971`, `scheme-eb90073b-7795-4229-b2f9-489412848175`, `scheme-72dbd1b9-59d4-47c2-b35f-de7ef472dd48` | `base` | Fondo claro / gradientes con tinta oscura |
+| `scheme-4`, `scheme-5`, `scheme-017ef066-9f36-43bb-9764-26433e015017` | `inverse` | Fondos oscuros / gradiente con tinta clara |
+| `scheme-ad2f8c43-2813-482e-bb3a-201fafbcf40d` | `accent` | Rosa de marca |
+| `scheme-95e7720f-18c1-4aad-ba85-bed2b4548b6f` | `info` | Teal de marca |
+
+Los gradientes configurados por Shopify permanecen como `background-image: var(--gradient-background)`; la superficie DS controla el par semántico de color y el fondo sólido de respaldo.
 
 Los selectores de fuente del editor de Shopify ya no tienen efecto en `layout/theme.liquid`.
 
