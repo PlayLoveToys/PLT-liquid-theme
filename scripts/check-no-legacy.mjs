@@ -48,6 +48,8 @@ const RETIRED_ASSET_FILENAMES = [
   'font-loading.css',
   // R16: Dawn multicolumn sheet, without consumers since C44b (both sections render snippets/ds-multicolumn.liquid).
   'section-multicolumn.css',
+  // R17: Dawn quick add modal script, without consumers since C32 (`standard` uses plt-quick-view-bridge.js; `bulk` uses modal-dialog and quick-add-bulk.js).
+  'quick-add.js',
 ];
 
 const SKIP_DIR_NAMES = new Set([
