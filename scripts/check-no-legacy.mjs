@@ -54,6 +54,8 @@ const RETIRED_ASSET_FILENAMES = [
   'cart.js',
   // R19: empty Dawn constants script, without consumers (snippets/_global-constants.liquid defines the constants inline).
   'constants.js',
+  // R20: Dawn empty cart icon, without consumers (the header paints one inline bag glyph in every cart state).
+  'icon-cart-empty.svg',
 ];
 
 const SKIP_DIR_NAMES = new Set([

@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 
 const CASE = 'header-bar';
@@ -118,6 +119,16 @@ ${['component-list-menu.css', 'component-menu-drawer.css', 'component-localizati
 };
 
 export async function verify({root}) {
+  // R20: Dawn's empty cart icon is retired. snippets/icon-accordion.liquid builds file names from the merchant's icon
+  // setting (cart_empty -> icon-cart-empty.svg), so no section or block may offer that value either.
+  assertRetiredAsset(root, 'icon-cart-empty.svg');
+  for (const dir of ['sections', 'blocks', 'snippets', 'templates']) {
+    for (const file of fs.readdirSync(path.join(root, dir), {recursive: true})) {
+      if (!/\.(?:liquid|json)$/.test(file)) continue;
+      assert.doesNotMatch(fs.readFileSync(path.join(root, dir, file), 'utf8'), /['"]cart[_-]empty['"]/, `${dir}/${file}`);
+    }
+  }
+
   // Nothing of the bar is left in the compat sheet: it only serves the Dawn drawer until C22c.
   const compat = fs.readFileSync(path.join(root, 'assets/plt-header-nav-compat.css'), 'utf8');
   assert.doesNotMatch(compat, /header__|icon-caret|localization|\.header\b/);
