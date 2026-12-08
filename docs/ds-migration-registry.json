@@ -513,7 +513,7 @@
     {
       "id": "image-banner",
       "source": "sections/image-banner.liquid",
-      "status": "blocked",
+      "status": "pending",
       "work_package": "WP-06",
       "design_system": {
         "theme": "playlovetoys",
@@ -532,7 +532,7 @@
         "functional_tests": "pending",
         "preview_verified": false
       },
-      "note": "C40 (2026-12-06) blocked on U6: the DS Hero (contract: required heading, optional eyebrow/body/one image/two actions; anatomy d-hero plt-hero with an absolute full-bleed media, fixed plt-hero__overlay, white copy on the gradient, start-aligned copy, content-driven height, fixed theme-headline-lg / theme-body-lg, escaped text) has no variant for the section's presentation settings: image_2 (two media, stacked on mobile), image_height adapt/small/medium/large, image_overlay_opacity, image_behavior, desktop_content_position (9), desktop/mobile content alignment, show_text_box + color_scheme, show_text_below, heading_size (5, U1), text_style (3), inline_richtext heading/text. Neither consumer fits: blog.custom-blog (adapt, text box, text below on mobile, centered) and metaobject/html_pages (image-only logo banner without the required heading, adapt). U6 is done in the DS (PLT-design-system#47, merge bf8e80a, 2026-12-08); waits for the pin (P6), then C40."
+      "note": "C40 was blocked on U6 from 2026-12-06 to 2026-12-08: the DS Hero (contract: required heading, optional eyebrow/body/one image/two actions; anatomy d-hero plt-hero with an absolute full-bleed media, fixed plt-hero__overlay, white copy on the gradient, start-aligned copy, content-driven height, fixed theme-headline-lg / theme-body-lg, escaped text) has no variant for the section's presentation settings: image_2 (two media, stacked on mobile), image_height adapt/small/medium/large, image_overlay_opacity, image_behavior, desktop_content_position (9), desktop/mobile content alignment, show_text_box + color_scheme, show_text_below, heading_size (5, U1), text_style (3), inline_richtext heading/text. Neither consumer fits: blog.custom-blog (adapt, text box, text below on mobile, centered) and metaobject/html_pages (image-only logo banner without the required heading, adapt). U6 is done in the DS (PLT-design-system#47, merge bf8e80a, 2026-12-08); pinned by P6 (2026-12-08). C40 is executable."
     },
     {
       "id": "image-with-text",
@@ -1351,10 +1351,10 @@
   ],
   "file_inventory": "ds-file-inventory.json",
   "current_dependency": {
-    "theme_commit": "5ad8ca207d4bad49a13318eefbfc0dfc67f719dc",
-    "ds_pin": "0f7bb36e4f7af89017166bf63248dbb41a4b51dd",
-    "pr": "P1",
-    "ds_pr": "PLT-design-system#42",
+    "theme_commit": "37d811ae194f0ef1e01f5b43b62253292fe0a99b",
+    "ds_pin": "bf8e80a810242c85e8c5e2bded715a889aa50d80",
+    "pr": "P6",
+    "ds_pr": "PLT-design-system#47",
     "preview_verified": false
   }
 }
