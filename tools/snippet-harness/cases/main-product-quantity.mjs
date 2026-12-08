@@ -135,13 +135,14 @@ function assertNoLegacyFrame(measured) {
 }
 
 export async function verify({root}) {
-  // R24: Dawn's minus icon is retired. snippets/icon-accordion.liquid builds file names from the merchant's icon setting
-  // (minus -> icon-minus.svg), so no section, block, snippet or template may offer or save that value.
+  // R24, R26: Dawn's minus and plus icons are retired. snippets/icon-accordion.liquid builds file names from the
+  // merchant's icon setting (minus -> icon-minus.svg), so no section, block, snippet or template may offer or save those values.
   assertRetiredAsset(root, 'icon-minus.svg');
+  assertRetiredAsset(root, 'icon-plus.svg');
   for (const dir of ['sections', 'blocks', 'snippets', 'templates']) {
     for (const file of fs.readdirSync(path.join(root, dir), {recursive: true})) {
       if (!/\.(?:liquid|json)$/.test(file)) continue;
-      assert.doesNotMatch(fs.readFileSync(path.join(root, dir, file), 'utf8'), /['"]minus['"]/, `${dir}/${file}`);
+      assert.doesNotMatch(fs.readFileSync(path.join(root, dir, file), 'utf8'), /['"](?:minus|plus)['"]/, `${dir}/${file}`);
     }
   }
 

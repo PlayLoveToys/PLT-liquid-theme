@@ -66,6 +66,8 @@ const RETIRED_ASSET_FILENAMES = [
   'icon-minus.svg',
   // R25: Dawn pause icon of the slideshow autoplay button, without consumers (sections/slideshow.liquid has no autoplay).
   'icon-pause.svg',
+  // R26: Dawn plus icon of the quantity buttons, without consumers (quantities render plt-quantity-selector).
+  'icon-plus.svg',
 ];
 
 const SKIP_DIR_NAMES = new Set([
