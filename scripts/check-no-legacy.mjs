@@ -60,6 +60,8 @@ const RETIRED_ASSET_FILENAMES = [
   'icon-cart.svg',
   // R22: Dawn small close icon of the active facet pills, without consumers (filters render plt-filter-bar).
   'icon-close-small.svg',
+  // R23: Dawn copy icon of the share button, without consumers (snippets/share-button.liquid paints share-hub-icon.svg).
+  'icon-copy.svg',
 ];
 
 const SKIP_DIR_NAMES = new Set([
