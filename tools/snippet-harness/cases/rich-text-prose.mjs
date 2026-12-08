@@ -1,17 +1,19 @@
-// WP-08 (C60b): sections/rich-text.liquid on DS primitives. The text block goes through the synced RichText adapter
-// (snippets/plt-prose.liquid), buttons are DS `d-btn` (primary, or outline with the secondary setting), and position
-// and alignment use DS layout primitives (plt-container, plt-measure-long) plus Tailwind utilities, without
-// section-rich-text.css. Partial migration: the heading block keeps its Dawn heading_size class (U1) and the caption
-// its Dawn text_style classes (no DS variant); color_scheme follows exception EX-1.
+// WP-08 (C60b, C80c): sections/rich-text.liquid on DS primitives. The text block goes through the synced RichText
+// adapter (snippets/plt-prose.liquid), buttons are DS `d-btn` (primary, or outline with the secondary setting), and
+// position and alignment use DS layout primitives (plt-container, plt-measure-long) plus Tailwind utilities, without
+// section-rich-text.css. C80c: the heading block uses the DS five-size headline scale (U1), and color_scheme maps to a
+// DS section surface (_plt-surface). Partial migration: the caption keeps its Dawn text_style classes (no DS variant)
+// and the color-* class stays for Shopify gradients until C80k (EX-1).
 //
 // Renders the real section (schema stripped) four times: full width, centered, with every block type (caption, rich
 // heading with an entity, text with a link, a list and a long URL, two buttons primary + outline); boxed (not full
 // width), left position and alignment, with a long unbroken word and a button without a link; right position and
 // alignment with a blank text block and an outline button; and the editor preset (heading, text, button without a
-// link). Static checks: no Dawn sheet or rich-text / page-width / content-container / button / animation classes; the
-// schema unchanged (same settings and blocks); text verbatim inside plt-prose; heading_size and caption classes kept;
+// link). Static checks: no Dawn sheet or rich-text / page-width / content-container / button / heading-size /
+// animation classes; the schema unchanged (same settings and blocks); text verbatim inside plt-prose; heading on the
+// DS headline scale per heading_size; caption classes kept; the surface div carries data-plt-surface from its scheme;
 // d-btn variants; no button without a link and no aria-disabled links; editor attributes kept; the padding settings
-// still drive the section padding (0.75 × below 750 px). Browser checks at 375 and 1440 px: full width surface spans
+// still drive the section padding (0.75 x below 750 px). Browser checks at 375 and 1440 px: full width surface spans
 // the section, the boxed one sits in the DS container; content inset in the surface; the block column no wider than
 // the DS long measure, placed left / center / right from 750 px; text alignment and button row alignment follow the
 // alignment setting; blocks 2rem apart; prose links underlined with disc list markers; long words wrap inside the
@@ -22,6 +24,10 @@ import path from 'node:path';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 
 const CASE = 'rich-text-prose';
+
+// Dawn heading_size to DS headline scale (U1); Shopify color_scheme to DS surface (C80c, same mapping as _plt-surface).
+const HEADLINES = {h2: 'theme-headline-sm', h1: 'theme-headline-lg', h0: 'theme-headline-xl', hxl: 'theme-headline-2xl', hxxl: 'theme-headline-3xl'};
+const SURFACES = {'scheme-1': 'muted', 'scheme-2': 'base'};
 
 const block = (type, id, settings) => ({type, id, shopify_attributes: `data-shopify-editor-block="${id}"`, settings});
 const heading = (id, text, size = 'h1') => block('heading', id, {heading: text, heading_size: size});
@@ -42,7 +48,7 @@ const LONG_URL = 'https://www.playlovetoys.com/pages/a-very-long-path-without-an
 const LONG_WORD = 'Supercalifragilisticexpialidocious'.repeat(4);
 const FULL_TEXT = `<p>Read the <a href="/policies/shipping-policy">shipping policy</a> &amp; returns.</p><ul><li>Discreet packaging</li><li>Tracked delivery</li></ul><p>${LONG_URL}</p>`;
 
-// id → [title, settings, blocks]
+// id to [title, settings, blocks]
 const SECTIONS = {
   'rt-full': [
     'Full width, centered, every block type, two buttons (primary + outline), long URL',
@@ -96,7 +102,7 @@ const DAWN_ROOT = `<style data-harness="dawn-root-type">
 </style>`;
 
 const DAWN_CLASSES =
-  /class="[^"]*(?<![\w-])(?:rich-text[\w-]*|page-width[\w-]*|content-container[\w-]*|button|button--[\w-]+|scroll-trigger|animate--[\w-]+|left|center|right)(?=[\s"])/;
+  /class="[^"]*(?<![\w-])(?:rich-text[\w-]*|page-width[\w-]*|content-container[\w-]*|button|button--[\w-]+|scroll-trigger|animate--[\w-]+|rte|inline-richtext|h[0-6]|hxl|hxxl|left|center|right)(?=[\s"])/;
 
 export default async ({engine}) => {
   // Shopify {% style %} renders its body inside a <style> element.
@@ -123,6 +129,7 @@ export default async ({engine}) => {
   const root = process.cwd();
   const source = fs.readFileSync(path.join(root, 'sections/rich-text.liquid'), 'utf8');
   assert.match(source, /render 'plt-prose'/);
+  assert.match(source, /render '_plt-surface', scheme_id: section.settings.color_scheme/, 'C80c: section surface');
   assert.doesNotMatch(source, /section-rich-text\.css/, 'section still loads section-rich-text.css');
   // R1: the Dawn sheet is retired from the theme, not merely unused by this section.
   assert.equal(
@@ -181,16 +188,16 @@ export default async ({engine}) => {
     assert.match(
       flat,
       new RegExp(
-        `<div class="isolate${settings.full_width ? '' : ' plt-container'}"> <div class="color-${settings.color_scheme} gradient section-${id}-padding"> <div class="plt-container flex flex-col ${position}"> <div class="flex w-full plt-measure-long flex-col gap-8 ${align} wrap-anywhere">`,
+        `<div class="isolate${settings.full_width ? '' : ' plt-container'}"> <div class="color-${settings.color_scheme} gradient section-${id}-padding" data-plt-surface="${SURFACES[settings.color_scheme]}" style="background-image: var\\(--gradient-background\\);"> <div class="plt-container flex flex-col ${position}"> <div class="flex w-full plt-measure-long flex-col gap-8 ${align} wrap-anywhere">`,
       ),
-      `${id}: DS layout`,
+      `${id}: DS layout and surface`,
     );
     for (const b of blocks) {
       assert.ok(out.includes(`data-shopify-editor-block="${b.id}"`), `${id}: editor attributes of ${b.id}`);
       if (b.type === 'heading') {
         assert.ok(
-          out.includes(`<h2 class="m-0 rte inline-richtext ${b.settings.heading_size}" data-shopify-editor-block="${b.id}">${b.settings.heading}</h2>`),
-          `${id}: heading ${b.id}`,
+          out.includes(`<h2 class="m-0 ${HEADLINES[b.settings.heading_size]}" data-shopify-editor-block="${b.id}">${b.settings.heading}</h2>`),
+          `${id}: heading ${b.id} on the DS headline scale`,
         );
       } else if (b.type === 'caption') {
         const {text_style: style, text_size: size} = b.settings;
@@ -285,6 +292,7 @@ export async function verify({root}) {
           return {
             host: rect(host),
             surface: rect(surface),
+            surfaceAttr: surface.getAttribute('data-plt-surface'),
             container: rect(container),
             column: rect(column),
             maxWidth: getComputedStyle(column).maxWidth,
@@ -299,6 +307,9 @@ export async function verify({root}) {
           };
         }, id);
 
+        // C80c: the scheme maps to the DS surface.
+        assert.equal(m.surfaceAttr, SURFACES[settings.color_scheme], `${at} ${id}: data-plt-surface`);
+
         // Surface: full width spans the section; boxed sits in the DS container (narrower than the section).
         if (settings.full_width) {
           assert.ok(Math.abs(m.surface.width - m.host.width) <= 1, `${at} ${id}: full width surface`);
@@ -309,7 +320,7 @@ export async function verify({root}) {
         // Content inset in the surface by the DS gutter.
         assert.ok(m.container.left > m.surface.left + 4 && m.container.right < m.surface.right - 4, `${at} ${id}: no gutter`);
 
-        // Padding settings: 0.75 × below 750 px.
+        // Padding settings: 0.75 x below 750 px.
         const factor = width < 750 ? 0.75 : 1;
         assert.equal(m.paddingTop, Math.round(settings.padding_top * factor), `${at} ${id}: padding top`);
         assert.equal(m.paddingBottom, Math.round(settings.padding_bottom * factor), `${at} ${id}: padding bottom`);
