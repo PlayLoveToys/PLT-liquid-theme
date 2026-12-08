@@ -218,10 +218,10 @@ const GUARDED_FILES = {
   ),
   // C72: contact form on DS form controls (d-label + d-input / d-textarea, d-btn, d-alert, d-link) in the DS narrow
   // container; no Dawn contact sheet, status icons, floating labels (placeholder-as-label), Dawn field / form message /
-  // contact__ classes or scroll animations (section stays partial: heading sizes until U1, color scheme EX-1). The
-  // padding {% style %} stays.
+  // contact__ classes, Dawn heading classes (C80b: DS headline scale) or scroll animations. The section stays partial:
+  // color-* class for Shopify gradients until C80k (EX-1). The padding {% style %} stays.
   'sections/contact-form.liquid':
-    /section-contact-form\.css|<style\b|icon-(?:error|success)\.svg|placeholder=|class="[^"]*(?<![\w:-])(?:contact|contact__[\w-]+|field[\w-]*|form__[\w-]+|form-status[\w-]*|text-area|svg-wrapper|visually-hidden|button|button--[\w-]+|link|caption-large|page-width[\w-]*|scroll-trigger|animate--[\w-]+)(?=[\s"])/,
+    /section-contact-form\.css|<style\b|icon-(?:error|success)\.svg|placeholder=|class="[^"]*(?<![\w:-])(?:contact|contact__[\w-]+|field[\w-]*|form__[\w-]+|form-status[\w-]*|text-area|svg-wrapper|visually-hidden|button|button--[\w-]+|link|title|title-wrapper[\w-]*|inline-richtext|caption-large|page-width[\w-]*|scroll-trigger|animate--[\w-]+)(?=[\s"])/,
 };
 
 /** Attribute-style directives only (avoids `[x-cloak]` rules in inline CSS). */
