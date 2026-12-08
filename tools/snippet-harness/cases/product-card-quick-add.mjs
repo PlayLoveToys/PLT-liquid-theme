@@ -130,6 +130,15 @@ export default async ({engine}) => {
     /\.progress-bar-value \{[^}]*animation: indeterminateAnimation/,
     'base.css must keep the progress bar rules used by snippets/progress-bar.liquid',
   );
+  // R17: the Dawn quick add modal script is retired and nothing renders its element; bulk keeps modal-dialog / bulk-modal.
+  assertRetiredAsset(process.cwd(), 'quick-add.js');
+  for (const dir of ['blocks', 'layout', 'sections', 'snippets', 'templates']) {
+    for (const file of fs.readdirSync(path.join(process.cwd(), dir), {recursive: true})) {
+      if (!/\.(?:liquid|json)$/.test(file)) continue;
+      const source = fs.readFileSync(path.join(process.cwd(), dir, file), 'utf8');
+      assert.ok(!source.includes('<quick-add-modal'), `${dir}/${file} must not render <quick-add-modal>`);
+    }
+  }
 
   engine.registerFilter('money', money);
   engine.registerFilter('money_with_currency', (cents) => `${money(cents)} USD`);
