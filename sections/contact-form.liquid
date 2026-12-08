@@ -2,9 +2,9 @@
   WP-09 (C72): contact form on DS form controls (d-label + d-input / d-textarea, d-btn, d-alert messages, d-link)
   inside the DS narrow container; no Dawn contact sheet, floating labels, status icons or field /
   form__message / contact__ markup. The Shopify contact form (id ContactForm), field names, ids, autocomplete,
-  pattern, customer prefill and the aria-invalid / aria-describedby wiring are unchanged. Partial: the heading keeps
-  the five Dawn heading_size classes until U1, and the color scheme wrapper follows EX-1. The padding settings stay
-  as section glue.
+  pattern, customer prefill and the aria-invalid / aria-describedby wiring are unchanged. C80b: color_scheme maps to a
+  DS surface (_plt-surface), messages sit on a nested base surface, and heading_size uses the DS headline scale (U1).
+  Partial: the color-* class stays for Shopify gradients until C80k. The padding settings stay as section glue.
 {%- endcomment -%}
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -20,10 +20,24 @@
   }
 {%- endstyle -%}
 
-<div class="color-{{ section.settings.color_scheme }} gradient">
+{%- liquid
+  case section.settings.heading_size
+    when 'h2'
+      assign heading_class = 'theme-headline-sm'
+    when 'h0'
+      assign heading_class = 'theme-headline-xl'
+    when 'hxl'
+      assign heading_class = 'theme-headline-2xl'
+    when 'hxxl'
+      assign heading_class = 'theme-headline-3xl'
+    else
+      assign heading_class = 'theme-headline-lg'
+  endcase
+-%}
+<div class="color-{{ section.settings.color_scheme }} gradient" {% render '_plt-surface', scheme_id: section.settings.color_scheme %}>
   <div class="plt-container plt-container--narrow plt-section-stack section-{{ section.id }}-padding">
     {%- if section.settings.heading != blank -%}
-      <h2 class="title title-wrapper--no-top-margin inline-richtext {{ section.settings.heading_size }}">
+      <h2 class="{{ heading_class }} m-0">
         {{ section.settings.heading }}
       </h2>
     {%- else -%}
@@ -31,25 +45,29 @@
     {%- endif -%}
     {%- form 'contact', id: 'ContactForm', class: 'flex flex-col gap-4' -%}
       {%- if form.posted_successfully? -%}
-        <div class="d-alert d-alert-success d-alert-soft text-sm">
-          <h2 class="text-sm font-bold m-0" tabindex="-1" autofocus>
-            {{ 'templates.contact.form.post_success' | t }}
-          </h2>
+        <div class="rounded-box" data-plt-surface="base">
+          <div class="d-alert d-alert-success d-alert-soft text-sm">
+            <h2 class="text-sm font-bold m-0" tabindex="-1" autofocus>
+              {{ 'templates.contact.form.post_success' | t }}
+            </h2>
+          </div>
         </div>
       {%- elsif form.errors -%}
-        <div class="d-alert d-alert-error d-alert-soft text-sm">
-          <div>
-            <h2 class="text-sm font-bold m-0" role="alert" tabindex="-1" autofocus>
-              {{ 'templates.contact.form.error_heading' | t }}
-            </h2>
-            <ul class="list-disc pl-5 m-0 mt-2" role="list">
-              <li>
-                <a href="#ContactForm-email" class="d-link">
-                  {{ form.errors.translated_fields.email | capitalize }}
-                  {{ form.errors.messages.email }}
-                </a>
-              </li>
-            </ul>
+        <div class="rounded-box" data-plt-surface="base">
+          <div class="d-alert d-alert-error d-alert-soft text-sm">
+            <div>
+              <h2 class="text-sm font-bold m-0" role="alert" tabindex="-1" autofocus>
+                {{ 'templates.contact.form.error_heading' | t }}
+              </h2>
+              <ul class="list-disc pl-5 m-0 mt-2" role="list">
+                <li>
+                  <a href="#ContactForm-email" class="d-link">
+                    {{ form.errors.translated_fields.email | capitalize }}
+                    {{ form.errors.messages.email }}
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       {%- endif -%}
