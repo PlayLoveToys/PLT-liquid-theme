@@ -1,0 +1,1516 @@
+diff --git a/assets/component-localization-form.css b/assets/component-localization-form.css
+deleted file mode 100644
+index 05ac9b9..0000000
+--- a/assets/component-localization-form.css
++++ /dev/null
+@@ -1,519 +0,0 @@
+-.localization-form {
+-  display: flex;
+-  flex-direction: column;
+-  flex: auto 1 0;
+-  padding: 1rem;
+-  margin: 0 auto;
+-}
+-
+-.localization-form:only-child {
+-  display: inline-flex;
+-  flex-wrap: wrap;
+-  flex: initial;
+-  padding: 1rem 0;
+-}
+-
+-.localization-form:only-child .button,
+-.localization-form:only-child .localization-form__select {
+-  margin: 1rem 1rem 0.5rem;
+-  flex-grow: 1;
+-}
+-
+-@media screen and (min-width: 750px) {
+-  .localization-form {
+-    padding: 1rem 2rem 1rem 0;
+-  }
+-
+-  .localization-form:first-of-type {
+-    padding-left: 0;
+-  }
+-
+-  .localization-form:only-child {
+-    justify-content: start;
+-    width: auto;
+-    margin: 0 1rem 0 0;
+-  }
+-
+-  .localization-form:only-child .button,
+-  .localization-form:only-child .localization-form__select {
+-    margin: 1rem 0;
+-  }
+-}
+-
+-.localization-form .button {
+-  padding: 1rem;
+-}
+-
+-.localization-form__currency {
+-  opacity: 0;
+-  transition: opacity 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+-  white-space: nowrap;
+-  padding-right: 1.7rem;
+-}
+-
+-@media screen and (max-width: 749px) {
+-  .localization-form .button {
+-    word-break: break-all;
+-  }
+-
+-  .localization-form__currency {
+-    opacity: 1;
+-  }
+-}
+-
+-.localization-form__select {
+-  border-radius: var(--inputs-radius-outset);
+-  position: relative;
+-  margin-bottom: 1.5rem;
+-  padding-left: 1rem;
+-  text-align: left;
+-  min-height: calc(4rem + var(--inputs-border-width) * 2);
+-  min-width: calc(7rem + var(--inputs-border-width) * 2);
+-}
+-
+-.disclosure__button.localization-form__select {
+-  padding: calc(2rem + var(--inputs-border-width));
+-  background: rgb(var(--color-background));
+-}
+-
+-.localization-form__select .icon-caret {
+-  position: absolute;
+-  content: '';
+-  height: 0.6rem;
+-  right: calc(var(--inputs-border-width) + 1.5rem);
+-  top: calc(50% - 0.2rem);
+-}
+-
+-.localization-selector.link {
+-  text-decoration: none;
+-  appearance: none;
+-  -webkit-appearance: none;
+-  -moz-appearance: none;
+-  color: rgb(var(--color-foreground));
+-  width: 100%;
+-  padding-right: 4rem;
+-  padding-bottom: 1.5rem;
+-}
+-
+-.disclosure .localization-form__select {
+-  padding-top: 1.5rem;
+-}
+-
+-.localization-selector option {
+-  color: #000000;
+-}
+-
+-.localization-selector + .disclosure__list-wrapper {
+-  opacity: 1;
+-  animation: animateLocalization var(--duration-default) ease;
+-}
+-
+-.disclosure {
+-  position: relative;
+-}
+-
+-.disclosure__button {
+-  align-items: center;
+-  cursor: pointer;
+-  display: flex;
+-  height: 4rem;
+-  padding: 0 1.5rem 0 1.5rem;
+-  font-size: 1.3rem;
+-  background-color: transparent;
+-}
+-
+-.disclosure__list-wrapper {
+-  border-width: var(--popup-border-width);
+-  border-style: solid;
+-  border-color: rgba(var(--color-foreground), var(--popup-border-opacity));
+-  overflow: hidden;
+-  position: absolute;
+-  bottom: 100%;
+-  transform: translateY(-1rem);
+-  z-index: 2;
+-  background-color: rgb(var(--color-background));
+-  border-radius: var(--popup-corner-radius);
+-  box-shadow: var(--popup-shadow-horizontal-offset) var(--popup-shadow-vertical-offset) var(--popup-shadow-blur-radius)
+-    rgba(var(--color-shadow), var(--popup-shadow-opacity));
+-  max-height: 27.5rem;
+-}
+-
+-.disclosure__list {
+-  position: relative;
+-  overflow-y: auto;
+-  font-size: 1.4rem;
+-  padding-bottom: 0.5rem;
+-  padding-top: 0.5rem;
+-  scroll-padding: 0.5rem 0;
+-  max-height: 20.5rem;
+-  max-width: 25.5rem;
+-  min-width: 12rem;
+-  width: max-content;
+-}
+-
+-.country-selector__list {
+-  padding-bottom: 0.95rem;
+-  padding-top: 0;
+-}
+-
+-.country-selector__list--with-multiple-currencies {
+-  width: 25.5rem;
+-}
+-
+-.country-selector__close-button {
+-  display: none;
+-}
+-
+-.country-filter {
+-  display: flex;
+-  justify-content: end;
+-  align-items: center;
+-  gap: 0.5rem;
+-  padding: 1.5rem 1.5rem 0.6rem;
+-  position: sticky;
+-  top: -0.02rem;
+-  background-color: rgb(var(--color-background));
+-  z-index: 6;
+-}
+-
+-.country-filter__input {
+-  min-width: 200px;
+-}
+-
+-.country-filter__reset-button,
+-.country-filter__search-icon {
+-  right: calc(var(--inputs-border-width));
+-  top: var(--inputs-border-width);
+-}
+-
+-.country-filter__reset-button:not(:focus-visible)::after,
+-.country-filter__reset-button:not(:focus)::after {
+-  display: block;
+-  height: calc(100% - 1.8rem);
+-  content: '';
+-  position: absolute;
+-  right: 0;
+-}
+-
+-.country-filter__reset-button:focus,
+-.country-filter__reset-button:focus-visible {
+-  background-color: rgb(var(--color-background));
+-  z-index: 4;
+-}
+-
+-.country-filter__reset-button:not(:focus-visible):not(.focused) {
+-  box-shadow: inherit;
+-  background-color: inherit;
+-}
+-
+-.country-filter__reset-button:hover .icon {
+-  transform: scale(1.07);
+-}
+-
+-.country-filter__reset-button .icon.icon-close,
+-.country-filter__search-icon .icon {
+-  height: 1.8rem;
+-  width: 1.8rem;
+-  stroke-width: 0.1rem;
+-}
+-
+-.country-filter__search-icon {
+-  transition: opacity var(--duration-short) ease, visibility var(--duration-short) ease;
+-  opacity: 1;
+-  visibility: visible;
+-  pointer-events: none;
+-  cursor: text;
+-}
+-
+-.country-filter__search-icon--hidden {
+-  opacity: 0;
+-  visibility: hidden;
+-}
+-
+-@media screen and (max-width: 749px) {
+-  .disclosure__list-wrapper.country-selector:not([hidden]) + .country-selector__overlay:empty {
+-    display: block;
+-  }
+-
+-  .country-selector__overlay {
+-    position: fixed;
+-    top: 0;
+-    left: 0;
+-    width: 100%;
+-    height: 100%;
+-    background-color: rgba(var(--color-foreground), 0.5);
+-    z-index: 3;
+-    animation: animateLocalization var(--duration-default) ease;
+-  }
+-
+-  .disclosure__list-wrapper.country-selector {
+-    position: fixed;
+-    bottom: -1rem;
+-    left: 0;
+-    width: 100%;
+-    height: 80%;
+-    max-height: 80vh;
+-    border-radius: 0;
+-    border: none;
+-    box-shadow: none;
+-    z-index: 4;
+-  }
+-
+-  .disclosure__list.country-selector__list {
+-    max-height: 85%;
+-    min-width: 100%;
+-    margin-bottom: 0;
+-    z-index: 5;
+-  }
+-
+-  .country-selector__close-button.link {
+-    display: flex;
+-    justify-content: center;
+-    align-items: center;
+-    padding: 0rem;
+-    background-color: transparent;
+-    height: 4.4rem;
+-    width: 4.4rem;
+-  }
+-
+-  .country-selector__close-button .icon {
+-    width: 2rem;
+-    height: 2rem;
+-  }
+-
+-  .country-filter {
+-    padding: 1.5rem 2rem 0.6rem 1.5rem;
+-  }
+-}
+-
+-@media screen and (min-width: 750px) {
+-  .country-filter--no-padding {
+-    padding: 0;
+-  }
+-}
+-
+-.countries {
+-  padding-top: 0.6rem;
+-}
+-
+-.popular-countries {
+-  border-bottom: 1px solid rgba(var(--color-foreground), 0.2);
+-  padding-bottom: 0.6rem;
+-  padding-top: 0.6rem;
+-}
+-
+-.disclosure__item {
+-  position: relative;
+-}
+-
+-.disclosure__link {
+-  display: grid;
+-  grid-template-columns: auto 1fr auto;
+-  gap: 0.5rem;
+-  padding: 0.9rem 1.5rem;
+-  text-decoration: none;
+-  line-height: calc(1 + 0.8 / var(--font-body-scale));
+-  color: rgba(var(--color-foreground), 0.75);
+-  word-break: break-word;
+-}
+-
+-.disclosure__link:hover {
+-  color: rgb(var(--color-foreground));
+-}
+-
+-.disclosure__link .icon-checkmark {
+-  width: 1rem;
+-  margin-right: 0.2rem;
+-}
+-
+-.disclosure__link:hover .localization-form__currency,
+-.disclosure__link:focus-visible .localization-form__currency,
+-.disclosure__link:focus .localization-form__currency {
+-  display: inline-block;
+-  opacity: 1;
+-}
+-
+-.disclosure__button[aria-expanded='true'] .icon-caret {
+-  transform: rotate(180deg);
+-}
+-
+-/* Header localization */
+-.header-localization .localization-form:only-child {
+-  margin: 0;
+-  padding: 0;
+-}
+-
+-.header-localization .disclosure .localization-form__select {
+-  letter-spacing: 0.06rem;
+-  height: auto;
+-  min-height: initial;
+-  background: transparent;
+-}
+-
+-.header-localization .disclosure .localization-form__select:hover {
+-  text-decoration: underline;
+-}
+-
+-.header-localization .localization-form__select.link:after,
+-.header-localization .localization-form__select.link:before {
+-  box-shadow: none;
+-}
+-
+-.header-localization .localization-form__select.link:focus-visible {
+-  outline: 0.2rem solid rgba(var(--color-foreground), 0.5);
+-  outline-offset: -0.2rem;
+-  box-shadow: 0 0 0.2rem 0 rgba(var(--color-foreground), 0.3);
+-}
+-
+-/* Header icons (desktop) */
+-.desktop-localization-wrapper {
+-  display: flex;
+-  flex-wrap: nowrap;
+-  align-items: center;
+-  justify-content: flex-end;
+-  gap: 8px;
+-}
+-
+-.desktop-localization-wrapper > localization-form {
+-  display: block;
+-}
+-
+-.desktop-localization-wrapper .localization-form {
+-  margin: 0;
+-  padding: 0;
+-}
+-
+-.localization-country-label {
+-  display: inline-flex;
+-  align-items: center;
+-  gap: 0.55rem;
+-  min-width: 0;
+-}
+-
+-.localization-country-label > span:last-child {
+-  min-width: 0;
+-  overflow: hidden;
+-  text-overflow: ellipsis;
+-  white-space: nowrap;
+-}
+-
+-.localization-country-flag {
+-  display: inline-block;
+-  flex: 0 0 1.5em;
+-  width: 1.5em;
+-  text-align: center;
+-  line-height: 1;
+-  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+-}
+-
+-.country .localization-country-flag {
+-  margin-right: 0.5rem;
+-}
+-
+-.desktop-localization-wrapper .localization-selector + .disclosure__list-wrapper {
+-  animation: animateMenuOpen var(--duration-default) ease;
+-}
+-
+-.desktop-localization-wrapper .localization-form:only-child {
+-  padding: 0;
+-}
+-
+-.header-localization:not(.menu-drawer__localization) {
+-  align-items: center;
+-}
+-
+-.js .header-localization:not(.menu-drawer__localization) .localization-form__select {
+-  padding: 0 2.7rem 0 1.2rem;
+-  width: max-content;
+-  height: 3.8rem;
+-}
+-
+-.header-localization:not(.menu-drawer__localization) .localization-form:only-child .localization-form__select {
+-  margin: 0;
+-}
+-
+-.header-localization:not(.menu-drawer__localization).localization-form__select > span {
+-  max-width: 20ch;
+-  white-space: nowrap;
+-  text-overflow: ellipsis;
+-  overflow: hidden;
+-}
+-
+-.header-localization:not(.menu-drawer__localization) localization-form:only-child .localization-form__select > span {
+-  max-width: 26ch;
+-}
+-
+-.header-localization:not(.menu-drawer__localization) .localization-form__select .icon-caret {
+-  right: 0.8rem;
+-}
+-
+-.header-localization:not(.menu-drawer__localization) .disclosure__list-wrapper {
+-  bottom: initial;
+-  top: 100%;
+-  right: 0;
+-  transform: translateY(0);
+-}
+-
+-/* Menu drawer */
+-@media screen and (min-width: 990px) {
+-  .menu-drawer__localization {
+-    display: none;
+-  }
+-}
+-
+-.menu-drawer__localization {
+-  display: grid;
+-  grid-template-columns: repeat(2, minmax(0, 1fr));
+-  align-items: center;
+-  gap: 0.75rem;
+-}
+-
+-.menu-drawer__localization localization-form {
+-  display: block;
+-  min-width: 0;
+-}
+-
+-.menu-drawer__localization localization-form:only-child {
+-  grid-column: 1 / -1;
+-}
+-
+-.menu-drawer__localization .localization-form > div,
+-.menu-drawer__localization .localization-form .disclosure {
+-  width: 100%;
+-}
+-
+-.menu-drawer__localization .localization-form__select {
+-  width: 100%;
+-  min-width: 0;
+-  box-sizing: border-box;
+-}
+-
+-.menu-drawer__localization .localization-form__select > span {
+-  display: block;
+-  max-width: 100%;
+-  overflow: hidden;
+-  text-overflow: ellipsis;
+-  white-space: nowrap;
+-}
+-
+-.menu-drawer__localization .localization-form__select {
+-  background-color: initial;
+-  margin-top: 0;
+-  padding: 1rem 3.6rem 1rem 0rem;
+-}
+-
+-.menu-drawer__localization .localization-form {
+-  padding: 0;
+-}
+-
+-.menu-drawer__localization .localization-form:only-child .localization-form__select {
+-  margin: 0;
+-}
+-
+-.menu-drawer__localization + .list-social {
+-  margin-top: 1rem;
+-}
+-
+-.language-selector .disclosure__list {
+-  min-width: 200px;
+-}
+diff --git a/assets/global.js b/assets/global.js
+index 34a1f5a..b6a1c16 100644
+--- a/assets/global.js
++++ b/assets/global.js
+@@ -431,12 +431,13 @@ class MenuDrawer extends HTMLElement {
+   }
+ 
+   bindEvents() {
+-    this.querySelectorAll('summary').forEach((summary) =>
++    // The DS market selector owns its own <details> and submit buttons.
++    this.querySelectorAll('summary:not(plt-market-selector *)').forEach((summary) =>
+       summary.addEventListener('click', this.onSummaryClick.bind(this))
+     );
+-    this.querySelectorAll(
+-      'button:not(.localization-selector):not(.country-selector__close-button):not(.country-filter__reset-button)'
+-    ).forEach((button) => button.addEventListener('click', this.onCloseButtonClick.bind(this)));
++    this.querySelectorAll('button:not(plt-market-selector *)').forEach((button) =>
++      button.addEventListener('click', this.onCloseButtonClick.bind(this))
++    );
+   }
+ 
+   onKeyUp(event) {
+diff --git a/assets/localization-country-flags.js b/assets/localization-country-flags.js
+deleted file mode 100644
+index dbf622c..0000000
+--- a/assets/localization-country-flags.js
++++ /dev/null
+@@ -1,16 +0,0 @@
+-(() => {
+-  const renderCountryFlags = (root = document) => {
+-    root.querySelectorAll('[data-country-flag]').forEach((flag) => {
+-      const code = flag.dataset.countryFlag?.trim().toUpperCase();
+-      if (!code || !/^[A-Z]{2}$/.test(code)) return;
+-
+-      const regionalIndicatorOffset = 0x1f1e6 - 65;
+-      flag.textContent = String.fromCodePoint(
+-        ...Array.from(code, (letter) => letter.charCodeAt(0) + regionalIndicatorOffset)
+-      );
+-    });
+-  };
+-
+-  renderCountryFlags();
+-  document.addEventListener('shopify:section:load', (event) => renderCountryFlags(event.target));
+-})();
+diff --git a/assets/localization-form.js b/assets/localization-form.js
+deleted file mode 100644
+index 3eff4e4..0000000
+--- a/assets/localization-form.js
++++ /dev/null
+@@ -1,206 +0,0 @@
+-if (!customElements.get('localization-form')) {
+-  customElements.define(
+-    'localization-form',
+-    class LocalizationForm extends HTMLElement {
+-      constructor() {
+-        super();
+-        this.mql = window.matchMedia('(min-width: 750px)');
+-        this.header = document.querySelector('.header-wrapper');
+-        this.elements = {
+-          input: this.querySelector('input[name="locale_code"], input[name="country_code"]'),
+-          button: this.querySelector('button.localization-form__select'),
+-          panel: this.querySelector('.disclosure__list-wrapper'),
+-          search: this.querySelector('input[name="country_filter"]'),
+-          closeButton: this.querySelector('.country-selector__close-button'),
+-          resetButton: this.querySelector('.country-filter__reset-button'),
+-          searchIcon: this.querySelector('.country-filter__search-icon'),
+-          liveRegion: this.querySelector('#sr-country-search-results'),
+-        };
+-        this.addEventListener('keyup', this.onContainerKeyUp.bind(this));
+-        this.addEventListener('keydown', this.onContainerKeyDown.bind(this));
+-        this.addEventListener('focusout', this.closeSelector.bind(this));
+-        this.elements.button.addEventListener('click', this.openSelector.bind(this));
+-
+-        if (this.elements.search) {
+-          this.elements.search.addEventListener('keyup', this.filterCountries.bind(this));
+-          this.elements.search.addEventListener('focus', this.onSearchFocus.bind(this));
+-          this.elements.search.addEventListener('blur', this.onSearchBlur.bind(this));
+-          this.elements.search.addEventListener('keydown', this.onSearchKeyDown.bind(this));
+-        }
+-        if (this.elements.closeButton) {
+-          this.elements.closeButton.addEventListener('click', this.hidePanel.bind(this));
+-        }
+-        if (this.elements.resetButton) {
+-          this.elements.resetButton.addEventListener('click', this.resetFilter.bind(this));
+-          this.elements.resetButton.addEventListener('mousedown', (event) => event.preventDefault());
+-        }
+-
+-        this.querySelectorAll('a').forEach((item) => item.addEventListener('click', this.onItemClick.bind(this)));
+-      }
+-
+-      hidePanel() {
+-        this.elements.button.setAttribute('aria-expanded', 'false');
+-        this.elements.panel.setAttribute('hidden', true);
+-        if (this.elements.search) {
+-          this.elements.search.value = '';
+-          this.filterCountries();
+-          this.elements.search.setAttribute('aria-activedescendant', '');
+-        }
+-        document.body.classList.remove('overflow-hidden-mobile');
+-        document.querySelector('.menu-drawer').classList.remove('country-selector-open');
+-        this.header.preventHide = false;
+-      }
+-
+-      onContainerKeyDown(event) {
+-        const focusableItems = Array.from(this.querySelectorAll('a')).filter(
+-          (item) => !item.parentElement.classList.contains('hidden')
+-        );
+-        let focusedItemIndex = focusableItems.findIndex((item) => item === document.activeElement);
+-        let itemToFocus;
+-
+-        switch (event.code.toUpperCase()) {
+-          case 'ARROWUP':
+-            event.preventDefault();
+-            itemToFocus =
+-              focusedItemIndex > 0 ? focusableItems[focusedItemIndex - 1] : focusableItems[focusableItems.length - 1];
+-            itemToFocus.focus();
+-            break;
+-          case 'ARROWDOWN':
+-            event.preventDefault();
+-            itemToFocus =
+-              focusedItemIndex < focusableItems.length - 1 ? focusableItems[focusedItemIndex + 1] : focusableItems[0];
+-            itemToFocus.focus();
+-            break;
+-        }
+-
+-        if (!this.elements.search) return;
+-
+-        setTimeout(() => {
+-          focusedItemIndex = focusableItems.findIndex((item) => item === document.activeElement);
+-          if (focusedItemIndex > -1) {
+-            this.elements.search.setAttribute('aria-activedescendant', focusableItems[focusedItemIndex].id);
+-          } else {
+-            this.elements.search.setAttribute('aria-activedescendant', '');
+-          }
+-        });
+-      }
+-
+-      onContainerKeyUp(event) {
+-        event.preventDefault();
+-
+-        switch (event.code.toUpperCase()) {
+-          case 'ESCAPE':
+-            if (this.elements.button.getAttribute('aria-expanded') == 'false') return;
+-            this.hidePanel();
+-            event.stopPropagation();
+-            this.elements.button.focus();
+-            break;
+-          case 'SPACE':
+-            if (this.elements.button.getAttribute('aria-expanded') == 'true') return;
+-            this.openSelector();
+-            break;
+-        }
+-      }
+-
+-      onItemClick(event) {
+-        event.preventDefault();
+-        const form = this.querySelector('form');
+-        this.elements.input.value = event.currentTarget.dataset.value;
+-        if (form) form.submit();
+-      }
+-
+-      openSelector() {
+-        this.elements.button.focus();
+-        this.elements.panel.toggleAttribute('hidden');
+-        this.elements.button.setAttribute(
+-          'aria-expanded',
+-          (this.elements.button.getAttribute('aria-expanded') === 'false').toString()
+-        );
+-        if (!document.body.classList.contains('overflow-hidden-tablet')) {
+-          document.body.classList.add('overflow-hidden-mobile');
+-        }
+-        if (this.elements.search && this.mql.matches) {
+-          this.elements.search.focus();
+-        }
+-        if (this.hasAttribute('data-prevent-hide')) {
+-          this.header.preventHide = true;
+-        }
+-        document.querySelector('.menu-drawer').classList.add('country-selector-open');
+-      }
+-
+-      closeSelector(event) {
+-        if (
+-          event.target.classList.contains('country-selector__overlay') ||
+-          !this.contains(event.target) ||
+-          !this.contains(event.relatedTarget)
+-        ) {
+-          this.hidePanel();
+-        }
+-      }
+-
+-      normalizeString(str) {
+-        return str
+-          .normalize('NFD')
+-          .replace(/\p{Diacritic}/gu, '')
+-          .toLowerCase();
+-      }
+-
+-      filterCountries() {
+-        const searchValue = this.normalizeString(this.elements.search.value);
+-        const popularCountries = this.querySelector('.popular-countries');
+-        const allCountries = this.querySelectorAll('a');
+-        let visibleCountries = allCountries.length;
+-
+-        this.elements.resetButton.classList.toggle('hidden', !searchValue);
+-
+-        if (popularCountries) {
+-          popularCountries.classList.toggle('hidden', searchValue);
+-        }
+-
+-        allCountries.forEach((item) => {
+-          const countryName = this.normalizeString(item.querySelector('.country').textContent);
+-          if (countryName.indexOf(searchValue) > -1) {
+-            item.parentElement.classList.remove('hidden');
+-            visibleCountries++;
+-          } else {
+-            item.parentElement.classList.add('hidden');
+-            visibleCountries--;
+-          }
+-        });
+-
+-        if (this.elements.liveRegion) {
+-          this.elements.liveRegion.innerHTML = window.accessibilityStrings.countrySelectorSearchCount.replace(
+-            '[count]',
+-            visibleCountries
+-          );
+-        }
+-
+-        this.querySelector('.country-selector').scrollTop = 0;
+-        this.querySelector('.country-selector__list').scrollTop = 0;
+-      }
+-
+-      resetFilter(event) {
+-        event.stopPropagation();
+-        this.elements.search.value = '';
+-        this.filterCountries();
+-        this.elements.search.focus();
+-      }
+-
+-      onSearchFocus() {
+-        this.elements.searchIcon.classList.add('country-filter__search-icon--hidden');
+-      }
+-
+-      onSearchBlur() {
+-        if (!this.elements.search.value) {
+-          this.elements.searchIcon.classList.remove('country-filter__search-icon--hidden');
+-        }
+-      }
+-
+-      onSearchKeyDown(event) {
+-        if (event.code.toUpperCase() === 'ENTER') {
+-          event.preventDefault();
+-        }
+-      }
+-    }
+-  );
+-}
+diff --git a/layout/theme.liquid b/layout/theme.liquid
+index ff690c5..e3db8a2 100644
+--- a/layout/theme.liquid
++++ b/layout/theme.liquid
+@@ -323,10 +323,6 @@
+       @import url('{{ 'base.css' | asset_url }}') layer(legacy);
+     </style>
+ 
+-    {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
+-      {% render 'defer-stylesheet', asset: 'component-localization-form.css' %}
+-    {%- endif -%}
+-
+     {%- comment -%}
+       C21: the header search is <plt-predictive-search> (plt-predictive-search-bridge.js). The Dawn
+       predictive search sheet and script stay only for sections/main-search.liquid (C31a).
+diff --git a/scripts/check-no-legacy.mjs b/scripts/check-no-legacy.mjs
+index 0f9f733..00568f8 100644
+--- a/scripts/check-no-legacy.mjs
++++ b/scripts/check-no-legacy.mjs
+@@ -70,6 +70,10 @@ const RETIRED_ASSET_FILENAMES = [
+   'icon-plus.svg',
+   // R27: Dawn share icon of the share button, without consumers (snippets/share-button.liquid paints share-hub-icon.svg).
+   'icon-share.svg',
++  // C22b: Dawn localization forms, without consumers (header, drawer and footer render ds-market-selector).
++  'localization-form.js',
++  'localization-country-flags.js',
++  'component-localization-form.css',
+ ];
+ 
+ const SKIP_DIR_NAMES = new Set([
+@@ -99,6 +103,9 @@ const DAWN_IN_MULTICOLUMN = new RegExp(
+   `${DAWN_IN_MIGRATED.source}|<slider-component|slider-counter|aria-disabled|class="[^"]*(?<![\\w-])(?:page-width|scroll-trigger|animate--[\\w-]+|rte|inline-richtext|h0|hxl|hxxl)(?=[\\s"])`,
+ );
+ const GUARDED_FILES = {
++  // C22b: country and language selectors on ds-market-selector (header stays partial until C22d).
++  'sections/header.liquid': /<localization-form\b|render\s+['"](?:country|language)-localization['"]/,
++  'snippets/header-drawer.liquid': /<localization-form\b|render\s+['"](?:country|language)-localization['"]/,
+   'sections/footer.liquid': /(?:section-footer|component-(?:newsletter|list-menu|list-social|list-payment))\.css|field__|list-menu__item|plt-gradient-background|<localization-form\b|render\s+['"](?:country|language)-localization['"]/,
+   'snippets/social-icons.liquid': /list-social/,
+   // C44a, C44b: multicolumn and multicolumn-2x2 share snippets/ds-multicolumn.liquid.
+diff --git a/sections/header.liquid b/sections/header.liquid
+index 78e5cf2..0db30d1 100644
+--- a/sections/header.liquid
++++ b/sections/header.liquid
+@@ -233,30 +233,18 @@
+       {%- endif -%}
+     {%- endif -%}
+ 
+-    <div class="header__icons{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization header-localization min-[990px]:gap-2{% endif %}">
+-      <div class="desktop-localization-wrapper">
+-        {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
+-          <localization-form class="small-hide medium-hide" data-prevent-hide>
+-            {%- form 'localization', id: 'HeaderCountryForm', class: 'localization-form' -%}
+-              <div>
+-                <h2 class="visually-hidden" id="HeaderCountryLabel">{{ 'localization.country_label' | t }}</h2>
+-                {%- render 'country-localization', localPosition: 'HeaderCountry' -%}
+-              </div>
+-            {%- endform -%}
+-          </localization-form>
+-        {% endif %}
+-
+-        {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
+-          <localization-form class="small-hide medium-hide" data-prevent-hide>
+-            {%- form 'localization', id: 'HeaderLanguageForm', class: 'localization-form' -%}
+-              <div>
+-                <h2 class="visually-hidden" id="HeaderLanguageLabel">{{ 'localization.language_label' | t }}</h2>
+-                {%- render 'language-localization', localPosition: 'HeaderLanguage' -%}
+-              </div>
+-            {%- endform -%}
+-          </localization-form>
+-        {%- endif -%}
+-      </div>
++    <div class="header__icons{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization items-center min-[990px]:gap-2{% endif %}">
++      {%- comment -%} <header-menu> and the Details- id: close on focus out and Escape, as in header-dropdown-menu. {%- endcomment -%}
++      {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
++        <header-menu id="Details-HeaderCountry" class="small-hide medium-hide flex">
++          {%- render 'ds-market-selector', id: 'HeaderCountry', show_country: true, detailed: true, group: 'HeaderMarket' -%}
++        </header-menu>
++      {%- endif -%}
++      {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
++        <header-menu id="Details-HeaderLanguage" class="small-hide medium-hide flex">
++          {%- render 'ds-market-selector', id: 'HeaderLanguage', show_language: true, group: 'HeaderMarket' -%}
++        </header-menu>
++      {%- endif -%}
+       {% render 'header-search', input_id: 'Search-In-Modal' %}
+ 
+       {%- if shop.customer_accounts_enabled -%}
+diff --git a/snippets/_global-constants.liquid b/snippets/_global-constants.liquid
+index 2134daf..808e921 100644
+--- a/snippets/_global-constants.liquid
++++ b/snippets/_global-constants.liquid
+@@ -51,6 +51,5 @@
+     playSlideshow: `{{ 'sections.slideshow.play_slideshow' | t }}`,
+     recipientFormExpanded: `{{ 'recipient.form.expanded' | t }}`,
+     recipientFormCollapsed: `{{ 'recipient.form.collapsed' | t }}`,
+-    countrySelectorSearchCount: `{{ 'localization.country_results_count' | t: count: '[count]' }}`,
+   };
+ </script>
+diff --git a/snippets/_global-scripts-defer.liquid b/snippets/_global-scripts-defer.liquid
+index eb8e4da..59f6fa8 100644
+--- a/snippets/_global-scripts-defer.liquid
++++ b/snippets/_global-scripts-defer.liquid
+@@ -1,8 +1,4 @@
+ <!-- DEFER JS SCRIPTS -->
+-{%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
+-  <script src="{{ 'localization-form.js' | asset_url }}" defer="defer"></script>
+-  <script src="{{ 'localization-country-flags.js' | asset_url }}" defer="defer"></script>
+-{%- endif -%}
+ {% render '_global-constants' %}
+ <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
+ <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
+diff --git a/snippets/country-localization.liquid b/snippets/country-localization.liquid
+deleted file mode 100644
+index b05e063..0000000
+--- a/snippets/country-localization.liquid
++++ /dev/null
+@@ -1,155 +0,0 @@
+-{%- comment -%}
+-  Renders the country picker for the localization form
+-
+-  Accepts:
+-    - localPosition: pass in the position in which the form is coming up to create specific IDs
+-{%- endcomment -%}
+-
+-{%- liquid
+-  assign currencies = localization.available_countries | map: 'currency' | map: 'iso_code' | uniq
+-  assign popular_countries = localization.available_countries | where: 'popular?' | sort: 'name'
+-
+-  assign show_country_filter = false
+-  if localization.available_countries.size > 9
+-    assign show_country_filter = true
+-  endif
+-
+-  assign show_popular_countries = false
+-  if localization.available_countries.size > 9 and popular_countries.size > 1
+-    assign show_popular_countries = true
+-  endif
+-
+-  assign show_currencies = false
+-  if currencies.size > 1
+-    assign show_currencies = true
+-  endif
+-%}
+-
+-<div class="disclosure">
+-  <button
+-    type="button"
+-    class="disclosure__button localization-form__select localization-selector d-btn theme-label-bold before:hidden after:hidden {% if localPosition contains 'Footer' %}d-btn-outline{% else %}d-btn-ghost{% endif %}"
+-    aria-expanded="false"
+-    aria-controls="{{ localPosition }}-country-results"
+-    aria-describedby="{{ localPosition }}Label"
+-  >
+-    <span class="localization-country-label">
+-      <span class="localization-country-flag" data-country-flag="{{ localization.country.iso_code | escape }}" aria-hidden="true"></span>
+-      <span class="sr-only">{{ localization.country.name }}</span>
+-      <span>{{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }}</span>
+-    </span>
+-  </button>
+-  <div class="disclosure__list-wrapper plt-surface-reset country-selector" hidden>
+-    <div class="country-filter{% unless show_country_filter %} country-filter--no-padding{% endunless %}">
+-      {% if show_country_filter %}
+-        <div class="field">
+-          <input
+-            class="country-filter__input field__input"
+-            id="country-filter-input"
+-            type="search"
+-            name="country_filter"
+-            value=""
+-            placeholder="{{ 'localization.search' | t }}"
+-            role="combobox"
+-            aria-owns="country-results"
+-            aria-controls="country-results"
+-            aria-haspopup="listbox"
+-            aria-autocomplete="list"
+-            autocorrect="off"
+-            autocomplete="off"
+-            autocapitalize="off"
+-            spellcheck="false"
+-          >
+-          <label class="field__label" for="country-filter-input">{{ 'localization.search' | t }}</label>
+-          <button
+-            type="reset"
+-            class="country-filter__reset-button field__button hidden"
+-            aria-label="{{ 'general.search.reset' | t }}"
+-          >
+-            {{- 'icon-reset.svg' | inline_asset_content -}}
+-          </button>
+-          <div class="country-filter__search-icon field__button motion-reduce">
+-            {{- 'icon-search.svg' | inline_asset_content -}}
+-          </div>
+-        </div>
+-      {% endif %}
+-      <button
+-        class="country-selector__close-button button--small link"
+-        type="button"
+-        aria-label="{{ 'accessibility.close' | t }}"
+-      >
+-        {{- 'icon-close.svg' | inline_asset_content -}}
+-      </button>
+-    </div>
+-    <div id="sr-country-search-results" class="visually-hidden" aria-live="polite"></div>
+-    <div
+-      class="disclosure__list country-selector__list{% if show_currencies %} country-selector__list--with-multiple-currencies{% endif %}"
+-      id="{{ localPosition }}-country-results"
+-    >
+-      {% if show_popular_countries %}
+-        <ul
+-          role="list"
+-          class="list-unstyled popular-countries"
+-          aria-label="{{ 'localization.popular_countries_regions' | t }}"
+-        >
+-          {%- for country in popular_countries -%}
+-            <li class="disclosure__item" tabindex="-1">
+-              <a
+-                class="disclosure__link d-link d-link-hover"
+-                href="#"
+-                {% if country.iso_code == localization.country.iso_code %}
+-                  aria-current="true"
+-                {% endif %}
+-                data-value="{{ country.iso_code }}"
+-                id="{{ country.name }}"
+-              >
+-                <span
+-                  {% if country.iso_code != localization.country.iso_code %}
+-                    class="visibility-hidden"
+-                  {% endif %}
+-                >
+-                  {{- 'icon-checkmark.svg' | inline_asset_content -}}
+-                </span>
+-                <span class="country"><span class="localization-country-flag" data-country-flag="{{ country.iso_code | escape }}" aria-hidden="true"></span>{{- country.name }}</span>
+-                <span class="localization-form__currency motion-reduce{% unless show_currencies %} hidden{% endunless %}">
+-                  {{ country.currency.iso_code }}
+-                  {{ country.currency.symbol -}}
+-                </span>
+-              </a>
+-            </li>
+-          {%- endfor -%}
+-        </ul>
+-      {% endif %}
+-      <ul role="list" class="list-unstyled countries">
+-        {%- for country in localization.available_countries -%}
+-          <li class="disclosure__item" tabindex="-1">
+-            <a
+-              class="disclosure__link d-link d-link-hover"
+-              href="#"
+-              {% if country.iso_code == localization.country.iso_code %}
+-                aria-current="true"
+-              {% endif %}
+-              data-value="{{ country.iso_code }}"
+-              id="{{ country.name }}"
+-            >
+-              <span
+-                {% if country.iso_code != localization.country.iso_code %}
+-                  class="visibility-hidden"
+-                {% endif %}
+-              >
+-                {{- 'icon-checkmark.svg' | inline_asset_content -}}
+-              </span>
+-              <span class="country"><span class="localization-country-flag" data-country-flag="{{ country.iso_code | escape }}" aria-hidden="true"></span>{{- country.name }}</span>
+-              <span class="localization-form__currency motion-reduce{% unless show_currencies %} hidden{% endunless %}">
+-                {{ country.currency.iso_code }}
+-                {{ country.currency.symbol -}}
+-              </span>
+-            </a>
+-          </li>
+-        {%- endfor -%}
+-      </ul>
+-    </div>
+-  </div>
+-  <div class="country-selector__overlay"></div>
+-</div>
+-<input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
+diff --git a/snippets/defer-stylesheet.liquid b/snippets/defer-stylesheet.liquid
+deleted file mode 100644
+index 5aa9af9..0000000
+--- a/snippets/defer-stylesheet.liquid
++++ /dev/null
+@@ -1,11 +0,0 @@
+-{% comment %}
+-  Loads a theme stylesheet without blocking render.
+-  Usage: {% render 'defer-stylesheet', asset: 'example.css' %}
+-{% endcomment %}
+-<link
+-  rel="stylesheet"
+-  href="{{ asset | asset_url }}"
+-  media="print"
+-  onload="this.media='all'; this.onload=null"
+->
+-<noscript>{{ asset | asset_url | stylesheet_tag }}</noscript>
+diff --git a/snippets/ds-market-selector.liquid b/snippets/ds-market-selector.liquid
+index c30c0e9..7988e03 100644
+--- a/snippets/ds-market-selector.liquid
++++ b/snippets/ds-market-selector.liquid
+@@ -5,6 +5,8 @@
+   @param {boolean} show_country - Whether to offer the country selector
+   @param {boolean} show_language - Whether to offer the language selector
+   @param {string} [placement] - MarketSelector dropdown placement
++  @param {boolean} [detailed] - Header country selector: flags, currency symbols and, with more than 9 countries, popular countries first and a filter
++  @param {string} [group] - Native details group shared with another selector; defaults to id
+ {% enddoc %}
+ {%- if show_country and localization.available_countries.size > 1 -%}
+   {%- assign country_form_id = id | append: '-country' -%}
+@@ -15,9 +17,36 @@
+     | append: ': ' | append: localization.country.name
+     | append: ' (' | append: country_currency | append: ')'
+   -%}
++  {%- liquid
++    assign countries = localization.available_countries
++    if detailed
++      assign current_country_label = ''
++      assign current_country_code = localization.country.iso_code
++      assign current_currency_symbol = localization.country.currency.symbol
++      assign current_currency_code = country_currency
++      assign currencies = countries | map: 'currency' | map: 'iso_code' | uniq
++      if countries.size > 9
++        assign filter_countries = true
++        assign country_filter_label = 'localization.search' | t
++        assign country_filter_empty_label = 'localization.country_results_count' | t: count: 0
++        assign popular_countries = countries | where: 'popular?' | sort: 'name'
++        if popular_countries.size > 1
++          assign other_countries = countries | where: 'popular?', false
++          assign countries = popular_countries | concat: other_countries
++        endif
++      endif
++    endif
++  -%}
+   {%- capture country_options -%}
+-    {%- for country in localization.available_countries -%}
+-      <li>
++    {%- for country in countries -%}
++      {%- comment -%} tabindex: Safari does not focus a clicked button, and losing focus closes the header panels. {%- endcomment -%}
++      <li
++        tabindex="-1"
++        {% if detailed %}
++          data-plt-market-option
++          data-search="{{ country.name | escape }} {{ country.iso_code | escape }} {{ country.currency.iso_code | escape }}"
++        {% endif %}
++      >
+         <button
+           type="submit"
+           form="{{ country_form_id | escape }}"
+@@ -25,7 +54,15 @@
+           value="{{ country.iso_code | escape }}"
+           {% if country.iso_code == localization.country.iso_code %}aria-current="true"{% endif %}
+         >
+-          {{ country.name | escape }} ({{ country.currency.iso_code | escape }})
++          {%- if detailed -%}
++            <span class="plt-market-selector__country-flag" data-plt-country-flag data-country-code="{{ country.iso_code | escape }}" aria-hidden="true"></span>
++            <span class="plt-market-selector__country-label">{{ country.name | escape }}</span>
++            {%- if currencies.size > 1 -%}
++              <span class="plt-market-selector__country-currency">{{ country.currency.symbol | escape }} {{ country.currency.iso_code | escape }}</span>
++            {%- endif -%}
++          {%- else -%}
++            {{ country.name | escape }} ({{ country.currency.iso_code | escape }})
++          {%- endif -%}
+         </button>
+       </li>
+     {%- endfor -%}
+@@ -41,7 +78,7 @@
+   -%}
+   {%- capture language_options -%}
+     {%- for language in localization.available_languages -%}
+-      <li>
++      <li tabindex="-1">
+         <button
+           type="submit"
+           form="{{ language_form_id | escape }}"
+@@ -57,13 +94,21 @@
+   {%- endcapture -%}
+ {%- endif -%}
+ 
++{%- assign group = group | default: id -%}
+ {%- render 'plt-market-selector',
+   country_options: country_options,
+   language_options: language_options,
+   country_aria_label: country_aria_label,
+   language_aria_label: language_aria_label,
+   current_country_label: current_country_label,
++  current_country_code: current_country_code,
++  current_currency_symbol: current_currency_symbol,
++  current_currency_code: current_currency_code,
++  filter_countries: filter_countries,
++  country_filter_label: country_filter_label,
++  country_filter_placeholder: country_filter_label,
++  country_filter_empty_label: country_filter_empty_label,
+   current_language_label: current_language_label,
+   placement: placement,
+-  group_name: id
++  group_name: group
+ -%}
+diff --git a/snippets/header-drawer.liquid b/snippets/header-drawer.liquid
+index c26e275..e0daddb 100644
+--- a/snippets/header-drawer.liquid
++++ b/snippets/header-drawer.liquid
+@@ -166,32 +166,28 @@
+                 -%}
+               </a>
+             {%- endif -%}
+-            {%- if localization.available_countries or localization.available_languages -%}
+-              <div class="menu-drawer__localization header-localization">
+-                {%- if localization.available_countries and localization.available_countries.size > 1 -%}
+-                  <localization-form>
+-                    {%- form 'localization', id: 'HeaderCountryMobileForm', class: 'localization-form' -%}
+-                      <div>
+-                        <h2 class="visually-hidden" id="HeaderCountryMobileLabel">
+-                          {{ 'localization.country_label' | t }}
+-                        </h2>
+-                        {%- render 'country-localization', localPosition: 'HeaderCountryMobile' -%}
+-                      </div>
+-                    {%- endform -%}
+-                  </localization-form>
+-                {% endif %}
+-
+-                {%- if localization.available_languages and localization.available_languages.size > 1 -%}
+-                  <localization-form>
+-                    {%- form 'localization', id: 'HeaderLanguageMobileForm', class: 'localization-form' -%}
+-                      <div>
+-                        <h2 class="visually-hidden" id="HeaderLanguageMobileLabel">
+-                          {{ 'localization.language_label' | t }}
+-                        </h2>
+-                        {%- render 'language-localization', localPosition: 'HeaderLanguageMobile' -%}
+-                      </div>
+-                    {%- endform -%}
+-                  </localization-form>
++            {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
++              <div class="flex flex-wrap items-center gap-2 large-up-hide">
++                {%- if localization.available_countries.size > 1 -%}
++                  <details-disclosure>
++                    {%- render 'ds-market-selector',
++                      id: 'HeaderCountryMobile',
++                      show_country: true,
++                      detailed: true,
++                      placement: 'top-start',
++                      group: 'HeaderMarketMobile'
++                    -%}
++                  </details-disclosure>
++                {%- endif -%}
++                {%- if localization.available_languages.size > 1 -%}
++                  <details-disclosure>
++                    {%- render 'ds-market-selector',
++                      id: 'HeaderLanguageMobile',
++                      show_language: true,
++                      placement: 'top-start',
++                      group: 'HeaderMarketMobile'
++                    -%}
++                  </details-disclosure>
+                 {%- endif -%}
+               </div>
+             {%- endif -%}
+diff --git a/snippets/language-localization.liquid b/snippets/language-localization.liquid
+deleted file mode 100644
+index fca07bc..0000000
+--- a/snippets/language-localization.liquid
++++ /dev/null
+@@ -1,50 +0,0 @@
+-{%- comment -%}
+-  Renders the language picker for the localization form
+-
+-  Accepts:
+-    - localPosition: pass in the position in which the form is coming up to create specific IDs
+-{%- endcomment -%}
+-
+-<div class="disclosure">
+-  <button
+-    type="button"
+-    class="disclosure__button localization-form__select localization-selector d-btn theme-label-bold before:hidden after:hidden {% if localPosition contains 'Footer' %}d-btn-outline{% else %}d-btn-ghost{% endif %}"
+-    aria-expanded="false"
+-    aria-controls="{{ localPosition }}List"
+-    aria-describedby="{{ localPosition }}Label"
+-  >
+-    <span>{{ localization.language.endonym_name | capitalize }}</span>
+-  </button>
+-  <div class="disclosure__list-wrapper plt-surface-reset language-selector" hidden>
+-    <ul id="{{ localPosition }}List" role="list" class="disclosure__list list-unstyled">
+-      {%- for language in localization.available_languages -%}
+-        <li class="disclosure__item" tabindex="-1">
+-          <!-- LANGUAGE LOCALIZATION -->
+-          <!-- RENDERING FROM snippets/language-localization.liquid -->
+-          <a
+-            class="disclosure__link d-link d-link-hover"
+-            href="#"
+-            hreflang="{{ language.iso_code }}"
+-            lang="{{ language.iso_code }}"
+-            {% if language.iso_code == localization.language.iso_code %}
+-              aria-current="true"
+-            {% endif %}
+-            data-value="{{ language.iso_code }}"
+-          >
+-            <span
+-              {% if language.iso_code != localization.language.iso_code %}
+-                class="visibility-hidden"
+-              {% endif %}
+-            >
+-              {{- 'icon-checkmark.svg' | inline_asset_content -}}
+-            </span>
+-            <span>
+-              {{ language.endonym_name | capitalize }}
+-            </span>
+-          </a>
+-        </li>
+-      {%- endfor -%}
+-    </ul>
+-  </div>
+-</div>
+-<input type="hidden" name="locale_code" value="{{ localization.language.iso_code }}">
+diff --git a/tools/snippet-harness/cases/header-bar.mjs b/tools/snippet-harness/cases/header-bar.mjs
+index ad8fc28..22010d2 100644
+--- a/tools/snippet-harness/cases/header-bar.mjs
++++ b/tools/snippet-harness/cases/header-bar.mjs
+@@ -106,7 +106,7 @@ export default async ({engine}) => {
+   const dropdown = await render('dropdown');
+ 
+   return `${productionRoot}
+-${['component-list-menu.css', 'component-menu-drawer.css', 'component-localization-form.css', 'plt-header-nav-compat.css'].map(sheet).join('\n')}
++${['component-list-menu.css', 'component-menu-drawer.css', 'plt-header-nav-compat.css'].map(sheet).join('\n')}
+ <template id="mega"><div class="shopify-section section-header">${mega}</div></template>
+ <template id="dropdown"><div class="shopify-section section-header">${dropdown}</div></template>
+ <div id="stage"></div>
+@@ -179,7 +179,7 @@ export async function verify({root}) {
+               label: info(el.querySelector('span')),
+               caret: el.querySelector('svg') && info(el.querySelector('svg')),
+             })),
+-            selectors: visible('.disclosure__button').map(info),
++            selectors: visible('plt-market-selector summary').map(info),
+           };
+         });
+ 
+diff --git a/tools/snippet-harness/cases/header-market-selector.mjs b/tools/snippet-harness/cases/header-market-selector.mjs
+new file mode 100644
+index 0000000..c624721
+--- /dev/null
++++ b/tools/snippet-harness/cases/header-market-selector.mjs
+@@ -0,0 +1,202 @@
++// WP-04 (C22b): header and drawer country/language selectors on the DS MarketSelector (ds-market-selector, U11).
++//
++// Renders the real section with 12 countries, the production root scale, base.css in @layer legacy and the sheets the
++// header still loads, and drives the production scripts (global.js, details-disclosure.js). Checks the native
++// localization forms, flags, currencies, popular countries first, the filter, focus out / Escape, the drawer (its
++// MenuDrawer handlers must ignore the selector) and that every panel stays on screen.
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
++import {pathToFileURL} from 'node:url';
++import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
++import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
++
++const CASE = 'header-market-selector';
++const read = (file) => fs.readFileSync(path.join(process.cwd(), file), 'utf8');
++
++const country = ([iso_code, name, currency, symbol, popular = false]) => ({
++  iso_code,
++  name,
++  currency: {iso_code: currency, symbol},
++  'popular?': popular,
++});
++const countries = [
++  ['AU', 'Australia', 'AUD', '$'],
++  ['BE', 'Belgium', 'EUR', '€'],
++  ['CA', 'Canada', 'CAD', '$', true],
++  ['FR', 'France', 'EUR', '€'],
++  ['DE', 'Germany', 'EUR', '€'],
++  ['IE', 'Ireland', 'EUR', '€'],
++  ['MX', 'México', 'MXN', '$'],
++  ['NL', 'Netherlands', 'EUR', '€'],
++  ['PT', 'Portugal', 'EUR', '€'],
++  ['ES', 'Spain', 'EUR', '€'],
++  ['GB', 'United Kingdom', 'GBP', '£'],
++  ['US', 'United States', 'USD', '$', true],
++].map(country);
++
++const scope = {
++  section: {
++    id: 'header-harness',
++    blocks: [],
++    settings: {
++      logo_position: 'middle-left',
++      mobile_logo_position: 'center',
++      menu: {links: [{title: 'Blog', handle: 'blog', url: '/blogs/news', links: []}]},
++      menu_type_desktop: 'mega',
++      sticky_header_type: 'none',
++      color_scheme: 'scheme-4',
++      enable_country_selector: true,
++      enable_language_selector: true,
++      margin_bottom: 0,
++      padding_top: 20,
++      padding_bottom: 12,
++    },
++  },
++  settings: {predictive_search_enabled: false, inputs_shadow_vertical_offset: 0},
++  shop: {name: 'Play Love Toys', customer_accounts_enabled: true},
++  routes: {root_url: '/', cart_url: '/cart', search_url: '/search', account_login_url: '/account/login'},
++  request: {page_type: 'page'},
++  search: {terms: ''},
++  cart: {item_count: 0},
++  localization: {
++    country: countries.at(-1),
++    language: {iso_code: 'en', endonym_name: 'english'},
++    available_countries: countries,
++    available_languages: [
++      {iso_code: 'en', endonym_name: 'english'},
++      {iso_code: 'es', endonym_name: 'español'},
++    ],
++  },
++};
++
++const productionRoot = `<style data-harness="production-root">
++  :root { --font-body-scale: 1.1; }
++  *, *::before, *::after { box-sizing: inherit; }
++  html { box-sizing: border-box; font-size: max(62.5%, calc(1.1 * 0.8 * 62.5%)); }
++  body { margin: 0; font-size: max(16px, 1.5rem); letter-spacing: 0.06rem; min-height: 100vh; }
++  .color-scheme-4 { --color-foreground: 255,255,255; --color-background: 28,34,40; }
++  @media screen and (min-width: 1216px) { html { font-size: calc(1.1 * 1.2 * 62.5%); } }
++</style>`;
++const sheet = (file) => `<style data-source="${file}">${read(`assets/${file}`)}</style>`;
++
++export default async ({engine}) => {
++  engine.registerFilter('inline_asset_content', (file) => read(path.join('assets', file)).trim());
++  engine.registerFilter('stylesheet_tag', () => '');
++  const source = read('sections/header.liquid');
++  const bar = source
++    .slice(0, source.indexOf('{%- capture same_as_raw -%}'))
++    .replace(/\{%-? style -?%\}/g, '<style>')
++    .replace(/\{%-? endstyle -?%\}/g, '</style>')
++    .replace(/<link rel="stylesheet"[^\n]*\n/g, '')
++    .replace(/<script src=[^\n]*\n/g, '');
++  const html = await engine.parseAndRender(bar, scope, {globals: scope});
++  return `${productionRoot}
++${['component-list-menu.css', 'component-menu-drawer.css', 'plt-header-nav-compat.css'].map(sheet).join('\n')}
++<script>document.documentElement.classList.add('js')</script>
++<div class="shopify-section section-header" id="stage">${html}</div>
++<button id="outside">Outside</button>
++<script>window.Shopify = {}; ${read('assets/global.js')}</script>
++<script>${read('assets/details-disclosure.js')}</script>`;
++};
++
++export async function verify({root}) {
++  for (const file of ['localization-form.js', 'localization-country-flags.js', 'component-localization-form.css']) {
++    assertRetiredAsset(root, file);
++  }
++
++  const {chromium} = await import('playwright');
++  const browser = await chromium.launch({headless: true});
++  const shot = (page, name) =>
++    page.screenshot({path: path.join(path.dirname(harnessOutPath(root, CASE)), `${CASE}-${name}.png`)});
++  try {
++    for (const width of [375, 768, 990, 1440]) {
++      const drawer = width < 990;
++      const suffix = drawer ? 'Mobile' : '';
++      const page = await browser.newPage({viewport: {width, height: 800}});
++      const errors = [];
++      page.on('pageerror', (error) => errors.push(error.message));
++      await page.goto(pathToFileURL(harnessOutPath(root, CASE)).href);
++      if (drawer) {
++        await page.click('.header__icon--menu');
++        await page.waitForTimeout(500);
++      }
++      const details = (kind) => page.locator(`details:has(button[form="Header${kind}${suffix}-${kind.toLowerCase()}"])`).last();
++      const isOpen = (locator) => locator.evaluate((el) => el.open);
++      const inView = async (locator, tag) => {
++        const box = await locator.locator('ul').boundingBox();
++        assert(box.x >= 0 && box.x + box.width <= width && box.y >= 0 && box.y + box.height <= 800, `${width} ${tag}: panel on screen ${JSON.stringify(box)}`);
++        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `${width} ${tag}: no overflow`);
++      };
++
++      const country = details('Country');
++      const summary = country.locator('summary');
++      assert.match(await summary.innerText(), /^🇺🇸\s+\$ USD$/u, `${width}: flag and currency`);
++      assert.match(await summary.getAttribute('aria-label'), /United States \(USD\)/);
++      const {height} = await summary.boundingBox();
++      assert(height >= (drawer ? 44 : 24), `${width}: target ${height}px`);
++
++      const ink = await summary.evaluate((el) => {
++        const {color, backgroundColor, borderTopColor} = getComputedStyle(el);
++        return {color, backgroundColor, borderTopColor};
++      });
++      const light = (color) => {
++        const [r, g, b, alpha = 1] = color.match(/[\d.]+/g).map(Number);
++        return alpha > 0.5 && Math.min(r, g, b) > 200;
++      };
++      assert(!(light(ink.color) && light(ink.backgroundColor)), `${width}: readable summary ${JSON.stringify(ink)}`);
++      if (drawer) assert(!light(ink.borderTopColor), `${width}: visible outline on the light drawer`);
++
++      await summary.click();
++      assert(await isOpen(country), `${width}: opens`);
++      assert.equal(await country.locator('ul').evaluate((el) => el.scrollWidth - el.clientWidth), 0, `${width}: filter inside the panel`);
++      await page.waitForTimeout(300);
++      await inView(country, 'country');
++      await shot(page, `${width}-country`);
++      const options = () => country.locator('[data-plt-market-option]').evaluateAll((items) => items.filter((el) => el.checkVisibility()).map((el) => el.querySelector('button').value));
++      assert.deepEqual((await options()).slice(0, 3), ['CA', 'US', 'AU'], `${width}: popular first`);
++      assert.equal((await options()).length, 12);
++      const empty = country.locator('[data-plt-market-empty]');
++      assert.equal(await empty.isVisible(), false, `${width}: no empty message before filtering`);
++      const filter = country.locator('[data-plt-market-filter]');
++      await filter.fill('mexico');
++      assert.deepEqual(await options(), ['MX'], `${width}: filter ignores accents`);
++      await filter.fill('zzz');
++      assert(await empty.isVisible(), `${width}: empty message`);
++      await filter.fill('spain');
++
++      const submitted = page.evaluate(
++        () => new Promise((resolve) => document.addEventListener('submit', (event) => {
++          event.preventDefault();
++          resolve([event.target.id, event.submitter.name, event.submitter.value]);
++        }, {once: true})),
++      );
++      await country.locator('button[value="ES"]').click();
++      assert.deepEqual(await submitted, [`HeaderCountry${suffix}-country`, 'country_code', 'ES']);
++
++      await page.keyboard.press('Escape');
++      await page.waitForTimeout(600);
++      assert.equal(await isOpen(country), false, `${width}: Escape closes`);
++      assert(await summary.evaluate((el) => el === document.activeElement), `${width}: focus returns`);
++      assert.equal(await summary.getAttribute('aria-expanded'), 'false');
++      if (drawer) assert(await page.locator('#Details-menu-drawer-container').evaluate((el) => el.open), `${width}: drawer stays open`);
++
++      const language = details('Language');
++      await summary.click();
++      await language.locator('summary').click();
++      await page.waitForTimeout(100);
++      assert.deepEqual([await isOpen(country), await isOpen(language)], [false, true], `${width}: one panel at a time`);
++      await inView(language, 'language');
++      await shot(page, `${width}-language`);
++      if (!drawer) {
++        await page.focus('#outside');
++        await page.waitForTimeout(100);
++        assert.equal(await isOpen(language), false, `${width}: closes on focus out`);
++      }
++      assert.deepEqual(errors, []);
++      await page.close();
++    }
++  } finally {
++    await browser.close();
++  }
++}
