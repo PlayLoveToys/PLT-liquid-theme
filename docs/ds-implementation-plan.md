@@ -117,6 +117,7 @@ Detalle en [ds-wp-03-pdp.md](ds-wp-03-pdp.md) y [ds-wp-03-dropdown-swatches.md](
 - Hecho (R6): `assets/component-cart-items.css` retirada del tema, junto con el `<link>` comentado de `layout/theme.liquid` que era su única mención. Misma revisión que R5 y mismas guardas (`RETIRED_ASSET_FILENAMES`, `cart-page-shell`). Las fichas siguen `migrated`.
 - Hecho (R7): `assets/component-totals.css` retirada del tema. Sin consumidores; misma revisión que R5 y mismas guardas (`RETIRED_ASSET_FILENAMES`, `cart-page-shell`). Las fichas siguen `migrated`.
 - Hecho (R8): `assets/component-discounts.css` retirada del tema. Sin consumidores; misma revisión que R5 y mismas guardas (`RETIRED_ASSET_FILENAMES`, `cart-page-shell`). Las fichas siguen `migrated`.
+- Hecho (R18, 2026-12-08): `assets/cart.js` retirado del tema (script Dawn de la página de carrito: `cart-items`, `cart-remove-button`, `cart-note`). Sin consumidores (`inventory:ds`: `no-literal-reference`, 0 consumidores), sin referencia dinámica y sin ningún archivo que pinte sus elementos. El endpoint Ajax `/cart.js` de Shopify sigue en uso. Mismas guardas que R5 (`RETIRED_ASSET_FILENAMES`, `cart-page-shell`). Las fichas siguen `migrated`.
 - Mantener Shopify como motor de carrito/checkout; verificar moneda, descuentos, cantidades, eliminar líneas, vacíos, errores, sincronización drawer/página, regalos y checkout.
 
 ### WP-08 — Editorial y contenido
