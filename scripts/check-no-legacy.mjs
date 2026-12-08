@@ -58,6 +58,8 @@ const RETIRED_ASSET_FILENAMES = [
   'icon-cart-empty.svg',
   // R21: Dawn filled cart icon, without consumers (same inline bag glyph).
   'icon-cart.svg',
+  // R22: Dawn small close icon of the active facet pills, without consumers (filters render plt-filter-bar).
+  'icon-close-small.svg',
 ];
 
 const SKIP_DIR_NAMES = new Set([
