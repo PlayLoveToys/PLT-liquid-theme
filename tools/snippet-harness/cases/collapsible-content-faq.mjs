@@ -173,7 +173,7 @@ export default async ({engine}) => {
       if (settings.layout === 'row') {
         assert.match(
           flat,
-          new RegExp(`<div class="content-container color-${settings.container_color_scheme} gradient px-4 mb-4"\\s+data-plt-surface="${SURFACES[settings.container_color_scheme]}"[^>]*>\\s*>?\\s*${attrs}`),
+          new RegExp(`<div class="content-container color-${settings.container_color_scheme} gradient px-4 mb-4"\\s+data-plt-surface="${SURFACES[settings.container_color_scheme]}"[^>]*${attrs}\\s*>`),
           `${id}: row wrapper of ${b} with its container surface`,
         );
       } else {
