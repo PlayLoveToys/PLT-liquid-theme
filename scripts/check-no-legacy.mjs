@@ -52,6 +52,8 @@ const RETIRED_ASSET_FILENAMES = [
   'quick-add.js',
   // R18: Dawn cart page script, without consumers (the lines are <plt-cart-line> and plt-cart-drawer-bridge.js owns the mutations).
   'cart.js',
+  // R19: empty Dawn constants script, without consumers (snippets/_global-constants.liquid defines the constants inline).
+  'constants.js',
 ];
 
 const SKIP_DIR_NAMES = new Set([
