@@ -513,26 +513,25 @@
     {
       "id": "image-banner",
       "source": "sections/image-banner.liquid",
-      "status": "pending",
+      "status": "migrated",
       "work_package": "WP-06",
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Hero"
-        ]
+            "Hero (anatomy d-hero plt-hero with the U6 banner hooks: height, adapt, position, alignment, overlay, copy box on the base surface, below, split/stack, media only)",
+            "Headline scale (U1)"
+          ]
       },
-      "legacy_dependencies": [
-        "section-image-banner.css"
-      ],
+      "legacy_dependencies": [],
       "consumers": [
         "templates/blog.custom-blog.json",
         "templates/metaobject/html_pages.json"
       ],
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "image-banner-hero harness (C40): renders the real section with the settings of both consumer templates, two images stacked on mobile, two images side by side and no image. No Dawn sheet, <style>, Dawn classes or dead links; hooks per setting; block order, editor attributes and inline rich text kept; media only without content or overlay; image priority, sizes, alt and dimensions. At 375 and 1440 px: heights, photo proportions, copy under or over the media, position and alignment, overlay strength, box surface, text >= 14 px, no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
       },
-      "note": "C40 was blocked on U6 from 2026-12-06 to 2026-12-08: the DS Hero (contract: required heading, optional eyebrow/body/one image/two actions; anatomy d-hero plt-hero with an absolute full-bleed media, fixed plt-hero__overlay, white copy on the gradient, start-aligned copy, content-driven height, fixed theme-headline-lg / theme-body-lg, escaped text) has no variant for the section's presentation settings: image_2 (two media, stacked on mobile), image_height adapt/small/medium/large, image_overlay_opacity, image_behavior, desktop_content_position (9), desktop/mobile content alignment, show_text_box + color_scheme, show_text_below, heading_size (5, U1), text_style (3), inline_richtext heading/text. Neither consumer fits: blog.custom-blog (adapt, text box, text below on mobile, centered) and metaobject/html_pages (image-only logo banner without the required heading, adapt). U6 is done in the DS (PLT-design-system#47, merge bf8e80a, 2026-12-08); pinned by P6 (2026-12-08). C40 is executable."
+      "note": "C40 (2026-12-08, after U6 and P6): the section writes the DS Hero anatomy itself (not snippets/ds-hero.liquid) to keep the editor order and attributes of its blocks and their inline rich text. text_style maps to theme-body-lg / text-xl / theme-label-bold. image_behavior removed from the schema and both templates (no DS variant; none in main, stage and dev-ai). color_scheme stays in the schema without effect until C80a maps schemes to surfaces: the box is on the base surface. Visible changes: the box also shows on mobile; copy under the photo on mobile sits on the Hero gradient; a button without a link is not rendered; without images the Hero gradient replaces the Dawn placeholder drawing; a media-only banner has no overlay; copy without a box is white and needs enough overlay. section-image-banner.css is still loaded by email-signup-banner. Guarded in check-no-legacy."
     },
     {
       "id": "image-with-text",

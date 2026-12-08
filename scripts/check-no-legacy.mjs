@@ -124,6 +124,10 @@ const GUARDED_FILES = {
     /(?:section-image-banner|component-slider|component-slideshow)\.css|slideshow-component|\{%-?\s*style\b|<style\b|class="[^"]*(?<![\w-])(?:slideshow[\w-]*|slider[\w-]*|banner[\w-]*|button|button--[\w-]+|content-container[\w-]*|gradient|placeholder|inline-richtext|rte|h[0-6]|hxl|hxxl)(?=[\s"])/,
   'snippets/ds-hero.liquid':
     /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:banner[\w-]*|button|button--[\w-]+|rte|inline-richtext|h[0-6]|hxl|hxxl)(?=[\s"])/,
+  // C40: image-banner on the DS Hero with its banner hooks (U6) and the headline scale (U1); no Dawn banner sheet,
+  // <style> blocks, color-scheme box, Dawn heading/text classes, scroll animations or aria-disabled links.
+  'sections/image-banner.liquid':
+    /(?:section|component)-[\w-]+\.css|\{%-?\s*style\b|<style\b|aria-disabled|class="[^"]*(?<![\w-])(?:banner[\w-]*|media|button|button--[\w-]+|content-container[\w-]*|gradient|color-[\w-]+|placeholder|inline-richtext|rte|page-width|scroll-trigger|animate--[\w-]+|h[0-6]|hxl|hxxl)(?=[\s"])|color-\{\{/,
   // C41: image-with-text on the DS SplitCta (ds-split-cta); trimmed schema, no Dawn image-with-text sheet, padding
   // <style> or grid/color-scheme classes.
   'sections/image-with-text.liquid':
