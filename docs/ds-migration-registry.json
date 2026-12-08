@@ -40,31 +40,32 @@
         "functional_tests": "multicolumn-carousel harness (C44a): renders the real section as a five-column mobile swipe (four columns from 64rem, hxxl heading, primary background, section button), a three-column static grid (two on mobile, h2 heading, centered, a column button without a link) and one heading per heading_size. Static: no SliderComponent, Dawn multicolumn/slider sheets, page-width, scroll animations, rte / inline-richtext or aria-disabled; heading_size → five DS headline classes; ds-carousel root with plt-carousel--grid-lg and --plt-carousel-columns; translated nav labels with icons; column text in plt-prose; buttons only with label and link. Browser: at 375 px the track scrolls with 80 % peek slides and Next brings column 2 to the start; at 1440 px a four-column grid with the nav hidden; the static grid follows columns_mobile / columns_desktop; no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
       },
-      "note": "PR #68/#69; cinco heading_size pendientes; C44a (2026-12-07): five heading sizes on the DS headline scale (U1), column text in plt-prose, mobile swipe on the DS Carousel (plt-carousel--grid-lg) instead of Dawn SliderComponent; buttons without a link no longer render. Stays partial for EX-1 (color scheme)."
+      "note": "PR #68/#69; cinco heading_size pendientes; C44a (2026-12-07): five heading sizes on the DS headline scale (U1), column text in plt-prose, mobile swipe on the DS Carousel (plt-carousel--grid-lg) instead of Dawn SliderComponent; buttons without a link no longer render. Stays partial for EX-1 (color scheme). C44b (2026-12-08): body moved to snippets/ds-multicolumn.liquid, shared with multicolumn-2x2; same markup, with the padding style element inside the color wrapper."
     },
     {
       "id": "multicolumn-2x2",
       "source": "sections/multicolumn-2x2.liquid",
-      "status": "pending",
+      "status": "migrated",
       "work_package": "WP-06",
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Card",
-          "Carousel"
+          "Card (d-card)",
+          "Button",
+          "Carousel (ds-carousel with plt-carousel--grid-lg, mobile-only)",
+          "Headline scale (theme-headline-sm/-lg/-xl/-2xl/-3xl, U1)",
+          "RichText (plt-prose) for the column text"
         ]
       },
-      "legacy_dependencies": [
-        "section-multicolumn.css",
-        "component-slider.css"
-      ],
+      "legacy_dependencies": [],
       "consumers": [
         "templates/metaobject/html_pages.json"
       ],
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "multicolumn-2x2 harness (C44b): renders the real section as the html_pages.json instance, a 2x2 grid with an h1 heading and a mobile swipe. Static: no SliderComponent, Dawn sheets or classes, aria-disabled links or Shopify color scheme; heading_tag × heading_size → tag and DS headline class; schema ids unchanged. Browser at 375 and 1440 px: columns, section padding, swipe on mobile and grid on desktop, no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
-      }
+      },
+      "note": "C44b (2026-12-08): body shared with multicolumn in snippets/ds-multicolumn.liquid. heading_size h3 / h4 are below the DS scale and take theme-headline-sm. Padding and background_style, declared but never applied by the Dawn version, now take effect; color_scheme stays without effect (no new use of EX-1). A button without a link no longer renders."
     },
     {
       "id": "main-product",
