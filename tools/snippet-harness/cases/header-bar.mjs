@@ -119,13 +119,17 @@ ${['component-list-menu.css', 'component-menu-drawer.css', 'component-localizati
 };
 
 export async function verify({root}) {
-  // R20: Dawn's empty cart icon is retired. snippets/icon-accordion.liquid builds file names from the merchant's icon
-  // setting (cart_empty -> icon-cart-empty.svg), so no section or block may offer that value either.
+  // R20/R21: Dawn's cart icons are retired. snippets/icon-accordion.liquid builds file names from the merchant's icon
+  // setting (cart_empty -> icon-cart-empty.svg, cart -> icon-cart.svg), so no section or block may offer those values.
   assertRetiredAsset(root, 'icon-cart-empty.svg');
+  assertRetiredAsset(root, 'icon-cart.svg');
   for (const dir of ['sections', 'blocks', 'snippets', 'templates']) {
     for (const file of fs.readdirSync(path.join(root, dir), {recursive: true})) {
       if (!/\.(?:liquid|json)$/.test(file)) continue;
-      assert.doesNotMatch(fs.readFileSync(path.join(root, dir, file), 'utf8'), /['"]cart[_-]empty['"]/, `${dir}/${file}`);
+      const source = fs.readFileSync(path.join(root, dir, file), 'utf8');
+      assert.doesNotMatch(source, /['"]cart[_-]empty['"]/, `${dir}/${file}`);
+      // 'cart' is also a template name and a form id: only a schema option, a saved icon setting or a render argument counts.
+      assert.doesNotMatch(source, /"(?:value|default|icon(?:_\d+)?)"\s*:\s*"cart"|\bicon:\s*['"]cart['"]/, `${dir}/${file}`);
     }
   }
 

@@ -56,6 +56,8 @@ const RETIRED_ASSET_FILENAMES = [
   'constants.js',
   // R20: Dawn empty cart icon, without consumers (the header paints one inline bag glyph in every cart state).
   'icon-cart-empty.svg',
+  // R21: Dawn filled cart icon, without consumers (same inline bag glyph).
+  'icon-cart.svg',
 ];
 
 const SKIP_DIR_NAMES = new Set([
