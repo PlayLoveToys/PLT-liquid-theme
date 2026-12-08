@@ -62,6 +62,8 @@ const RETIRED_ASSET_FILENAMES = [
   'icon-close-small.svg',
   // R23: Dawn copy icon of the share button, without consumers (snippets/share-button.liquid paints share-hub-icon.svg).
   'icon-copy.svg',
+  // R24: Dawn minus icon of the quantity buttons, without consumers (quantities render plt-quantity-selector).
+  'icon-minus.svg',
 ];
 
 const SKIP_DIR_NAMES = new Set([

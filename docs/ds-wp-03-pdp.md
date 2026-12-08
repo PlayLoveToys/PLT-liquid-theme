@@ -163,3 +163,5 @@ Done: 3.1, 3.2, 3.3a–d, 3.3e bridge (C10 + C11 combined listings and high-vari
 R11 (2026-12-07): `assets/component-show-more.css` deleted (no consumers). The "show more" button of the volume pricing list keeps `component-volume-pricing.css` and `show-more.js`; the `pdp-title-price` harness asserts the retirement.
 
 R23 (2026-12-08): `assets/icon-copy.svg` deleted (no consumers). The share button keeps `share-hub-icon.svg`, also on its copy control; the `main-product-pdp-shell` harness asserts the retirement.
+
+R24 (2026-12-08): `assets/icon-minus.svg` deleted (no consumers). Quantities render `plt-quantity-selector`, which draws its own buttons; the `main-product-quantity` harness asserts the retirement.
