@@ -68,6 +68,8 @@ const RETIRED_ASSET_FILENAMES = [
   'icon-pause.svg',
   // R26: Dawn plus icon of the quantity buttons, without consumers (quantities render plt-quantity-selector).
   'icon-plus.svg',
+  // R27: Dawn share icon of the share button, without consumers (snippets/share-button.liquid paints share-hub-icon.svg).
+  'icon-share.svg',
 ];
 
 const SKIP_DIR_NAMES = new Set([
