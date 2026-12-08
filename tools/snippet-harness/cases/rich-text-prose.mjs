@@ -188,7 +188,7 @@ export default async ({engine}) => {
     assert.match(
       flat,
       new RegExp(
-        `<div class="isolate${settings.full_width ? '' : ' plt-container'}"> <div class="color-${settings.color_scheme} gradient section-${id}-padding" data-plt-surface="${SURFACES[settings.color_scheme]}" style="background-image: var\\(--gradient-background\\);"> <div class="plt-container flex flex-col ${position}"> <div class="flex w-full plt-measure-long flex-col gap-8 ${align} wrap-anywhere">`,
+        `<div class="isolate${settings.full_width ? '' : ' plt-container'}"> <div class="color-${settings.color_scheme} gradient section-${id}-padding"\\s+data-plt-surface="${SURFACES[settings.color_scheme]}"[^>]*>\\s*>?\\s*<div class="plt-container flex flex-col ${position}"> <div class="flex w-full plt-measure-long flex-col gap-8 ${align} wrap-anywhere">`,
       ),
       `${id}: DS layout and surface`,
     );

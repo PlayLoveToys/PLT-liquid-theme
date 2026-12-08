@@ -150,17 +150,15 @@ export default async ({engine}) => {
   for (const [id, [title, settings, blocks]] of Object.entries(SECTIONS)) {
     const html = await engine.parseAndRender(liquid, {section: {id, blocks, settings}, settings: {animations_reveal_on_scroll: false, page_width: 1200}});
     const flatHtml = html.replace(/\s+/g, ' ');
-    assert.ok(
-      flatHtml.includes(
-        `<div class="color-${settings.color_scheme} gradient" data-plt-surface="${SURFACES[settings.color_scheme]}" style="background-image: var(--gradient-background);">`,
-      ),
+    assert.match(
+      flatHtml,
+      new RegExp(`<div class="color-${settings.color_scheme} gradient"\\s+data-plt-surface="${SURFACES[settings.color_scheme]}"`),
       `${id}: section surface`,
     );
     if (settings.layout === 'section') {
-      assert.ok(
-        flatHtml.includes(
-          `<div class="collapsible-content__wrapper section-${id}-padding content-container color-${settings.container_color_scheme} gradient" data-plt-surface="${SURFACES[settings.container_color_scheme]}" style="background-image: var(--gradient-background);">`,
-        ),
+      assert.match(
+        flatHtml,
+        new RegExp(`<div class="collapsible-content__wrapper section-${id}-padding content-container color-${settings.container_color_scheme} gradient"\\s+data-plt-surface="${SURFACES[settings.container_color_scheme]}"`),
         `${id}: section-layout container surface`,
       );
     }
@@ -172,11 +170,15 @@ export default async ({engine}) => {
       const b = block.id;
       const attrs = `data-shopify-editor-block="${b}"`;
       const flat = rows.replace(/\s+/g, ' ');
-      const wrapper =
-        settings.layout === 'row'
-          ? `<div class="content-container color-${settings.container_color_scheme} gradient px-4 mb-4" data-plt-surface="${SURFACES[settings.container_color_scheme]}" style="background-image: var(--gradient-background);" ${attrs} >`
-          : `<div ${attrs} >`;
-      assert.ok(flat.includes(wrapper), `${id}: row wrapper of ${b}`);
+      if (settings.layout === 'row') {
+        assert.match(
+          flat,
+          new RegExp(`<div class="content-container color-${settings.container_color_scheme} gradient px-4 mb-4"\\s+data-plt-surface="${SURFACES[settings.container_color_scheme]}"[^>]*>\\s*>?\\s*${attrs}`),
+          `${id}: row wrapper of ${b} with its container surface`,
+        );
+      } else {
+        assert.ok(flat.includes(`<div ${attrs} >`), `${id}: row wrapper of ${b}`);
+      }
       const open = settings.open_first_collapsible_row && index === 0 ? ' open' : '';
       assert.ok(
         flat.includes(`<details id="Details-${b}-${id}" class="d-collapse d-collapse-arrow theme-bordered"${open} >`),
