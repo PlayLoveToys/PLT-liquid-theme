@@ -46,6 +46,8 @@ const RETIRED_ASSET_FILENAMES = [
   'section-image-grid.css',
   // R15: deprecated font loading sheet, without consumers (theme.liquid stopped loading it; no file adds the fonts-loaded class).
   'font-loading.css',
+  // R16: Dawn multicolumn sheet, without consumers since C44b (both sections render snippets/ds-multicolumn.liquid).
+  'section-multicolumn.css',
 ];
 
 const SKIP_DIR_NAMES = new Set([

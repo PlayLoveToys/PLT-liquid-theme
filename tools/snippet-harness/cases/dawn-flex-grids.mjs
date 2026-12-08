@@ -1,5 +1,5 @@
 /**
- * Dawn flex grids: search, related-products, footer, multicolumn, PDP 2-col, mobile gallery nowrap.
+ * Dawn flex grids: search, related-products, footer, three-column list, PDP 2-col, mobile gallery nowrap.
  * LEGACY_LAYER=import (default in run-harness-cases via render).
  */
 import assert from 'node:assert/strict';
@@ -23,6 +23,8 @@ export default async () => {
   assertRetiredAsset(process.cwd(), 'section-image-grid.css');
   // R15: the deprecated font loading sheet is retired; theme.liquid no longer loads it.
   assertRetiredAsset(process.cwd(), 'font-loading.css');
+  // R16: the Dawn multicolumn sheet is retired; the three-column zone below keeps covering the base.css grid.
+  assertRetiredAsset(process.cwd(), 'section-multicolumn.css');
 
   // Standard (2026-12-07): every media background is the DS --plt-media-background (white by default), also in the
   // Dawn base.css rules that still wrap theme media.
@@ -33,12 +35,10 @@ export default async () => {
     assert.deepEqual(backgrounds, ['background-color: var(--plt-media-background, #fff);'], `base.css ${selector}: white media background`);
   }
 
-  const sliderCss = ['component-slider.css', 'section-multicolumn.css']
-    .map((file) => {
-      const css = fs.readFileSync(path.join(process.cwd(), 'assets', file), 'utf8');
-      return `<style data-source="${file}">${css}</style>`;
-    })
-    .join('\n');
+  const sliderCss = `<style data-source="component-slider.css">${fs.readFileSync(
+    path.join(process.cwd(), 'assets', 'component-slider.css'),
+    'utf8',
+  )}</style>`;
 
   const search = dawnList(
     gridItems(8, 'Result'),
@@ -53,10 +53,7 @@ export default async () => {
     (_, i) =>
       `<div class="footer-block grid__item"><h2 class="footer-block__heading">Column ${i + 1}</h2><p>Links</p></div>`,
   ).join('')}</div>`;
-  const multicolumn = dawnList(
-    gridItems(3, 'Value'),
-    'multicolumn-list grid grid--1-col-tablet-down grid--3-col-desktop',
-  );
+  const threeColumn = dawnList(gridItems(3, 'Value'), 'grid grid--1-col-tablet-down grid--3-col-desktop');
 
   const gallerySlides = Array.from(
     {length: 4},
@@ -76,7 +73,7 @@ export default async () => {
   <section data-zone="search" id="sub-search">${search}</section>
   <section data-zone="related" id="sub-related">${related}</section>
   <section data-zone="footer" id="sub-footer">${footer}</section>
-  <section data-zone="multicolumn" id="sub-multicolumn">${multicolumn}</section>
+  <section data-zone="three-column" id="sub-three-column">${threeColumn}</section>
   <section data-zone="pdp" id="sub-pdp">${pdp}</section>
   <section data-zone="gallery" id="sub-gallery">${gallery}</section>
 </section>`;
@@ -119,7 +116,7 @@ export async function verify({root}) {
     await probeRow(page1440, '#sub-search ul.grid', 4);
     await probeRow(page1440, '#sub-related ul.grid', 4);
     await probeRow(page1440, '#sub-footer .footer__blocks-wrapper', 3);
-    await probeRow(page1440, '#sub-multicolumn ul.grid', 3);
+    await probeRow(page1440, '#sub-three-column ul.grid', 3);
 
     const pdpCols = await page1440.evaluate(() => {
       const row = document.querySelector('#sub-pdp .product.grid');
