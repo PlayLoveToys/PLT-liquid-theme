@@ -1,4 +1,5 @@
-// WP-06 (C44a): sections/multicolumn.liquid on DS primitives.
+// WP-06 (C44a): sections/multicolumn.liquid on DS primitives (body in snippets/ds-multicolumn.liquid since C44b).
+// The fixtures and Shopify tag stubs are exported for the multicolumn-2x2 case.
 //
 // Renders the real section (schema stripped) three ways: a mobile swipe with five columns (DS Carousel with
 // plt-carousel--grid-lg, four columns from 64rem, the largest heading size and a section button), a static grid of
@@ -24,7 +25,7 @@ const image = (fill, label) => ({
   alt: label,
 });
 
-const column = (n, settings = {}) => ({
+export const column = (n, settings = {}) => ({
   type: 'column',
   shopify_attributes: `data-shopify-editor-block="col-${n}"`,
   settings: {
@@ -39,7 +40,7 @@ const column = (n, settings = {}) => ({
   },
 });
 
-const base = {
+export const base = {
   title: 'Why shop with us',
   heading_size: 'h1',
   image_width: 'full',
@@ -72,7 +73,7 @@ const SECTIONS = {
 
 const SIZES = {h2: 'theme-headline-sm', h1: 'theme-headline-lg', h0: 'theme-headline-xl', hxl: 'theme-headline-2xl', hxxl: 'theme-headline-3xl'};
 
-const DAWN_ROOT = `<style data-harness="dawn-root-type">
+export const DAWN_ROOT = `<style data-harness="dawn-root-type">
   :root { --font-body-scale: 1.1; --font-scale-mobile: 0.8; --font-scale-tablet: 1; --font-scale-desktop: 1.1; --font-scale-widescreen: 1.2; --font-scale-fullhd: 1.3; --page-width: 160rem; }
   html { font-size: calc(var(--font-body-scale) * var(--font-scale-mobile) * 62.5%); }
   body { font-size: 1.5rem; margin: 0; }
@@ -82,11 +83,11 @@ const DAWN_ROOT = `<style data-harness="dawn-root-type">
   @media screen and (min-width: 1408px) { html { font-size: calc(var(--font-body-scale) * var(--font-scale-fullhd) * 62.5%); } }
 </style>`;
 
-const DAWN_SHEETS = /(?:section-multicolumn|component-slider)\.css/;
-const DAWN_CLASSES =
+export const DAWN_SHEETS = /(?:section-multicolumn|component-slider)\.css/;
+export const DAWN_CLASSES =
   /class="[^"]*(?<![\w-])(?:multicolumn[\w-]*|slider[\w-]*|page-width|scroll-trigger|animate--[\w-]+|rte|inline-richtext|h[0-6]|h0|hxl|hxxl)(?=[\s"])/;
 
-export default async ({engine}) => {
+export function registerShopify(engine) {
   // Shopify {% style %} renders its body inside a <style> element.
   engine.registerTag('style', {
     parse(_token, remaining) {
@@ -114,12 +115,18 @@ export default async ({engine}) => {
     if (opts.sizes) attrs.push(`sizes="${opts.sizes}"`);
     return `<img ${attrs.join(' ')}>`;
   });
+}
+
+export default async ({engine}) => {
+  registerShopify(engine);
 
   const root = process.cwd();
   const source = fs.readFileSync(path.join(root, 'sections/multicolumn.liquid'), 'utf8');
-  assert.match(source, /render 'ds-carousel'/);
-  assert.match(source, /render 'plt-prose'/);
-  assert.doesNotMatch(source, /<slider-component|slider-counter/, 'no Dawn SliderComponent');
+  const shared = fs.readFileSync(path.join(root, 'snippets/ds-multicolumn.liquid'), 'utf8');
+  assert.match(source, /render 'ds-multicolumn', section: section/);
+  assert.match(shared, /render 'ds-carousel'/);
+  assert.match(shared, /render 'plt-prose'/);
+  assert.doesNotMatch(source + shared, /<slider-component|slider-counter/, 'no Dawn SliderComponent');
   const liquid = source.replace(/\{% schema %\}[\s\S]*/, '');
 
   const render = (id, settings, blocks) =>

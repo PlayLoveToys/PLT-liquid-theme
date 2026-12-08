@@ -46,6 +46,26 @@ const RETIRED_ASSET_FILENAMES = [
   'section-image-grid.css',
   // R15: deprecated font loading sheet, without consumers (theme.liquid stopped loading it; no file adds the fonts-loaded class).
   'font-loading.css',
+  // R16: Dawn multicolumn sheet, without consumers since C44b (both sections render snippets/ds-multicolumn.liquid).
+  'section-multicolumn.css',
+  // R17: Dawn quick add modal script, without consumers since C32 (`standard` uses plt-quick-view-bridge.js; `bulk` uses modal-dialog and quick-add-bulk.js).
+  'quick-add.js',
+  // R18: Dawn cart page script, without consumers (the lines are <plt-cart-line> and plt-cart-drawer-bridge.js owns the mutations).
+  'cart.js',
+  // R19: empty Dawn constants script, without consumers (snippets/_global-constants.liquid defines the constants inline).
+  'constants.js',
+  // R20: Dawn empty cart icon, without consumers (the header paints one inline bag glyph in every cart state).
+  'icon-cart-empty.svg',
+  // R21: Dawn filled cart icon, without consumers (same inline bag glyph).
+  'icon-cart.svg',
+  // R22: Dawn small close icon of the active facet pills, without consumers (filters render plt-filter-bar).
+  'icon-close-small.svg',
+  // R23: Dawn copy icon of the share button, without consumers (snippets/share-button.liquid paints share-hub-icon.svg).
+  'icon-copy.svg',
+  // R24: Dawn minus icon of the quantity buttons, without consumers (quantities render plt-quantity-selector).
+  'icon-minus.svg',
+  // R25: Dawn pause icon of the slideshow autoplay button, without consumers (sections/slideshow.liquid has no autoplay).
+  'icon-pause.svg',
 ];
 
 const SKIP_DIR_NAMES = new Set([
@@ -69,14 +89,18 @@ const ALPINE_STORE_PATTERNS = [
  * Each pattern describes what must never come back.
  */
 const DAWN_IN_MIGRATED = /(?:section|component)-[\w-]+\.css|multicolumn-card|class="button\b/;
+// C44a: multicolumn on the DS Carousel (ds-carousel, plt-carousel--grid-lg) and the five-size headline scale; no
+// Dawn SliderComponent, page-width, scroll animations, rte / inline-richtext, Dawn heading sizes or aria-disabled links.
+const DAWN_IN_MULTICOLUMN = new RegExp(
+  `${DAWN_IN_MIGRATED.source}|<slider-component|slider-counter|aria-disabled|class="[^"]*(?<![\\w-])(?:page-width|scroll-trigger|animate--[\\w-]+|rte|inline-richtext|h0|hxl|hxxl)(?=[\\s"])`,
+);
 const GUARDED_FILES = {
   'sections/footer.liquid': /(?:section-footer|component-(?:newsletter|list-menu|list-social|list-payment))\.css|field__|list-menu__item|plt-gradient-background|<localization-form\b|render\s+['"](?:country|language)-localization['"]/,
   'snippets/social-icons.liquid': /list-social/,
-  // C44a: multicolumn on the DS Carousel (ds-carousel, plt-carousel--grid-lg) and the five-size headline scale; no
-  // Dawn SliderComponent, page-width, scroll animations, rte / inline-richtext, Dawn heading sizes or aria-disabled links.
-  'sections/multicolumn.liquid': new RegExp(
-    `${DAWN_IN_MIGRATED.source}|<slider-component|slider-counter|aria-disabled|class="[^"]*(?<![\\w-])(?:page-width|scroll-trigger|animate--[\\w-]+|rte|inline-richtext|h0|hxl|hxxl)(?=[\\s"])`,
-  ),
+  // C44a, C44b: multicolumn and multicolumn-2x2 share snippets/ds-multicolumn.liquid.
+  'sections/multicolumn.liquid': DAWN_IN_MULTICOLUMN,
+  'sections/multicolumn-2x2.liquid': DAWN_IN_MULTICOLUMN,
+  'snippets/ds-multicolumn.liquid': DAWN_IN_MULTICOLUMN,
   'sections/main-article.liquid': /field__(?:input|label)|class="button\b/,
   'snippets/buy-buttons.liquid': /button--(?:primary|secondary|full-width)|class="product-form__error-message-wrapper"/,
   'snippets/product-description.liquid': /(?:section|component)-[\w-]+\.css|class="[^"]*\brte\b/,
@@ -120,6 +144,10 @@ const GUARDED_FILES = {
     /(?:section-image-banner|component-slider|component-slideshow)\.css|slideshow-component|\{%-?\s*style\b|<style\b|class="[^"]*(?<![\w-])(?:slideshow[\w-]*|slider[\w-]*|banner[\w-]*|button|button--[\w-]+|content-container[\w-]*|gradient|placeholder|inline-richtext|rte|h[0-6]|hxl|hxxl)(?=[\s"])/,
   'snippets/ds-hero.liquid':
     /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:banner[\w-]*|button|button--[\w-]+|rte|inline-richtext|h[0-6]|hxl|hxxl)(?=[\s"])/,
+  // C40: image-banner on the DS Hero with its banner hooks (U6) and the headline scale (U1); no Dawn banner sheet,
+  // <style> blocks, color-scheme box, Dawn heading/text classes, scroll animations or aria-disabled links.
+  'sections/image-banner.liquid':
+    /(?:section|component)-[\w-]+\.css|\{%-?\s*style\b|<style\b|aria-disabled|class="[^"]*(?<![\w-])(?:banner[\w-]*|media|button|button--[\w-]+|content-container[\w-]*|gradient|color-[\w-]+|placeholder|inline-richtext|rte|page-width|scroll-trigger|animate--[\w-]+|h[0-6]|hxl|hxxl)(?=[\s"])|color-\{\{/,
   // C41: image-with-text on the DS SplitCta (ds-split-cta); trimmed schema, no Dawn image-with-text sheet, padding
   // <style> or grid/color-scheme classes.
   'sections/image-with-text.liquid':
@@ -264,8 +292,10 @@ function collectViolations() {
   const themeLiquid = path.join(root, 'layout', 'theme.liquid');
   if (fs.existsSync(themeLiquid)) {
     const body = fs.readFileSync(themeLiquid, 'utf8');
+    // Shopify's Ajax endpoint /cart.js and templates/cart.json are not the retired asset cart.js.
+    const loads = body.replace(/(?<!assets)\/cart\.js\b|cart\.json\b/g, '');
     for (const name of RETIRED_ASSET_FILENAMES) {
-      if (body.includes(name)) {
+      if (loads.includes(name)) {
         violations.push({
           kind: 'retired-asset-load',
           file: 'layout/theme.liquid',

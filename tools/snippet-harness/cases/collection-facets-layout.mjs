@@ -1,9 +1,11 @@
 /**
  * Collection sanity shell: facets-vertical + drawer facets bar (not Dawn sidebar flex).
  */
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 import {itemsPerRowEstimate} from '../lib/grid-layout.mjs';
 
@@ -94,6 +96,16 @@ export default async ({engine}) => {
 };
 
 export async function verify({root}) {
+  // R22: Dawn's active facet close icon is retired. snippets/icon-accordion.liquid builds file names from the merchant's
+  // icon setting (close_small -> icon-close-small.svg), so no section, block or template may offer or save that value.
+  assertRetiredAsset(root, 'icon-close-small.svg');
+  for (const dir of ['sections', 'blocks', 'snippets', 'templates']) {
+    for (const file of fs.readdirSync(path.join(root, dir), {recursive: true})) {
+      if (!/\.(?:liquid|json)$/.test(file)) continue;
+      assert.doesNotMatch(fs.readFileSync(path.join(root, dir, file), 'utf8'), /['"]close[_-]small['"]/, `${dir}/${file}`);
+    }
+  }
+
   const htmlPath = harnessOutPath(root, 'collection-facets-layout');
   const {chromium} = await import('playwright');
   const browser = await chromium.launch({headless: true});

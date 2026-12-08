@@ -46,7 +46,6 @@
 | PDP | `main-product` → `.product.grid.grid--2-col-tablet` | OK — harness `main-product-pdp-shell` |
 | Footer | `footer__blocks-wrapper grid grid--…` | OK — `dawn-flex-grids` |
 | Multicolumn / slideshow / blog sliders | `grid … slider--mobile` | OK — flex + nowrap utilities |
-| `multicolumn-2x2.liquid` | `div.grid.w-full` (wrapper Dawn) | OK — flex; `w-full` es utilidad TW |
 | `image-with-text` / `multirow` / `collapsible-content` | `grid grid--gapless grid--N-col…` | OK |
 | `featured-product.liquid` | `grid … isolate grid--2-col-tablet` | OK flex; ver nota `isolate` abajo |
 

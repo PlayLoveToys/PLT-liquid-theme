@@ -40,31 +40,32 @@
         "functional_tests": "multicolumn-carousel harness (C44a): renders the real section as a five-column mobile swipe (four columns from 64rem, hxxl heading, primary background, section button), a three-column static grid (two on mobile, h2 heading, centered, a column button without a link) and one heading per heading_size. Static: no SliderComponent, Dawn multicolumn/slider sheets, page-width, scroll animations, rte / inline-richtext or aria-disabled; heading_size → five DS headline classes; ds-carousel root with plt-carousel--grid-lg and --plt-carousel-columns; translated nav labels with icons; column text in plt-prose; buttons only with label and link. Browser: at 375 px the track scrolls with 80 % peek slides and Next brings column 2 to the start; at 1440 px a four-column grid with the nav hidden; the static grid follows columns_mobile / columns_desktop; no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
       },
-      "note": "PR #68/#69; cinco heading_size pendientes; C44a (2026-12-07): five heading sizes on the DS headline scale (U1), column text in plt-prose, mobile swipe on the DS Carousel (plt-carousel--grid-lg) instead of Dawn SliderComponent; buttons without a link no longer render. Stays partial for EX-1 (color scheme)."
+      "note": "PR #68/#69; cinco heading_size pendientes; C44a (2026-12-07): five heading sizes on the DS headline scale (U1), column text in plt-prose, mobile swipe on the DS Carousel (plt-carousel--grid-lg) instead of Dawn SliderComponent; buttons without a link no longer render. Stays partial for EX-1 (color scheme). C44b (2026-12-08): body moved to snippets/ds-multicolumn.liquid, shared with multicolumn-2x2; same markup, with the padding style element inside the color wrapper."
     },
     {
       "id": "multicolumn-2x2",
       "source": "sections/multicolumn-2x2.liquid",
-      "status": "pending",
+      "status": "migrated",
       "work_package": "WP-06",
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Card",
-          "Carousel"
+          "Card (d-card)",
+          "Button",
+          "Carousel (ds-carousel with plt-carousel--grid-lg, mobile-only)",
+          "Headline scale (theme-headline-sm/-lg/-xl/-2xl/-3xl, U1)",
+          "RichText (plt-prose) for the column text"
         ]
       },
-      "legacy_dependencies": [
-        "section-multicolumn.css",
-        "component-slider.css"
-      ],
+      "legacy_dependencies": [],
       "consumers": [
         "templates/metaobject/html_pages.json"
       ],
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "multicolumn-2x2 harness (C44b): renders the real section as the html_pages.json instance, a 2x2 grid with an h1 heading and a mobile swipe. Static: no SliderComponent, Dawn sheets or classes, aria-disabled links or Shopify color scheme; heading_tag × heading_size → tag and DS headline class; schema ids unchanged. Browser at 375 and 1440 px: columns, section padding, swipe on mobile and grid on desktop, no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
-      }
+      },
+      "note": "C44b (2026-12-08): body shared with multicolumn in snippets/ds-multicolumn.liquid. heading_size h3 / h4 are below the DS scale and take theme-headline-sm. Padding and background_style, declared but never applied by the Dawn version, now take effect; color_scheme stays without effect (no new use of EX-1). A button without a link no longer renders."
     },
     {
       "id": "main-product",
@@ -466,7 +467,7 @@
         "functional_tests": "product-card-quick-add harness (C32): real card-product with the Dawn root box sizing and font scale and base.css in the legacy layer; markup: one variant renders product-form + DS button with the quick-add-<section><product> form id, -submit id, aria-labelledby with the card title, product-variant-id input, error and sold-out hooks (sold out disabled); several variants and quantity rules render plt-quick-view (QuickView-<section>-<product>) whose trigger is a link to the product page with the Dawn id / aria-haspopup / aria-labelledby / data-product-url, a labelled dialog, a loading body and a view full details link; no Dawn quick add markup or bulk sheets; bulk still Dawn. verify() at 375 / 1440 px with the real product-form.js and plt-quick-view-bridge.js (Dawn globals stubbed, product page and /cart/add mocked): DS outline buttons inside the card actions with 14 px labels; trigger accessible name 'Choose options <title>'; click opens the dialog and injects product-info with ids prefixed quickadd-, data-original-section, data-update-url=false, no h1 (title linked to the product page), no pickup availability / media modal / quick-add-hidden blocks, gallery list role presentation; focus inside; modal box inside the viewport; Escape closes with focus back on the trigger and the body reset; Enter reopens with a fresh request; backdrop closes; add to cart from the quick view closes it and then the cart drawer host renders, focus target the trigger; add to cart from the card renders the drawer; no horizontal overflow, no page errors. pdp-complementary and featured-collection-product-grid assert the new loading. Shopify Preview, real Section Rendering variant changes inside the quick view and dynamic checkout pending",
         "preview_verified": false
       },
-      "note": "C32 (2026-12-06): quick add 'standard' leaves Dawn modal-opener / quick-add-modal / quick-add.js / quick-add.css and the Dawn secondary button. Kept contracts: form ids, button ids and aria-labelledby, data-product-url, product-form error / sold-out hooks, Dawn quick-add preprocessing of the product page. horizontal_quick_add (arrow / plus icons of the retired Dawn horizontal card) is no longer read. Finding: under the Dawn root font scale the DS d-modal close control (d-btn-sm d-btn-circle, as in the gallery lightbox and facets) is about 18 px on phones and its glyph 6.6 px; same root-scale issue as C21, resolved by the WP-01 decision there. Stays partial: 'bulk' (quick order list modal and volume pricing popover) has no DS contract yet. R10 (2026-12-07): assets/component-progress-bar.css deleted (inventory:ds: no literal reference, zero consumers; the dynamic loaders defer-stylesheet and avada-defer-css never receive that filename); the bulk progress bar (snippets/progress-bar.liquid) keeps the identical rules in base.css; the sheet joins RETIRED_ASSET_FILENAMES in check-no-legacy and the harness asserts that no theme file names it."
+      "note": "C32 (2026-12-06): quick add 'standard' leaves Dawn modal-opener / quick-add-modal / quick-add.js / quick-add.css and the Dawn secondary button. Kept contracts: form ids, button ids and aria-labelledby, data-product-url, product-form error / sold-out hooks, Dawn quick-add preprocessing of the product page. horizontal_quick_add (arrow / plus icons of the retired Dawn horizontal card) is no longer read. Finding: under the Dawn root font scale the DS d-modal close control (d-btn-sm d-btn-circle, as in the gallery lightbox and facets) is about 18 px on phones and its glyph 6.6 px; same root-scale issue as C21, resolved by the WP-01 decision there. Stays partial: 'bulk' (quick order list modal and volume pricing popover) has no DS contract yet. R10 (2026-12-07): assets/component-progress-bar.css deleted (inventory:ds: no literal reference, zero consumers; the dynamic loaders defer-stylesheet and avada-defer-css never receive that filename); the bulk progress bar (snippets/progress-bar.liquid) keeps the identical rules in base.css; the sheet joins RETIRED_ASSET_FILENAMES in check-no-legacy and the harness asserts that no theme file names it. R17 (2026-12-08): assets/quick-add.js deleted (inventory:ds: no literal reference, zero consumers since C32; no theme file renders <quick-add-modal>); it joins RETIRED_ASSET_FILENAMES and the harness asserts both. The bulk branch keeps modal-dialog.quick-add-modal, bulk-modal, quick-add-bulk.js and quick-add.css."
     },
     {
       "id": "slideshow",
@@ -512,26 +513,25 @@
     {
       "id": "image-banner",
       "source": "sections/image-banner.liquid",
-      "status": "blocked",
+      "status": "migrated",
       "work_package": "WP-06",
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Hero"
-        ]
+            "Hero (anatomy d-hero plt-hero with the U6 banner hooks: height, adapt, position, alignment, overlay, copy box on the base surface, below, split/stack, media only)",
+            "Headline scale (U1)"
+          ]
       },
-      "legacy_dependencies": [
-        "section-image-banner.css"
-      ],
+      "legacy_dependencies": [],
       "consumers": [
         "templates/blog.custom-blog.json",
         "templates/metaobject/html_pages.json"
       ],
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "image-banner-hero harness (C40): renders the real section with the settings of both consumer templates, two images stacked on mobile, two images side by side and no image. No Dawn sheet, <style>, Dawn classes or dead links; hooks per setting; block order, editor attributes and inline rich text kept; media only without content or overlay; image priority, sizes, alt and dimensions. At 375 and 1440 px: heights, photo proportions, copy under or over the media, position and alignment, overlay strength, box surface, text >= 14 px, no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
       },
-      "note": "C40 (2026-12-06) blocked on U6: the DS Hero (contract: required heading, optional eyebrow/body/one image/two actions; anatomy d-hero plt-hero with an absolute full-bleed media, fixed plt-hero__overlay, white copy on the gradient, start-aligned copy, content-driven height, fixed theme-headline-lg / theme-body-lg, escaped text) has no variant for the section's presentation settings: image_2 (two media, stacked on mobile), image_height adapt/small/medium/large, image_overlay_opacity, image_behavior, desktop_content_position (9), desktop/mobile content alignment, show_text_box + color_scheme, show_text_below, heading_size (5, U1), text_style (3), inline_richtext heading/text. Neither consumer fits: blog.custom-blog (adapt, text box, text below on mobile, centered) and metaobject/html_pages (image-only logo banner without the required heading, adapt). Waits for U6 in the DS or a decision to trim the schema to the Hero (P6 + C40)."
+      "note": "C40 (2026-12-08, after U6 and P6): the section writes the DS Hero anatomy itself (not snippets/ds-hero.liquid) to keep the editor order and attributes of its blocks and their inline rich text. text_style maps to theme-body-lg / text-xl / theme-label-bold. image_behavior removed from the schema and both templates (no DS variant; none in main, stage and dev-ai). color_scheme stays in the schema without effect until C80a maps schemes to surfaces: the box is on the base surface. Visible changes: the box also shows on mobile; copy under the photo on mobile sits on the Hero gradient; a button without a link is not rendered; without images the Hero gradient replaces the Dawn placeholder drawing; a media-only banner has no overlay; copy without a box is white and needs enough overlay. section-image-banner.css is still loaded by email-signup-banner. Guarded in check-no-legacy."
     },
     {
       "id": "image-with-text",
@@ -667,7 +667,7 @@
         "functional_tests": "cart-page-shell harness (C50): renders main-cart-items and main-cart-footer together under the Dawn root font scale with base.css in the legacy layer and a-plt-custom-style.css unlayered: two lines (image + no image, variant, sale line), empty cart and a cart-level discount with the cart note and dynamic checkout buttons. Markup: no Dawn page-width / h1 / cart-page-shell / cart__ hooks, sheets or inline styles; form#cart around a plt-cart-lines list with one plt-cart-line per line; translated remove label; [data-cart-fragment] hook; empty cart without form. At 375 and 1440 px: title on the DS headline scale, empty text on the DS body scale, list without bullets, margin or padding and lines 1rem apart (no theme margin), plt-cart-line upgrades with its quantity selector and labelled remove buttons, lines and summary share one column, no horizontal overflow, no page errors. Shopify Preview pending (C01)",
         "preview_verified": false
       },
-      "note": "C50 (2026-12-06). The shell uses mx-auto max-w-3xl (the footer's column) instead of page-width plus the theme override .cart-page-shell { max-width: 44rem } in a-plt-custom-style.css, so the lines column is 48rem like the summary; the cart page rules of a-plt-custom-style.css (44rem width, h1 clamp, empty text size, list reset, 0.75rem margin between lines on top of the DS gap) are retired. cart-item-b keeps the hand-written <plt-cart-line> markup: the synced plt-cart-line.liquid adapter takes a normalized `line` object that Shopify Liquid cannot build, and its no-JS form would nest inside form#cart. Findings for the next WP-07 cycle: a line without an image loses its media column (Dawn base.css hides the empty div:empty that Lit renders, so title and price shift one column left); no no-JS fallback for the page lines. Guarded in check-no-legacy. R5 (2026-12-07): the Dawn cart page sheet assets/component-cart.css, without consumers, is retired from the theme (RETIRED_ASSET_FILENAMES; cart-page-shell asserts it). R6 (2026-12-07): the Dawn cart line sheet assets/component-cart-items.css is retired the same way, together with the commented-out link in layout/theme.liquid that was its only mention."
+      "note": "C50 (2026-12-06). The shell uses mx-auto max-w-3xl (the footer's column) instead of page-width plus the theme override .cart-page-shell { max-width: 44rem } in a-plt-custom-style.css, so the lines column is 48rem like the summary; the cart page rules of a-plt-custom-style.css (44rem width, h1 clamp, empty text size, list reset, 0.75rem margin between lines on top of the DS gap) are retired. cart-item-b keeps the hand-written <plt-cart-line> markup: the synced plt-cart-line.liquid adapter takes a normalized `line` object that Shopify Liquid cannot build, and its no-JS form would nest inside form#cart. Findings for the next WP-07 cycle: a line without an image loses its media column (Dawn base.css hides the empty div:empty that Lit renders, so title and price shift one column left); no no-JS fallback for the page lines. Guarded in check-no-legacy. R5 (2026-12-07): the Dawn cart page sheet assets/component-cart.css, without consumers, is retired from the theme (RETIRED_ASSET_FILENAMES; cart-page-shell asserts it). R6 (2026-12-07): the Dawn cart line sheet assets/component-cart-items.css is retired the same way, together with the commented-out link in layout/theme.liquid that was its only mention. R18 (2026-12-08): the Dawn cart page script assets/cart.js (cart-items, cart-remove-button, cart-note) is retired: inventory:ds shows no literal reference and zero consumers, and no theme file renders its elements; it joins RETIRED_ASSET_FILENAMES and cart-page-shell asserts both. Shopify's Ajax endpoint /cart.js stays in use."
     },
     {
       "id": "main-cart-footer",
@@ -1350,10 +1350,10 @@
   ],
   "file_inventory": "ds-file-inventory.json",
   "current_dependency": {
-    "theme_commit": "5ad8ca207d4bad49a13318eefbfc0dfc67f719dc",
-    "ds_pin": "0f7bb36e4f7af89017166bf63248dbb41a4b51dd",
-    "pr": "P1",
-    "ds_pr": "PLT-design-system#42",
+    "theme_commit": "37d811ae194f0ef1e01f5b43b62253292fe0a99b",
+    "ds_pin": "bf8e80a810242c85e8c5e2bded715a889aa50d80",
+    "pr": "P6",
+    "ds_pr": "PLT-design-system#47",
     "preview_verified": false
   }
 }

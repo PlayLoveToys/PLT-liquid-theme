@@ -25,7 +25,7 @@
 {%- endunless -%}
 {%- if card_product and card_product != empty -%}
   {%- liquid
-    assign image_pad_color = pad_color | default: '000'
+    assign image_pad_color = pad_color | default: 'ffffff'
     assign show_collection_free_badge = false
     if collection_grid_free_badge and card_product.price >= 7500
       assign show_collection_free_badge = true

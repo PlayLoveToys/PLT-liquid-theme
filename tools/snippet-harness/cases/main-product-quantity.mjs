@@ -2,9 +2,11 @@
  * JS-Q3: main-product quantity block markup (plt-quantity-selector + product-info data-*).
  * Scenarios: quantity rules (min/step/max) and cart_qty > 0 on the WC host.
  */
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 
 const buildHostQuantity = async ({ engine }, opts) => {
@@ -133,6 +135,16 @@ function assertNoLegacyFrame(measured) {
 }
 
 export async function verify({root}) {
+  // R24: Dawn's minus icon is retired. snippets/icon-accordion.liquid builds file names from the merchant's icon setting
+  // (minus -> icon-minus.svg), so no section, block, snippet or template may offer or save that value.
+  assertRetiredAsset(root, 'icon-minus.svg');
+  for (const dir of ['sections', 'blocks', 'snippets', 'templates']) {
+    for (const file of fs.readdirSync(path.join(root, dir), {recursive: true})) {
+      if (!/\.(?:liquid|json)$/.test(file)) continue;
+      assert.doesNotMatch(fs.readFileSync(path.join(root, dir, file), 'utf8'), /['"]minus['"]/, `${dir}/${file}`);
+    }
+  }
+
   const htmlPath = harnessOutPath(root, 'main-product-quantity');
   const {chromium} = await import('playwright');
   const browser = await chromium.launch({headless: true});
