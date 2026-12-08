@@ -5,6 +5,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 
 const ORIGIN = 'https://harness.test';
@@ -95,6 +96,15 @@ export default async ({engine}) => {
 };
 
 export async function verify({root}) {
+  // R19: the empty Dawn constants.js is retired; the inline snippet, rendered before pubsub.js, owns the constants.
+  assertRetiredAsset(root, 'constants.js');
+  const loader = fs.readFileSync(path.join(root, 'snippets/_global-scripts-defer.liquid'), 'utf8');
+  const constantsAt = loader.indexOf("{% render '_global-constants' %}");
+  assert(constantsAt >= 0 && constantsAt < loader.indexOf("'pubsub.js'"), '_global-constants must render before pubsub.js');
+  const inline = fs.readFileSync(path.join(root, 'snippets/_global-constants.liquid'), 'utf8');
+  assert.match(inline, /const ON_CHANGE_DEBOUNCE_TIMER = /);
+  assert.match(inline, /const PUB_SUB_EVENTS = /);
+
   const responses = JSON.parse(fs.readFileSync(responsesPath(root), 'utf8'));
   const html = fs.readFileSync(harnessOutPath(root, CASE), 'utf8');
   const global = fs.readFileSync(path.join(root, 'assets/global.js'), 'utf8');

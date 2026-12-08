@@ -243,7 +243,7 @@ export async function verify({root}) {
       await page.goto(pathToFileURL(harnessOutPath(root, CASE)).href);
       await page.waitForFunction(() => customElements.get('plt-quick-view'));
 
-      // Dawn globals product-form.js uses (global.js / pubsub.js / constants.js are not loaded here).
+      // Dawn globals product-form.js uses (global.js / pubsub.js / _global-constants are not loaded here).
       await page.evaluate(() => {
         window.__requests = [];
         window.__rendered = [];
