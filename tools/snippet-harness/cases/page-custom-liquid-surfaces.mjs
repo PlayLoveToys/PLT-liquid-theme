@@ -136,7 +136,7 @@ export default async ({engine}) => {
   const out = [];
   for (const [id, [title, scheme]] of Object.entries(RENDERS)) {
     const rendered = id.startsWith('cl_') ? await renderCl(id, scheme) : await renderPage(id, scheme);
-    assert.match(rendered, /class="section-[^"]*-padding"/, `${id}: padding glue`);
+    assert.match(rendered, new RegExp(`class="[^"]*section-${id}-padding`), `${id}: padding glue`);
     out.push(`<section class="pc-case" id="case-${id}"><p class="pc-title">${title}</p>${rendered}</section>`);
   }
 
