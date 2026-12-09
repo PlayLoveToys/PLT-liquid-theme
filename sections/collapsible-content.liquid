@@ -14,9 +14,25 @@
   }
 {%- endstyle -%}
 
-<div class="color-{{ section.settings.color_scheme }} gradient">
+{%- liquid
+  # Dawn heading_size to DS headline scale (U1), smallest to largest (C80c).
+  case section.settings.heading_size
+    when 'h2'
+      assign heading_class = 'theme-headline-sm'
+    when 'h0'
+      assign heading_class = 'theme-headline-xl'
+    when 'hxl'
+      assign heading_class = 'theme-headline-2xl'
+    when 'hxxl'
+      assign heading_class = 'theme-headline-3xl'
+    else
+      assign heading_class = 'theme-headline-lg'
+  endcase
+-%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient" {% render '_plt-surface', scheme_id: section.settings.color_scheme %}>
   <div class="collapsible-content collapsible-{{ section.settings.layout }}-layout isolate{% if section.settings.layout == 'section' %} page-width{% elsif section.settings.layout == 'none' %} content-container content-container--full-width{% endif %}">
-    <div class="collapsible-content__wrapper section-{{ section.id }}-padding{% if section.settings.layout == 'section' %} content-container color-{{ section.settings.container_color_scheme }} gradient{% endif %}">
+    <div class="collapsible-content__wrapper section-{{ section.id }}-padding{% if section.settings.layout == 'section' %} content-container color-{{ section.settings.container_color_scheme }} gradient{% endif %}"{% if section.settings.layout == 'section' %} {% render '_plt-surface', scheme_id: section.settings.container_color_scheme %}{% endif %}>
       <div class="{% if section.settings.image == blank %}collapsible-content-wrapper-narrow{% else %}page-width{% endif %}">
         <div
           class="collapsible-content__header{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
@@ -28,7 +44,7 @@
             </p>
           {% endif %}
           {%- if section.settings.heading != blank -%}
-            <h2 class="collapsible-content__heading inline-richtext {{ section.settings.heading_size }}">
+            <h2 class="collapsible-content__heading {{ heading_class }}">
               {{ section.settings.heading }}
             </h2>
           {%- else -%}
@@ -83,6 +99,7 @@
                 <div
                   {% if section.settings.layout == 'row' %}
                     class="content-container color-{{ section.settings.container_color_scheme }} gradient px-4 mb-4"
+                    {% render '_plt-surface', scheme_id: section.settings.container_color_scheme %}
                   {% endif %}
                   {{ block.shopify_attributes }}
                 >

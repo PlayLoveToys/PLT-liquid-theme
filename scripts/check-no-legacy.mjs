@@ -66,6 +66,10 @@ const RETIRED_ASSET_FILENAMES = [
   'icon-minus.svg',
   // R25: Dawn pause icon of the slideshow autoplay button, without consumers (sections/slideshow.liquid has no autoplay).
   'icon-pause.svg',
+  // R26: Dawn plus icon of the quantity buttons, without consumers (quantities render plt-quantity-selector).
+  'icon-plus.svg',
+  // R27: Dawn share icon of the share button, without consumers (snippets/share-button.liquid paints share-hub-icon.svg).
+  'icon-share.svg',
 ];
 
 const SKIP_DIR_NAMES = new Set([
@@ -171,15 +175,18 @@ const GUARDED_FILES = {
   'snippets/ds-cart-summary.liquid':
     /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:cart__[\w-]+|totals[\w-]*|button|button--[\w-]+|h[0-6])(?=[\s"])/,
   // C60b: rich-text text block on plt-prose, buttons on d-btn, layout with DS primitives; no Dawn rich-text sheet,
-  // page-width / content-container wrappers, Dawn buttons or scroll animations (section stays partial: heading sizes
-  // until U1, caption styles and color scheme EX-1).
+  // page-width / content-container wrappers, Dawn buttons or scroll animations. C80c: heading block on the DS headline
+  // scale (U1) and color_scheme on a DS surface (_plt-surface); no Dawn rte / inline-richtext / heading-size classes
+  // (section stays partial: caption styles and the color-* gradient class until C80k, EX-1).
   'sections/rich-text.liquid':
-    /(?:section|component)-[\w-]+\.css|data-cascade|class="[^"]*(?<![\w-])(?:rich-text[\w-]*|page-width|content-container[\w-]*|button|button--[\w-]+|scroll-trigger|animate--[\w-]+)(?=[\s"])/,
+    /(?:section|component)-[\w-]+\.css|data-cascade|class="[^"]*(?<![\w-])(?:rich-text[\w-]*|page-width|content-container[\w-]*|button|button--[\w-]+|scroll-trigger|animate--[\w-]+|rte|inline-richtext|h[0-6]|hxl|hxxl)(?=[\s"])/,
   // C61: collapsible rows on the DS Faq anatomy (plt-faq, d-collapse on <details>, theme-label-bold, plt-prose); no
-  // Dawn accordion sheet, accordion / rte / h4 classes or caret icon (section stays partial: heading sizes until U1,
-  // caption, image and layouts on collapsible-content.css, color schemes EX-1).
+  // Dawn accordion sheet, accordion / rte / h4 classes or caret icon. C80c: section and container_color_scheme
+  // surfaces (_plt-surface) and header heading on the DS headline scale (U1); no Dawn inline-richtext / heading-size
+  // classes (section stays partial: caption, image and layouts on collapsible-content.css, color-* gradient class
+  // until C80k, EX-1).
   'sections/collapsible-content.liquid':
-    /component-accordion\.css|icon-caret|class="[^"]*(?<![\w-])(?:accordion(?:__[\w-]+)?|rte|h4)(?=[\s"])/,
+    /component-accordion\.css|icon-caret|class="[^"]*(?<![\w-])(?:accordion(?:__[\w-]+)?|rte|h[0-6]|hxl|hxxl|inline-richtext)(?=[\s"])/,
   'snippets/header-dropdown-menu.liquid':
     /class="[^"]*(?<![\w-])(?:link--text|link|header__menu-item|header__active-menu-item|list-menu__item|header__submenu|list-menu--disclosure|list-menu__item--active|global-settings-popup|caption-large|gradient|motion-reduce|focus-inset)(?=[\s"])|color-\{\{/,
   // C22a: mega menu triggers are DS ghost buttons, without Dawn's menu item classes.
@@ -214,10 +221,10 @@ const GUARDED_FILES = {
   ),
   // C72: contact form on DS form controls (d-label + d-input / d-textarea, d-btn, d-alert, d-link) in the DS narrow
   // container; no Dawn contact sheet, status icons, floating labels (placeholder-as-label), Dawn field / form message /
-  // contact__ classes or scroll animations (section stays partial: heading sizes until U1, color scheme EX-1). The
-  // padding {% style %} stays.
+  // contact__ classes, Dawn heading classes (C80b: DS headline scale) or scroll animations. The section stays partial:
+  // color-* class for Shopify gradients until C80k (EX-1). The padding {% style %} stays.
   'sections/contact-form.liquid':
-    /section-contact-form\.css|<style\b|icon-(?:error|success)\.svg|placeholder=|class="[^"]*(?<![\w:-])(?:contact|contact__[\w-]+|field[\w-]*|form__[\w-]+|form-status[\w-]*|text-area|svg-wrapper|visually-hidden|button|button--[\w-]+|link|caption-large|page-width[\w-]*|scroll-trigger|animate--[\w-]+)(?=[\s"])/,
+    /section-contact-form\.css|<style\b|icon-(?:error|success)\.svg|placeholder=|class="[^"]*(?<![\w:-])(?:contact|contact__[\w-]+|field[\w-]*|form__[\w-]+|form-status[\w-]*|text-area|svg-wrapper|visually-hidden|button|button--[\w-]+|link|title|title-wrapper[\w-]*|inline-richtext|caption-large|page-width[\w-]*|scroll-trigger|animate--[\w-]+)(?=[\s"])/,
 };
 
 /** Attribute-style directives only (avoids `[x-cloak]` rules in inline CSS). */

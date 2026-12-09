@@ -1,7 +1,8 @@
 // WP-09 (C72): sections/contact-form.liquid on DS form controls — d-label + d-input / d-textarea fields, a d-btn
 // submit, d-alert success / error messages and a d-link to the invalid field, inside the DS narrow container; no
 // section-contact-form.css and no Dawn field / form__message / contact__ / svg-wrapper / visually-hidden markup.
-// Partial: the heading keeps the Dawn heading_size classes (U1) and the color scheme wrapper (EX-1).
+// C80b: color_scheme maps to a DS surface (_plt-surface), heading_size to the DS headline scale (U1), and the messages
+// sit on a nested base surface. Partial: the color-* class stays for Shopify gradients until C80k (EX-1).
 //
 // Renders the real section (schema stripped): default with a heading, a logged-in customer with prefilled values
 // and no heading, a posted success and an email error. Static checks: schema unchanged; the Shopify contact form
@@ -9,7 +10,8 @@
 // aria-describedby wiring; autofocus and role="alert" on the messages; labels tied to their fields and no
 // placeholder-as-label. Browser checks at 375 and 1440 px with Dawn base.css in the legacy layer and Dawn's root
 // scale (EX-4): DS input, textarea, button, alert and label styles; legibility; name and email stacked on mobile and
-// side by side on desktop; fields fill the form column inside the narrow container; no horizontal overflow.
+// side by side on desktop; fields fill the form column inside the narrow container; no horizontal overflow. Surfaces are
+// checked with the Shopify scheme rules of layout/theme.liquid placed before theme.css, as in the storefront.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,7 +28,7 @@ const errors = (messages) =>
   });
 
 const LEGACY =
-  /class="[^"]*(?<![\w-])(?:contact|contact__[\w-]+|field[\w-]*|form__[\w-]+|form-status[\w-]*|text-area|svg-wrapper|visually-hidden|button|button--[\w-]+|link|caption-large|text-body|page-width[\w-]*|isolate|scroll-trigger|animate--[\w-]+)(?=[\s"])/;
+  /class="[^"]*(?<![\w-])(?:contact|contact__[\w-]+|field[\w-]*|form__[\w-]+|form-status[\w-]*|text-area|svg-wrapper|visually-hidden|button|button--[\w-]+|link|title|title-wrapper[\w-]*|inline-richtext|h[0-6]|hxl|hxxl|caption-large|text-body|page-width[\w-]*|isolate|scroll-trigger|animate--[\w-]+)(?=[\s"])/;
 
 // id → [title, settings, form fixture, extra context]
 const RENDERS = {
@@ -56,7 +58,37 @@ const RENDERS = {
     },
     {},
   ],
+  inverse: [
+    'Email error on scheme-4 (inverse surface)',
+    {heading: 'Contact us', heading_size: 'h1', color_scheme: 'scheme-4'},
+    {'posted_successfully?': false, errors: errors({email: 'is invalid'})},
+    {},
+  ],
+  gradient: [
+    'Success on a Shopify gradient scheme (inverse surface)',
+    {heading: 'Contact us', heading_size: 'h1', color_scheme: 'scheme-017ef066-9f36-43bb-9764-26433e015017'},
+    {'posted_successfully?': true, errors: null},
+    {},
+  ],
 };
+
+const HEADLINES = {h2: 'theme-headline-sm', h1: 'theme-headline-lg', h0: 'theme-headline-xl', hxl: 'theme-headline-2xl', hxxl: 'theme-headline-3xl'};
+
+// The scheme rules layout/theme.liquid prints before theme.css (same specificity, so the order decides).
+const SCHEME_CSS = [
+  ['scheme-1', '244,244,244', '#f4f4f4', '0,0,0'],
+  ['scheme-4', '28,34,40', '#1c2228', '255,255,255'],
+  ['scheme-017ef066-9f36-43bb-9764-26433e015017', '244,244,244', 'linear-gradient(209deg, rgb(35, 31, 32) 23%, rgb(8, 63, 75) 79%)', '255,255,255'],
+]
+  .map(
+    ([id, bg, gradient, text], i) => `${i ? '' : ':root, '}.color-${id} {
+  --color-background: ${bg}; --gradient-background: ${gradient}; --color-foreground: ${text};
+  --plt-color-base-100: rgb(${bg}); --plt-color-base-200: rgb(${bg}); --plt-color-base-300: rgb(${bg});
+  --plt-color-base-content: rgb(${text}); --plt-color-neutral: rgb(${text}); --plt-color-neutral-content: rgb(${bg});
+}
+.color-${id} { color: rgba(var(--color-foreground), 0.75); background-color: rgb(var(--color-background)); }`,
+  )
+  .join('\n');
 
 // layout/theme.liquid: Dawn root scale and the EX-4 readability floors on the rem tokens (as in customer-forms).
 const DAWN_ROOT = `<style data-harness="dawn-root-type">
@@ -114,7 +146,7 @@ export default async ({engine}) => {
   assert.deepEqual(
     schema.settings.find((x) => x.id === 'heading_size').options.map((o) => o.value),
     ['h2', 'h1', 'h0', 'hxl', 'hxxl'],
-    'heading sizes kept until U1',
+    'heading sizes (DS headline scale, U1)',
   );
   assert.doesNotMatch(source, /section-contact-form\.css|stylesheet_tag|<style\b/, 'Dawn contact sheet or inline <style>');
   // R3: the Dawn sheet is retired from the theme, not merely unused by this section.
@@ -126,7 +158,6 @@ export default async ({engine}) => {
     /<div class="plt-container plt-container--narrow plt-section-stack section-\{\{ section\.id \}\}-padding">/,
     'DS narrow container',
   );
-  assert.match(source, /<div class="color-\{\{ section\.settings\.color_scheme \}\} gradient">/, 'color scheme wrapper (EX-1)');
 
   const out = [];
   const html = {};
@@ -153,8 +184,26 @@ export default async ({engine}) => {
   }
   const flat = (id) => html[id].replace(/\s+/g, ' ');
 
+  // C80b: section surface from the approved C80a mapping; blank (page.collabs) falls back to base.
+  const bare = source.replace(/\{% schema %\}[\s\S]*/, '');
+  const renderWith = (settings) =>
+    engine.parseAndRender(bare, {section: {id: 'probe', settings: {heading: 'Contact us', ...settings}}, form: {'posted_successfully?': false, errors: null}});
+  for (const [scheme, surface] of [['scheme-1', 'muted'], ['scheme-2', 'base'], ['', 'base'], ['scheme-4', 'inverse']]) {
+    assert.match(
+      await renderWith({color_scheme: scheme}),
+      new RegExp(`<div class="color-${scheme} gradient"\\s+data-plt-surface="${surface}"`),
+      `color_scheme "${scheme}" → ${surface}`,
+    );
+  }
+  for (const [size, cls] of Object.entries(HEADLINES)) {
+    assert.match(await renderWith({heading_size: size}), new RegExp(`<h2 class="${cls} m-0">\\s*Contact us`), `heading_size ${size} → ${cls}`);
+  }
+  for (const id of ['success', 'errors']) {
+    assert.match(html[id], /<div class="rounded-box" data-plt-surface="base">\s*<div class="d-alert /, `${id}: message on a nested base surface`);
+  }
+
   let h = flat('default');
-  assert.match(h, /<h2 class="title title-wrapper--no-top-margin inline-richtext h2"> Questions or comments\?/, 'heading with heading_size');
+  assert.match(h, /<h2 class="theme-headline-sm m-0"> Questions or comments\?/, 'heading with heading_size');
   assert.match(h, /<input class="d-input box-border w-full text-base" autocomplete="name" type="text" id="ContactForm-name" name="contact\[Name\]" value="" >/);
   assert.match(
     h,
@@ -201,7 +250,9 @@ export default async ({engine}) => {
     <button id="probe-btn" class="d-btn d-btn-primary theme-label-bold">x</button>
     <div id="probe-alert" class="d-alert d-alert-error d-alert-soft">x</div>
     <div id="probe-success" class="d-alert d-alert-success d-alert-soft">x</div>
-    <label id="probe-label" class="d-label">x</label>
+    <div data-plt-surface="muted" id="probe-muted"><label id="probe-label" class="d-label">x</label></div>
+    <div data-plt-surface="base" id="probe-base">x</div>
+    <div data-plt-surface="inverse" id="probe-inverse">x</div>
     <span id="probe-error" style="color:var(--color-error)">x</span>
   </div>
   <style>.cf-case { border-bottom: 1px dashed #bbb; } .cf-title { font: 600 13px system-ui; color: #555; margin: 4px 0; }</style>`;
@@ -217,6 +268,11 @@ export async function verify({root}) {
       const pageErrors = [];
       page.on('pageerror', (error) => pageErrors.push(error.message));
       await page.goto(pathToFileURL(harnessOutPath(root, CASE)).href);
+      await page.evaluate((css) => {
+        const el = document.createElement('style');
+        el.textContent = css;
+        document.head.prepend(el);
+      }, SCHEME_CSS);
 
       const style = (sel, props) =>
         page.evaluate(
@@ -244,6 +300,23 @@ export async function verify({root}) {
       assert.notEqual(probeAlert.backgroundColor, 'rgba(0, 0, 0, 0)', 'error alert painted');
       assert.deepEqual(await style('#case-default label[for="ContactForm-name"]', ['color', 'fontWeight']), await style('#probe-label', ['color', 'fontWeight']), `${width}: DS label`);
       assert.deepEqual(await style('#case-errors #ContactForm-email-error', ['color']), await style('#probe-error', ['color']), `${width}: field error colour`);
+
+      // C80b: the DS surface wins over the Shopify scheme colours; a Shopify gradient stays on top of its surface.
+      const ground = ['backgroundColor', 'backgroundImage', 'color'];
+      const surface = (id) => `#case-${id} > div[data-plt-surface]`;
+      const inverse = await style('#probe-inverse', ground);
+      assert.deepEqual(await style(surface('default'), ground), await style('#probe-muted', ground), `${width}: scheme-1 on muted`);
+      assert.deepEqual(await style(surface('inverse'), ground), inverse, `${width}: scheme-4 on inverse`);
+      assert.notEqual(inverse.backgroundColor, inverse.color, 'inverse ink differs from its ground');
+      const gradient = await style(surface('gradient'), ground);
+      assert.match(gradient.backgroundImage, /^linear-gradient/, `${width}: Shopify gradient kept`);
+      assert.equal(gradient.color, inverse.color, `${width}: gradient text uses the inverse ink`);
+      assert.equal((await style('#case-inverse .plt-container > h2', ['color'])).color, inverse.color, `${width}: heading ink on inverse`);
+      const base = await style('#probe-base', ['backgroundColor', 'color']);
+      for (const sel of ['#case-inverse .rounded-box', '#case-gradient .rounded-box']) {
+        assert.deepEqual(await style(sel, ['backgroundColor', 'color']), base, `${width}: ${sel} back on base`);
+      }
+      assert.deepEqual(await style('#case-inverse .d-alert-error', alert), probeAlert, `${width}: error alert unchanged on inverse`);
 
       // Legibility under Dawn's root scale (EX-4): text-base ≥ 16 px in fields (no iOS zoom), ≥ 14 px elsewhere.
       const px = async (sel) => Number.parseFloat((await style(sel, ['fontSize'])).fontSize);
