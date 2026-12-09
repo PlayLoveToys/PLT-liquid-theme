@@ -1,11 +1,11 @@
 {%- comment -%}
-  WP-08 (C60b): rich-text on DS primitives. The text block goes through the synced RichText adapter (plt-prose),
+  WP-08 (C60b, C80c): rich-text on DS primitives. The text block goes through the synced RichText adapter (plt-prose),
   buttons are DS d-btn (primary, or outline with the "secondary" setting), and position and alignment use DS layout
   primitives (plt-container, plt-measure-long) and Tailwind utilities instead of the Dawn rich-text sheet; long words
-  and URLs wrap anywhere. The padding settings stay (section spacing is Shopify glue the DS leaves to the theme) and
-  color_scheme follows exception EX-1. Partial: the heading block (5 heading_size values) waits for U1 and the caption
-  (text_style × text_size) has no DS variant, so both keep their Dawn classes. A button renders only with both a
-  label and a link.
+  and URLs wrap anywhere. C80c: the heading block uses the DS five-size headline scale (U1) and color_scheme maps to a
+  DS section surface (_plt-surface). The caption (text_style x text_size) has no DS variant, so it keeps its Dawn
+  classes, and the color-* class stays for Shopify gradients until C80k (EX-1). The padding settings stay (section
+  spacing is Shopify glue the DS leaves to the theme). A button renders only with both a label and a link.
 {%- endcomment -%}
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -43,13 +43,28 @@
   endcase
 -%}
 <div class="isolate{% unless section.settings.full_width %} plt-container{% endunless %}">
-  <div class="color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+  <div class="color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding" {% render '_plt-surface', scheme_id: section.settings.color_scheme %}>
     <div class="plt-container flex flex-col {{ position }}">
       <div class="flex w-full plt-measure-long flex-col gap-8 {{ align }} wrap-anywhere">
         {%- for block in section.blocks -%}
           {%- case block.type -%}
             {%- when 'heading' -%}
-              <h2 class="m-0 rte inline-richtext {{ block.settings.heading_size }}" {{ block.shopify_attributes }}>
+              {%- liquid
+                # Dawn heading_size to DS headline scale (U1), smallest to largest.
+                case block.settings.heading_size
+                  when 'h2'
+                    assign block_heading_class = 'theme-headline-sm'
+                  when 'h0'
+                    assign block_heading_class = 'theme-headline-xl'
+                  when 'hxl'
+                    assign block_heading_class = 'theme-headline-2xl'
+                  when 'hxxl'
+                    assign block_heading_class = 'theme-headline-3xl'
+                  else
+                    assign block_heading_class = 'theme-headline-lg'
+                endcase
+              -%}
+              <h2 class="m-0 {{ block_heading_class }}" {{ block.shopify_attributes }}>
                 {{- block.settings.heading -}}
               </h2>
             {%- when 'caption' -%}

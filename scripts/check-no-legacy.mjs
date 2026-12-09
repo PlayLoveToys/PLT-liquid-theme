@@ -175,15 +175,18 @@ const GUARDED_FILES = {
   'snippets/ds-cart-summary.liquid':
     /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:cart__[\w-]+|totals[\w-]*|button|button--[\w-]+|h[0-6])(?=[\s"])/,
   // C60b: rich-text text block on plt-prose, buttons on d-btn, layout with DS primitives; no Dawn rich-text sheet,
-  // page-width / content-container wrappers, Dawn buttons or scroll animations (section stays partial: heading sizes
-  // until U1, caption styles and color scheme EX-1).
+  // page-width / content-container wrappers, Dawn buttons or scroll animations. C80c: heading block on the DS headline
+  // scale (U1) and color_scheme on a DS surface (_plt-surface); no Dawn rte / inline-richtext / heading-size classes
+  // (section stays partial: caption styles and the color-* gradient class until C80k, EX-1).
   'sections/rich-text.liquid':
-    /(?:section|component)-[\w-]+\.css|data-cascade|class="[^"]*(?<![\w-])(?:rich-text[\w-]*|page-width|content-container[\w-]*|button|button--[\w-]+|scroll-trigger|animate--[\w-]+)(?=[\s"])/,
+    /(?:section|component)-[\w-]+\.css|data-cascade|class="[^"]*(?<![\w-])(?:rich-text[\w-]*|page-width|content-container[\w-]*|button|button--[\w-]+|scroll-trigger|animate--[\w-]+|rte|inline-richtext|h[0-6]|hxl|hxxl)(?=[\s"])/,
   // C61: collapsible rows on the DS Faq anatomy (plt-faq, d-collapse on <details>, theme-label-bold, plt-prose); no
-  // Dawn accordion sheet, accordion / rte / h4 classes or caret icon (section stays partial: heading sizes until U1,
-  // caption, image and layouts on collapsible-content.css, color schemes EX-1).
+  // Dawn accordion sheet, accordion / rte / h4 classes or caret icon. C80c: section and container_color_scheme
+  // surfaces (_plt-surface) and header heading on the DS headline scale (U1); no Dawn inline-richtext / heading-size
+  // classes (section stays partial: caption, image and layouts on collapsible-content.css, color-* gradient class
+  // until C80k, EX-1).
   'sections/collapsible-content.liquid':
-    /component-accordion\.css|icon-caret|class="[^"]*(?<![\w-])(?:accordion(?:__[\w-]+)?|rte|h4)(?=[\s"])/,
+    /component-accordion\.css|icon-caret|class="[^"]*(?<![\w-])(?:accordion(?:__[\w-]+)?|rte|h[0-6]|hxl|hxxl|inline-richtext)(?=[\s"])/,
   'snippets/header-dropdown-menu.liquid':
     /class="[^"]*(?<![\w-])(?:link--text|link|header__menu-item|header__active-menu-item|list-menu__item|header__submenu|list-menu--disclosure|list-menu__item--active|global-settings-popup|caption-large|gradient|motion-reduce|focus-inset)(?=[\s"])|color-\{\{/,
   // C22a: mega menu triggers are DS ghost buttons, without Dawn's menu item classes.
