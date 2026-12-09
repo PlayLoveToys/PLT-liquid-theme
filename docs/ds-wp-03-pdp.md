@@ -165,3 +165,5 @@ R11 (2026-12-07): `assets/component-show-more.css` deleted (no consumers). The "
 R23 (2026-12-08): `assets/icon-copy.svg` deleted (no consumers). The share button keeps `share-hub-icon.svg`, also on its copy control; the `main-product-pdp-shell` harness asserts the retirement.
 
 R24 (2026-12-08): `assets/icon-minus.svg` deleted (no consumers). Quantities render `plt-quantity-selector`, which draws its own buttons; the `main-product-quantity` harness asserts the retirement.
+
+R27 (2026-12-08): `assets/icon-share.svg` deleted (no consumers). The share button keeps `share-hub-icon.svg`; the `main-product-pdp-shell` harness asserts the retirement.

@@ -1,8 +1,8 @@
 {%- comment -%}
   WP-06 (C44a): multicolumn on DS primitives through snippets/ds-multicolumn.liquid (shared with multicolumn-2x2).
-  color_scheme follows exception EX-1.
+  color_scheme maps to the semantic DS surface via _plt-surface.
 {%- endcomment -%}
-<div class="color-{{ section.settings.color_scheme }} gradient">
+<div class="color-{{ section.settings.color_scheme }} gradient" {% render '_plt-surface', scheme_id: section.settings.color_scheme %}>
   {%- render 'ds-multicolumn', section: section -%}
 </div>
 

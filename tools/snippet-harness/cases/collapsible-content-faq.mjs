@@ -1,19 +1,22 @@
-// WP-08 (C61): sections/collapsible-content.liquid with its collapsible rows on the DS Faq anatomy (renderer
+// WP-08 (C61, C80c): sections/collapsible-content.liquid with its collapsible rows on the DS Faq anatomy (renderer
 // faq.liquid: .plt-faq wrapper, daisyUI d-collapse d-collapse-arrow theme-bordered on a native <details>,
 // d-collapse-title summary, theme-label-bold heading, d-collapse-content panel, plt-prose body through the synced
-// RichText adapter). Partial migration: the section header (caption, heading_size, U1), the image, the layouts on
-// collapsible-content.css and the color schemes (EX-1) stay on Dawn.
+// RichText adapter). C80c: the section surface, the container_color_scheme wrappers (layouts section and row) and the
+// header heading (DS headline scale, U1) move to the DS. Partial migration: the caption (no DS variant), the image,
+// the layouts on collapsible-content.css and the color-* gradient classes (EX-1, until C80k) stay on Dawn.
 //
 // Renders the real section (schema stripped) three times: layout `none` with the first row open and three rows
 // (heading + icon + rich text; no heading and no icon, so the page title and page content; rich text then page
-// content with a heading that must be escaped), layout `row` (each row in its own Dawn content container with the
-// container color scheme) and layout `section`. Static checks: no component-accordion.css and no Dawn accordion /
-// rte / h4 / inline-richtext classes or caret icon in the rows; schema unchanged; Shopify ids kept
-// (Details-/Summary-/CollapsibleAccordion-, role="region" + aria-labelledby), h3 headings, open first row, editor
-// attributes, rich text before page content. Browser checks at 375 and 1440 px with collapsible-content.css loaded
-// unlayered (as stylesheet_tag does) and the production global.js wiring: DS label typography, plt-faq rule, arrow,
-// icon in text colour, closed panels out of rendering, pointer / Enter / Space toggle with aria-expanded, Escape
-// closes and keeps focus in the row, row containers inset the disclosure, no horizontal overflow.
+// content with a heading that must be escaped), layout `row` (each row in its own content container with the
+// container surface) and layout `section` (container surface on the wrapper). Static checks: no
+// component-accordion.css and no Dawn accordion / rte / h4 / inline-richtext classes or caret icon in the rows; schema
+// unchanged; Shopify ids kept (Details-/Summary-/CollapsibleAccordion-, role="region" + aria-labelledby), h3 headings,
+// open first row, editor attributes, rich text before page content; data-plt-surface on the section root, the
+// section-layout wrapper and the row wrappers; header heading on the DS headline scale. Browser checks at 375 and
+// 1440 px with collapsible-content.css loaded unlayered (as stylesheet_tag does) and the production global.js wiring:
+// DS label typography, plt-faq rule, arrow, icon in text colour, closed panels out of rendering, pointer / Enter /
+// Space toggle with aria-expanded, Escape closes and keeps focus in the row, row containers inset the disclosure, no
+// horizontal overflow.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,6 +24,10 @@ import {pathToFileURL} from 'node:url';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 
 const CASE = 'collapsible-content-faq';
+
+// Dawn heading_size to DS headline scale (U1); Shopify color_scheme to DS surface (C80c, same mapping as _plt-surface).
+const HEADLINES = {h2: 'theme-headline-sm', h1: 'theme-headline-lg', h0: 'theme-headline-xl', hxl: 'theme-headline-2xl', hxxl: 'theme-headline-3xl'};
+const SURFACES = {'scheme-1': 'muted', 'scheme-2': 'base'};
 
 const row = (id, settings) => ({
   type: 'collapsible_row',
@@ -59,7 +66,7 @@ const base = {
   padding_bottom: 36,
 };
 
-// id → [title, settings, blocks]
+// id to [title, settings, blocks]
 const SECTIONS = {
   'cc-none': ['Layout none, first row open', {...base, layout: 'none', open_first_collapsible_row: true}, Object.values(ROWS)],
   'cc-row': [
@@ -71,6 +78,7 @@ const SECTIONS = {
 };
 
 const ROW_DAWN = /class="[^"]*(?<![\w-])(?:accordion(?:__[\w-]+)?|rte|h4|inline-richtext)(?=[\s"])/;
+const HEADER_DAWN = /class="[^"]*(?<![\w-])(?:inline-richtext|rte|h[0-6]|hxl|hxxl)(?=[\s"])/;
 
 export default async ({engine}) => {
   engine.registerFilter('inline_asset_content', (file) =>
@@ -102,6 +110,9 @@ export default async ({engine}) => {
   assert.doesNotMatch(source, /component-accordion\.css/, 'section still loads component-accordion.css');
   assert.match(source, /\{\{ 'collapsible-content\.css' \| asset_url \| stylesheet_tag \}\}/, 'layout sheet kept');
   assert.match(source, /render 'plt-prose', body: row_body/);
+  // C80c: section surface plus container_color_scheme surfaces on the section-layout wrapper and the row wrappers.
+  assert.match(source, /render '_plt-surface', scheme_id: section.settings.color_scheme/);
+  assert.equal((source.match(/render '_plt-surface', scheme_id: section.settings.container_color_scheme/g) ?? []).length, 2, 'container surfaces');
 
   // The schema is unchanged: saved content keeps working.
   const schema = JSON.parse(source.match(/\{% schema %\}([\s\S]*)\{% endschema %\}/)[1]);
@@ -138,6 +149,19 @@ export default async ({engine}) => {
   const out = [];
   for (const [id, [title, settings, blocks]] of Object.entries(SECTIONS)) {
     const html = await engine.parseAndRender(liquid, {section: {id, blocks, settings}, settings: {animations_reveal_on_scroll: false, page_width: 1200}});
+    const flatHtml = html.replace(/\s+/g, ' ');
+    assert.match(
+      flatHtml,
+      new RegExp(`<div class="color-${settings.color_scheme} gradient"\\s+data-plt-surface="${SURFACES[settings.color_scheme]}"`),
+      `${id}: section surface`,
+    );
+    if (settings.layout === 'section') {
+      assert.match(
+        flatHtml,
+        new RegExp(`<div class="collapsible-content__wrapper section-${id}-padding content-container color-${settings.container_color_scheme} gradient"\\s+data-plt-surface="${SURFACES[settings.container_color_scheme]}"`),
+        `${id}: section-layout container surface`,
+      );
+    }
     const rows = html.slice(html.indexOf('<div class="plt-faq">'));
     assert.ok(rows.startsWith('<div class="plt-faq">'), `${id}: one plt-faq wrapper`);
     assert.doesNotMatch(rows, ROW_DAWN, `${id}: Dawn accordion class in the rows`);
@@ -146,11 +170,15 @@ export default async ({engine}) => {
       const b = block.id;
       const attrs = `data-shopify-editor-block="${b}"`;
       const flat = rows.replace(/\s+/g, ' ');
-      const wrapper =
-        settings.layout === 'row'
-          ? `<div class="content-container color-${settings.container_color_scheme} gradient px-4 mb-4" ${attrs} >`
-          : `<div ${attrs} >`;
-      assert.ok(flat.includes(wrapper), `${id}: row wrapper of ${b}`);
+      if (settings.layout === 'row') {
+        assert.match(
+          flat,
+          new RegExp(`<div class="content-container color-${settings.container_color_scheme} gradient px-4 mb-4"\\s+data-plt-surface="${SURFACES[settings.container_color_scheme]}"[^>]*${attrs}\\s*>`),
+          `${id}: row wrapper of ${b} with its container surface`,
+        );
+      } else {
+        assert.ok(flat.includes(`<div ${attrs} >`), `${id}: row wrapper of ${b}`);
+      }
       const open = settings.open_first_collapsible_row && index === 0 ? ' open' : '';
       assert.ok(
         flat.includes(`<details id="Details-${b}-${id}" class="d-collapse d-collapse-arrow theme-bordered"${open} >`),
@@ -174,8 +202,10 @@ export default async ({engine}) => {
   assert.equal((none.match(/ open\s*>/g) ?? []).length, 1, 'only the first row open');
   assert.equal((out[1].match(/ open\s*>/g) ?? []).length, 0, 'no row open by default');
   assert.match(none, /<svg fill="currentColor" aria-hidden="true" focusable="false" /, 'icon follows the text colour');
-  // Header stays Dawn until U1.
-  assert.match(none, /<h2 class="collapsible-content__heading inline-richtext h1">\s*Frequently asked questions\s*<\/h2>/);
+  // C80c: the header heading is on the DS headline scale (U1); the caption keeps its Dawn class (no DS variant).
+  assert.match(none, new RegExp(`<h2 class="collapsible-content__heading ${HEADLINES[base.heading_size]}">\\s*Frequently asked questions\\s*</h2>`));
+  assert.match(none, /<p class="caption-with-letter-spacing">/, 'caption keeps its Dawn class (no DS variant)');
+  assert.doesNotMatch(out.join(' '), HEADER_DAWN, 'Dawn header heading classes');
   assert.match(out[2], /<h2 class="visually-hidden">/, 'hidden section title without heading');
 
   const sheet = `<style data-source="collapsible-content.css">${fs.readFileSync(path.join(root, 'assets/collapsible-content.css'), 'utf8')}</style>`;
@@ -209,7 +239,7 @@ export async function verify({root}) {
       page.on('pageerror', (error) => errors.push(error.message));
       await page.goto(pathToFileURL(harnessOutPath(root, CASE)).href);
       await page.addScriptTag({content: wiring});
-      // daisyUI animates the panel (≤ 0.2 s, discrete content-visibility): let it settle before reading.
+      // daisyUI animates the panel (<= 0.2 s, discrete content-visibility): let it settle before reading.
       const settle = () => page.waitForTimeout(400);
 
       const read = (id) =>
@@ -249,6 +279,7 @@ export async function verify({root}) {
             prose: prose?.innerText.trim() ?? null,
             proseVisible: Boolean(prose && prose.checkVisibility({visibilityProperty: true}) && box(prose).height > 0),
             wrapperInset: Math.round(box(details).left - box(wrapper).left),
+            wrapperSurface: wrapper.getAttribute('data-plt-surface'),
             icon: svg
               ? {
                   fill: svg.getAttribute('fill'),
@@ -306,6 +337,8 @@ export async function verify({root}) {
         assert.equal(state.radius, '0px');
         if (section === 'cc-row') {
           assert(state.wrapperInset >= 8, `${width} ${block}: disclosure inset in its row container`);
+          // C80c: the row container carries the container_color_scheme surface.
+          assert.equal(state.wrapperSurface, SURFACES[base.container_color_scheme], `${width} ${block}: row wrapper surface`);
         } else {
           assert.equal(state.wrapperInset, 0, `${width} ${block}: no row container`);
         }

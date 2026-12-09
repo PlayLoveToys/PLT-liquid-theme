@@ -62,16 +62,24 @@ export default async ({engine}) => {
 };
 
 export async function verify({root}) {
-  // R23: Dawn's copy icon is retired. snippets/icon-accordion.liquid builds file names from the merchant's icon setting
-  // (copy -> icon-copy.svg), so no section, block, snippet or template may offer or save that value.
+  // R23, R27: Dawn's copy and share icons are retired. snippets/icon-accordion.liquid builds file names from the merchant's
+  // icon setting (copy -> icon-copy.svg), so no section, block, snippet or template may offer or save those values.
+  // 'share' is also a block type and id, so only icon values count: schema options and defaults, saved settings, render args.
+  const shareIconValue = /['"]?\b(?:value|default|icon(?:_[123])?)['"]?\s*:\s*['"]share['"]/;
+  assert.match('"icon_1": "share"', shareIconValue);
+  assert.doesNotMatch('"type": "share"', shareIconValue);
   assertRetiredAsset(root, 'icon-copy.svg');
+  assertRetiredAsset(root, 'icon-share.svg');
   for (const dir of ['sections', 'blocks', 'snippets', 'templates']) {
     for (const file of fs.readdirSync(path.join(root, dir), {recursive: true})) {
       if (!/\.(?:liquid|json)$/.test(file)) continue;
-      assert.doesNotMatch(fs.readFileSync(path.join(root, dir, file), 'utf8'), /['"]copy['"]/, `${dir}/${file}`);
+      const source = fs.readFileSync(path.join(root, dir, file), 'utf8');
+      assert.doesNotMatch(source, /['"]copy['"]/, `${dir}/${file}`);
+      assert.doesNotMatch(source, shareIconValue, `${dir}/${file}`);
     }
   }
   const share = fs.readFileSync(path.join(root, 'snippets/share-button.liquid'), 'utf8');
+  assert.equal(share.match(/class="share-button__button[^>]*>\s*<span class="svg-wrapper me-3">\{\{ 'share-hub-icon\.svg' \| inline_asset_content \}\}/g)?.length, 2);
   assert.match(share, /class="share-button__copy">[\s\S]*?'share-hub-icon\.svg' \| inline_asset_content/);
 
   const htmlPath = harnessOutPath(root, 'main-product-pdp-shell');
