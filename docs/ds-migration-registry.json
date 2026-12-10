@@ -913,10 +913,13 @@
       "design_system": {
         "theme": "playlovetoys",
         "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80ga)",
           "Newsletter"
         ]
       },
-      "legacy_dependencies": [],
+      "legacy_dependencies": [
+        "color-* class for Shopify gradients (exception EX-1, until C80k)"
+      ],
       "consumers": [
         "templates/blog.custom-mansory-blog.json",
         "templates/page.general-blogs.json",
@@ -924,10 +927,10 @@
         "templates/page.test.json"
       ],
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "wp09-newsletter-surfaces harness (C80ga): renders the real section (schema stripped) with the scheme values of config/settings_data.json; approved C80a mapping on the wrapper (blank / scheme-2 to base, scheme-1 to muted, scheme-4 / gradient to inverse, accent, info), customer form contract (tag, ids, names, autocomplete, error wiring, success focus). At 375 and 1440 px the DS surface wins over the scheme colours, a Shopify gradient stays as background-image, no horizontal overflow. The card stays on the base surface and heading, text, input, button and messages stay legible on every scheme. Shopify Preview pending (C01)",
         "preview_verified": false
       },
-      "note": "Migrated to DS Newsletter markup (plt-newsletter/d-card/d-input/d-btn); Shopify customer form kept; legacy CSS imports removed"
+      "note": "Migrated to DS Newsletter markup (plt-newsletter/d-card/d-input/d-btn); Shopify customer form kept; legacy CSS imports removed. C80ga (2026-12-10): color_scheme maps to a DS surface on the section wrapper and the card takes data-plt-surface=\"base\" (before, text on dark schemes was white on white in the card). Shopify Preview pending (C01)."
     },
     {
       "id": "main-login",
@@ -1452,6 +1455,55 @@
         "preview_verified": false
       },
       "note": "C80f (2026-12-10): color_scheme maps to a DS surface through _plt-surface on the section wrapper; the color-* / gradient classes stay until C80k (EX-1). The section still loads its Dawn sheets (video-section.css, component-deferred-media.css). Shopify Preview pending (C01)."
+    },
+    {
+      "id": "aa-newsletter",
+      "source": "sections/aa-newsletter.liquid",
+      "status": "partial",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80ga)"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-newsletter.css",
+        "newsletter-section.css",
+        "Dawn field / newsletter-form markup",
+        "color-* class for Shopify gradients (exception EX-1, until C80k)"
+      ],
+      "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template salvo el grupo header",
+      "evidence": {
+        "functional_tests": "wp09-newsletter-surfaces harness (C80ga): renders the real section (schema stripped) with the scheme values of config/settings_data.json; approved C80a mapping on the wrapper (blank / scheme-2 to base, scheme-1 to muted, scheme-4 / gradient to inverse, accent, info), customer form contract (tag, ids, names, autocomplete, error wiring, success focus). At 375 and 1440 px the DS surface wins over the scheme colours, a Shopify gradient stays as background-image, no horizontal overflow. Heading, text and messages stay legible on non-gradient schemes; fields keep the scheme colour pair. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C80ga (2026-12-10): surface only; the form keeps Dawn markup, so its field uses the scheme colours (on scheme-ad2f 3.6:1 and on the gradient scheme-017ef066 white on #f4f4f4, both unchanged by this cycle). Shopify Preview pending (C01)."
+    },
+    {
+      "id": "aa-email-signup",
+      "source": "sections/aa-email-signup.liquid",
+      "status": "partial",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80ga)",
+          "d-input and d-btn d-btn-primary on top of the Dawn field markup"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-newsletter.css",
+        "newsletter-section.css",
+        "Dawn field / newsletter-form markup",
+        "color-* class for Shopify gradients (exception EX-1, until C80k)"
+      ],
+      "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template salvo el grupo header",
+      "evidence": {
+        "functional_tests": "wp09-newsletter-surfaces harness (C80ga): renders the real section (schema stripped) with the scheme values of config/settings_data.json; approved C80a mapping on the wrapper (blank / scheme-2 to base, scheme-1 to muted, scheme-4 / gradient to inverse, accent, info), customer form contract (tag, ids, names, autocomplete, error wiring, success focus). At 375 and 1440 px the DS surface wins over the scheme colours, a Shopify gradient stays as background-image, no horizontal overflow. Typed text is legible on every scheme and the submit icon is visible on the solid surfaces. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C80ga (2026-12-10): surface only. Findings of the half-migrated field, present before this cycle: the submit icon is white on white on base / muted surfaces and the floating label is white on white on dark schemes. On solid surfaces the icon and the typed text are now visible. Shopify Preview pending (C01)."
     }
   ],
   "file_inventory": "ds-file-inventory.json",
