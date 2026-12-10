@@ -311,7 +311,8 @@
           "Product Grid (plt-product-grid without a slider, column cap from columns_mobile / columns_desktop at 990px; 2 on mobile for the editor placeholder)",
           "Product Card (card-product)",
           "Button (d-btn d-btn-primary / d-btn-outline) for view all",
-          "Carousel (pending U1: mobile-only carousel; the sliders stay on Dawn)"
+          "Carousel (pending U1: mobile-only carousel; the sliders stay on Dawn)",
+          "Section surface (data-plt-surface via _plt-surface, C80e)"
         ]
       },
       "legacy_dependencies": [
@@ -336,10 +337,10 @@
         "templates/product.promocional-product.json"
       ],
       "evidence": {
-        "functional_tests": "featured-collection-product-grid harness (C31b): real section with the Dawn root font scale, the Dawn page width and grid spacing, base.css in the legacy layer and the sheets the section keeps unlayered (component-slider, template-collection, header component-price), at 375/768/1440 px: 404 / list-collections configuration (5 desktop / 1 mobile, 10 of 12 products, view all), defaults (4 / 2, sale price, long title) and editor placeholder (no collection, 3 columns, mobile cap 2) as a plt-product-grid list without Dawn grid or slider hooks; column caps follow the settings at 990 px (2 columns on phones and tablets and 4 on desktop for the defaults, one column below 990 px only for 1 / 5); every card fills its cell; sale price visible; no Dawn card/price sheet; mobile + desktop slider keeps the Dawn SliderComponent markup (Slider-/Slide- ids, prev/next, counter) on one scrolling row; bulk quick add still loads the Dawn card/price sheets; no horizontal overflow. featured-collection-slider / -tablet-grid cases no longer load component-card.css. Shopify Preview pending. C32: quick_add 'standard' loads product-form.js and plt-quick-view-bridge.js, no Dawn quick-add.css / quick-add.js, card/price or bulk sheets, no modal-opener / quick-add-modal markup; 'bulk' keeps quick-add.css and quick-add-bulk.js.",
+        "functional_tests": "featured-collection-product-grid harness (C31b): real section with the Dawn root font scale, the Dawn page width and grid spacing, base.css in the legacy layer and the sheets the section keeps unlayered (component-slider, template-collection, header component-price), at 375/768/1440 px: 404 / list-collections configuration (5 desktop / 1 mobile, 10 of 12 products, view all), defaults (4 / 2, sale price, long title) and editor placeholder (no collection, 3 columns, mobile cap 2) as a plt-product-grid list without Dawn grid or slider hooks; column caps follow the settings at 990 px (2 columns on phones and tablets and 4 on desktop for the defaults, one column below 990 px only for 1 / 5); every card fills its cell; sale price visible; no Dawn card/price sheet; mobile + desktop slider keeps the Dawn SliderComponent markup (Slider-/Slide- ids, prev/next, counter) on one scrolling row; bulk quick add still loads the Dawn card/price sheets; no horizontal overflow. featured-collection-slider / -tablet-grid cases no longer load component-card.css. Shopify Preview pending. C32: quick_add 'standard' loads product-form.js and plt-quick-view-bridge.js, no Dawn quick-add.css / quick-add.js, card/price or bulk sheets, no modal-opener / quick-add-modal markup; 'bulk' keeps quick-add.css and quick-add-bulk.js. product-section-surfaces harness (C80e): the four real sections on scheme-1, scheme-2, scheme-4, accent and info schemes with the Shopify scheme rules before theme.css: the DS surface wins on every wrapper, cards are light on every surface and text reaches 4.5:1 (DS link pink and compare-at price on light grounds keep their DS ink) at 375 / 1440 px.",
         "preview_verified": false
       },
-      "note": "C31b (2026-12-06): without a slider (404, list-collections, editor placeholder, and any configuration whose products fit the columns) the list is a DS ProductGrid instead of the Dawn grid classes (grid--N-col-tablet-down / -desktop; the caps keep the Dawn 990px breakpoint, and the DS grid still steps down when cards would be narrower than the DS card minimum). component-card.css and component-price.css are no longer loaded by the section except for the bulk quick add (card-product price is the product-card-price adapter since C30 and its wrapper has h-full since C31a). Partial guard in check-no-legacy. Stays partial: the sliders (swipe_on_mobile, enable_desktop_slider: used by most templates) stay on Dawn SliderComponent until the DS carousel can be limited to small screens (U1), heading sizes (U1), quick add (C32). C32 (2026-12-06): quick_add 'standard' (templates/cart.json) is the DS Quick View / DS add to cart button: the section loads plt-quick-view-bridge.js instead of quick-add.js and quick-add.css only with 'bulk'. Guard: quick-add.js never again."
+      "note": "C31b (2026-12-06): without a slider (404, list-collections, editor placeholder, and any configuration whose products fit the columns) the list is a DS ProductGrid instead of the Dawn grid classes (grid--N-col-tablet-down / -desktop; the caps keep the Dawn 990px breakpoint, and the DS grid still steps down when cards would be narrower than the DS card minimum). component-card.css and component-price.css are no longer loaded by the section except for the bulk quick add (card-product price is the product-card-price adapter since C30 and its wrapper has h-full since C31a). Partial guard in check-no-legacy. Stays partial: the sliders (swipe_on_mobile, enable_desktop_slider: used by most templates) stay on Dawn SliderComponent until the DS carousel can be limited to small screens (U1), heading sizes (U1), quick add (C32). C32 (2026-12-06): quick_add 'standard' (templates/cart.json) is the DS Quick View / DS add to cart button: the section loads plt-quick-view-bridge.js instead of quick-add.js and quick-add.css only with 'bulk'. Guard: quick-add.js never again. C80e (2026-12-10): color_scheme maps to a DS surface; product cards (and the editor placeholder) sit on their own `base` surface, except with quick_add 'bulk', whose Dawn controls take the scheme ink. The color-* / gradient classes stay until C80k (EX-1)."
     },
     {
       "id": "related-products",
@@ -350,7 +351,8 @@
         "theme": "playlovetoys",
         "components": [
           "Product Grid (plt-product-grid list-none m-0 p-0, column cap from columns_mobile below 750px / columns_desktop from 750px)",
-          "Product Card (card-product)"
+          "Product Card (card-product)",
+          "Section surface (data-plt-surface via _plt-surface, C80e)"
         ]
       },
       "legacy_dependencies": [
@@ -365,10 +367,37 @@
         "templates/product.promocional-product.json"
       ],
       "evidence": {
-        "functional_tests": "related-products-product-grid harness (C31c): real section with the Dawn root font scale, base.css in the legacy layer and the sheets the section keeps unlayered (section-related-products, header component-price), at 375/768/1440 px, with the settings of templates/product.json (4 / 1), product.lingerie-product.json (5 / 1, vendor), product.promocional-product.json (4 / 1, square) and the schema defaults (4 / 2, sale price, long title): no Dawn card/price sheet; product-recommendations contract unchanged (data-url with the limit, data-section-id, data-product-id; empty element before the recommendations load); plt-product-grid list without bullets, margin, padding or Dawn grid hooks; column caps follow the settings at 750 px (mobile count on phones, desktop count at 1440 px); every card fills its cell; sale price visible; no horizontal overflow. Shopify Preview and the real Section Rendering load pending",
+        "functional_tests": "related-products-product-grid harness (C31c): real section with the Dawn root font scale, base.css in the legacy layer and the sheets the section keeps unlayered (section-related-products, header component-price), at 375/768/1440 px, with the settings of templates/product.json (4 / 1), product.lingerie-product.json (5 / 1, vendor), product.promocional-product.json (4 / 1, square) and the schema defaults (4 / 2, sale price, long title): no Dawn card/price sheet; product-recommendations contract unchanged (data-url with the limit, data-section-id, data-product-id; empty element before the recommendations load); plt-product-grid list without bullets, margin, padding or Dawn grid hooks; column caps follow the settings at 750 px (mobile count on phones, desktop count at 1440 px); every card fills its cell; sale price visible; no horizontal overflow. Shopify Preview and the real Section Rendering load pending. product-section-surfaces harness (C80e): the four real sections on scheme-1, scheme-2, scheme-4, accent and info schemes with the Shopify scheme rules before theme.css: the DS surface wins on every wrapper, cards are light on every surface and text reaches 4.5:1 (DS link pink and compare-at price on light grounds keep their DS ink) at 375 / 1440 px.",
         "preview_verified": false
       },
-      "note": "C31c (2026-12-06): the section no longer loads component-card.css and component-price.css (card-product price is the product-card-price adapter since C30, its wrapper has h-full since C31a, and the section has no quick add); the inline list reset moved to DS utilities, so the style block only sets the column caps. Partial guard in check-no-legacy. Stays partial: heading sizes (U1) and section-related-products.css; global.js ProductRecommendations still adds product-recommendations--loaded only when the response has .grid__item (no CSS reads that class)."
+      "note": "C31c (2026-12-06): the section no longer loads component-card.css and component-price.css (card-product price is the product-card-price adapter since C30, its wrapper has h-full since C31a, and the section has no quick add); the inline list reset moved to DS utilities, so the style block only sets the column caps. Partial guard in check-no-legacy. Stays partial: heading sizes (U1) and section-related-products.css; global.js ProductRecommendations still adds product-recommendations--loaded only when the response has .grid__item (no CSS reads that class). C80e (2026-12-10): color_scheme maps to a DS surface and the product cards sit on their own `base` surface; the color-* / gradient classes stay until C80k (EX-1)."
+    },
+    {
+      "id": "main-collection-banner",
+      "source": "sections/main-collection-banner.liquid",
+      "status": "partial",
+      "work_package": "WP-05",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80e)"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-collection-hero.css and Dawn collection-hero / page-width / rte / media classes (the section is not migrated)",
+        "color-* class for Shopify gradients (exception EX-1, until C80k)"
+      ],
+      "consumers": [
+        "templates/collection.json (disabled)",
+        "templates/collection.lingerie.json (disabled)",
+        "templates/collection.plt.json (disabled)",
+        "templates/collection.sanity-content-collection.json (disabled)"
+      ],
+      "evidence": {
+        "functional_tests": "product-section-surfaces harness (C80e): the four real sections on scheme-1, scheme-2, scheme-4, accent and info schemes with the Shopify scheme rules before theme.css: the DS surface wins on every wrapper, cards are light on every surface and text reaches 4.5:1 (DS link pink and compare-at price on light grounds keep their DS ink) at 375 / 1440 px.",
+        "preview_verified": false
+      },
+      "note": "C80e (2026-12-10): color_scheme maps to a DS surface through _plt-surface on the section wrapper; the color-* / gradient classes stay until C80k. The four templates that list the section have it disabled. Not verified: Shopify Preview (C01)."
     },
     {
       "id": "main-search",
@@ -437,7 +466,7 @@
         "functional_tests": "product-card harness (C30): real card-product with the Dawn price, card and collection sheets loaded unlayered at 375/1440 px: regular, sale (current price visible in the DS accent font and primary colour, compare struck, Sale badge, 33% OFF savings badge, type), sold out, From price, volume pricing range, unit price, editor placeholder; rating 4.5/3.2/3.8 as a d-rating of half stars lit up to the Dawn-rounded rating in the DS warning colour with the review count; secondary image as the DS hover layer (hidden at rest, shown on hover, empty alt, both aspect ratios, not rendered with one photo or the setting off); no Dawn price/rating hooks; no horizontal overflow. Shopify Preview pending. product-card-quick-add harness (C32): see the product-card-quick-add record.",
         "preview_verified": false
       },
-      "note": "C30 (2026-12-06): price on the new product-card-price adapter (ProductCard contract price anatomy, no Dawn price* classes), which fixes the sale price hidden by Dawn component-price.css (C13a finding) and lets template-collection.css drop its #37 overrides and the savings pill margin; rating on daisyUI d-rating (half stars with aria-current, Dawn component-rating.css no longer loaded by the card); `show_secondary_image` restored with the DS plt-product-card__hover-media hook (it was passed by featured-collection, main-search and related-products but ignored). Guarded in check-no-legacy. Stays partial: quick add and the bulk volume-pricing popover are Dawn until C32; title typography override and Free badge colour are local. Finding: the DS ReviewRating Liquid renderer marks no star aria-current, so under daisyUI 5 every star keeps opacity 0.2; the theme uses the daisyUI read-only anatomy instead. snippets/price.liquid stays for the quick-add modal, predictive search and glossary related products. C32 (2026-12-06): quick add 'standard' on the DS (product-card-quick-add record); the card loads the Dawn volume-pricing / quick-order-list / quantity-popover sheets only with 'bulk' and no longer takes horizontal_quick_add. Stays partial: bulk quick add and its volume-pricing popover, title typography override and Free badge colour. Row variant (2026-12-07): card-product takes row_mobile and renders the DS plt-product-card--row modifier; used only by the collection grids (main-collection, main-collection-sanity) through their row_cards_mobile setting (default on)."
+      "note": "C30 (2026-12-06): price on the new product-card-price adapter (ProductCard contract price anatomy, no Dawn price* classes), which fixes the sale price hidden by Dawn component-price.css (C13a finding) and lets template-collection.css drop its #37 overrides and the savings pill margin; rating on daisyUI d-rating (half stars with aria-current, Dawn component-rating.css no longer loaded by the card); `show_secondary_image` restored with the DS plt-product-card__hover-media hook (it was passed by featured-collection, main-search and related-products but ignored). Guarded in check-no-legacy. Stays partial: quick add and the bulk volume-pricing popover are Dawn until C32; title typography override and Free badge colour are local. Finding: the DS ReviewRating Liquid renderer marks no star aria-current, so under daisyUI 5 every star keeps opacity 0.2; the theme uses the daisyUI read-only anatomy instead. snippets/price.liquid stays for the quick-add modal, predictive search and glossary related products. C32 (2026-12-06): quick add 'standard' on the DS (product-card-quick-add record); the card loads the Dawn volume-pricing / quick-order-list / quantity-popover sheets only with 'bulk' and no longer takes horizontal_quick_add. Stays partial: bulk quick add and its volume-pricing popover, title typography override and Free badge colour. Row variant (2026-12-07): card-product takes row_mobile and renders the DS plt-product-card--row modifier; used only by the collection grids (main-collection, main-collection-sanity) through their row_cards_mobile setting (default on). C80e (2026-12-10): card-product takes an optional `surface` (data-plt-surface on the card), passed as `base` by featured-collection and related-products."
     },
     {
       "id": "product-card-quick-add",
@@ -518,9 +547,9 @@
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-            "Hero (anatomy d-hero plt-hero with the U6 banner hooks: height, adapt, position, alignment, overlay, copy box on the base surface, below, split/stack, media only)",
-            "Headline scale (U1)"
-          ]
+          "Hero (anatomy d-hero plt-hero with the U6 banner hooks: height, adapt, position, alignment, overlay, copy box on the base surface, below, split/stack, media only)",
+          "Headline scale (U1)"
+        ]
       },
       "legacy_dependencies": [],
       "consumers": [
@@ -1237,7 +1266,9 @@
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Product Card"
+          "Product Card",
+          "Section surface (data-plt-surface via _plt-surface, C80e)",
+          "Product card price (product-card-price adapter) and Badge (d-badge)"
         ]
       },
       "legacy_dependencies": [
@@ -1247,10 +1278,10 @@
         "templates/metaobject/glossary_term.json"
       ],
       "evidence": {
-        "functional_tests": "tools/snippet-harness/cases/glossary-related-products.mjs",
+        "functional_tests": "tools/snippet-harness/cases/glossary-related-products.mjs. product-section-surfaces harness (C80e): the four real sections on scheme-1, scheme-2, scheme-4, accent and info schemes with the Shopify scheme rules before theme.css: the DS surface wins on every wrapper, cards are light on every surface and text reaches 4.5:1 (DS link pink and compare-at price on light grounds keep their DS ink) at 375 / 1440 px.",
         "preview_verified": false
       },
-      "note": "Issue #90: rebuilt on DS card markup (d-card/plt-media-card); dropped card-product snippet, component-card.css and Dawn grid classes. Price and sale/sold-out badges come from the shared price snippet. Preview not verified."
+      "note": "Issue #90: rebuilt on DS card markup (d-card/plt-media-card); dropped card-product snippet, component-card.css and Dawn grid classes. Price and sale/sold-out badges come from the shared price snippet. Preview not verified. C80e (2026-12-10): color_scheme maps to a DS surface, each card sits on its own `base` surface and the price is the product-card-price adapter with the card-product sold-out / sale badges (no Dawn price sheet hooks). The color-* / gradient classes stay until C80k (EX-1)."
     },
     {
       "id": "breadcrumb",
