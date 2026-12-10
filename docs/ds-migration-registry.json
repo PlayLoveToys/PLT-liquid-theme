@@ -7,7 +7,7 @@
     "ds_candidate": "22ddc7502f3eae1a15c8e69eb49ab79afb6318d6"
   },
   "inventory_complete": false,
-  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media). C31a (2026-12-06): ficha main-search (ProductGrid DS, sin hojas Dawn de card/price) y product-card actualizadas. C31b (2026-12-06): ficha featured-collection (ProductGrid DS sin slider, sin hojas Dawn de card/price salvo quick add bulk) y product-card actualizadas. C31c (2026-12-06): ficha related-products (ProductGrid DS con utilidades DS, sin hojas Dawn de card/price) y product-card actualizadas. C32 (2026-12-06): ficha product-card-quick-add (quick add standard sobre el botón DS y el Quick View DS); product-card, featured-collection, product-detail-title y product-detail-complementary actualizadas. C40 (2026-12-06): ficha image-banner bloqueada (U6). C41 (2026-12-06): ficha image-with-text bloqueada (U7). C42 (2026-12-06): ficha slideshow bloqueada (U8, con U4 y U6); desbloqueada el mismo día por decisión de WP-06 (alcance recortado, U8 descartada). C42 (2026-12-06): ficha slideshow migrada (Carousel DS + Hero DS vía snippets/ds-hero.liquid, alcance recortado). C43 (2026-12-06): ficha multirow bloqueada (U7, como image-with-text). C41 y C43 (2026-12-06): fichas image-with-text y multirow desbloqueadas por decisión de WP-06 (alcance recortado al SplitCta, U7 descartada). C41 (2026-12-06): ficha image-with-text migrada (SplitCta DS vía el nuevo adaptador snippets/ds-split-cta.liquid, alcance recortado) y ficha ds-split-cta. C43 (2026-12-06): ficha multirow migrada (un SplitCta DS por fila vía snippets/ds-split-cta.liquid, alcance recortado); ds-split-cta con multirow como consumidor. C60b (2026-12-06): ficha rich-text parcial (texto en plt-prose, botones d-btn, posición y alineación con primitivas DS; encabezado y antetítulo en Dawn hasta U1). C62 (2026-12-06): ficha location-map migrada (bloques location_map y service-area-link-list sobre SectionHeader/plt-prose/d-btn/plt-location-card; harness location-map-schema y service-area-link-list verdes; schema recortado a contenido; JSON-LD e iframe url_encode conservados). Corrección C62 (2026-12-06): el commit de C62 (#181) truncó este archivo (JSON inválido, 386 líneas borradas desde la ficha rich-text, incluidas las fichas collapsible-content … masonry-collections y current_dependency) y no añadió la ficha location-map que anunciaba; se repone el contenido de d54a053 y se añade la ficha location-map. C70 (2026-12-07): fichas main-login (migrada) y main-register, main-reset-password y main-activate-account (nuevas, migradas): formularios de cliente sobre controles DS; customer.css sigue cargada por main-account, main-addresses y main-order (C71). C71 (2026-12-07): fichas main-account y main-addresses (nuevas, migradas): página de cuenta (d-table, d-btn, d-link) y libreta de direcciones (d-label + d-input / d-select, d-card, d-btn) sobre primitivas DS; customer.css solo la carga main-order (sin ciclo en el backlog). C60a (2026-12-07): ficha main-page (nueva, migrada): título con el adaptador sincronizado plt-section-header (h1) y page.content en plt-prose; desbloqueada por el pin P1 (U10). C21 (2026-12-07): ficha header actualizada (búsqueda predictiva sobre plt-predictive-search). C44a (2026-12-07): ficha multicolumn actualizada (Carousel DS solo móvil, cinco tamaños de encabezado, plt-prose); sigue partial por EX-1. Tarjetas horizontales en móvil (2026-12-07): ficha product-card actualizada (row_mobile, solo colecciones). C80d (2026-12-09): fichas page y custom-liquid (superficie DS vía _plt-surface; partial hasta C80k).",
+  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media). C31a (2026-12-06): ficha main-search (ProductGrid DS, sin hojas Dawn de card/price) y product-card actualizadas. C31b (2026-12-06): ficha featured-collection (ProductGrid DS sin slider, sin hojas Dawn de card/price salvo quick add bulk) y product-card actualizadas. C31c (2026-12-06): ficha related-products (ProductGrid DS con utilidades DS, sin hojas Dawn de card/price) y product-card actualizadas. C32 (2026-12-06): ficha product-card-quick-add (quick add standard sobre el botón DS y el Quick View DS); product-card, featured-collection, product-detail-title y product-detail-complementary actualizadas. C40 (2026-12-06): ficha image-banner bloqueada (U6). C41 (2026-12-06): ficha image-with-text bloqueada (U7). C42 (2026-12-06): ficha slideshow bloqueada (U8, con U4 y U6); desbloqueada el mismo día por decisión de WP-06 (alcance recortado, U8 descartada). C42 (2026-12-06): ficha slideshow migrada (Carousel DS + Hero DS vía snippets/ds-hero.liquid, alcance recortado). C43 (2026-12-06): ficha multirow bloqueada (U7, como image-with-text). C41 y C43 (2026-12-06): fichas image-with-text y multirow desbloqueadas por decisión de WP-06 (alcance recortado al SplitCta, U7 descartada). C41 (2026-12-06): ficha image-with-text migrada (SplitCta DS vía el nuevo adaptador snippets/ds-split-cta.liquid, alcance recortado) y ficha ds-split-cta. C43 (2026-12-06): ficha multirow migrada (un SplitCta DS por fila vía snippets/ds-split-cta.liquid, alcance recortado); ds-split-cta con multirow como consumidor. C60b (2026-12-06): ficha rich-text parcial (texto en plt-prose, botones d-btn, posición y alineación con primitivas DS; encabezado y antetítulo en Dawn hasta U1). C62 (2026-12-06): ficha location-map migrada (bloques location_map y service-area-link-list sobre SectionHeader/plt-prose/d-btn/plt-location-card; harness location-map-schema y service-area-link-list verdes; schema recortado a contenido; JSON-LD e iframe url_encode conservados). Corrección C62 (2026-12-06): el commit de C62 (#181) truncó este archivo (JSON inválido, 386 líneas borradas desde la ficha rich-text, incluidas las fichas collapsible-content … masonry-collections y current_dependency) y no añadió la ficha location-map que anunciaba; se repone el contenido de d54a053 y se añade la ficha location-map. C70 (2026-12-07): fichas main-login (migrada) y main-register, main-reset-password y main-activate-account (nuevas, migradas): formularios de cliente sobre controles DS; customer.css sigue cargada por main-account, main-addresses y main-order (C71). C71 (2026-12-07): fichas main-account y main-addresses (nuevas, migradas): página de cuenta (d-table, d-btn, d-link) y libreta de direcciones (d-label + d-input / d-select, d-card, d-btn) sobre primitivas DS; customer.css solo la carga main-order (sin ciclo en el backlog). C60a (2026-12-07): ficha main-page (nueva, migrada): título con el adaptador sincronizado plt-section-header (h1) y page.content en plt-prose; desbloqueada por el pin P1 (U10). C21 (2026-12-07): ficha header actualizada (búsqueda predictiva sobre plt-predictive-search). C44a (2026-12-07): ficha multicolumn actualizada (Carousel DS solo móvil, cinco tamaños de encabezado, plt-prose); sigue partial por EX-1. Tarjetas horizontales en móvil (2026-12-07): ficha product-card actualizada (row_mobile, solo colecciones). C80d (2026-12-09): fichas page y custom-liquid (superficie DS vía _plt-surface; partial hasta C80k). C80f (2026-12-10): fichas featured-blog, video (nueva) e image-banner con superficie DS vía _plt-surface (la caja de image-banner mapea color_scheme; partial hasta C80k).",
   "components": [
     {
       "id": "multicolumn",
@@ -547,7 +547,7 @@
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Hero (anatomy d-hero plt-hero with the U6 banner hooks: height, adapt, position, alignment, overlay, copy box on the base surface, below, split/stack, media only)",
+          "Hero (anatomy d-hero plt-hero with the U6 banner hooks: height, adapt, position, alignment, overlay, copy box on the color_scheme surface (C80f), below, split/stack, media only)",
           "Headline scale (U1)"
         ]
       },
@@ -560,7 +560,7 @@
         "functional_tests": "image-banner-hero harness (C40): renders the real section with the settings of both consumer templates, two images stacked on mobile, two images side by side and no image. No Dawn sheet, <style>, Dawn classes or dead links; hooks per setting; block order, editor attributes and inline rich text kept; media only without content or overlay; image priority, sizes, alt and dimensions. At 375 and 1440 px: heights, photo proportions, copy under or over the media, position and alignment, overlay strength, box surface, text >= 14 px, no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
       },
-      "note": "C40 (2026-12-08, after U6 and P6): the section writes the DS Hero anatomy itself (not snippets/ds-hero.liquid) to keep the editor order and attributes of its blocks and their inline rich text. text_style maps to theme-body-lg / text-xl / theme-label-bold. image_behavior removed from the schema and both templates (no DS variant; none in main, stage and dev-ai). color_scheme stays in the schema without effect until C80a maps schemes to surfaces: the box is on the base surface. Visible changes: the box also shows on mobile; copy under the photo on mobile sits on the Hero gradient; a button without a link is not rendered; without images the Hero gradient replaces the Dawn placeholder drawing; a media-only banner has no overlay; copy without a box is white and needs enough overlay. section-image-banner.css is still loaded by email-signup-banner. Guarded in check-no-legacy."
+      "note": "C40 (2026-12-08, after U6 and P6): the section writes the DS Hero anatomy itself (not snippets/ds-hero.liquid) to keep the editor order and attributes of its blocks and their inline rich text. text_style maps to theme-body-lg / text-xl / theme-label-bold. image_behavior removed from the schema and both templates (no DS variant; none in main, stage and dev-ai). color_scheme stays in the schema without effect until C80a maps schemes to surfaces: the box is on the base surface. Visible changes: the box also shows on mobile; copy under the photo on mobile sits on the Hero gradient; a button without a link is not rendered; without images the Hero gradient replaces the Dawn placeholder drawing; a media-only banner has no overlay; copy without a box is white and needs enough overlay. section-image-banner.css is still loaded by email-signup-banner. Guarded in check-no-legacy. C80f (2026-12-10): the text box surface follows color_scheme via _plt-surface (was always base); image-banner-hero harness asserts the box mapping (blank to base, scheme-1 to muted, scheme-4 to inverse). Shopify Preview pending (C01)."
     },
     {
       "id": "image-with-text",
@@ -655,11 +655,13 @@
       "design_system": {
         "theme": "playlovetoys",
         "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80f)",
           "Editorial Card"
         ]
       },
       "legacy_dependencies": [
-        "section-featured-blog.css"
+        "section-featured-blog.css",
+        "color-* class for Shopify gradients (exception EX-1, until C80k)"
       ],
       "consumers": [
         "templates/collection.json",
@@ -671,9 +673,10 @@
         "templates/product.promocional-product.json"
       ],
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "wp06-blog-video-surfaces harness (C80f): renders the real section (schema stripped) with scheme-1, scheme-2, blank, scheme-4 and a Shopify gradient scheme; surface mapping on the wrapper (scheme-1 to muted, scheme-2 / blank to base, scheme-4 / gradient to inverse). At 375 and 1440 px the DS surface wins over the scheme colours, the gradient stays as background-image with the inverse ink, no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
-      }
+      },
+      "note": "C80f (2026-12-10): color_scheme maps to a DS surface through _plt-surface on the section wrapper; the color-* / gradient classes stay until C80k (EX-1). Shopify Preview pending (C01)."
     },
     {
       "id": "main-cart-items",
@@ -1427,6 +1430,28 @@
         "preview_verified": false
       },
       "note": "C80d (2026-12-09): color_scheme maps to a DS surface through _plt-surface on the section wrapper; the color-* / gradient classes stay until C80k. Not verified: Shopify Preview (C01)."
+    },
+    {
+      "id": "video",
+      "source": "sections/video.liquid",
+      "status": "partial",
+      "work_package": "WP-06",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80f)"
+        ]
+      },
+      "legacy_dependencies": [
+        "video-section.css and component-deferred-media.css (deferred-media markup)",
+        "Dawn page-width wrapper; color-* class for Shopify gradients (exception EX-1, until C80k)"
+      ],
+      "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
+      "evidence": {
+        "functional_tests": "wp06-blog-video-surfaces harness (C80f): renders the real section (schema stripped) with scheme-1, scheme-2, blank, scheme-4 and a Shopify gradient scheme; surface mapping on the wrapper (scheme-1 to muted, scheme-2 / blank to base, scheme-4 / gradient to inverse). At 375 and 1440 px the DS surface wins over the scheme colours, the gradient stays as background-image with the inverse ink, no horizontal overflow. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C80f (2026-12-10): color_scheme maps to a DS surface through _plt-surface on the section wrapper; the color-* / gradient classes stay until C80k (EX-1). The section still loads its Dawn sheets (video-section.css, component-deferred-media.css). Shopify Preview pending (C01)."
     }
   ],
   "file_inventory": "ds-file-inventory.json",
