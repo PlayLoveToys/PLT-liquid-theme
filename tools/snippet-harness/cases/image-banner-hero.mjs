@@ -118,6 +118,18 @@ const SECTIONS = {
     {image_height: 'adapt', show_text_box: false},
     [heading(''), text('Text on the Hero ground'), buttons({label: 'Button label'})],
   ],
+  'ib-box-muted': [
+    'C80f: text box on scheme-1 (muted)',
+    6,
+    {image: image('#111111', 800, 400), image_height: 'adapt', color_scheme: 'scheme-1'},
+    [heading('Sale')],
+  ],
+  'ib-box-inverse': [
+    'C80f: text box on scheme-4 (inverse)',
+    7,
+    {image: image('#111111', 800, 400), image_height: 'adapt', color_scheme: 'scheme-4'},
+    [heading('Sale')],
+  ],
 };
 
 const DAWN_CLASSES =
@@ -160,6 +172,10 @@ export default async ({engine}) => {
   assert.match(blog, /alt="Toys on a table" width="1600" height="800"/, 'blog: image alt and size');
   assert.match(blog, /sizes="100vw"/, 'blog: sizes');
   assert.doesNotMatch(blog, /<a |plt-hero__actions/, 'blog: buttons without a link');
+
+  // C80f: the text box surface follows color_scheme via _plt-surface (blank scheme falls back to base).
+  assert.match(html['ib-box-muted'], /class="plt-hero__copy plt-hero__copy--box"\s+data-plt-surface="muted"/, 'C80f: scheme-1 box on muted');
+  assert.match(html['ib-box-inverse'], /class="plt-hero__copy plt-hero__copy--box"\s+data-plt-surface="inverse"/, 'C80f: scheme-4 box on inverse');
 
   const logo = html['ib-logo'];
   assert.match(logo, /class="d-hero plt-hero plt-hero--adapt plt-hero--media"/, 'logo: hooks');

@@ -166,7 +166,7 @@
       <div
         class="plt-hero__copy{% if section.settings.show_text_box %} plt-hero__copy--box{% endif %}"
         {% if section.settings.show_text_box %}
-          data-plt-surface="base"
+          {% render '_plt-surface', scheme_id: section.settings.color_scheme %}
         {% endif %}
       >
         {{- copy -}}
