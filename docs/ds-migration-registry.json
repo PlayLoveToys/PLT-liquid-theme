@@ -79,7 +79,8 @@
           "Product Gallery",
           "Variant Picker",
           "Quantity Selector",
-          "Buy Bar"
+          "Buy Bar",
+          "Section surface (data-plt-surface via _plt-surface, C80h)"
         ]
       },
       "legacy_dependencies": [
@@ -97,7 +98,7 @@
         "functional_tests": "pending",
         "preview_verified": false
       },
-      "note": "Quantity host dropped the Dawn .quantity class (double frame found in dev-ai Preview, a17e293). Preview recheck pending. C12b: thumbnail layouts with mobile thumbnails shown render the DS gallery adapter (snippets/product-gallery.liquid), without the legacy media modal, media-gallery.js or product-modal.js; C12c (2026-12-11): every layout renders it and the Dawn gallery, its modal, media-gallery.js, product-modal.js, magnify.js and the component-slider.css load are gone. C13a: title and price blocks delegate to snippets/product-detail-title.liquid and snippets/product-detail-price.liquid (DS ProductDetail title/price); component-price.css no longer loaded by the section. C13b: the collapsible_tab block delegates to snippets/product-detail-disclosure.liquid (plt-faq + d-collapse on <details>, plt-prose body); component-accordion.css stays loaded for the complementary-products collapsible row until C13c. C13c: the complementary block delegates to snippets/product-detail-complementary.liquid (plt-faq disclosure or theme-headline-sm heading, ProductCard instances in plt-product-grid). C13e (2026-12-11): a list longer than one page is a DS Carousel (ds-carousel, assets/plt-carousel.js) with one ProductGrid per page and the pagination_style indicator; component-complementary-products.css and the Dawn slideshow branch are gone. ProductRecommendations (global.js) keeps the block by its data-complementary-products hook instead of slideshow-component. R11 (2026-12-07): assets/component-show-more.css deleted (inventory:ds: no literal reference, zero consumers; the dynamic loaders defer-stylesheet and avada-defer-css never receive that filename); the volume pricing show-more button keeps component-volume-pricing.css and show-more.js; the sheet joins RETIRED_ASSET_FILENAMES in check-no-legacy and the pdp-title-price harness asserts that no theme file names it."
+      "note": "Quantity host dropped the Dawn .quantity class (double frame found in dev-ai Preview, a17e293). Preview recheck pending. C12b: thumbnail layouts with mobile thumbnails shown render the DS gallery adapter (snippets/product-gallery.liquid), without the legacy media modal, media-gallery.js or product-modal.js; C12c (2026-12-11): every layout renders it and the Dawn gallery, its modal, media-gallery.js, product-modal.js, magnify.js and the component-slider.css load are gone. C13a: title and price blocks delegate to snippets/product-detail-title.liquid and snippets/product-detail-price.liquid (DS ProductDetail title/price); component-price.css no longer loaded by the section. C13b: the collapsible_tab block delegates to snippets/product-detail-disclosure.liquid (plt-faq + d-collapse on <details>, plt-prose body); component-accordion.css stays loaded for the complementary-products collapsible row until C13c. C13c: the complementary block delegates to snippets/product-detail-complementary.liquid (plt-faq disclosure or theme-headline-sm heading, ProductCard instances in plt-product-grid). C13e (2026-12-11): a list longer than one page is a DS Carousel (ds-carousel, assets/plt-carousel.js) with one ProductGrid per page and the pagination_style indicator; component-complementary-products.css and the Dawn slideshow branch are gone. ProductRecommendations (global.js) keeps the block by its data-complementary-products hook instead of slideshow-component. R11 (2026-12-07): assets/component-show-more.css deleted (inventory:ds: no literal reference, zero consumers; the dynamic loaders defer-stylesheet and avada-defer-css never receive that filename); the volume pricing show-more button keeps component-volume-pricing.css and show-more.js; the sheet joins RETIRED_ASSET_FILENAMES in check-no-legacy and the pdp-title-price harness asserts that no theme file names it. C80h (2026-12-11): surface on product-info; the size guide and share triggers take the surface ink on solid surfaces; the color-* class stays until C80k (EX-1). Harness product-page-surfaces. Preview pending (C01)."
     },
     {
       "id": "buy-buttons",
@@ -109,7 +110,8 @@
         "components": [
           "Button",
           "Alert",
-          "Buy Bar (future sticky integration)"
+          "Buy Bar (future sticky integration)",
+          "Section surface (data-plt-surface via _plt-surface, C80h)"
         ]
       },
       "legacy_dependencies": [
@@ -126,7 +128,31 @@
         "functional_tests": "PR #77 ordinary CI PASS: 43/43 harness cases; Preview pending",
         "preview_verified": false
       },
-      "note": "Primary/outline buttons and error alert use DS; retained Shopify integration and transitional spinner/layout. Sticky Buy Bar is separate."
+      "note": "Primary/outline buttons and error alert use DS; retained Shopify integration and transitional spinner/layout. Sticky Buy Bar is separate. C80h (2026-12-11): error alert on a nested base surface; pickup-availability drawer gets the section surface (data-product-page-surface). Preview pending (C01)."
+    },
+    {
+      "id": "quick-order-list",
+      "source": "snippets/quick-order-list.liquid",
+      "status": "partial",
+      "work_package": "WP-03",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80h)",
+          "Quantity Selector (rows)"
+        ]
+      },
+      "legacy_dependencies": [
+        "quick-order-list.css, quantity-popover.css, component-price.css",
+        "Dawn table, buttons and total bar markup",
+        "color-* class for the Dawn CSS and Shopify gradients (exception EX-1, until C80k)"
+      ],
+      "consumers": "sections/quick-order-list.liquid (product templates only, from the editor; no literal reference in templates)",
+      "evidence": {
+        "functional_tests": "product-page-surfaces harness (C80h): surface on the list wrapper for every mapped scheme, no gradient inside a modal, header and rows readable at 375 and 1440 px. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C80h (2026-12-11): surface only. The total bar keeps the scheme colour from 990 px (quick-order-list.css). Shopify Preview pending (C01)."
     },
     {
       "id": "variant-picker",
@@ -166,7 +192,8 @@
           "Product Detail (price on snippets/product-detail-price.liquid: C13d)",
           "Product Gallery (snippets/product-gallery.liquid, limit 1: C12b)",
           "Link (d-link d-link-hover theme-label-bold) for view full details: C13d",
-          "Variant Picker, Quantity Selector, Buy buttons (shared snippets)"
+          "Variant Picker, Quantity Selector, Buy buttons (shared snippets)",
+          "Section surface (data-plt-surface via _plt-surface, C80h)"
         ]
       },
       "legacy_dependencies": [
@@ -181,7 +208,7 @@
         "functional_tests": "featured-product-price harness (C13d): renders the real info column (block loop + view-details link) with text/title/price/sku/variant_picker blocks next to the unlayered Dawn sheets (section-main-product, section-featured-product, component-volume-pricing and component-price.css from the header); sale price visible, compare struck, DS badge, accent font and primary colour, tax note in theme-meta with d-link, installment form with id and payment terms; editor placeholder (sample price, no badge, no installment form, disabled link); view-details link with the DS link colour/font/weight/underline, 16 px arrow; live VariantSelects + product-info.js Section Rendering (sold out, unavailable hides the price, regular) with the installment variant id following the selection; 375/1440 px without overflow. Shopify Preview pending",
         "preview_verified": false
       },
-      "note": "C12b: renders the DS gallery adapter (limit 1, selected variant media swapped per variant); legacy media modal, media-gallery.js and product-modal.js no longer loaded. C12c (2026-12-11): the unused magnify.js load and data-zoom-on-hover attribute are gone (the DS gallery owns hover zoom). C13d: the price block delegates to snippets/product-detail-price.liquid (placeholder param for the editor sample price); the section no longer renders snippets/price.liquid or loads component-price.css, so the on-sale price is no longer hidden by `.price--on-sale .price__regular`. The installment form now has the id product-form-installment-<section>, so product-info.js updates its variant id (the Dawn form had no id and kept the first variant). View full details is a DS link (d-link d-link-hover theme-label-bold, arrow at size-4) instead of Dawn link/product__view-details/animate-arrow: it no longer floats right of a preceding share button and is not centred in the no-media layout. Title keeps heading_size on Dawn heading classes pending U1 (five heading sizes). Narrow check-no-legacy guard on the price and link (status stays partial)."
+      "note": "C12b: renders the DS gallery adapter (limit 1, selected variant media swapped per variant); legacy media modal, media-gallery.js and product-modal.js no longer loaded. C12c (2026-12-11): the unused magnify.js load and data-zoom-on-hover attribute are gone (the DS gallery owns hover zoom). C13d: the price block delegates to snippets/product-detail-price.liquid (placeholder param for the editor sample price); the section no longer renders snippets/price.liquid or loads component-price.css, so the on-sale price is no longer hidden by `.price--on-sale .price__regular`. The installment form now has the id product-form-installment-<section>, so product-info.js updates its variant id (the Dawn form had no id and kept the first variant). View full details is a DS link (d-link d-link-hover theme-label-bold, arrow at size-4) instead of Dawn link/product__view-details/animate-arrow: it no longer floats right of a preceding share button and is not centred in the no-media layout. Title keeps heading_size on Dawn heading classes pending U1 (five heading sizes). Narrow check-no-legacy guard on the price and link (status stays partial). C80h (2026-12-11): surface on the section and its box (no gradient on the outer one with secondary_background); share trigger takes the surface ink on solid surfaces; color-* class until C80k (EX-1). Harness product-page-surfaces. Preview pending (C01)."
     },
     {
       "id": "header",
@@ -479,7 +506,8 @@
           "Product Quick View (plt-quick-view adapter + <plt-quick-view>: d-modal dialog, link trigger, focus/Escape/backdrop/scroll lock)",
           "Button (d-btn d-btn-outline theme-bordered theme-elevated theme-label-bold) for the trigger and the one-variant add to cart",
           "Alert (d-alert d-alert-error) for the add to cart error",
-          "Link (d-link d-link-hover theme-label-bold) for view full details"
+          "Link (d-link d-link-hover theme-label-bold) for view full details",
+          "Section surface (data-plt-surface via _plt-surface, C80h)"
         ]
       },
       "legacy_dependencies": [
@@ -496,7 +524,7 @@
         "functional_tests": "product-card-quick-add harness (C32): real card-product with the Dawn root box sizing and font scale and base.css in the legacy layer; markup: one variant renders product-form + DS button with the quick-add-<section><product> form id, -submit id, aria-labelledby with the card title, product-variant-id input, error and sold-out hooks (sold out disabled); several variants and quantity rules render plt-quick-view (QuickView-<section>-<product>) whose trigger is a link to the product page with the Dawn id / aria-haspopup / aria-labelledby / data-product-url, a labelled dialog, a loading body and a view full details link; no Dawn quick add markup or bulk sheets; bulk still Dawn. verify() at 375 / 1440 px with the real product-form.js and plt-quick-view-bridge.js (Dawn globals stubbed, product page and /cart/add mocked): DS outline buttons inside the card actions with 14 px labels; trigger accessible name 'Choose options <title>'; click opens the dialog and injects product-info with ids prefixed quickadd-, data-original-section, data-update-url=false, no h1 (title linked to the product page), no pickup availability / media modal / quick-add-hidden blocks, gallery list role presentation; focus inside; modal box inside the viewport; Escape closes with focus back on the trigger and the body reset; Enter reopens with a fresh request; backdrop closes; add to cart from the quick view closes it and then the cart drawer host renders, focus target the trigger; add to cart from the card renders the drawer; no horizontal overflow, no page errors. pdp-complementary and featured-collection-product-grid assert the new loading. Shopify Preview, real Section Rendering variant changes inside the quick view and dynamic checkout pending",
         "preview_verified": false
       },
-      "note": "C32 (2026-12-06): quick add 'standard' leaves Dawn modal-opener / quick-add-modal / quick-add.js / quick-add.css and the Dawn secondary button. Kept contracts: form ids, button ids and aria-labelledby, data-product-url, product-form error / sold-out hooks, Dawn quick-add preprocessing of the product page. horizontal_quick_add (arrow / plus icons of the retired Dawn horizontal card) is no longer read. Finding: under the Dawn root font scale the DS d-modal close control (d-btn-sm d-btn-circle, as in the gallery lightbox and facets) is about 18 px on phones and its glyph 6.6 px; same root-scale issue as C21, resolved by the WP-01 decision there. Stays partial: 'bulk' (quick order list modal and volume pricing popover) has no DS contract yet. R10 (2026-12-07): assets/component-progress-bar.css deleted (inventory:ds: no literal reference, zero consumers; the dynamic loaders defer-stylesheet and avada-defer-css never receive that filename); the bulk progress bar (snippets/progress-bar.liquid) keeps the identical rules in base.css; the sheet joins RETIRED_ASSET_FILENAMES in check-no-legacy and the harness asserts that no theme file names it. R17 (2026-12-08): assets/quick-add.js deleted (inventory:ds: no literal reference, zero consumers since C32; no theme file renders <quick-add-modal>); it joins RETIRED_ASSET_FILENAMES and the harness asserts both. The bulk branch keeps modal-dialog.quick-add-modal, bulk-modal, quick-add-bulk.js and quick-add.css."
+      "note": "C32 (2026-12-06): quick add 'standard' leaves Dawn modal-opener / quick-add-modal / quick-add.js / quick-add.css and the Dawn secondary button. Kept contracts: form ids, button ids and aria-labelledby, data-product-url, product-form error / sold-out hooks, Dawn quick-add preprocessing of the product page. horizontal_quick_add (arrow / plus icons of the retired Dawn horizontal card) is no longer read. Finding: under the Dawn root font scale the DS d-modal close control (d-btn-sm d-btn-circle, as in the gallery lightbox and facets) is about 18 px on phones and its glyph 6.6 px; same root-scale issue as C21, resolved by the WP-01 decision there. Stays partial: 'bulk' (quick order list modal and volume pricing popover) has no DS contract yet. R10 (2026-12-07): assets/component-progress-bar.css deleted (inventory:ds: no literal reference, zero consumers; the dynamic loaders defer-stylesheet and avada-defer-css never receive that filename); the bulk progress bar (snippets/progress-bar.liquid) keeps the identical rules in base.css; the sheet joins RETIRED_ASSET_FILENAMES in check-no-legacy and the harness asserts that no theme file names it. R17 (2026-12-08): assets/quick-add.js deleted (inventory:ds: no literal reference, zero consumers since C32; no theme file renders <quick-add-modal>); it joins RETIRED_ASSET_FILENAMES and the harness asserts both. The bulk branch keeps modal-dialog.quick-add-modal, bulk-modal, quick-add-bulk.js and quick-add.css. C80h (2026-12-11): the bulk modal content panel takes the section surface; bulk stays Dawn. Found: BulkModal (global.js) fetches the bulk-quick-order-list section, which is not in the theme (nor in stage or main), so the multi-variant bulk list never loads. Preview pending (C01)."
     },
     {
       "id": "slideshow",

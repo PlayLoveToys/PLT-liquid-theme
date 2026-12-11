@@ -218,6 +218,20 @@ export default async ({engine}) => {
   assert.match(bulk, /<modal-opener[\s\S]*<modal-dialog[\s\S]*<bulk-modal/);
   assert.match(bulk, /component-volume-pricing\.css[\s\S]*quick-order-list\.css[\s\S]*quantity-popover\.css/);
   assert.doesNotMatch(bulk, /plt-quick-view/);
+  // C80h: the bulk modal panel takes the DS surface of the section's color scheme (no gradient image: Dawn
+  // paints it a solid colour). Without a scheme there is no surface, as there is no color class.
+  assert.doesNotMatch(bulk, /data-plt-surface/, 'bulk modal without a scheme');
+  const themed = await engine.parseAndRender(
+    `{% render 'card-product', card_product: multiVariant, quick_add: 'bulk', section_id: section.id %}`,
+    data,
+    {globals: {section: {id: SECTION, settings: {color_scheme: 'scheme-4'}}}},
+  );
+  assert.match(themed, /class="quick-add-modal color-scheme-4"/);
+  assert.match(
+    themed,
+    /class="quick-add-modal__content-info quick-add-modal__content-info--bulk"\s+data-plt-surface="inverse"\s*>/,
+    'bulk modal panel surface',
+  );
 
   const cell = (id, html) =>
     `<div class="harness-product-card-cell" id="${id}" style="width:16rem;max-width:100%">${html}</div>`;

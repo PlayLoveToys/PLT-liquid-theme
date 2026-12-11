@@ -182,6 +182,9 @@
           <div
             id="QuickAddInfo-{{ card_product.id }}"
             class="quick-add-modal__content-info quick-add-modal__content-info--bulk"
+            {% if section.settings.color_scheme %}
+              {% render '_plt-surface', scheme_id: section.settings.color_scheme, attribute_only: true %}
+            {% endif %}
           >
             <div class="quick-add__content-info__media">
               <div class="quick-add__info">

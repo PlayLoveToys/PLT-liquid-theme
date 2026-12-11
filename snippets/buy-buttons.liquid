@@ -39,8 +39,10 @@
       data-section-id="{{ section.id }}"
     >
       <div data-plt-product-error role="alert" hidden>
-        <div class="d-alert d-alert-error mb-4">
-          <span class="product-form__error-message"></span>
+        <div class="rounded-box mb-4" data-plt-surface="base">
+          <div class="d-alert d-alert-error">
+            <span class="product-form__error-message"></span>
+          </div>
         </div>
       </div>
 
@@ -121,6 +123,12 @@
       | where: 'pick_up_enabled', true
     -%}
 
+    {%- comment -%} The pickup drawer is moved to <body>, so it carries the section's scheme and DS surface. {%- endcomment -%}
+    {%- capture pickup_surface -%}
+      {%- render '_plt-surface', scheme_id: section.settings.color_scheme, attribute_only: true -%}
+    {%- endcapture -%}
+    {%- assign pickup_surface = pickup_surface | split: '"' -%}
+
     <pickup-availability
       class="product__pickup-availabilities quick-add-hidden"
       {% if product.selected_or_first_available_variant.available and pick_up_availabilities.size > 0 %}
@@ -130,6 +138,7 @@
       data-variant-id="{{ product.selected_or_first_available_variant.id }}"
       data-has-only-default-variant="{{ product.has_only_default_variant }}"
       data-product-page-color-scheme="gradient color-{{ section.settings.color_scheme }}"
+      data-product-page-surface="{{ pickup_surface[1] }}"
     >
       <template>
         <pickup-availability-preview class="pickup-availability-preview">
