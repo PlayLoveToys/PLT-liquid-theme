@@ -290,6 +290,16 @@ export async function verify({root}) {
       await settle(page);
       now = await state(page);
       assert.deepEqual([now.open, now.expanded, now.overflow, now.toggleFocused], [false, 'false', '', true], `${tag}: close button`);
+
+      // Closing collapses every level.
+      await toggle.click();
+      await summary('shop').click();
+      await page.waitForTimeout(300);
+      await summary('shop-all').click();
+      await dialog.locator('[data-plt-navbar-drawer-close]').click();
+      await settle(page);
+      assert.equal(await dialog.locator('details[open]').count(), 0, `${tag}: levels collapsed on close`);
+      assert.equal(await summary('shop').getAttribute('aria-expanded'), 'false');
       if (width > 384) {
         await toggle.click();
         await page.mouse.click(width - 5, 400);

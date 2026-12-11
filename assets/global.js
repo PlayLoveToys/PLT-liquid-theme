@@ -421,10 +421,21 @@ Shopify.CountryProvinceSelector.prototype = {
 
 // The header drawer is the DS Navbar modal drawer (<plt-navbar>). Escape closes the innermost open disclosure inside it
 // (submenu or market selector) first: preventDefault keeps the <dialog> open, stopPropagation keeps <plt-navbar> out.
+// Closing the drawer collapses every level, so it reopens at the top of the menu.
 class HeaderDrawer extends HTMLElement {
   constructor() {
     super();
     this.addEventListener('keydown', this.onKeyDown, true);
+    this.addEventListener('close', this.onClose, true); // <dialog> close does not bubble
+  }
+
+  onClose() {
+    this.querySelectorAll('details[open]').forEach((details) => this.collapse(details));
+  }
+
+  collapse(details) {
+    details.removeAttribute('open');
+    details.querySelector('summary').setAttribute('aria-expanded', false);
   }
 
   onKeyDown(event) {
@@ -434,10 +445,8 @@ class HeaderDrawer extends HTMLElement {
 
     event.preventDefault();
     event.stopPropagation();
-    const summary = details.querySelector('summary');
-    details.removeAttribute('open');
-    summary.setAttribute('aria-expanded', false);
-    summary.focus();
+    this.collapse(details);
+    details.querySelector('summary').focus();
   }
 }
 
