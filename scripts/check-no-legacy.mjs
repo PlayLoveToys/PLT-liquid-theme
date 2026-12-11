@@ -80,6 +80,8 @@ const RETIRED_ASSET_FILENAMES = [
   'localization-form.js',
   'localization-country-flags.js',
   'component-localization-form.css',
+  // R28: Dawn 3D model badge icon of the gallery thumbnails, without consumers since C12c.
+  'icon-3d-model.svg',
 ];
 
 const SKIP_DIR_NAMES = new Set([
