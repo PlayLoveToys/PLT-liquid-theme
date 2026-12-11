@@ -3,7 +3,7 @@
 // snippets/_plt-surface.liquid) on the color-* wrapper. The newsletter card is a light card, so it
 // takes data-plt-surface="base" inside the section surface ("Section surfaces" in components.md).
 // The color-* classes stay for Shopify gradients until C80k (EX-1); schemas and assets/theme.css
-// are unchanged. The password page sections are C80gb (layout/password.liquid has no theme.css).
+// are unchanged. The password page sections are covered by wp09-password-surfaces (C80gb).
 //
 // Renders the three real sections (schema stripped) with the scheme values of
 // config/settings_data.json. Static checks: schemas keep color_scheme, the approved mapping on every

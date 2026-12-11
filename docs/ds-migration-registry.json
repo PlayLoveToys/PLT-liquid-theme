@@ -1504,6 +1504,85 @@
         "preview_verified": false
       },
       "note": "C80ga (2026-12-10): surface only. Findings of the half-migrated field, present before this cycle: the submit icon is white on white on base / muted surfaces and the floating label is white on white on dark schemes. On solid surfaces the icon and the typed text are now visible. Shopify Preview pending (C01)."
+    },
+    {
+      "id": "email-signup-banner",
+      "source": "sections/email-signup-banner.liquid",
+      "status": "partial",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80gb) on the text box when show_text_box is on"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-image-banner.css",
+        "section-email-signup-banner.css",
+        "component-newsletter.css",
+        "newsletter-section.css",
+        "Dawn banner / field / newsletter-form markup",
+        "color-* class for the Dawn CSS and Shopify gradients (exception EX-1, until C80k)"
+      ],
+      "consumers": [
+        "templates/password.json"
+      ],
+      "evidence": {
+        "functional_tests": "wp09-password-surfaces harness (C80gb): renders the real layout/password.liquid with the three real sections and the scheme values of config/settings_data.json. Static: theme.css below the layout's layer statement, section-password.css and base.css in @layer legacy, DS token variables per page and scheme, approved C80a mapping, schemas keep color_scheme, storefront_password and customer form contracts. Browser at 375 and 1440 px: DS surface on the box, DS fonts, heading, text, messages and field legible, copy over the photo stays white below 750 px when show_text_below is off, no horizontal overflow. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C80gb (2026-12-11): surface only, not migrated to a DS component. Without a text box there is no surface (as image-banner, C80f). Copy over the photo on small screens keeps white text with DS utilities (max-md:text-white!). Pre-existing: on the gradient scheme the Dawn field is white on white; a scheme-1 box under the photo is cleared by section-image-banner.css on small screens. Shopify Preview pending (C01)."
+    },
+    {
+      "id": "main-password-header",
+      "source": "sections/main-password-header.liquid",
+      "status": "partial",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80gb)",
+          "d-link text-accent on the password link"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-password.css",
+        "base.css modal, field and button markup",
+        "color-* class for the Dawn CSS and Shopify gradients (exception EX-1, until C80k)"
+      ],
+      "consumers": [
+        "layout/password.liquid"
+      ],
+      "evidence": {
+        "functional_tests": "wp09-password-surfaces harness (C80gb): renders the real layout/password.liquid with the three real sections and the scheme values of config/settings_data.json. Static: theme.css below the layout's layer statement, section-password.css and base.css in @layer legacy, DS token variables per page and scheme, approved C80a mapping, schemas keep color_scheme, storefront_password and customer form contracts. Browser at 375 and 1440 px: DS surface over the scheme colours, Shopify gradient kept, header text legible, password dialog opens with the keyboard (and on a wrong password), is legible and Escape returns focus to its button. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C80gb (2026-12-11): surface, and the Dawn link classes of the password link replaced by the DS link (on the accent scheme the Dawn link colour fell to 1.9:1 on the DS surface). The dialog keeps the Dawn scheme colours; pre-existing below 4.5:1 on the accent (3.58) and gradient (1.1) schemes. Shopify Preview pending (C01)."
+    },
+    {
+      "id": "main-password-footer",
+      "source": "sections/main-password-footer.liquid",
+      "status": "partial",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80gb)"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-password.css",
+        "component-list-social.css",
+        "color-* class for the Dawn CSS and Shopify gradients (exception EX-1, until C80k)"
+      ],
+      "consumers": [
+        "layout/password.liquid"
+      ],
+      "evidence": {
+        "functional_tests": "wp09-password-surfaces harness (C80gb): renders the real layout/password.liquid with the three real sections and the scheme values of config/settings_data.json. Static: theme.css below the layout's layer statement, section-password.css and base.css in @layer legacy, DS token variables per page and scheme, approved C80a mapping, schemas keep color_scheme, storefront_password and customer form contracts. Browser at 375 and 1440 px: DS surface over the scheme colours, footer text and links legible, no horizontal overflow. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C80gb (2026-12-11): surface only. Shopify Preview pending (C01)."
     }
   ],
   "file_inventory": "ds-file-inventory.json",
