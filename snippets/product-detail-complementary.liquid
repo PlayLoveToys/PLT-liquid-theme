@@ -1,21 +1,23 @@
 {% doc %}
-  PDP complementary products block adapter (WP-03.5, cycle C13c), for a recommendation list that fits on one
-  page (`recommendations.products_count` ≤ `products_per_page`). The heading and the optional collapsible row
-  use the DS Faq / product-details disclosure anatomy (`.plt-faq`, daisyUI `d-collapse d-collapse-arrow` on a
-  native `<details>`, `d-collapse-title`, `d-collapse-content`), like the collapsible tab (C13b); the products
-  are ProductCard instances (`card-product`) in a DS ProductGrid (`plt-product-grid`) whose column hint is the
-  number of products shown (2–4; the grid steps down in narrow columns).
+  PDP complementary products block adapter (WP-03.5, cycles C13c and C13e). The heading and the optional
+  collapsible row use the DS Faq / product-details disclosure anatomy (`.plt-faq`, daisyUI
+  `d-collapse d-collapse-arrow` on a native `<details>`, `d-collapse-title`, `d-collapse-content`), like the
+  collapsible tab (C13b); the products are ProductCard instances (`card-product`) in a DS ProductGrid
+  (`plt-product-grid`). The column hint is the page size (2–4; the grid steps down in narrow columns), which is
+  the number of products shown when they fit on one page.
 
-  A list longer than one page keeps the legacy Dawn slideshow in `main-product` until the DS Carousel has a
-  page indicator for `pagination_style` (dots/counter/numbers): proposed upstream card U4.
+  A list longer than `products_per_page` is a DS Carousel (`ds-carousel`, assets/plt-carousel.js) with one
+  full-width ProductGrid per page, previous/next buttons and the page indicator of `pagination_style`
+  (dots/counter/numbers).
 
   Shopify contracts kept: the `aside` with the complementary-products label and the editor attributes, the
   `data-complementary-products` hook that `ProductRecommendations` (global.js) uses to keep the block once
   recommendations load, `Details-<block>-<section>` (open by default, as before) and
   `ProductAccordion-<block>-<section>` on the panel, the h2 heading (`block_heading`), the merchant icon,
-  `image_ratio` and quick add on every card.
+  `image_ratio`, quick add on every card, the `Slide-<block>-<page>` slide ids with their "n of m" labels and the
+  translated slider control labels.
 
-  @param {object} block - Shopify `complementary` block (settings.block_heading, make_collapsible_row, icon, image_ratio, enable_quick_add)
+  @param {object} block - Shopify `complementary` block (settings.block_heading, make_collapsible_row, icon, products_per_page, pagination_style, image_ratio, enable_quick_add)
   @param {string} section_id - Section id used in the element ids and the card ids
   @param {product[]} products - `recommendations.products`
 
@@ -24,7 +26,12 @@
 {% enddoc %}
 {%- liquid
   assign complementary_count = products | size
+  assign complementary_per_page = block.settings.products_per_page | default: 3
+  assign complementary_pages = complementary_count | plus: 0.0 | divided_by: complementary_per_page | ceil
   assign complementary_columns = complementary_count
+  if complementary_pages > 1
+    assign complementary_columns = complementary_per_page
+  endif
   if complementary_columns < 2
     assign complementary_columns = 2
   elsif complementary_columns > 4
@@ -37,23 +44,80 @@
   endif
 -%}
 {%- capture complementary_list -%}
-  <ul class="plt-product-grid plt-product-grid--cols-{{ complementary_columns }} list-none m-0 p-0" role="list">
-    {%- assign skip_card_product_styles = false -%}
-    {%- for product in products -%}
-      <li>
-        {% render 'card-product',
-          card_product: product,
-          media_aspect_ratio: block.settings.image_ratio,
-          show_secondary_image: false,
-          lazy_load: false,
-          skip_styles: skip_card_product_styles,
-          quick_add: complementary_quick_add,
-          section_id: section_id
-        %}
-      </li>
-      {%- assign skip_card_product_styles = true -%}
-    {%- endfor -%}
-  </ul>
+  {%- assign skip_card_product_styles = false -%}
+  {%- if complementary_pages > 1 -%}
+    {%- assign slide_role = 'sections.slideshow.slide' | t -%}
+    {%- assign of_label = 'general.slider.of' | t -%}
+    {%- capture complementary_slides -%}
+      {%- for page in (1..complementary_pages) -%}
+        {%- assign page_offset = forloop.index0 | times: complementary_per_page -%}
+        <div
+          id="Slide-{{ block.id }}-{{ page }}"
+          class="box-border w-full p-1"
+          tabindex="-1"
+          role="group"
+          aria-roledescription="{{ slide_role | escape }}"
+          aria-label="{{ page }} {{ of_label | escape }} {{ complementary_pages }}"
+        >
+          <ul class="plt-product-grid plt-product-grid--cols-{{ complementary_columns }} list-none m-0 p-0" role="list">
+            {%- for product in products limit: complementary_per_page offset: page_offset -%}
+              <li>
+                {% render 'card-product',
+                  card_product: product,
+                  media_aspect_ratio: block.settings.image_ratio,
+                  show_secondary_image: false,
+                  lazy_load: false,
+                  skip_styles: skip_card_product_styles,
+                  quick_add: complementary_quick_add,
+                  section_id: section_id
+                %}
+              </li>
+              {%- assign skip_card_product_styles = true -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- capture prev_icon -%}
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>
+    {%- endcapture -%}
+    {%- capture next_icon -%}
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+    {%- endcapture -%}
+    {%- assign prev_label = 'general.slider.previous_slide' | t -%}
+    {%- assign next_label = 'general.slider.next_slide' | t -%}
+    {%- assign pagination_label = 'general.slider.name' | t -%}
+    {%- assign page_label = 'sections.slideshow.load_slide' | t -%}
+    {% render 'ds-carousel',
+      slides: complementary_slides,
+      prev_label: prev_label,
+      next_label: next_label,
+      prev_icon: prev_icon,
+      next_icon: next_icon,
+      pagination_style: block.settings.pagination_style,
+      pagination_count: complementary_pages,
+      pagination_label: pagination_label,
+      page_label: page_label,
+      of_label: of_label
+    %}
+  {%- else -%}
+    <ul class="plt-product-grid plt-product-grid--cols-{{ complementary_columns }} list-none m-0 p-0" role="list">
+      {%- for product in products -%}
+        <li>
+          {% render 'card-product',
+            card_product: product,
+            media_aspect_ratio: block.settings.image_ratio,
+            show_secondary_image: false,
+            lazy_load: false,
+            skip_styles: skip_card_product_styles,
+            quick_add: complementary_quick_add,
+            section_id: section_id
+          %}
+        </li>
+        {%- assign skip_card_product_styles = true -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
 {%- endcapture -%}
 <aside
   aria-label="{{ 'accessibility.complementary_products' | t }}"

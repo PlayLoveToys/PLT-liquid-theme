@@ -1,13 +1,16 @@
-// WP-03.5 (C13c): main-product complementary products block on the DS Faq disclosure + ProductGrid.
+// WP-03.5 (C13c, C13e): main-product complementary products block on the DS Faq disclosure + ProductGrid, and on
+// the DS Carousel when the list is longer than one page.
 //
-// Renders the real `when 'complementary'` branch of sections/main-product.liquid (so the switch between the
-// DS adapter snippets/product-detail-complementary.liquid and the legacy Dawn slideshow is exercised) with
-// the real card-product snippet, for: the live template setup (collapsible row, 3 products, 3 per page, quick
-// add), a plain heading with 2 products and no quick add, a list longer than one page (legacy slideshow) and
-// the first, not-yet-performed render. The Dawn sheets the section loads are linked as the section links them,
-// plus the PDP sheets unlayered. verify() checks DS typography, disclosure behaviour and grid layout at 375 and
-// 1440 px, then runs the production ProductRecommendations (global.js) against those Section Rendering
-// responses: the DS and legacy lists are kept, an empty response removes the block.
+// Renders the real `when 'complementary'` branch of sections/main-product.liquid with the real
+// snippets/product-detail-complementary.liquid, ds-carousel and card-product, for: the live template setup
+// (collapsible row, 3 products, 3 per page, quick add), a plain heading with 2 products and no quick add, three
+// lists over several pages (one per pagination_style) and the first, not-yet-performed render. The Dawn sheets the
+// section loads are linked as the section links them, plus the PDP sheets unlayered; render.mjs adds
+// assets/plt-carousel.js and plt-carousel-compat.css, which layout/theme.liquid loads on every page.
+// verify() checks DS typography, disclosure behaviour and grid layout at 375 and 1440 px; page width, buttons,
+// page indicator, keyboard, native scroll and swipe of the carousel; then runs the production
+// ProductRecommendations (global.js) against those Section Rendering responses: single and paged lists are kept
+// and the inserted carousel is wired once; an empty response removes the block.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -59,6 +62,9 @@ const PRODUCTS = [
   product(5, 'Storage pouch'),
 ];
 
+// Page count and column hint of each paged scenario.
+const PAGED = {dots: {pages: 3, columns: 2}, counter: {pages: 2, columns: 3}, numbers: {pages: 4, columns: 2}};
+
 const block = (id, settings) => ({
   id,
   type: 'complementary',
@@ -91,7 +97,22 @@ const SCENARIOS = {
     count: 2,
     performed: true,
   },
-  legacy: {block: block('complementary_legacy', {product_list_limit: 5, products_per_page: 2}), count: 5, performed: true},
+  dots: {block: block('complementary_dots', {product_list_limit: 5, products_per_page: 2}), count: 5, performed: true},
+  counter: {
+    block: block('complementary_counter', {
+      make_collapsible_row: false,
+      product_list_limit: 5,
+      pagination_style: 'counter',
+      enable_quick_add: false,
+    }),
+    count: 5,
+    performed: true,
+  },
+  numbers: {
+    block: block('complementary_numbers', {product_list_limit: 4, products_per_page: 1, pagination_style: 'numbers'}),
+    count: 4,
+    performed: true,
+  },
   initial: {block: block('complementary_initial', {}), count: 0, performed: false},
 };
 
@@ -176,15 +197,50 @@ export default async ({engine}) => {
   assert.doesNotMatch(html.plain, /<details|d-collapse|<svg fill/, 'plain heading has no disclosure');
   assert.match(html.plain, /<h2 class="theme-headline-sm m-0">Complete &lt;the&gt; look<\/h2>/);
 
-  // Legacy path: list longer than one page keeps the Dawn slideshow (U4).
-  assert.match(html.legacy, /<slideshow-component class="slider-mobile-gutter">/);
-  assert.match(html.legacy, /data-complementary-products/);
-  assert.match(html.legacy, /component-complementary-products\.css/);
-  assert.equal((html.legacy.match(/id="Slide-complementary_legacy-\d+"/g) || []).length, 3, 'legacy: 5 products / 2 per page');
-  assert.doesNotMatch(html.legacy, /product-detail-complementary|plt-product-grid/);
+  // Several pages: DS Carousel with one ProductGrid per page and the indicator of pagination_style.
+  for (const [name, {pages, columns}] of Object.entries(PAGED)) {
+    const out = html[name];
+    const {block: b, count} = SCENARIOS[name];
+    const style = b.settings.pagination_style;
+    assert.match(out, /<aside\s+aria-label="Complementary products"\s+data-complementary-products\s+data-shopify-editor-block="/, name);
+    assert.match(out, /<section\s+class="plt-carousel"\s+data-plt-carousel\s*>/, name);
+    assert.equal((out.match(new RegExp(`id="Slide-${b.id}-\\d+"`, 'g')) || []).length, pages, `${name}: one slide per page`);
+    assert.match(out, new RegExp(`aria-roledescription="Slide"\\s+aria-label="1 of ${pages}"`), name);
+    assert.equal(
+      (out.match(new RegExp(`<ul class="plt-product-grid plt-product-grid--cols-${columns} list-none m-0 p-0" role="list">`, 'g')) || []).length,
+      pages,
+      `${name}: one ProductGrid per page, column hint from the page size`,
+    );
+    assert.equal((out.match(/<li>/g) || []).length, count, `${name}: every product once`);
+    assert.equal((out.match(/class="d-card [^"]*plt-product-card/g) || []).length, count, `${name}: ProductCard per product`);
+    assert.match(out, /data-plt-carousel-prev\s+aria-label="Slide left"/, name);
+    assert.match(out, /data-plt-carousel-next\s+aria-label="Slide right"/, name);
+    assert.match(
+      out,
+      new RegExp(`class="plt-carousel__pagination plt-carousel__pagination--${style}" data-plt-carousel-pagination data-plt-carousel-pagination-style="${style}" data-plt-carousel-page-count="${pages}" role="group" aria-label="Slider"`),
+      name,
+    );
+    assert.doesNotMatch(
+      out,
+      /slideshow-component|slider-(?:counter|button|buttons)|complementary-(?:slide|slider|products__container)|component-complementary-products\.css|icon-caret|card--horizontal|quick-add\.(?:css|js)|quick-add__submit/,
+      `${name}: no Dawn slideshow, sheet or quick add`,
+    );
+  }
+  assert.equal((html.dots.match(/class="plt-carousel__page" data-plt-carousel-page="\d"/g) || []).length, 3);
+  assert.match(html.dots, /data-plt-carousel-page="0" aria-label="Load slide 1 of 3" aria-current="page"/);
+  assert.equal((html.numbers.match(/class="plt-carousel__page" data-plt-carousel-page="\d"/g) || []).length, 4);
+  assert.match(html.counter, /<span data-plt-carousel-current aria-live="polite">1<\/span>/);
+  assert.match(html.counter, /<span class="sr-only">of<\/span>\s*<span data-plt-carousel-total>2<\/span>/);
+  assert.match(html.dots, new RegExp(`<details id="Details-complementary_dots-${SECTION}"`), 'paged list inside the disclosure');
+  assert.doesNotMatch(html.counter, /<details/);
+  for (const name of ['live', 'plain']) assert.doesNotMatch(html[name], /data-plt-carousel/, `${name}: one page, no carousel`);
+
+  // The sheet is retired with its last consumer.
+  assert(!fs.existsSync(path.join(process.cwd(), 'assets/component-complementary-products.css')));
+  assert.doesNotMatch(section, /component-complementary-products\.css/);
 
   // First render (recommendations not performed yet): no list, no aside.
-  assert.doesNotMatch(html.initial, /<aside|data-complementary-products|plt-product-grid|slideshow-component/);
+  assert.doesNotMatch(html.initial, /<aside|data-complementary-products|plt-product-grid|data-plt-carousel/);
 
   const dawn = DAWN_PDP_SHEETS.map(
     (file) => `<style data-source="${file}">${fs.readFileSync(path.join(process.cwd(), 'assets', file), 'utf8')}</style>`,
@@ -196,7 +252,7 @@ export default async ({engine}) => {
   // The quick view bridge is exercised by product-card-quick-add; the quick add markup stays.
   const page = (out) => out.replace(/<script src="[^"]*plt-quick-view-bridge\.js"[^>]*><\/script>/g, '');
 
-  const responses = ['live', 'legacy', 'initial']
+  const responses = ['live', 'dots', 'initial']
     .map((name) => `<template id="response-${name}"><div id="shopify-section-${SECTION}">${page(html[name])}</div></template>`)
     .join('\n');
 
@@ -205,6 +261,9 @@ export default async ({engine}) => {
 <div class="product__info-container" style="max-width:40rem">
   <section class="case" id="case-live"><h3>Complementary — live template</h3>${page(html.live)}</section>
   <section class="case" id="case-plain"><h3>Complementary — plain heading</h3>${page(html.plain)}</section>
+  <section class="case" id="case-dots"><h3>Complementary — pages, dots</h3>${page(html.dots)}</section>
+  <section class="case" id="case-counter"><h3>Complementary — pages, counter</h3>${page(html.counter)}</section>
+  <section class="case" id="case-numbers"><h3>Complementary — pages, numbers</h3>${page(html.numbers)}</section>
 </div>
 ${responses}
 <div id="loader-host" class="product__info-container" style="max-width:40rem"></div>`;
@@ -315,6 +374,112 @@ export async function verify({root}) {
       await settle();
       assert.equal((await read('live')).open, true, 'Enter opens');
 
+      // Carousel state of one case: the page in view and what the indicator says.
+      const pagedState = (scope) =>
+        page.evaluate((selector) => {
+          const root = document.querySelector(selector);
+          const track = root.querySelector('[data-plt-carousel-track]');
+          const pages = [...track.children];
+          const box = track.getBoundingClientRect();
+          const inView = pages
+            .map((slide, i) => ({i, box: slide.getBoundingClientRect()}))
+            .filter(({box: b}) => b.right > box.left + 1 && b.left < box.right - 1)
+            .map(({i}) => i);
+          const buttons = [...root.querySelectorAll('[data-plt-carousel-page]')];
+          const nav = [...root.querySelectorAll('[data-plt-carousel-nav] button')];
+          return {
+            inView,
+            fullWidth: pages.every((slide) => Math.abs(slide.getBoundingClientRect().width - box.width) < 1),
+            columns: getComputedStyle(pages[0].querySelector('ul')).gridTemplateColumns.split(' ').filter(Boolean).length,
+            cardsInside: pages.every((slide) => {
+              const s = slide.getBoundingClientRect();
+              return [...slide.querySelectorAll('.plt-product-card')].every((card) => {
+                const b = card.getBoundingClientRect();
+                return b.width > 100 && b.left >= s.left - 1 && b.right <= s.right + 1;
+              });
+            }),
+            current: buttons.findIndex((button) => button.getAttribute('aria-current') === 'page'),
+            marked: buttons.filter((button) => button.hasAttribute('aria-current')).length,
+            counter: root.querySelector('[data-plt-carousel-current]')?.textContent.trim() ?? null,
+            navVisible: nav.length === 2 && nav.every((button) => button.getBoundingClientRect().width >= 24),
+            navIcons: nav.every((button) => button.querySelector('svg')?.getBoundingClientRect().width > 0),
+          };
+        }, scope);
+      const pageSettle = () => page.waitForTimeout(900);
+
+      for (const [name, {pages, columns}] of Object.entries(PAGED)) {
+        const scope = `#case-${name}`;
+        const next = page.locator(`${scope} [data-plt-carousel-next]`);
+        const prev = page.locator(`${scope} [data-plt-carousel-prev]`);
+        const indicator = (state) => (name === 'counter' ? Number(state.counter) - 1 : state.current);
+        let state = await pagedState(scope);
+        assert.deepEqual(state.inView, [0], `${width} ${name}: only the first page in view`);
+        assert(state.fullWidth, `${width} ${name}: each page takes the whole track`);
+        assert(state.cardsInside, `${width} ${name}: cards stay inside their page`);
+        // As in the one-page list: on phones the 3-up grid stacks and the 2-up grid may keep two columns.
+        if (width === 1440) assert.equal(state.columns, columns, `${width} ${name}: columns per page`);
+        else if (columns === 3) assert.equal(state.columns, 1, `${width} ${name}: 3-up stacks on phones`);
+        else assert(state.columns <= 2, `${width} ${name}: columns per page`);
+        assert(state.navVisible && state.navIcons, `${width} ${name}: previous/next buttons with their icons`);
+        assert.equal(indicator(state), 0);
+
+        await next.click();
+        await pageSettle();
+        state = await pagedState(scope);
+        assert.deepEqual(state.inView, [1], `${width} ${name}: next turns one page`);
+        assert.equal(indicator(state), 1, `${width} ${name}: indicator follows the buttons`);
+        await prev.click();
+        await pageSettle();
+        await prev.click();
+        await pageSettle();
+        state = await pagedState(scope);
+        assert.deepEqual(state.inView, [pages - 1], `${width} ${name}: previous wraps to the last page`);
+        assert.equal(indicator(state), pages - 1);
+        await next.press('Enter');
+        await pageSettle();
+        state = await pagedState(scope);
+        assert.deepEqual(state.inView, [0], `${width} ${name}: keyboard next wraps to the first page`);
+        assert.equal(indicator(state), 0);
+
+        if (name !== 'counter') {
+          assert.equal(state.marked, 1, `${width} ${name}: one current page`);
+          const button = page.locator(`${scope} [data-plt-carousel-page="${pages - 1}"]`);
+          await button.focus();
+          await page.keyboard.press('Enter');
+          await pageSettle();
+          state = await pagedState(scope);
+          assert.deepEqual(state.inView, [pages - 1], `${width} ${name}: page button scrolls to its page`);
+          assert.equal(state.current, pages - 1);
+          await page.locator(`${scope} [data-plt-carousel-page="0"]`).click();
+          await pageSettle();
+        }
+
+        // Native scroll (touch pad, scrollbar, focus moving into a page) also moves the indicator.
+        await page.locator(`${scope} [data-plt-carousel-track]`).evaluate((track) => {
+          track.scrollTo({left: track.children[1].offsetLeft - track.children[0].offsetLeft, behavior: 'instant'});
+        });
+        await pageSettle();
+        assert.equal(indicator(await pagedState(scope)), 1, `${width} ${name}: indicator follows native scroll`);
+
+        // A swipe: the native scroll is already past half way when the finger lifts; one page turns, not two.
+        await page.locator(`${scope} [data-plt-carousel-track]`).evaluate((track) => {
+          track.scrollTo({left: 0, behavior: 'instant'});
+          const touch = (type, x) => {
+            const event = new Event(type);
+            event.touches = x === null ? [] : [{clientX: x}];
+            track.dispatchEvent(event);
+          };
+          touch('touchstart', 300);
+          touch('touchmove', 100);
+          track.scrollTo({left: track.clientWidth * 0.7, behavior: 'instant'});
+          touch('touchend', null);
+        });
+        await pageSettle();
+        state = await pagedState(scope);
+        assert.deepEqual(state.inView, [1], `${width} ${name}: one swipe turns one page`);
+        assert.equal(indicator(state), 1);
+      }
+
       assert(
         await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2),
         `${width}: horizontal overflow`,
@@ -349,7 +514,7 @@ export async function verify({root}) {
               request,
               connected: element.isConnected,
               ds: Boolean(element.querySelector('.plt-faq details[open] ul.plt-product-grid')),
-              legacy: Boolean(element.querySelector('slideshow-component')),
+              paged: Boolean(element.querySelector('[data-plt-carousel]')),
               cards: element.querySelectorAll('.plt-product-card').length,
             };
           },
@@ -357,9 +522,16 @@ export async function verify({root}) {
         );
       const ds = await load('live');
       assert.match(ds.request, /&product_id=99&section_id=template--main$/);
-      assert.deepEqual([ds.connected, ds.ds, ds.legacy, ds.cards], [true, true, false, 3], `${width}: DS list kept after load`);
-      const legacy = await load('legacy');
-      assert.deepEqual([legacy.connected, legacy.ds, legacy.legacy, legacy.cards], [true, false, true, 5], `${width}: legacy slideshow kept`);
+      assert.deepEqual([ds.connected, ds.ds, ds.paged, ds.cards], [true, true, false, 3], `${width}: DS list kept after load`);
+      const paged = await load('dots');
+      assert.deepEqual([paged.connected, paged.ds, paged.paged, paged.cards], [true, true, true, 5], `${width}: paged list kept after load`);
+      // The inserted carousel is wired, and a second scan does not bind its buttons twice.
+      await page.evaluate(() => window.PltCarousel.scan());
+      await page.locator('#loader-host [data-plt-carousel-next]').click();
+      await pageSettle();
+      const inserted = await pagedState('#loader-host');
+      assert.deepEqual(inserted.inView, [1], `${width}: inserted carousel turns one page`);
+      assert.equal(inserted.current, 1);
       const empty = await load('initial');
       assert.equal(empty.connected, false, `${width}: no recommendations removes the block`);
 
