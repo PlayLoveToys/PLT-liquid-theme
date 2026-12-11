@@ -2,7 +2,7 @@
 //
 // Renders the real snippet (snippets/header-dropdown-menu.liquid) inside the production header shell
 // (`header-wrapper plt-gradient-surface`), with the production cascade: base.css in @layer legacy
-// (render.mjs) and component-list-menu.css unlayered, as header.liquid loads it. Checks the Dawn dropdown classes
+// (render.mjs); header.liquid loads no Dawn sheet (C22da). Checks the Dawn dropdown classes
 // and the `.header__menu-item.link--text` adapter are gone, the
 // Shopify ids and aria-current are kept, and then drives the production behaviour (details-disclosure.js
 // `<header-menu>` and the global.js `[id^="Details-"] summary` wiring) with pointer and keyboard.
@@ -105,7 +105,6 @@ export default async ({engine}) => {
   assert.doesNotMatch(read('styles/global.css'), /\.header__menu-item\.link--text/);
   assert.doesNotMatch(read('assets/theme.css'), /\.header__menu-item\.link--text/);
 
-  const listMenu = `<style data-source="component-list-menu.css">${read('assets/component-list-menu.css')}</style>`;
   const disclosure = read('assets/details-disclosure.js');
   const probes = `<div aria-hidden="true" style="position:absolute;left:-9999px">
     <span id="probe-neutral" style="color:var(--plt-color-neutral)">x</span>
@@ -113,7 +112,7 @@ export default async ({engine}) => {
     <span id="probe-active" style="background:var(--color-neutral);color:var(--color-neutral-content)">x</span>
   </div>`;
 
-  return `${listMenu}${dawnRoot}${probes}
+  return `${dawnRoot}${probes}
 <section class="case" data-harness-case="${CASE}"><h3>Desktop — header dropdown menu (DS d-dropdown + d-menu)</h3>
   <div class="header-wrapper plt-gradient-surface color-scheme-1 gradient shopify-section section-header">
     <header class="header header--middle-left page-width header--has-menu" style="position:relative;min-height:80px">

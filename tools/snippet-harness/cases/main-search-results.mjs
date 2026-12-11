@@ -4,8 +4,8 @@
 // with products, an article and a page; 6 desktop / 1 mobile without filters or sorting; and a search
 // without results. The Dawn sheets
 // the search page still loads are added unlayered: the ones the section keeps (template-collection.css,
-// component-search.css, component-facets.css) and component-price.css, which the header loads site-wide with
-// predictive search. Checks, at 375, 768 and 1440 px: the section no longer loads the Dawn card and price
+// component-search.css, component-facets.css) and component-price.css, which the layout loads on the search template
+// with predictive search (C22da). Checks, at 375, 768 and 1440 px: the section no longer loads the Dawn card and price
 // sheets; the results are a `plt-product-grid` list without Dawn grid hooks; the column cap follows the
 // section settings at the Dawn breakpoint (mobile count below 990 px, desktop count from 990 px); the cards
 // of a row share the row height (no component-card.css); the sale price stays visible; article and page
@@ -113,7 +113,7 @@ const DAWN_ROOT = `<style data-harness="dawn-root-type">
   @media screen and (min-width: 1408px) { html { font-size: calc(var(--font-body-scale) * var(--font-scale-fullhd) * 62.5%); } }
 </style>`;
 
-// Kept by the section, plus the header's component-price.css (predictive search enabled).
+// Kept by the section, plus the layout's component-price.css (search template, predictive search).
 const DAWN_SHEETS = ['template-collection.css', 'component-search.css', 'component-facets.css', 'component-price.css'];
 const DAWN_GRID_HOOKS = /class="[^"]*(?<![\w-])(?:grid|product-grid|grid__item|grid--[\w-]+)(?=[\s"])/;
 

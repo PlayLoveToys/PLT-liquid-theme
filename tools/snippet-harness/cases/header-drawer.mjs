@@ -98,7 +98,6 @@ export default async ({engine}) => {
   const render = (menuType) => engine.parseAndRender(bar, scope(menuType), {globals: scope(menuType)});
 
   return `${productionRoot}
-${sheet('component-list-menu.css')}
 <script>document.documentElement.classList.add('js')</script>
 <div id="stage"><div class="shopify-section section-header">${await render('mega')}</div></div>
 <template id="drawer-type"><div class="shopify-section section-header">${await render('drawer')}</div></template>
