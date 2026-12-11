@@ -5,6 +5,7 @@
 // section and layout/theme.liquid load unlayered, and the production root scale. Checks that icon actions use
 // `plt-navbar__icon-action`, that triggers no longer carry Dawn's header__menu-item classes, and the resulting
 // geometry on mobile, tablet and desktop. The drawer itself is covered by header-drawer (C22c).
+// C80j: the section carries no Shopify color class, and every panel it opens takes the DS light surface.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -105,7 +106,8 @@ const productionRoot = `<style data-harness="production-root">
   *, *::before, *::after { box-sizing: inherit; }
   html { box-sizing: border-box; font-size: max(62.5%, calc(1.1 * 0.8 * 62.5%)); }
   body { margin: 0; font-size: max(16px, 1.5rem); letter-spacing: 0.06rem; }
-  .color-scheme-4 { --color-foreground: 255,255,255; --color-background: 28,34,40; }
+  /* The dark scheme the header group uses, with the DS tokens layout/theme.liquid declares for it: none may reach the header. */
+  .color-scheme-4 { --color-foreground: 255,255,255; --color-background: 28,34,40; --plt-color-base-100: #1c2228; --plt-color-base-200: #252b31; --plt-color-base-content: #ffffff; --plt-color-neutral: #ffffff; --plt-color-neutral-content: #1c2228; }
   @media screen and (min-width: 769px) { html { font-size: calc(1.1 * 62.5%); } }
   @media screen and (min-width: 1024px) { html { font-size: calc(1.1 * 1.1 * 62.5%); } }
   @media screen and (min-width: 1216px) { html { font-size: calc(1.1 * 1.2 * 62.5%); } }
@@ -353,9 +355,53 @@ async function verifyIconsAndSearch(browser, url) {
     assert(open.fieldOnTop, `${tag}: nothing paints over the field`);
     assert(open.close[0] >= 40 && open.close[1] >= 40 && open.close[2] <= open.viewport, `${tag}: close ${open.close}`);
     assert(open.scrim[0] === '""' && open.scrim[1] === 'absolute' && open.scrim[2] >= 800, `${tag}: scrim ${open.scrim}`);
+    await assertLightPanel(page, '#stage .header__search details[open] .search-modal', tag);
     await page.screenshot({path: path.join(path.dirname(harnessOutPath(process.cwd(), CASE)), `${CASE}-search-${width}.png`)});
   }
   await page.close();
+}
+
+// C80j: an open panel is a light ground, and each of its texts reads on it (WCAG AA, 4.5:1).
+async function assertLightPanel(page, selector, tag) {
+  const panel = await page.$eval(selector, (root) => {
+    const canvas = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
+    const rgba = (color) => {
+      canvas.clearRect(0, 0, 1, 1);
+      canvas.fillStyle = color;
+      canvas.fillRect(0, 0, 1, 1);
+      return [...canvas.getImageData(0, 0, 1, 1).data];
+    };
+    const luminance = (color) => {
+      const [r, g, b] = color.map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const ground = (el) => {
+      for (let node = el; node; node = node.parentElement) {
+        const color = rgba(getComputedStyle(node).backgroundColor);
+        if (color[3] === 255) return color.slice(0, 3);
+      }
+      return [255, 255, 255];
+    };
+    const texts = [...root.querySelectorAll('*')].filter(
+      (el) =>
+        el.checkVisibility({visibilityProperty: true}) &&
+        !el.closest('.sr-only') &&
+        [...el.childNodes].some((node) => node.nodeType === 3 && node.textContent.trim()),
+    );
+    return {
+      ground: luminance(ground(root)),
+      texts: texts.map((el) => {
+        const back = ground(el);
+        const [r, g, b, a] = rgba(getComputedStyle(el).color);
+        const ink = [r, g, b].map((v, i) => (v * a + back[i] * (255 - a)) / 255);
+        const [high, low] = [luminance(ink), luminance(back)].sort((x, y) => y - x);
+        return {text: el.textContent.trim(), ratio: (high + 0.05) / (low + 0.05)};
+      }),
+    };
+  });
+  assert(panel.ground > 0.8, `${tag}: light surface, got luminance ${panel.ground.toFixed(2)}`);
+  assert(panel.texts.length > 0, `${tag}: the panel has text`);
+  assert.deepEqual(panel.texts.filter(({ratio}) => ratio < 4.5), [], `${tag}: legible text`);
 }
 
 // C22dc: no header grid, logo or menu rules left in base.css, and no raw <style> in the section.
@@ -368,6 +414,7 @@ function verifyShell(root) {
   );
   const header = source('sections/header.liquid');
   assert.doesNotMatch(header, /<style\b/, 'header.liquid: no raw <style>');
+  assert.doesNotMatch(header, /\bcolor-\{\{/, 'header.liquid: no Shopify color class (EX-1)');
   const registry = JSON.parse(source('docs/ds-migration-registry.json'));
   assert.equal(registry.components.find(({id}) => id === 'header').status, 'migrated');
 }
@@ -489,12 +536,26 @@ export async function verify({root}) {
           await page.focus('#HeaderMenu-shop');
           await page.waitForFunction(() => document.getElementById('HeaderMenu-shop').getAttribute('aria-expanded') === 'true');
           assert.equal(await rotate(), '180deg', `${tag}: caret flips when open`);
+          await assertLightPanel(page, '#stage #PLT-MegaMenu-shop', `${tag}: mega menu`);
           await page.keyboard.press('Escape');
           await page.waitForFunction(() => document.getElementById('HeaderMenu-shop').getAttribute('aria-expanded') === 'false');
         }
         await page.locator('#stage').screenshot({
           path: path.join(path.dirname(harnessOutPath(root, CASE)), `${CASE}-${type}-${width}.png`),
         });
+        if (type === 'dropdown' && width >= 990) {
+          await page.click('#HeaderMenu-shop');
+          await assertLightPanel(page, '#HeaderMenu-MenuList-1', `${tag}: dropdown`);
+        }
+        // Country list and drawer, both opened from the bar.
+        if (type === 'mega' && width >= 990) {
+          await page.click('#stage #Details-HeaderCountry summary');
+          await assertLightPanel(page, '#stage #Details-HeaderCountry ul', `${tag}: country list`);
+        }
+        if (type === 'mega' && width < 990) {
+          await page.click('#stage header-drawer [data-plt-navbar-toggle]');
+          await assertLightPanel(page, '#stage #menu-drawer', `${tag}: drawer`);
+        }
         await page.close();
       }
     }

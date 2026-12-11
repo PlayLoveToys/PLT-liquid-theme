@@ -47,11 +47,17 @@
       {%- endfor -%}
     </ul>
 
-    {%- for link in section.settings.menu.links -%}
-      {%- if link.links != blank -%}
-        {% assign megamenu_id = 'PLT-MegaMenu-' | append: link.handle %}
-        {% render 'plt-megamenu', id: megamenu_id, label: link.title, child_links: link.links %}
-      {%- endif -%}
-    {%- endfor -%}
+    {%- comment -%}
+      The panels open from the gradient bar: `plt-surface-reset` gives them the DS light surface (DS «Gradient
+      surface»). The synced plt-megamenu takes no class, so a `contents` wrapper carries the hook.
+    {%- endcomment -%}
+    <div class="plt-surface-reset contents">
+      {%- for link in section.settings.menu.links -%}
+        {%- if link.links != blank -%}
+          {% assign megamenu_id = 'PLT-MegaMenu-' | append: link.handle %}
+          {% render 'plt-megamenu', id: megamenu_id, label: link.title, child_links: link.links %}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
   </nav>
 </plt-navbar>
