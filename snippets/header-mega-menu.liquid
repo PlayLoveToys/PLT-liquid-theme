@@ -12,7 +12,7 @@
 -%}
 
 <plt-navbar class="plt-header-mega-menu" hover-delay="150">
-  <nav class="header__inline-menu" aria-label="{{ 'sections.header.menu' | t | escape }}">
+  <nav class="header__inline-menu{% if class != blank %} {{ class }}{% endif %}" aria-label="{{ 'sections.header.menu' | t | escape }}">
     <ul class="m-0 flex flex-nowrap list-none items-center p-0" role="list">
       {%- for link in section.settings.menu.links -%}
         <li>

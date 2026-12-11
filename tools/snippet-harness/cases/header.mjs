@@ -17,6 +17,15 @@ const classOf = (pattern) => {
 };
 const cartClass = classOf(/class="(header__icon header__icon--cart[^"]*)" id="cart-icon-bubble"/);
 const accountClass = classOf(/class="(header__icon header__icon--account.*?)"\n/);
+// C22dc: the grid and logo classes are computed in Liquid; run the section's own layout lines for the fixture
+// (middle-left logo, centred on mobile, drawer menu on desktop).
+const [, headerLayout] = headerSource.match(/(# header-layout[\s\S]*?)\n\s*# C22db:/) ?? [];
+if (!headerLayout) throw new Error('header.liquid: no header-layout block');
+const layoutScope = {
+  section: {settings: {logo_position: 'middle-left', mobile_logo_position: 'center', menu_type_desktop: 'drawer', menu: {links: []}}},
+  request: {page_type: 'page'},
+};
+const layoutClass = (engine, name) => engine.parseAndRender(`{% liquid\n${headerLayout}\necho ${name}\n%}`, layoutScope);
 const iconsClass = classOf(/<div class="(header__icons .*?)\{% if/);
 const bubbleClass = classOf(/<div\n\s*class="([^"]*)"\n\s*data-header-cart-count\n/);
 const accountWrapper = classOf(/<span class="(svg-wrapper[^"]*)">\{\{ 'icon-account\.svg'/);
@@ -99,8 +108,8 @@ const legacyCartBubble = `
   </a>`;
 
 // The drawer toggle of snippets/header-drawer.liquid; the open drawer itself is covered by the header-drawer case (C22c).
-const drawerToggle = `
-  <header-drawer>
+const drawerToggle = (drawerClass) => `
+  <header-drawer class="${drawerClass}">
     <plt-navbar class="flex">
       <button type="button" class="header__icon header__icon--menu plt-navbar__icon-action d-btn d-btn-ghost d-btn-square box-border" aria-label="Menu">
         <span class="${toggleWrapper}">
@@ -154,16 +163,20 @@ export default async ({engine}) => {
     )
   ).replace(/(<span class="svg-wrapper[^"]*">)icon-search\.svg(<\/span>)/, (match, open, close) => open + searchIcon + close);
 
+  const [headerClass, headingLinkClass, logoWrapperClass, drawerClass] = await Promise.all(
+    ['header_class', 'heading_link_class', 'logo_wrapper_class', 'drawer_class'].map((name) => layoutClass(engine, name)),
+  );
+
   const mobileHeaderShell = (caseId) => `
   <div class="shopify-section section-header" data-harness-case="${caseId}">
-      <header class="header header--middle-left header--mobile-center drawer-menu page-width header--has-menu" style="--plt-navbar-icon-color:#ffffff;background:linear-gradient(100deg,#26232d 0%,#533278 65%,#f4436c 100%)">
-        ${drawerToggle}
-      <a href="/" class="header__heading-link link link--text focus-inset">
-        <div class="header__heading-logo-wrapper" style="width:130px;height:32px;background:#eee" aria-hidden="true"></div>
+      <header class="${headerClass}" style="--header-side-padding:3rem;--header-toggle-pull:-1.2rem;--header-logo-padding:0.25rem;--plt-navbar-icon-color:#ffffff;background:linear-gradient(100deg,#26232d 0%,#533278 65%,#f4436c 100%)">
+        ${drawerToggle(drawerClass)}
+      <a href="/" class="${headingLinkClass}">
+        <div class="${logoWrapperClass}" style="width:130px;height:32px;background:#eee" aria-hidden="true"></div>
       </a>
       <div class="${iconsClass}">
         ${searchModal}
-        <a href="/account" class="${accountClass} small-hide" aria-label="Account">
+        <a href="/account" class="${accountClass} max-[750px]:hidden" aria-label="Account">
           <span class="${accountWrapper}" aria-hidden="true"><svg class="icon icon-account" viewBox="0 0 18 19"><path d="M9 9a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9c0-4 3-7 8-7s8 3 8 7" fill="none" stroke="currentColor"/></svg></span>
         </a>
         ${bubble3}
@@ -199,7 +212,7 @@ ${dawnRootTypo}
 
 <section class="case" data-harness-case="header-desktop-1440"><h3>Desktop 1440 — mega menu abierto</h3>
   <div class="header-wrapper color-scheme-1 gradient shopify-section section-header">
-    <header class="header header--middle-left page-width header--has-menu" style="position:relative">
+    <header class="header" style="position:relative">
       ${megaOpen.replace('<details id="Details-HeaderMenu-1"', '<details id="Details-HeaderMenu-1" open')}
     </header>
   </div>

@@ -1,32 +1,15 @@
-<style>
-  header-drawer {
-    justify-self: start;
-    margin-left: -1.2rem;
-  }
-
-  header-drawer shop-user-avatar {
-    --shop-avatar-size: 2.4rem;
-  }
-
-  {%- if section.settings.sticky_header_type == 'reduce-logo-size' -%}
-    .scrolled-past-header .header__heading-logo-wrapper {
-      width: 75%;
-    }
-  {%- endif -%}
-
-  {%- if section.settings.menu_type_desktop != "drawer" -%}
-    @media screen and (min-width: 990px) {
-      /* An open modal drawer stays rendered: inside display: none it would leave the page inert. */
-      header-drawer:not(:has(dialog[open])) {
-        display: none;
-      }
-    }
-  {%- endif -%}
-</style>
-
 {%- style -%}
   .header {
-    padding: 13px 3rem; /* padding_top / padding_bottom apply from 990px */
+    /* shortcut: header spacing follows Dawn's root scale (EX-4); move it to DS spacing when the root is 100% (WP-10).
+       Declared here because the build rewrites rem to px inside assets/theme.css. */
+    --header-side-padding: 3rem;
+    --header-column-gap: 2rem;
+    --header-drawer-gap: 1rem;
+    --header-toggle-pull: -1.2rem;
+    --header-menu-offset: 1.05rem;
+    --header-logo-padding: 0.25rem;
+    --header-logo-pull: -0.75rem;
+    --header-avatar-size: 2.4rem;
   }
 
   .section-header {
@@ -71,19 +54,106 @@
   {% if header_tag == 'sticky-header' %}
     data-sticky-type="{{ section.settings.sticky_header_type }}"
   {% endif %}
-  class="header-wrapper plt-gradient-surface color-{{ section.settings.color_scheme }}{% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}"
+  class="header-wrapper plt-gradient-surface color-{{ section.settings.color_scheme }} relative block{% if section.settings.show_line_separator %} border-b{% endif %}"
 >
   {%- liquid
-    assign social_links = false
-    assign localization_forms = false
-
-    if settings.social_twitter_link != blank or settings.social_facebook_link != blank or settings.social_pinterest_link != blank or settings.social_instagram_link != blank or settings.social_youtube_link != blank or settings.social_vimeo_link != blank or settings.social_tiktok_link != blank or settings.social_tumblr_link != blank or settings.social_snapchat_link != blank
-      assign social_links = true
+    # header-layout (C22dc): the grid and the logo, in utilities. 990px is Dawn's desktop breakpoint.
+    assign drawer_type = false
+    if section.settings.menu_type_desktop == 'drawer'
+      assign drawer_type = true
+    endif
+    assign centred_logo = false
+    if section.settings.logo_position == 'middle-center' or section.settings.logo_position == 'top-center'
+      assign centred_logo = true
     endif
 
-    if localization.available_countries.size > 1 and section.settings.enable_country_selector or section.settings.enable_language_selector and localization.available_languages.size > 1
-      assign localization_forms = true
+    assign header_class = "header [display:grid] items-center mx-auto py-[13px] px-(--header-side-padding) [grid-template-areas:'left-icons_heading_icons']"
+    if drawer_type
+      assign header_class = header_class | append: ' max-w-full'
+    else
+      assign header_class = header_class | append: ' max-w-(--page-width)'
     endif
+
+    # Mobile and tablet columns.
+    if section.settings.mobile_logo_position == 'left'
+      assign header_class = header_class | append: ' grid-cols-[auto_2fr_1fr]'
+    elsif has_app_block
+      assign header_class = header_class | append: ' grid-cols-[1fr_2fr_1fr] max-[750px]:grid-cols-[auto_1fr_auto]'
+    else
+      assign header_class = header_class | append: ' grid-cols-[1fr_2fr_1fr]'
+    endif
+
+    # Desktop columns and areas, by logo position and menu.
+    case section.settings.logo_position
+      when 'top-left', 'middle-left'
+        if drawer_type
+          assign header_class = header_class | append: " min-[990px]:grid-cols-[auto_1fr_auto] min-[990px]:gap-x-(--header-drawer-gap) min-[990px]:[grid-template-areas:'navigation_heading_icons']"
+        elsif section.settings.logo_position == 'top-left' or section.settings.menu == blank
+          assign header_class = header_class | append: " min-[990px]:grid-cols-[1fr_auto] min-[990px]:[grid-template-areas:'heading_icons'_'navigation_navigation']"
+          if section.settings.logo_position == 'middle-left'
+            assign header_class = header_class | append: ' min-[990px]:gap-x-(--header-column-gap)'
+          endif
+        else
+          assign header_class = header_class | append: " min-[990px]:grid-cols-[auto_auto_1fr] min-[990px]:gap-x-(--header-column-gap) min-[990px]:[grid-template-areas:'heading_navigation_icons']"
+        endif
+      when 'middle-center'
+        assign header_class = header_class | append: ' min-[990px]:grid-cols-[1fr_auto_1fr]'
+        unless drawer_type
+          assign header_class = header_class | append: " min-[990px]:gap-x-(--header-column-gap) min-[990px]:[grid-template-areas:'navigation_heading_icons']"
+        endunless
+      else
+        assign header_class = header_class | append: ' min-[990px]:grid-cols-[1fr_auto_1fr]'
+        unless drawer_type
+          assign header_class = header_class | append: " min-[990px]:[grid-template-areas:'left-icons_heading_icons'_'navigation_navigation_navigation']"
+        endunless
+    endcase
+
+    # Logo: the <h1> on the home page, or the link itself, is the grid item.
+    assign heading_class = '[grid-area:heading]'
+    if section.settings.mobile_logo_position == 'left'
+      assign heading_class = heading_class | append: ' max-[990px]:justify-self-start max-[990px]:text-left'
+    else
+      assign heading_class = heading_class | append: ' max-[990px]:justify-self-center max-[990px]:text-center'
+    endif
+    if centred_logo
+      assign heading_class = heading_class | append: ' min-[990px]:justify-self-center min-[990px]:text-center'
+    else
+      assign heading_class = heading_class | append: ' min-[990px]:justify-self-start'
+    endif
+
+    assign heading_link_class = heading_class | prepend: 'd-link d-link-hover inline-block p-(--header-logo-padding) [word-break:break-word] '
+    unless centred_logo
+      assign heading_link_class = heading_link_class | append: ' min-[990px]:ml-(--header-logo-pull)'
+    endunless
+    # Inside the home page <h1> the link keeps the heading line height.
+    if request.page_type != 'index'
+      assign heading_link_class = heading_link_class | append: ' leading-[0]'
+    endif
+
+    assign logo_wrapper_class = 'inline-block w-full transition-[width] duration-300 ease-in-out'
+    if section.settings.sticky_header_type == 'reduce-logo-size'
+      assign logo_wrapper_class = logo_wrapper_class | append: ' [.scrolled-past-header_&]:w-3/4'
+    endif
+
+    assign nav_class = '[grid-area:navigation] max-[990px]:hidden'
+    if section.settings.logo_position == 'top-left' or section.settings.logo_position == 'middle-center'
+      assign nav_class = nav_class | append: ' ml-(--header-toggle-pull)'
+    endif
+    if section.settings.logo_position == 'top-left' or section.settings.logo_position == 'top-center'
+      assign nav_class = nav_class | append: ' min-[990px]:mt-(--header-menu-offset)'
+    endif
+    if section.settings.logo_position == 'top-center'
+      assign nav_class = nav_class | append: ' min-[990px]:justify-self-center'
+    endif
+
+    # An open modal drawer stays rendered at desktop widths: inside display: none it would leave the page inert.
+    assign drawer_class = 'justify-self-start ml-(--header-toggle-pull) [&_shop-user-avatar]:[--shop-avatar-size:var(--header-avatar-size)]'
+    if section.settings.logo_position == 'top-center'
+      assign drawer_class = drawer_class | append: ' [grid-area:left-icons]'
+    endif
+    unless drawer_type
+      assign drawer_class = drawer_class | append: ' min-[990px]:not-has-[dialog[open]]:hidden'
+    endunless
 
     # C22db: which search toggle shows at each width, by logo position and menu. The left one is only rendered with a
     # centred-top logo or no menu; `max-[990px]` is Dawn's mobile/tablet range.
@@ -102,10 +172,10 @@
       assign search_icons_class = 'max-[990px]:hidden'
     endif
   -%}
-  <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if localization_forms %} header--has-localizations{% endif %}">
+  <header class="{{ header_class }}">
     {%- liquid
       if section.settings.menu != blank
-        render 'header-drawer'
+        render 'header-drawer', class: drawer_class
       endif
 
       if section.settings.logo_position == 'top-center' or section.settings.menu == blank
@@ -115,14 +185,14 @@
 
     {%- if section.settings.logo_position != 'middle-center' -%}
       {%- if request.page_type == 'index' -%}
-        <h1 class="header__heading">
+        <h1 class="m-0 {{ heading_class }}">
       {%- endif -%}
-      <a href="{{ routes.root_url }}" class="header__heading-link d-link d-link-hover focus-inset">
+      <a href="{{ routes.root_url }}" class="{{ heading_link_class }}">
         {%- if settings.logo != blank -%}
           {%- if request.page_type == 'index' -%}
-            <span class="visually-hidden">{{ page_title | default: shop.name | escape }}</span>
+            <span class="sr-only">{{ page_title | default: shop.name | escape }}</span>
           {%- endif -%}
-          <div class="header__heading-logo-wrapper">
+          <div class="{{ logo_wrapper_class }}">
             {%- if request.page_type == 'index' -%}
               {%- assign logo_alt = '' -%}
             {%- else -%}
@@ -135,7 +205,7 @@
               settings.logo
               | image_url: width: 600
               | image_tag:
-                class: 'header__heading-logo motion-reduce',
+                class: 'h-auto max-w-full',
                 widths: widths,
                 height: logo_height,
                 width: settings.logo_width,
@@ -145,7 +215,7 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          <span class="theme-headline-sm leading-none">{{ shop.name }}</span>
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
@@ -156,23 +226,23 @@
     {%- liquid
       if section.settings.menu != blank
         if section.settings.menu_type_desktop == 'dropdown'
-          render 'header-dropdown-menu'
+          render 'header-dropdown-menu', class: nav_class
         elsif section.settings.menu_type_desktop != 'drawer'
-          render 'header-mega-menu'
+          render 'header-mega-menu', class: nav_class
         endif
       endif
     %}
 
     {%- if section.settings.logo_position == 'middle-center' -%}
       {%- if request.page_type == 'index' -%}
-        <h1 class="header__heading">
+        <h1 class="m-0 {{ heading_class }}">
       {%- endif -%}
-      <a href="{{ routes.root_url }}" class="header__heading-link d-link d-link-hover focus-inset">
+      <a href="{{ routes.root_url }}" class="{{ heading_link_class }}">
         {%- if settings.logo != blank -%}
           {%- if request.page_type == 'index' -%}
-            <span class="visually-hidden">{{ page_title | default: shop.name | escape }}</span>
+            <span class="sr-only">{{ page_title | default: shop.name | escape }}</span>
           {%- endif -%}
-          <div class="header__heading-logo-wrapper">
+          <div class="{{ logo_wrapper_class }}">
             {%- if request.page_type == 'index' -%}
               {%- assign logo_alt = '' -%}
             {%- else -%}
@@ -185,7 +255,7 @@
               settings.logo
               | image_url: width: 600
               | image_tag:
-                class: 'header__heading-logo',
+                class: 'h-auto max-w-full',
                 widths: widths,
                 height: logo_height,
                 width: settings.logo_width,
@@ -195,7 +265,7 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          <span class="theme-headline-sm leading-none">{{ shop.name }}</span>
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
@@ -206,12 +276,12 @@
     <div class="header__icons flex justify-self-end pr-2 [grid-area:icons] min-[990px]:pr-3 [&_.shopify-app-block]:max-h-11 [&_.shopify-app-block]:max-w-11 [&_.shopify-app-block]:overflow-hidden{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization items-center min-[990px]:gap-2{% endif %}">
       {%- comment -%} <header-menu> and the Details- id: close on focus out and Escape, as in header-dropdown-menu. {%- endcomment -%}
       {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
-        <header-menu id="Details-HeaderCountry" class="small-hide medium-hide flex">
+        <header-menu id="Details-HeaderCountry" class="flex max-[990px]:hidden">
           {%- render 'ds-market-selector', id: 'HeaderCountry', show_country: true, show_language: false, detailed: true, group: 'HeaderMarket' -%}
         </header-menu>
       {%- endif -%}
       {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
-        <header-menu id="Details-HeaderLanguage" class="small-hide medium-hide flex">
+        <header-menu id="Details-HeaderLanguage" class="flex max-[990px]:hidden">
           {%- render 'ds-market-selector', id: 'HeaderLanguage', show_country: false, show_language: true, group: 'HeaderMarket' -%}
         </header-menu>
       {%- endif -%}
@@ -220,11 +290,11 @@
       {%- if shop.customer_accounts_enabled -%}
         <a
           href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
-          class="header__icon header__icon--account plt-navbar__icon-action d-btn d-btn-ghost d-btn-square box-border [&_shop-user-avatar]:[--shop-avatar-size:28px]{% if section.settings.menu != blank %} small-hide{% endif %}"
+          class="header__icon header__icon--account plt-navbar__icon-action d-btn d-btn-ghost d-btn-square box-border [&_shop-user-avatar]:[--shop-avatar-size:28px]{% if section.settings.menu != blank %} max-[750px]:hidden{% endif %}"
           rel="nofollow"
         >
           {%- if section.settings.enable_customer_avatar -%}
-            <account-icon>
+            <account-icon class="flex">
               {%- if customer and customer.has_avatar? -%}
                 {{ customer | avatar }}
               {%- else -%}
@@ -234,7 +304,7 @@
           {%- else -%}
             <span class="svg-wrapper size-11 min-[990px]:[&>svg]:size-7">{{ 'icon-account.svg' | inline_asset_content }}</span>
           {%- endif -%}
-          <span class="visually-hidden">
+          <span class="sr-only">
             {%- liquid
               if customer
                 echo 'customer.account_fallback' | t
@@ -265,7 +335,7 @@
             <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/>
           </svg>
         </span>
-        <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
+        <span class="sr-only">{{ 'templates.cart.cart' | t }}</span>
         <div
           class="d-badge d-badge-xs absolute bottom-2 left-5.5 box-border min-w-5 border-0 bg-base-100 px-1 text-neutral [--size:20px] min-[990px]:d-badge-sm min-[990px]:bottom-2.5 min-[990px]:left-7 min-[990px]:min-w-6 min-[990px]:[--size:24px] [&[hidden]]:hidden"
           data-header-cart-count
@@ -276,7 +346,7 @@
           {%- if cart.item_count < 100 -%}
             <span aria-hidden="true" data-header-cart-count-value>{{ cart.item_count }}</span>
           {%- endif -%}
-          <span class="visually-hidden" data-header-cart-count-a11y>
+          <span class="sr-only" data-header-cart-count-a11y>
             {{- 'sections.header.cart_count' | t: count: cart.item_count -}}
           </span>
         </div>
