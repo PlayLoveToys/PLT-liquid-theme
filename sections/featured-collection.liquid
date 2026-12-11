@@ -8,6 +8,8 @@
   ATC button, without the Dawn quick add sheet and script; `bulk` keeps the Dawn quick add sheet and scripts.
   The mobile and desktop sliders stay on Dawn SliderComponent / component-slider.css until the DS has a carousel
   that can be limited to small screens (U1), and the wrapper keeps the Dawn page-width paddings for both modes.
+  C80e: color_scheme maps to a DS section surface (_plt-surface) and the product cards sit on their own `base`
+  surface, except with the `bulk` quick add, whose Dawn controls take their ink from the Shopify scheme.
 {%- endcomment -%}
 {%- if section.settings.quick_add == 'bulk' -%}
   {{ 'component-card.css' | asset_url | stylesheet_tag }}
@@ -101,10 +103,16 @@
   if show_mobile_slider or show_desktop_slider
     assign show_slider = true
   endif
+
+  assign card_surface = 'base'
+  if section.settings.quick_add == 'bulk'
+    assign card_surface = nil
+  endif
 -%}
 
 <div
   class="color-{{ section.settings.color_scheme }} isolate gradient aa-custom-background-image"
+  {% render '_plt-surface', scheme_id: section.settings.color_scheme %}
 >
   <div
     class="collection{% if section.settings.quick_add == 'bulk' %} collection-quick-add-bulk{% endif %} section-{{ section.id }}-padding{% if section.settings.full_width %} collection--full-width{% endif %}"
@@ -177,7 +185,8 @@
                   quick_add: section.settings.quick_add,
                   image_size_desktop: image_size_desktop,
                   image_size_tablet: image_size_tablet,
-                  image_size_mobile: image_size_mobile
+                  image_size_mobile: image_size_mobile,
+                  surface: card_surface
                 %}
               </li>
               {%- assign skip_card_product_styles = true -%}
@@ -210,7 +219,8 @@
                 placeholder_image: placeholder_image,
                 image_size_desktop: image_size_desktop,
                 image_size_tablet: image_size_tablet,
-                image_size_mobile: image_size_mobile
+                image_size_mobile: image_size_mobile,
+                surface: card_surface
               %}
             </li>
           {%- endfor -%}

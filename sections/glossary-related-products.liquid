@@ -1,3 +1,8 @@
+{%- comment -%}
+  Glossary term products on DS ProductCard markup (issue #90). C80e: color_scheme maps to a DS section surface
+  (_plt-surface); each card sits on its own `base` surface and its price is the product-card-price adapter, so
+  neither takes its ink from the Shopify scheme.
+{%- endcomment -%}
 {%- liquid
   assign visible_products = section.settings.products
   assign show_section = false
@@ -14,7 +19,7 @@
     }
   {%- endstyle -%}
 
-  <div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="color-{{ section.settings.color_scheme }} gradient" {% render '_plt-surface', scheme_id: section.settings.color_scheme %}>
     <div class="page-width section-{{ section.id }}-padding">
       {%- if section.settings.title != blank -%}
         <h2 class="title inline-richtext h1">{{ section.settings.title }}</h2>
@@ -22,7 +27,10 @@
       <ul class="grid grid-cols-2 gap-4 list-none p-0 m-0 md:grid-cols-4" role="list">
         {%- for product in visible_products limit: section.settings.products_to_show -%}
           <li class="min-w-0">
-            <article class="d-card h-full bg-base-100 theme-bordered theme-elevated plt-media-card plt-product-card">
+            <article
+              class="d-card h-full bg-base-100 theme-bordered theme-elevated plt-media-card plt-product-card"
+              data-plt-surface="base"
+            >
               <a class="plt-media-card__media block" href="{{ product.url }}">
                 <figure class="m-0 aspect-square overflow-hidden">
                   {{
@@ -37,6 +45,11 @@
                 </figure>
               </a>
               <div class="d-card-body plt-media-card__body">
+                {%- if product.available == false -%}
+                  <span class="d-badge theme-label-bold">{{ 'products.product.sold_out' | t }}</span>
+                {%- elsif product.compare_at_price > product.price -%}
+                  <span class="d-badge d-badge-secondary theme-label-bold">{{ 'products.product.on_sale' | t }}</span>
+                {%- endif -%}
                 <h3 class="d-card-title theme-headline-sm plt-media-card__title m-0">
                   <a href="{{ product.url }}">{{ product.title }}</a>
                 </h3>
@@ -44,14 +57,7 @@
                   <p class="theme-meta plt-media-card__meta m-0">{{ product.vendor }}</p>
                 {%- endif -%}
                 <div class="d-card-actions plt-media-card__actions">
-                  {%- liquid
-                    # Only ask for badges when one will show: the empty container would indent the price.
-                    assign has_badge = false
-                    if product.available == false or product.compare_at_price > product.price
-                      assign has_badge = true
-                    endif
-                    render 'price', product: product, show_badges: has_badge, show_compare_at_price: true
-                  -%}
+                  {%- render 'product-card-price', product: product -%}
                 </div>
               </div>
             </article>

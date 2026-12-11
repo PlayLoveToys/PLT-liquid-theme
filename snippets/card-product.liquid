@@ -11,6 +11,8 @@
   Collection-only (main-collection): collection_grid_free_badge, show_type, show_savings_percentage,
   pad_color, media_aspect_ratio, row_mobile (DS `plt-product-card--row`: photo left, details right on phones,
   below 40rem; the card is vertical from 40rem).
+  surface (C80e): DS section surface the card sits on (`base` in sections that carry data-plt-surface, so the card
+  stays light on a solid one). Omitted, the card follows its surroundings.
 {%- endcomment -%}
 {%- liquid
   assign quick_add = quick_add | default: 'none'
@@ -46,6 +48,7 @@
   <div class="card-wrapper product-card-wrapper h-full">
     <article
       class="d-card bg-base-100 theme-bordered theme-elevated plt-media-card plt-product-card{% if row_mobile %} plt-product-card--row{% endif %}{% if horizontal_class %} card--horizontal{% endif %}"
+      {% if surface %}data-plt-surface="{{ surface }}"{% endif %}
     >
       {%- if card_product.featured_media -%}
         <a
@@ -279,7 +282,10 @@
   </div>
 {%- else -%}
   <div class="card-wrapper product-card-wrapper h-full">
-    <article class="d-card bg-base-100 theme-bordered theme-elevated plt-media-card plt-product-card">
+    <article
+      class="d-card bg-base-100 theme-bordered theme-elevated plt-media-card plt-product-card"
+      {% if surface %}data-plt-surface="{{ surface }}"{% endif %}
+    >
       <div class="plt-media-card__media" aria-hidden="true">
         {%- if placeholder_image -%}
           {{ placeholder_image | placeholder_svg_tag: 'placeholder-svg' }}

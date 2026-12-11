@@ -7,7 +7,7 @@
     "ds_candidate": "22ddc7502f3eae1a15c8e69eb49ab79afb6318d6"
   },
   "inventory_complete": false,
-  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media). C31a (2026-12-06): ficha main-search (ProductGrid DS, sin hojas Dawn de card/price) y product-card actualizadas. C31b (2026-12-06): ficha featured-collection (ProductGrid DS sin slider, sin hojas Dawn de card/price salvo quick add bulk) y product-card actualizadas. C31c (2026-12-06): ficha related-products (ProductGrid DS con utilidades DS, sin hojas Dawn de card/price) y product-card actualizadas. C32 (2026-12-06): ficha product-card-quick-add (quick add standard sobre el botón DS y el Quick View DS); product-card, featured-collection, product-detail-title y product-detail-complementary actualizadas. C40 (2026-12-06): ficha image-banner bloqueada (U6). C41 (2026-12-06): ficha image-with-text bloqueada (U7). C42 (2026-12-06): ficha slideshow bloqueada (U8, con U4 y U6); desbloqueada el mismo día por decisión de WP-06 (alcance recortado, U8 descartada). C42 (2026-12-06): ficha slideshow migrada (Carousel DS + Hero DS vía snippets/ds-hero.liquid, alcance recortado). C43 (2026-12-06): ficha multirow bloqueada (U7, como image-with-text). C41 y C43 (2026-12-06): fichas image-with-text y multirow desbloqueadas por decisión de WP-06 (alcance recortado al SplitCta, U7 descartada). C41 (2026-12-06): ficha image-with-text migrada (SplitCta DS vía el nuevo adaptador snippets/ds-split-cta.liquid, alcance recortado) y ficha ds-split-cta. C43 (2026-12-06): ficha multirow migrada (un SplitCta DS por fila vía snippets/ds-split-cta.liquid, alcance recortado); ds-split-cta con multirow como consumidor. C60b (2026-12-06): ficha rich-text parcial (texto en plt-prose, botones d-btn, posición y alineación con primitivas DS; encabezado y antetítulo en Dawn hasta U1). C62 (2026-12-06): ficha location-map migrada (bloques location_map y service-area-link-list sobre SectionHeader/plt-prose/d-btn/plt-location-card; harness location-map-schema y service-area-link-list verdes; schema recortado a contenido; JSON-LD e iframe url_encode conservados). Corrección C62 (2026-12-06): el commit de C62 (#181) truncó este archivo (JSON inválido, 386 líneas borradas desde la ficha rich-text, incluidas las fichas collapsible-content … masonry-collections y current_dependency) y no añadió la ficha location-map que anunciaba; se repone el contenido de d54a053 y se añade la ficha location-map. C70 (2026-12-07): fichas main-login (migrada) y main-register, main-reset-password y main-activate-account (nuevas, migradas): formularios de cliente sobre controles DS; customer.css sigue cargada por main-account, main-addresses y main-order (C71). C71 (2026-12-07): fichas main-account y main-addresses (nuevas, migradas): página de cuenta (d-table, d-btn, d-link) y libreta de direcciones (d-label + d-input / d-select, d-card, d-btn) sobre primitivas DS; customer.css solo la carga main-order (sin ciclo en el backlog). C60a (2026-12-07): ficha main-page (nueva, migrada): título con el adaptador sincronizado plt-section-header (h1) y page.content en plt-prose; desbloqueada por el pin P1 (U10). C21 (2026-12-07): ficha header actualizada (búsqueda predictiva sobre plt-predictive-search). C44a (2026-12-07): ficha multicolumn actualizada (Carousel DS solo móvil, cinco tamaños de encabezado, plt-prose); sigue partial por EX-1. Tarjetas horizontales en móvil (2026-12-07): ficha product-card actualizada (row_mobile, solo colecciones).",
+  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media). C31a (2026-12-06): ficha main-search (ProductGrid DS, sin hojas Dawn de card/price) y product-card actualizadas. C31b (2026-12-06): ficha featured-collection (ProductGrid DS sin slider, sin hojas Dawn de card/price salvo quick add bulk) y product-card actualizadas. C31c (2026-12-06): ficha related-products (ProductGrid DS con utilidades DS, sin hojas Dawn de card/price) y product-card actualizadas. C32 (2026-12-06): ficha product-card-quick-add (quick add standard sobre el botón DS y el Quick View DS); product-card, featured-collection, product-detail-title y product-detail-complementary actualizadas. C40 (2026-12-06): ficha image-banner bloqueada (U6). C41 (2026-12-06): ficha image-with-text bloqueada (U7). C42 (2026-12-06): ficha slideshow bloqueada (U8, con U4 y U6); desbloqueada el mismo día por decisión de WP-06 (alcance recortado, U8 descartada). C42 (2026-12-06): ficha slideshow migrada (Carousel DS + Hero DS vía snippets/ds-hero.liquid, alcance recortado). C43 (2026-12-06): ficha multirow bloqueada (U7, como image-with-text). C41 y C43 (2026-12-06): fichas image-with-text y multirow desbloqueadas por decisión de WP-06 (alcance recortado al SplitCta, U7 descartada). C41 (2026-12-06): ficha image-with-text migrada (SplitCta DS vía el nuevo adaptador snippets/ds-split-cta.liquid, alcance recortado) y ficha ds-split-cta. C43 (2026-12-06): ficha multirow migrada (un SplitCta DS por fila vía snippets/ds-split-cta.liquid, alcance recortado); ds-split-cta con multirow como consumidor. C60b (2026-12-06): ficha rich-text parcial (texto en plt-prose, botones d-btn, posición y alineación con primitivas DS; encabezado y antetítulo en Dawn hasta U1). C62 (2026-12-06): ficha location-map migrada (bloques location_map y service-area-link-list sobre SectionHeader/plt-prose/d-btn/plt-location-card; harness location-map-schema y service-area-link-list verdes; schema recortado a contenido; JSON-LD e iframe url_encode conservados). Corrección C62 (2026-12-06): el commit de C62 (#181) truncó este archivo (JSON inválido, 386 líneas borradas desde la ficha rich-text, incluidas las fichas collapsible-content … masonry-collections y current_dependency) y no añadió la ficha location-map que anunciaba; se repone el contenido de d54a053 y se añade la ficha location-map. C70 (2026-12-07): fichas main-login (migrada) y main-register, main-reset-password y main-activate-account (nuevas, migradas): formularios de cliente sobre controles DS; customer.css sigue cargada por main-account, main-addresses y main-order (C71). C71 (2026-12-07): fichas main-account y main-addresses (nuevas, migradas): página de cuenta (d-table, d-btn, d-link) y libreta de direcciones (d-label + d-input / d-select, d-card, d-btn) sobre primitivas DS; customer.css solo la carga main-order (sin ciclo en el backlog). C60a (2026-12-07): ficha main-page (nueva, migrada): título con el adaptador sincronizado plt-section-header (h1) y page.content en plt-prose; desbloqueada por el pin P1 (U10). C21 (2026-12-07): ficha header actualizada (búsqueda predictiva sobre plt-predictive-search). C44a (2026-12-07): ficha multicolumn actualizada (Carousel DS solo móvil, cinco tamaños de encabezado, plt-prose); sigue partial por EX-1. Tarjetas horizontales en móvil (2026-12-07): ficha product-card actualizada (row_mobile, solo colecciones). C80d (2026-12-09): fichas page y custom-liquid (superficie DS vía _plt-surface; partial hasta C80k). C80f (2026-12-10): fichas featured-blog, video (nueva) e image-banner con superficie DS vía _plt-surface (la caja de image-banner mapea color_scheme; partial hasta C80k).",
   "components": [
     {
       "id": "multicolumn",
@@ -75,7 +75,7 @@
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Product Detail (title, price: C13a; collapsible tab on the Faq / product-details disclosure anatomy: C13b; complementary products on the same disclosure + ProductGrid: C13c)",
+          "Product Detail (title, price: C13a; collapsible tab on the Faq / product-details disclosure anatomy: C13b; complementary products on the same disclosure + ProductGrid: C13c; over several pages on the Carousel with its page indicator: C13e)",
           "Product Gallery",
           "Variant Picker",
           "Quantity Selector",
@@ -97,7 +97,7 @@
         "functional_tests": "pending",
         "preview_verified": false
       },
-      "note": "Quantity host dropped the Dawn .quantity class (double frame found in dev-ai Preview, a17e293). Preview recheck pending. C12b: thumbnail layouts with mobile thumbnails shown render the DS gallery adapter (snippets/product-gallery.liquid), without the legacy media modal, media-gallery.js or product-modal.js; stacked/columns and mobile hide/columns keep product-media-gallery. C13a: title and price blocks delegate to snippets/product-detail-title.liquid and snippets/product-detail-price.liquid (DS ProductDetail title/price); component-price.css no longer loaded by the section. C13b: the collapsible_tab block delegates to snippets/product-detail-disclosure.liquid (plt-faq + d-collapse on <details>, plt-prose body); component-accordion.css stays loaded for the complementary-products collapsible row until C13c. C13c: a complementary block whose recommendations fit on one page delegates to snippets/product-detail-complementary.liquid (plt-faq disclosure or theme-headline-sm heading, ProductCard instances in plt-product-grid); component-complementary-products.css and the Dawn slideshow only for lists longer than one page (pagination_style needs a DS Carousel page indicator, proposed U4). ProductRecommendations (global.js) keeps the block by its data-complementary-products hook instead of slideshow-component. R11 (2026-12-07): assets/component-show-more.css deleted (inventory:ds: no literal reference, zero consumers; the dynamic loaders defer-stylesheet and avada-defer-css never receive that filename); the volume pricing show-more button keeps component-volume-pricing.css and show-more.js; the sheet joins RETIRED_ASSET_FILENAMES in check-no-legacy and the pdp-title-price harness asserts that no theme file names it."
+      "note": "Quantity host dropped the Dawn .quantity class (double frame found in dev-ai Preview, a17e293). Preview recheck pending. C12b: thumbnail layouts with mobile thumbnails shown render the DS gallery adapter (snippets/product-gallery.liquid), without the legacy media modal, media-gallery.js or product-modal.js; C12c (2026-12-11): every layout renders it and the Dawn gallery, its modal, media-gallery.js, product-modal.js, magnify.js and the component-slider.css load are gone. C13a: title and price blocks delegate to snippets/product-detail-title.liquid and snippets/product-detail-price.liquid (DS ProductDetail title/price); component-price.css no longer loaded by the section. C13b: the collapsible_tab block delegates to snippets/product-detail-disclosure.liquid (plt-faq + d-collapse on <details>, plt-prose body); component-accordion.css stays loaded for the complementary-products collapsible row until C13c. C13c: the complementary block delegates to snippets/product-detail-complementary.liquid (plt-faq disclosure or theme-headline-sm heading, ProductCard instances in plt-product-grid). C13e (2026-12-11): a list longer than one page is a DS Carousel (ds-carousel, assets/plt-carousel.js) with one ProductGrid per page and the pagination_style indicator; component-complementary-products.css and the Dawn slideshow branch are gone. ProductRecommendations (global.js) keeps the block by its data-complementary-products hook instead of slideshow-component. R11 (2026-12-07): assets/component-show-more.css deleted (inventory:ds: no literal reference, zero consumers; the dynamic loaders defer-stylesheet and avada-defer-css never receive that filename); the volume pricing show-more button keeps component-volume-pricing.css and show-more.js; the sheet joins RETIRED_ASSET_FILENAMES in check-no-legacy and the pdp-title-price harness asserts that no theme file names it."
     },
     {
       "id": "buy-buttons",
@@ -181,7 +181,7 @@
         "functional_tests": "featured-product-price harness (C13d): renders the real info column (block loop + view-details link) with text/title/price/sku/variant_picker blocks next to the unlayered Dawn sheets (section-main-product, section-featured-product, component-volume-pricing and component-price.css from the header); sale price visible, compare struck, DS badge, accent font and primary colour, tax note in theme-meta with d-link, installment form with id and payment terms; editor placeholder (sample price, no badge, no installment form, disabled link); view-details link with the DS link colour/font/weight/underline, 16 px arrow; live VariantSelects + product-info.js Section Rendering (sold out, unavailable hides the price, regular) with the installment variant id following the selection; 375/1440 px without overflow. Shopify Preview pending",
         "preview_verified": false
       },
-      "note": "C12b: renders the DS gallery adapter (limit 1, selected variant media swapped per variant); legacy media modal, media-gallery.js and product-modal.js no longer loaded. C13d: the price block delegates to snippets/product-detail-price.liquid (placeholder param for the editor sample price); the section no longer renders snippets/price.liquid or loads component-price.css, so the on-sale price is no longer hidden by `.price--on-sale .price__regular`. The installment form now has the id product-form-installment-<section>, so product-info.js updates its variant id (the Dawn form had no id and kept the first variant). View full details is a DS link (d-link d-link-hover theme-label-bold, arrow at size-4) instead of Dawn link/product__view-details/animate-arrow: it no longer floats right of a preceding share button and is not centred in the no-media layout. Title keeps heading_size on Dawn heading classes pending U1 (five heading sizes). Narrow check-no-legacy guard on the price and link (status stays partial)."
+      "note": "C12b: renders the DS gallery adapter (limit 1, selected variant media swapped per variant); legacy media modal, media-gallery.js and product-modal.js no longer loaded. C12c (2026-12-11): the unused magnify.js load and data-zoom-on-hover attribute are gone (the DS gallery owns hover zoom). C13d: the price block delegates to snippets/product-detail-price.liquid (placeholder param for the editor sample price); the section no longer renders snippets/price.liquid or loads component-price.css, so the on-sale price is no longer hidden by `.price--on-sale .price__regular`. The installment form now has the id product-form-installment-<section>, so product-info.js updates its variant id (the Dawn form had no id and kept the first variant). View full details is a DS link (d-link d-link-hover theme-label-bold, arrow at size-4) instead of Dawn link/product__view-details/animate-arrow: it no longer floats right of a preceding share button and is not centred in the no-media layout. Title keeps heading_size on Dawn heading classes pending U1 (five heading sizes). Narrow check-no-legacy guard on the price and link (status stays partial)."
     },
     {
       "id": "header",
@@ -311,7 +311,8 @@
           "Product Grid (plt-product-grid without a slider, column cap from columns_mobile / columns_desktop at 990px; 2 on mobile for the editor placeholder)",
           "Product Card (card-product)",
           "Button (d-btn d-btn-primary / d-btn-outline) for view all",
-          "Carousel (pending U1: mobile-only carousel; the sliders stay on Dawn)"
+          "Carousel (pending U1: mobile-only carousel; the sliders stay on Dawn)",
+          "Section surface (data-plt-surface via _plt-surface, C80e)"
         ]
       },
       "legacy_dependencies": [
@@ -336,10 +337,10 @@
         "templates/product.promocional-product.json"
       ],
       "evidence": {
-        "functional_tests": "featured-collection-product-grid harness (C31b): real section with the Dawn root font scale, the Dawn page width and grid spacing, base.css in the legacy layer and the sheets the section keeps unlayered (component-slider, template-collection, header component-price), at 375/768/1440 px: 404 / list-collections configuration (5 desktop / 1 mobile, 10 of 12 products, view all), defaults (4 / 2, sale price, long title) and editor placeholder (no collection, 3 columns, mobile cap 2) as a plt-product-grid list without Dawn grid or slider hooks; column caps follow the settings at 990 px (2 columns on phones and tablets and 4 on desktop for the defaults, one column below 990 px only for 1 / 5); every card fills its cell; sale price visible; no Dawn card/price sheet; mobile + desktop slider keeps the Dawn SliderComponent markup (Slider-/Slide- ids, prev/next, counter) on one scrolling row; bulk quick add still loads the Dawn card/price sheets; no horizontal overflow. featured-collection-slider / -tablet-grid cases no longer load component-card.css. Shopify Preview pending. C32: quick_add 'standard' loads product-form.js and plt-quick-view-bridge.js, no Dawn quick-add.css / quick-add.js, card/price or bulk sheets, no modal-opener / quick-add-modal markup; 'bulk' keeps quick-add.css and quick-add-bulk.js.",
+        "functional_tests": "featured-collection-product-grid harness (C31b): real section with the Dawn root font scale, the Dawn page width and grid spacing, base.css in the legacy layer and the sheets the section keeps unlayered (component-slider, template-collection, header component-price), at 375/768/1440 px: 404 / list-collections configuration (5 desktop / 1 mobile, 10 of 12 products, view all), defaults (4 / 2, sale price, long title) and editor placeholder (no collection, 3 columns, mobile cap 2) as a plt-product-grid list without Dawn grid or slider hooks; column caps follow the settings at 990 px (2 columns on phones and tablets and 4 on desktop for the defaults, one column below 990 px only for 1 / 5); every card fills its cell; sale price visible; no Dawn card/price sheet; mobile + desktop slider keeps the Dawn SliderComponent markup (Slider-/Slide- ids, prev/next, counter) on one scrolling row; bulk quick add still loads the Dawn card/price sheets; no horizontal overflow. featured-collection-slider / -tablet-grid cases no longer load component-card.css. Shopify Preview pending. C32: quick_add 'standard' loads product-form.js and plt-quick-view-bridge.js, no Dawn quick-add.css / quick-add.js, card/price or bulk sheets, no modal-opener / quick-add-modal markup; 'bulk' keeps quick-add.css and quick-add-bulk.js. product-section-surfaces harness (C80e): the four real sections on scheme-1, scheme-2, scheme-4, accent and info schemes with the Shopify scheme rules before theme.css: the DS surface wins on every wrapper, cards are light on every surface and text reaches 4.5:1 (DS link pink and compare-at price on light grounds keep their DS ink) at 375 / 1440 px.",
         "preview_verified": false
       },
-      "note": "C31b (2026-12-06): without a slider (404, list-collections, editor placeholder, and any configuration whose products fit the columns) the list is a DS ProductGrid instead of the Dawn grid classes (grid--N-col-tablet-down / -desktop; the caps keep the Dawn 990px breakpoint, and the DS grid still steps down when cards would be narrower than the DS card minimum). component-card.css and component-price.css are no longer loaded by the section except for the bulk quick add (card-product price is the product-card-price adapter since C30 and its wrapper has h-full since C31a). Partial guard in check-no-legacy. Stays partial: the sliders (swipe_on_mobile, enable_desktop_slider: used by most templates) stay on Dawn SliderComponent until the DS carousel can be limited to small screens (U1), heading sizes (U1), quick add (C32). C32 (2026-12-06): quick_add 'standard' (templates/cart.json) is the DS Quick View / DS add to cart button: the section loads plt-quick-view-bridge.js instead of quick-add.js and quick-add.css only with 'bulk'. Guard: quick-add.js never again."
+      "note": "C31b (2026-12-06): without a slider (404, list-collections, editor placeholder, and any configuration whose products fit the columns) the list is a DS ProductGrid instead of the Dawn grid classes (grid--N-col-tablet-down / -desktop; the caps keep the Dawn 990px breakpoint, and the DS grid still steps down when cards would be narrower than the DS card minimum). component-card.css and component-price.css are no longer loaded by the section except for the bulk quick add (card-product price is the product-card-price adapter since C30 and its wrapper has h-full since C31a). Partial guard in check-no-legacy. Stays partial: the sliders (swipe_on_mobile, enable_desktop_slider: used by most templates) stay on Dawn SliderComponent until the DS carousel can be limited to small screens (U1), heading sizes (U1), quick add (C32). C32 (2026-12-06): quick_add 'standard' (templates/cart.json) is the DS Quick View / DS add to cart button: the section loads plt-quick-view-bridge.js instead of quick-add.js and quick-add.css only with 'bulk'. Guard: quick-add.js never again. C80e (2026-12-10): color_scheme maps to a DS surface; product cards (and the editor placeholder) sit on their own `base` surface, except with quick_add 'bulk', whose Dawn controls take the scheme ink. The color-* / gradient classes stay until C80k (EX-1)."
     },
     {
       "id": "related-products",
@@ -350,7 +351,8 @@
         "theme": "playlovetoys",
         "components": [
           "Product Grid (plt-product-grid list-none m-0 p-0, column cap from columns_mobile below 750px / columns_desktop from 750px)",
-          "Product Card (card-product)"
+          "Product Card (card-product)",
+          "Section surface (data-plt-surface via _plt-surface, C80e)"
         ]
       },
       "legacy_dependencies": [
@@ -365,10 +367,37 @@
         "templates/product.promocional-product.json"
       ],
       "evidence": {
-        "functional_tests": "related-products-product-grid harness (C31c): real section with the Dawn root font scale, base.css in the legacy layer and the sheets the section keeps unlayered (section-related-products, header component-price), at 375/768/1440 px, with the settings of templates/product.json (4 / 1), product.lingerie-product.json (5 / 1, vendor), product.promocional-product.json (4 / 1, square) and the schema defaults (4 / 2, sale price, long title): no Dawn card/price sheet; product-recommendations contract unchanged (data-url with the limit, data-section-id, data-product-id; empty element before the recommendations load); plt-product-grid list without bullets, margin, padding or Dawn grid hooks; column caps follow the settings at 750 px (mobile count on phones, desktop count at 1440 px); every card fills its cell; sale price visible; no horizontal overflow. Shopify Preview and the real Section Rendering load pending",
+        "functional_tests": "related-products-product-grid harness (C31c): real section with the Dawn root font scale, base.css in the legacy layer and the sheets the section keeps unlayered (section-related-products, header component-price), at 375/768/1440 px, with the settings of templates/product.json (4 / 1), product.lingerie-product.json (5 / 1, vendor), product.promocional-product.json (4 / 1, square) and the schema defaults (4 / 2, sale price, long title): no Dawn card/price sheet; product-recommendations contract unchanged (data-url with the limit, data-section-id, data-product-id; empty element before the recommendations load); plt-product-grid list without bullets, margin, padding or Dawn grid hooks; column caps follow the settings at 750 px (mobile count on phones, desktop count at 1440 px); every card fills its cell; sale price visible; no horizontal overflow. Shopify Preview and the real Section Rendering load pending. product-section-surfaces harness (C80e): the four real sections on scheme-1, scheme-2, scheme-4, accent and info schemes with the Shopify scheme rules before theme.css: the DS surface wins on every wrapper, cards are light on every surface and text reaches 4.5:1 (DS link pink and compare-at price on light grounds keep their DS ink) at 375 / 1440 px.",
         "preview_verified": false
       },
-      "note": "C31c (2026-12-06): the section no longer loads component-card.css and component-price.css (card-product price is the product-card-price adapter since C30, its wrapper has h-full since C31a, and the section has no quick add); the inline list reset moved to DS utilities, so the style block only sets the column caps. Partial guard in check-no-legacy. Stays partial: heading sizes (U1) and section-related-products.css; global.js ProductRecommendations still adds product-recommendations--loaded only when the response has .grid__item (no CSS reads that class)."
+      "note": "C31c (2026-12-06): the section no longer loads component-card.css and component-price.css (card-product price is the product-card-price adapter since C30, its wrapper has h-full since C31a, and the section has no quick add); the inline list reset moved to DS utilities, so the style block only sets the column caps. Partial guard in check-no-legacy. Stays partial: heading sizes (U1) and section-related-products.css; global.js ProductRecommendations still adds product-recommendations--loaded only when the response has .grid__item (no CSS reads that class). C80e (2026-12-10): color_scheme maps to a DS surface and the product cards sit on their own `base` surface; the color-* / gradient classes stay until C80k (EX-1)."
+    },
+    {
+      "id": "main-collection-banner",
+      "source": "sections/main-collection-banner.liquid",
+      "status": "partial",
+      "work_package": "WP-05",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80e)"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-collection-hero.css and Dawn collection-hero / page-width / rte / media classes (the section is not migrated)",
+        "color-* class for Shopify gradients (exception EX-1, until C80k)"
+      ],
+      "consumers": [
+        "templates/collection.json (disabled)",
+        "templates/collection.lingerie.json (disabled)",
+        "templates/collection.plt.json (disabled)",
+        "templates/collection.sanity-content-collection.json (disabled)"
+      ],
+      "evidence": {
+        "functional_tests": "product-section-surfaces harness (C80e): the four real sections on scheme-1, scheme-2, scheme-4, accent and info schemes with the Shopify scheme rules before theme.css: the DS surface wins on every wrapper, cards are light on every surface and text reaches 4.5:1 (DS link pink and compare-at price on light grounds keep their DS ink) at 375 / 1440 px.",
+        "preview_verified": false
+      },
+      "note": "C80e (2026-12-10): color_scheme maps to a DS surface through _plt-surface on the section wrapper; the color-* / gradient classes stay until C80k. The four templates that list the section have it disabled. Not verified: Shopify Preview (C01)."
     },
     {
       "id": "main-search",
@@ -437,7 +466,7 @@
         "functional_tests": "product-card harness (C30): real card-product with the Dawn price, card and collection sheets loaded unlayered at 375/1440 px: regular, sale (current price visible in the DS accent font and primary colour, compare struck, Sale badge, 33% OFF savings badge, type), sold out, From price, volume pricing range, unit price, editor placeholder; rating 4.5/3.2/3.8 as a d-rating of half stars lit up to the Dawn-rounded rating in the DS warning colour with the review count; secondary image as the DS hover layer (hidden at rest, shown on hover, empty alt, both aspect ratios, not rendered with one photo or the setting off); no Dawn price/rating hooks; no horizontal overflow. Shopify Preview pending. product-card-quick-add harness (C32): see the product-card-quick-add record.",
         "preview_verified": false
       },
-      "note": "C30 (2026-12-06): price on the new product-card-price adapter (ProductCard contract price anatomy, no Dawn price* classes), which fixes the sale price hidden by Dawn component-price.css (C13a finding) and lets template-collection.css drop its #37 overrides and the savings pill margin; rating on daisyUI d-rating (half stars with aria-current, Dawn component-rating.css no longer loaded by the card); `show_secondary_image` restored with the DS plt-product-card__hover-media hook (it was passed by featured-collection, main-search and related-products but ignored). Guarded in check-no-legacy. Stays partial: quick add and the bulk volume-pricing popover are Dawn until C32; title typography override and Free badge colour are local. Finding: the DS ReviewRating Liquid renderer marks no star aria-current, so under daisyUI 5 every star keeps opacity 0.2; the theme uses the daisyUI read-only anatomy instead. snippets/price.liquid stays for the quick-add modal, predictive search and glossary related products. C32 (2026-12-06): quick add 'standard' on the DS (product-card-quick-add record); the card loads the Dawn volume-pricing / quick-order-list / quantity-popover sheets only with 'bulk' and no longer takes horizontal_quick_add. Stays partial: bulk quick add and its volume-pricing popover, title typography override and Free badge colour. Row variant (2026-12-07): card-product takes row_mobile and renders the DS plt-product-card--row modifier; used only by the collection grids (main-collection, main-collection-sanity) through their row_cards_mobile setting (default on)."
+      "note": "C30 (2026-12-06): price on the new product-card-price adapter (ProductCard contract price anatomy, no Dawn price* classes), which fixes the sale price hidden by Dawn component-price.css (C13a finding) and lets template-collection.css drop its #37 overrides and the savings pill margin; rating on daisyUI d-rating (half stars with aria-current, Dawn component-rating.css no longer loaded by the card); `show_secondary_image` restored with the DS plt-product-card__hover-media hook (it was passed by featured-collection, main-search and related-products but ignored). Guarded in check-no-legacy. Stays partial: quick add and the bulk volume-pricing popover are Dawn until C32; title typography override and Free badge colour are local. Finding: the DS ReviewRating Liquid renderer marks no star aria-current, so under daisyUI 5 every star keeps opacity 0.2; the theme uses the daisyUI read-only anatomy instead. snippets/price.liquid stays for the quick-add modal, predictive search and glossary related products. C32 (2026-12-06): quick add 'standard' on the DS (product-card-quick-add record); the card loads the Dawn volume-pricing / quick-order-list / quantity-popover sheets only with 'bulk' and no longer takes horizontal_quick_add. Stays partial: bulk quick add and its volume-pricing popover, title typography override and Free badge colour. Row variant (2026-12-07): card-product takes row_mobile and renders the DS plt-product-card--row modifier; used only by the collection grids (main-collection, main-collection-sanity) through their row_cards_mobile setting (default on). C80e (2026-12-10): card-product takes an optional `surface` (data-plt-surface on the card), passed as `base` by featured-collection and related-products."
     },
     {
       "id": "product-card-quick-add",
@@ -518,9 +547,9 @@
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-            "Hero (anatomy d-hero plt-hero with the U6 banner hooks: height, adapt, position, alignment, overlay, copy box on the base surface, below, split/stack, media only)",
-            "Headline scale (U1)"
-          ]
+          "Hero (anatomy d-hero plt-hero with the U6 banner hooks: height, adapt, position, alignment, overlay, copy box on the color_scheme surface (C80f), below, split/stack, media only)",
+          "Headline scale (U1)"
+        ]
       },
       "legacy_dependencies": [],
       "consumers": [
@@ -531,7 +560,7 @@
         "functional_tests": "image-banner-hero harness (C40): renders the real section with the settings of both consumer templates, two images stacked on mobile, two images side by side and no image. No Dawn sheet, <style>, Dawn classes or dead links; hooks per setting; block order, editor attributes and inline rich text kept; media only without content or overlay; image priority, sizes, alt and dimensions. At 375 and 1440 px: heights, photo proportions, copy under or over the media, position and alignment, overlay strength, box surface, text >= 14 px, no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
       },
-      "note": "C40 (2026-12-08, after U6 and P6): the section writes the DS Hero anatomy itself (not snippets/ds-hero.liquid) to keep the editor order and attributes of its blocks and their inline rich text. text_style maps to theme-body-lg / text-xl / theme-label-bold. image_behavior removed from the schema and both templates (no DS variant; none in main, stage and dev-ai). color_scheme stays in the schema without effect until C80a maps schemes to surfaces: the box is on the base surface. Visible changes: the box also shows on mobile; copy under the photo on mobile sits on the Hero gradient; a button without a link is not rendered; without images the Hero gradient replaces the Dawn placeholder drawing; a media-only banner has no overlay; copy without a box is white and needs enough overlay. section-image-banner.css is still loaded by email-signup-banner. Guarded in check-no-legacy."
+      "note": "C40 (2026-12-08, after U6 and P6): the section writes the DS Hero anatomy itself (not snippets/ds-hero.liquid) to keep the editor order and attributes of its blocks and their inline rich text. text_style maps to theme-body-lg / text-xl / theme-label-bold. image_behavior removed from the schema and both templates (no DS variant; none in main, stage and dev-ai). color_scheme stays in the schema without effect until C80a maps schemes to surfaces: the box is on the base surface. Visible changes: the box also shows on mobile; copy under the photo on mobile sits on the Hero gradient; a button without a link is not rendered; without images the Hero gradient replaces the Dawn placeholder drawing; a media-only banner has no overlay; copy without a box is white and needs enough overlay. section-image-banner.css is still loaded by email-signup-banner. Guarded in check-no-legacy. C80f (2026-12-10): the text box surface follows color_scheme via _plt-surface (was always base); image-banner-hero harness asserts the box mapping (blank to base, scheme-1 to muted, scheme-4 to inverse). Shopify Preview pending (C01)."
     },
     {
       "id": "image-with-text",
@@ -626,11 +655,13 @@
       "design_system": {
         "theme": "playlovetoys",
         "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80f)",
           "Editorial Card"
         ]
       },
       "legacy_dependencies": [
-        "section-featured-blog.css"
+        "section-featured-blog.css",
+        "color-* class for Shopify gradients (exception EX-1, until C80k)"
       ],
       "consumers": [
         "templates/collection.json",
@@ -642,9 +673,10 @@
         "templates/product.promocional-product.json"
       ],
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "wp06-blog-video-surfaces harness (C80f): renders the real section (schema stripped) with scheme-1, scheme-2, blank, scheme-4 and a Shopify gradient scheme; surface mapping on the wrapper (scheme-1 to muted, scheme-2 / blank to base, scheme-4 / gradient to inverse). At 375 and 1440 px the DS surface wins over the scheme colours, the gradient stays as background-image with the inverse ink, no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
-      }
+      },
+      "note": "C80f (2026-12-10): color_scheme maps to a DS surface through _plt-surface on the section wrapper; the color-* / gradient classes stay until C80k (EX-1). Shopify Preview pending (C01)."
     },
     {
       "id": "main-cart-items",
@@ -881,10 +913,13 @@
       "design_system": {
         "theme": "playlovetoys",
         "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80ga)",
           "Newsletter"
         ]
       },
-      "legacy_dependencies": [],
+      "legacy_dependencies": [
+        "color-* class for Shopify gradients (exception EX-1, until C80k)"
+      ],
       "consumers": [
         "templates/blog.custom-mansory-blog.json",
         "templates/page.general-blogs.json",
@@ -892,10 +927,10 @@
         "templates/page.test.json"
       ],
       "evidence": {
-        "functional_tests": "pending",
+        "functional_tests": "wp09-newsletter-surfaces harness (C80ga): renders the real section (schema stripped) with the scheme values of config/settings_data.json; approved C80a mapping on the wrapper (blank / scheme-2 to base, scheme-1 to muted, scheme-4 / gradient to inverse, accent, info), customer form contract (tag, ids, names, autocomplete, error wiring, success focus). At 375 and 1440 px the DS surface wins over the scheme colours, a Shopify gradient stays as background-image, no horizontal overflow. The card stays on the base surface and heading, text, input, button and messages stay legible on every scheme. Shopify Preview pending (C01)",
         "preview_verified": false
       },
-      "note": "Migrated to DS Newsletter markup (plt-newsletter/d-card/d-input/d-btn); Shopify customer form kept; legacy CSS imports removed"
+      "note": "Migrated to DS Newsletter markup (plt-newsletter/d-card/d-input/d-btn); Shopify customer form kept; legacy CSS imports removed. C80ga (2026-12-10): color_scheme maps to a DS surface on the section wrapper and the card takes data-plt-surface=\"base\" (before, text on dark schemes was white on white in the card). Shopify Preview pending (C01)."
     },
     {
       "id": "main-login",
@@ -1073,8 +1108,8 @@
     },
     {
       "id": "product-gallery",
-      "source": "snippets/product-gallery.liquid (DS adapter); snippets/product-media-gallery.liquid (legacy, stacked/columns layouts)",
-      "status": "partial",
+      "source": "snippets/product-gallery.liquid (DS adapter)",
+      "status": "migrated",
       "work_package": "WP-03",
       "design_system": {
         "theme": "playlovetoys",
@@ -1083,7 +1118,6 @@
         ]
       },
       "legacy_dependencies": [
-        "legacy path only (main-product gallery_layout stacked/columns or mobile_thumbnails hide/columns): media-gallery.js, product-thumbnail.liquid, product-media.liquid, product-media-modal.liquid, component-slider.css / slider-component, section-main-product.css (product__media-*)",
         "product-model.js + DeferredMedia (global.js): Shopify model loader, behaviour only",
         "component-model-viewer-ui.css (Shopify model-viewer UI controls, third-party surface)"
       ],
@@ -1092,10 +1126,10 @@
         "sections/main-product.liquid"
       ],
       "evidence": {
-        "functional_tests": "C12a: pdp-gallery-media renders the adapter (images, Shopify video, external video, hide_variants, limit 1, zoom modes) and drives the DS element (thumbnails, keys, selectMedia, lightbox, plt:gallery-change). C12b: pdp-gallery-media adds 3D models (deferred <product-model> poster through the production product-model.js/DeferredMedia, viewer fills the frame, XR wrapper hidden until Shopify XR clears data-shopify-xr-hidden) and the section switch-over rules; pdp-gallery-variant-media runs VariantSelects + product-info.js Section Rendering at 375/1440 px: same slides -> selectMedia on the live gallery, hide_variants and limit 1 -> server-rendered gallery replaces it and is upgraded. Shopify Preview pending",
+        "functional_tests": "C12a: pdp-gallery-media renders the adapter (images, Shopify video, external video, hide_variants, limit 1, zoom modes) and drives the DS element (thumbnails, keys, selectMedia, lightbox, plt:gallery-change). C12b: pdp-gallery-media adds 3D models (deferred <product-model> poster through the production product-model.js/DeferredMedia, viewer fills the frame, XR wrapper hidden until Shopify XR clears data-shopify-xr-hidden) and the section switch-over rules; pdp-gallery-variant-media runs VariantSelects + product-info.js Section Rendering at 375/1440 px: same slides -> selectMedia on the live gallery, hide_variants and limit 1 -> server-rendered gallery replaces it and is upgraded. C12c: pdp-gallery-media adds the layout modes (stacked, columns, mobile hide/columns) at 375/1440 px (selected media first, columns, square frames without overlap, no thumbnail track, selectMedia and lightbox from the grid) and the legacy retirement; pdp-gallery-variant-media adds the grid-layout variant change. Shopify Preview pending",
         "preview_verified": false
       },
-      "note": "C12a adds the Shopify data adapter snippets/product-gallery.liquid (DS contract markup and data-plt-gallery-* hooks from product.media; the synchronized plt-product-gallery snippet needs normalized objects Shopify Liquid cannot build). C12b adds 3D models (deferred product-model poster with a DS d-btn, one d-btn 'View in your space' button for the first model, unhidden by product-model.js only where Shopify XR is supported) and the variant media change (product-info.js updateDesignSystemGallery: selectMedia, or the server-rendered gallery when the slide set changes), and switches the sections: featured-product always; main-product when gallery_layout is thumbnail/thumbnail_slider and mobile_thumbnails is show (templates/product.json). Legacy kept, by decision of C12b, for gallery_layout stacked/columns (product.lingerie-product) and mobile_thumbnails hide/columns (product.promocional-product): the DS Product Gallery has a single frame plus thumbnail track and no grid or thumbnail-less mobile variant; proposed upstream card U3. Not carried to the DS path: media_fit, constrain_to_viewport and enable_sticky_info on the media column (DS frame governs; sticky media is WP-03.5 shell work)."
+      "note": "C12a adds the Shopify data adapter snippets/product-gallery.liquid (DS contract markup and data-plt-gallery-* hooks from product.media; the synchronized plt-product-gallery snippet needs normalized objects Shopify Liquid cannot build). C12b adds 3D models (deferred product-model poster with a DS d-btn, one d-btn 'View in your space' button for the first model, unhidden by product-model.js only where Shopify XR is supported) and the variant media change (product-info.js updateDesignSystemGallery: selectMedia, or the server-rendered gallery when the slide set changes), and switches the sections: featured-product always; main-product when gallery_layout is thumbnail/thumbnail_slider and mobile_thumbnails is show (templates/product.json). Legacy kept, by decision of C12b, for gallery_layout stacked/columns (product.lingerie-product) and mobile_thumbnails hide/columns (product.promocional-product): the DS Product Gallery has a single frame plus thumbnail track and no grid or thumbnail-less mobile variant; proposed upstream card U3. Not carried to the DS path: media_fit, constrain_to_viewport and enable_sticky_info on the media column (DS frame governs; sticky media is WP-03.5 shell work). C12c (2026-12-11, DS U3 pinned since #238): every gallery_layout and mobile_thumbnails value maps to the element's layout / mobile-layout, so main-product always renders the adapter; snippets/product-media-gallery.liquid, product-thumbnail.liquid, product-media-modal.liquid, product-media.liquid, assets/media-gallery.js, product-modal.js and magnify.js are deleted, main-product no longer loads component-slider.css, and product-info.js has only the DS media update. In grid modes the selected variant's media is rendered first (the Dawn behaviour), so a variant change takes the server-rendered gallery. The now unreferenced product__media-* / thumbnail rules in section-main-product.css and .media-modal in base.css are left for WP-10."
     },
     {
       "id": "product-detail-price",
@@ -1237,7 +1271,9 @@
       "design_system": {
         "theme": "playlovetoys",
         "components": [
-          "Product Card"
+          "Product Card",
+          "Section surface (data-plt-surface via _plt-surface, C80e)",
+          "Product card price (product-card-price adapter) and Badge (d-badge)"
         ]
       },
       "legacy_dependencies": [
@@ -1247,10 +1283,10 @@
         "templates/metaobject/glossary_term.json"
       ],
       "evidence": {
-        "functional_tests": "tools/snippet-harness/cases/glossary-related-products.mjs",
+        "functional_tests": "tools/snippet-harness/cases/glossary-related-products.mjs. product-section-surfaces harness (C80e): the four real sections on scheme-1, scheme-2, scheme-4, accent and info schemes with the Shopify scheme rules before theme.css: the DS surface wins on every wrapper, cards are light on every surface and text reaches 4.5:1 (DS link pink and compare-at price on light grounds keep their DS ink) at 375 / 1440 px.",
         "preview_verified": false
       },
-      "note": "Issue #90: rebuilt on DS card markup (d-card/plt-media-card); dropped card-product snippet, component-card.css and Dawn grid classes. Price and sale/sold-out badges come from the shared price snippet. Preview not verified."
+      "note": "Issue #90: rebuilt on DS card markup (d-card/plt-media-card); dropped card-product snippet, component-card.css and Dawn grid classes. Price and sale/sold-out badges come from the shared price snippet. Preview not verified. C80e (2026-12-10): color_scheme maps to a DS surface, each card sits on its own `base` surface and the price is the product-card-price adapter with the card-product sold-out / sale badges (no Dawn price sheet hooks). The color-* / gradient classes stay until C80k (EX-1)."
     },
     {
       "id": "breadcrumb",
@@ -1350,6 +1386,256 @@
         "preview_verified": false
       },
       "note": "C60a (2026-12-07): unblocked by the P1 pin (U10 contains media and tables inside plt-prose without preflight). The title uses the SectionHeader adapter the DS now syncs (snippets/plt-section-header.liquid) instead of the theme copy the original patch added. sections/page.liquid still loads section-main-page.css. Guarded in check-no-legacy. Not verified: Shopify Preview (C01)."
+    },
+    {
+      "id": "page",
+      "source": "sections/page.liquid",
+      "status": "partial",
+      "work_package": "WP-08",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80d)"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-main-page.css and Dawn page-width / page-title / rte / heading_size classes (the section is not fully migrated)",
+        "color-* class for Shopify gradients (exception EX-1, until C80k)"
+      ],
+      "consumers": [
+        "templates/page.collabs.json"
+      ],
+      "evidence": {
+        "functional_tests": "page-custom-liquid-surfaces harness (C80d): renders the real section (schema stripped) with scheme-1, scheme-2, blank, scheme-4 and a Shopify gradient scheme. Static: schema unchanged (page, heading_size, color_scheme, padding_top, padding_bottom); surface mapping on the wrapper (scheme-1 → muted, scheme-2 / blank → base, scheme-4 / gradient → inverse); padding {% style %} stays. At 375 and 1440 px with the Shopify scheme rules of layout/theme.liquid placed before theme.css: the DS surface wins over the scheme colours, the Shopify gradient stays as background-image with the inverse ink, the color-* class is kept, no horizontal overflow. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C80d (2026-12-09): color_scheme maps to a DS surface through _plt-surface on the section wrapper; the color-* / gradient classes stay until C80k. The section keeps Dawn markup (section-main-page.css, page-width, page-title, rte). Not verified: Shopify Preview (C01)."
+    },
+    {
+      "id": "custom-liquid",
+      "source": "sections/custom-liquid.liquid",
+      "status": "partial",
+      "work_package": "WP-08",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80d)"
+        ]
+      },
+      "legacy_dependencies": [
+        "color-* class for Shopify gradients (exception EX-1, until C80k)",
+        "padding {% style %} glue (section padding settings)"
+      ],
+      "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
+      "evidence": {
+        "functional_tests": "page-custom-liquid-surfaces harness (C80d): renders the real section (schema stripped) with scheme-1, scheme-2, blank, scheme-4 and a Shopify gradient scheme. Static: schema unchanged (custom_liquid, color_scheme, padding_top, padding_bottom); surface mapping on the wrapper (scheme-1 → muted, scheme-2 / blank → base, scheme-4 / gradient → inverse); merchant liquid rendered verbatim; padding {% style %} stays. At 375 and 1440 px with the Shopify scheme rules before theme.css: the DS surface wins over the scheme colours, the gradient stays with the inverse ink, no horizontal overflow. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C80d (2026-12-09): color_scheme maps to a DS surface through _plt-surface on the section wrapper; the color-* / gradient classes stay until C80k. Not verified: Shopify Preview (C01)."
+    },
+    {
+      "id": "video",
+      "source": "sections/video.liquid",
+      "status": "partial",
+      "work_package": "WP-06",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80f)"
+        ]
+      },
+      "legacy_dependencies": [
+        "video-section.css and component-deferred-media.css (deferred-media markup)",
+        "Dawn page-width wrapper; color-* class for Shopify gradients (exception EX-1, until C80k)"
+      ],
+      "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template",
+      "evidence": {
+        "functional_tests": "wp06-blog-video-surfaces harness (C80f): renders the real section (schema stripped) with scheme-1, scheme-2, blank, scheme-4 and a Shopify gradient scheme; surface mapping on the wrapper (scheme-1 to muted, scheme-2 / blank to base, scheme-4 / gradient to inverse). At 375 and 1440 px the DS surface wins over the scheme colours, the gradient stays as background-image with the inverse ink, no horizontal overflow. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C80f (2026-12-10): color_scheme maps to a DS surface through _plt-surface on the section wrapper; the color-* / gradient classes stay until C80k (EX-1). The section still loads its Dawn sheets (video-section.css, component-deferred-media.css). Shopify Preview pending (C01)."
+    },
+    {
+      "id": "aa-newsletter",
+      "source": "sections/aa-newsletter.liquid",
+      "status": "partial",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80ga)"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-newsletter.css",
+        "newsletter-section.css",
+        "Dawn field / newsletter-form markup",
+        "color-* class for Shopify gradients (exception EX-1, until C80k)"
+      ],
+      "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template salvo el grupo header",
+      "evidence": {
+        "functional_tests": "wp09-newsletter-surfaces harness (C80ga): renders the real section (schema stripped) with the scheme values of config/settings_data.json; approved C80a mapping on the wrapper (blank / scheme-2 to base, scheme-1 to muted, scheme-4 / gradient to inverse, accent, info), customer form contract (tag, ids, names, autocomplete, error wiring, success focus). At 375 and 1440 px the DS surface wins over the scheme colours, a Shopify gradient stays as background-image, no horizontal overflow. Heading, text and messages stay legible on non-gradient schemes; fields keep the scheme colour pair. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C80ga (2026-12-10): surface only; the form keeps Dawn markup, so its field uses the scheme colours (on scheme-ad2f 3.6:1 and on the gradient scheme-017ef066 white on #f4f4f4, both unchanged by this cycle). Shopify Preview pending (C01)."
+    },
+    {
+      "id": "aa-email-signup",
+      "source": "sections/aa-email-signup.liquid",
+      "status": "partial",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80ga)",
+          "d-input and d-btn d-btn-primary on top of the Dawn field markup"
+        ]
+      },
+      "legacy_dependencies": [
+        "component-newsletter.css",
+        "newsletter-section.css",
+        "Dawn field / newsletter-form markup",
+        "color-* class for Shopify gradients (exception EX-1, until C80k)"
+      ],
+      "consumers": "sin referencia literal en templates; seleccionable desde el editor de Shopify en cualquier template salvo el grupo header",
+      "evidence": {
+        "functional_tests": "wp09-newsletter-surfaces harness (C80ga): renders the real section (schema stripped) with the scheme values of config/settings_data.json; approved C80a mapping on the wrapper (blank / scheme-2 to base, scheme-1 to muted, scheme-4 / gradient to inverse, accent, info), customer form contract (tag, ids, names, autocomplete, error wiring, success focus). At 375 and 1440 px the DS surface wins over the scheme colours, a Shopify gradient stays as background-image, no horizontal overflow. Typed text is legible on every scheme and the submit icon is visible on the solid surfaces. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C80ga (2026-12-10): surface only. Findings of the half-migrated field, present before this cycle: the submit icon is white on white on base / muted surfaces and the floating label is white on white on dark schemes. On solid surfaces the icon and the typed text are now visible. Shopify Preview pending (C01)."
+    },
+    {
+      "id": "email-signup-banner",
+      "source": "sections/email-signup-banner.liquid",
+      "status": "partial",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80gb) on the text box when show_text_box is on"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-image-banner.css",
+        "section-email-signup-banner.css",
+        "component-newsletter.css",
+        "newsletter-section.css",
+        "Dawn banner / field / newsletter-form markup",
+        "color-* class for the Dawn CSS and Shopify gradients (exception EX-1, until C80k)"
+      ],
+      "consumers": [
+        "templates/password.json"
+      ],
+      "evidence": {
+        "functional_tests": "wp09-password-surfaces harness (C80gb): renders the real layout/password.liquid with the three real sections and the scheme values of config/settings_data.json. Static: theme.css below the layout's layer statement, section-password.css and base.css in @layer legacy, DS token variables per page and scheme, approved C80a mapping, schemas keep color_scheme, storefront_password and customer form contracts. Browser at 375 and 1440 px: DS surface on the box, DS fonts, heading, text, messages and field legible, copy over the photo stays white below 750 px when show_text_below is off, no horizontal overflow. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C80gb (2026-12-11): surface only, not migrated to a DS component. Without a text box there is no surface (as image-banner, C80f). Copy over the photo on small screens keeps white text with DS utilities (max-md:text-white!). Pre-existing: on the gradient scheme the Dawn field is white on white; a scheme-1 box under the photo is cleared by section-image-banner.css on small screens. Shopify Preview pending (C01)."
+    },
+    {
+      "id": "main-password-header",
+      "source": "sections/main-password-header.liquid",
+      "status": "partial",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80gb)",
+          "d-link text-accent on the password link"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-password.css",
+        "base.css modal, field and button markup",
+        "color-* class for the Dawn CSS and Shopify gradients (exception EX-1, until C80k)"
+      ],
+      "consumers": [
+        "layout/password.liquid"
+      ],
+      "evidence": {
+        "functional_tests": "wp09-password-surfaces harness (C80gb): renders the real layout/password.liquid with the three real sections and the scheme values of config/settings_data.json. Static: theme.css below the layout's layer statement, section-password.css and base.css in @layer legacy, DS token variables per page and scheme, approved C80a mapping, schemas keep color_scheme, storefront_password and customer form contracts. Browser at 375 and 1440 px: DS surface over the scheme colours, Shopify gradient kept, header text legible, password dialog opens with the keyboard (and on a wrong password), is legible and Escape returns focus to its button. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C80gb (2026-12-11): surface, and the Dawn link classes of the password link replaced by the DS link (on the accent scheme the Dawn link colour fell to 1.9:1 on the DS surface). The dialog keeps the Dawn scheme colours; pre-existing below 4.5:1 on the accent (3.58) and gradient (1.1) schemes. Shopify Preview pending (C01)."
+    },
+    {
+      "id": "main-password-footer",
+      "source": "sections/main-password-footer.liquid",
+      "status": "partial",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80gb)"
+        ]
+      },
+      "legacy_dependencies": [
+        "section-password.css",
+        "component-list-social.css",
+        "color-* class for the Dawn CSS and Shopify gradients (exception EX-1, until C80k)"
+      ],
+      "consumers": [
+        "layout/password.liquid"
+      ],
+      "evidence": {
+        "functional_tests": "wp09-password-surfaces harness (C80gb): renders the real layout/password.liquid with the three real sections and the scheme values of config/settings_data.json. Static: theme.css below the layout's layer statement, section-password.css and base.css in @layer legacy, DS token variables per page and scheme, approved C80a mapping, schemas keep color_scheme, storefront_password and customer form contracts. Browser at 375 and 1440 px: DS surface over the scheme colours, footer text and links legible, no horizontal overflow. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C80gb (2026-12-11): surface only. Shopify Preview pending (C01)."
+    },
+    {
+      "id": "section-wrapper",
+      "source": "snippets/section.liquid",
+      "status": "partial",
+      "work_package": "WP-06",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80i)"
+        ]
+      },
+      "legacy_dependencies": [
+        "color-* class for the Dawn CSS and Shopify gradients (exception EX-1, until C80k)",
+        "inline <style> for section layout, overlay and preview rules",
+        "page-width / section / spacing-style / layout-panel-flex markup"
+      ],
+      "consumers": [
+        "templates/404.json",
+        "templates/article.json",
+        "templates/blog.blog-pilar.json",
+        "templates/blog.custom-blog.json",
+        "templates/blog.custom-mansory-blog.json",
+        "templates/blog.json",
+        "templates/blog.masonry-blog.json",
+        "templates/cart.json",
+        "templates/collection.json",
+        "templates/collection.lingerie.json",
+        "templates/collection.plt.json",
+        "templates/collection.sanity-content-collection.json",
+        "templates/index.json",
+        "templates/list-collections.json",
+        "templates/metaobject/glossary_term.json",
+        "templates/metaobject/html_pages.json",
+        "templates/metaobject/local_page.json",
+        "templates/metaobject/location_page.json",
+        "templates/metaobject/region.json",
+        "templates/metaobject/seo_collection.json",
+        "templates/page.age-restricted.json",
+        "templates/page.contact.json",
+        "templates/page.general-blogs.json",
+        "templates/page.json",
+        "templates/page.our-locations.json",
+        "templates/page.test.json",
+        "templates/product.json",
+        "templates/product.lingerie-product.json",
+        "templates/product.promocional-product.json",
+        "templates/search.json"
+      ],
+      "evidence": {
+        "functional_tests": "wp06-section-surfaces harness (C80i): renders the real snippet with every mapped scheme, a blank value and an object-like color_scheme value. Static: one style attribute on the wrapper, custom section height kept, _blocks and custom_section render the snippet and default to scheme-1. Browser at 375 and 1440 px with the Shopify scheme rules before theme.css: the DS surface wins over the scheme colours, content takes the surface ink, a Shopify gradient stays as background-image with the inverse ink, no horizontal overflow. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C80i (2026-12-11): surface only, shared by the _blocks and custom_section sections. Shopify Preview pending (C01)."
     }
   ],
   "file_inventory": "ds-file-inventory.json",

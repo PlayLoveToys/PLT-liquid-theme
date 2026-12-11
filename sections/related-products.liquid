@@ -5,6 +5,8 @@
   reset is on DS utilities; the style block only sets the column caps (`columns_mobile` below 750px,
   `columns_desktop` from 750px). The heading keeps the Dawn heading_size classes and section-related-products.css
   until the DS has the five heading sizes (U1).
+  C80e: color_scheme maps to a DS section surface (_plt-surface) and the product cards sit on their own `base`
+  surface.
 {%- endcomment -%}
 {{ 'section-related-products.css' | asset_url | stylesheet_tag }}
 
@@ -35,7 +37,7 @@
   }
 {%- endstyle -%}
 
-<div class="color-{{ section.settings.color_scheme }} gradient">
+<div class="color-{{ section.settings.color_scheme }} gradient" {% render '_plt-surface', scheme_id: section.settings.color_scheme %}>
   <product-recommendations
     class="related-products page-width section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
     data-url="{{ routes.product_recommendations_url }}?limit={{ section.settings.products_to_show }}"
@@ -60,7 +62,8 @@
               show_secondary_image: section.settings.show_secondary_image,
               show_vendor: section.settings.show_vendor,
               show_rating: section.settings.show_rating,
-              skip_styles: skip_card_product_styles
+              skip_styles: skip_card_product_styles,
+              surface: 'base'
             %}
           </li>
           {%- assign skip_card_product_styles = true -%}

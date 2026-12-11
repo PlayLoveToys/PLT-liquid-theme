@@ -216,6 +216,7 @@ const CAROUSEL_HARNESS_CASES = new Set([
   'slideshow-carousel',
   'multicolumn-carousel',
   'multicolumn-2x2',
+  'pdp-complementary',
 ]);
 const carouselExtras = CAROUSEL_HARNESS_CASES.has(name)
   ? [

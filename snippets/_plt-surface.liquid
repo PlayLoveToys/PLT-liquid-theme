@@ -3,11 +3,14 @@
   Keep this mapping semantic: the merchant edits colors inside a scheme, while
   the scheme identity determines its DS role. Unknown schemes fall back to base.
   Existing gradient schemes retain their Shopify background-image.
-  @param {string} scheme_id — section.settings.color_scheme
+  @param {string} scheme_id — section.settings.color_scheme (Shopify returns an object; it is read as its id)
+  @param {boolean} [attribute_only] — omit the style attribute; for an element that already has one,
+    where the caller adds the gradient background-image itself.
 {%- endcomment -%}
 {%- liquid
   assign surface = 'base'
-  case scheme_id
+  assign scheme_key = scheme_id | append: ''
+  case scheme_key
     when 'scheme-1', 'scheme-3', 'scheme-1e7e173b-b749-44af-a53f-9042e23e8bdb'
       assign surface = 'muted'
     when 'scheme-4', 'scheme-5', 'scheme-017ef066-9f36-43bb-9764-26433e015017'
@@ -20,4 +23,4 @@
       assign surface = 'base'
   endcase
 -%}
-data-plt-surface="{{ surface }}" style="background-image: var(--gradient-background);"
+data-plt-surface="{{ surface }}"{% unless attribute_only %} style="background-image: var(--gradient-background);"{% endunless %}

@@ -5,13 +5,9 @@
   data-product-id="{{ product.id }}"
   data-update-url="true"
   data-url="{{ product.url }}"
-  {% if section.settings.image_zoom == 'hover' %}
-    data-zoom-on-hover
-  {% endif %}
 >
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
   {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
-  {{ 'component-slider.css' | asset_url | stylesheet_tag }}
   {{ 'component-rating.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
 
@@ -45,9 +41,6 @@
     <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
   {%- endif -%}
 
-  {% if section.settings.image_zoom == 'hover' %}
-    <script id="EnableZoomOnHover-main" src="{{ 'magnify.js' | asset_url }}" defer="defer"></script>
-  {% endif %}
   {%- if request.design_mode -%}
     <script src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>
   {%- endif -%}
@@ -72,42 +65,40 @@
   {%- endif -%}
 
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
-  {%- liquid
-    # DS Product Gallery (thumbnail track under one main frame) for the thumbnail layouts with mobile
-    # thumbnails shown. stacked/columns and mobile hide/columns have no DS variant yet: legacy gallery.
-    assign use_ds_gallery = false
-    if section.settings.gallery_layout contains 'thumbnail' and section.settings.mobile_thumbnails == 'show'
-      assign use_ds_gallery = true
-    endif
-  -%}
   <div class="page-width">
     <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
       <div class="grid__item product__media-wrapper">
-        {%- if use_ds_gallery -%}
-          {%- liquid
-            case section.settings.media_size
-              when 'large'
-                assign gallery_vw = 65
-              when 'small'
-                assign gallery_vw = 45
-              else
-                assign gallery_vw = 55
-            endcase
-            assign gallery_sizes = '(min-width: 990px) calc(' | append: gallery_vw | append: 'vw - 10rem), (min-width: 750px) calc(100vw - 11.5rem), calc(100vw - 4rem)'
-            assign gallery_id = 'ProductGallery-' | append: section.id
-          -%}
-          {% render 'product-gallery',
-            product: product,
-            variant_images: variant_images,
-            hide_variants: section.settings.hide_variants,
-            image_zoom: section.settings.image_zoom,
-            loop: section.settings.enable_video_looping,
-            sizes: gallery_sizes,
-            gallery_id: gallery_id
-          %}
-        {%- else -%}
-          {% render 'product-media-gallery', variant_images: variant_images %}
-        {%- endif -%}
+        {%- liquid
+          case section.settings.media_size
+            when 'large'
+              assign gallery_vw = 65
+            when 'small'
+              assign gallery_vw = 45
+            else
+              assign gallery_vw = 55
+          endcase
+          assign gallery_columns = 1
+          if section.settings.gallery_layout == 'columns'
+            assign gallery_columns = 2
+          endif
+          assign gallery_mobile_columns = 1
+          if section.settings.mobile_thumbnails == 'columns'
+            assign gallery_mobile_columns = 2
+          endif
+          assign gallery_sizes = '(min-width: 990px) calc((' | append: gallery_vw | append: 'vw - 10rem) / ' | append: gallery_columns | append: '), (min-width: 750px) calc((100vw - 11.5rem) / ' | append: gallery_columns | append: '), calc((100vw - 4rem) / ' | append: gallery_mobile_columns | append: ')'
+          assign gallery_id = 'ProductGallery-' | append: section.id
+        -%}
+        {% render 'product-gallery',
+          product: product,
+          variant_images: variant_images,
+          hide_variants: section.settings.hide_variants,
+          image_zoom: section.settings.image_zoom,
+          loop: section.settings.enable_video_looping,
+          sizes: gallery_sizes,
+          gallery_id: gallery_id,
+          layout: section.settings.gallery_layout,
+          mobile_layout: section.settings.mobile_thumbnails
+        %}
       </div>
       <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
         <section
@@ -504,156 +495,12 @@
                   data-section-id="{{ section.id }}"
                   data-product-id="{{ product.id }}"
                 >
-                  {%- assign number_of_slides = 0 -%}
                   {%- if recommendations.performed and recommendations.products_count > 0 -%}
-                    {%- assign number_of_slides = recommendations.products_count
-                      | plus: 0.0
-                      | divided_by: block.settings.products_per_page
-                      | ceil
-                    -%}
-                  {%- endif -%}
-                  {%- if number_of_slides == 1 -%}
                     {% render 'product-detail-complementary',
                       block: block,
                       section_id: section.id,
                       products: recommendations.products
                     %}
-                  {%- elsif number_of_slides > 1 -%}
-                    {%- comment -%}
-                      Legacy Dawn slideshow for a list longer than one page: the DS Carousel has no page indicator
-                      for pagination_style yet (proposed upstream card U4, cycle C13c).
-                    {%- endcomment -%}
-                    {{ 'component-complementary-products.css' | asset_url | stylesheet_tag }}
-                    <aside
-                      aria-label="{{ 'accessibility.complementary_products' | t }}"
-                      data-complementary-products
-                      {{ block.shopify_attributes -}}
-                      {% if block.settings.make_collapsible_row %}
-                        class="product__accordion accordion"
-                      {% endif %}
-                    >
-                      <div class="complementary-products__container">
-                        {%- if block.settings.make_collapsible_row -%}
-                          <details id="Details-{{ block.id }}-{{ section.id }}" open>
-                            <summary>
-                        {%- endif %}
-                        <div class="summary__title">
-                          {%- if block.settings.make_collapsible_row -%}
-                            {% render 'icon-accordion', icon: block.settings.icon %}
-                            <h2 class="h4 accordion__title">{{ block.settings.block_heading }}</h2>
-                          {%- else -%}
-                            <h2 class="h3 accordion__title">{{ block.settings.block_heading }}</h2>
-                          {%- endif -%}
-                        </div>
-                        {%- if block.settings.make_collapsible_row -%}
-                          {{- 'icon-caret.svg' | inline_asset_content -}}
-                          </summary>
-                        {%- endif -%}
-                        <slideshow-component class="slider-mobile-gutter">
-                          <div
-                            id="Slider-{{ block.id }}"
-                            class="contains-card contains-card--product complementary-slider grid grid--1-col slider slider--everywhere"
-                            role="list"
-                            {% if number_of_slides > 1 %}
-                              aria-label="{{ 'general.slider.name' | t }}"
-                            {% endif %}
-                          >
-                            {% assign skip_card_product_styles = false %}
-                            {%- for i in (1..number_of_slides) -%}
-                              <div
-                                id="Slide-{{ block.id }}-{{ forloop.index }}"
-                                class="complementary-slide complementary-slide--{{ settings.card_style }} grid__item slider__slide slideshow__slide"
-                                tabindex="-1"
-                                role="group"
-                                {% if number_of_slides > 1 %}
-                                  aria-roledescription="{{ 'sections.slideshow.slide' | t }}"
-                                  aria-label="{{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
-                                {% endif %}
-                              >
-                                <ul class="list-unstyled" role="list">
-                                  {%- assign offset_value = forloop.index0 | times: block.settings.products_per_page -%}
-                                  {%- for product in recommendations.products
-                                    limit: block.settings.products_per_page
-                                    offset: offset_value
-                                  -%}
-                                    <li>
-                                      {%- if block.settings.enable_quick_add -%}
-                                        {% assign quick_add = 'standard' %}
-                                      {%- else -%}
-                                        {% assign quick_add = 'none' %}
-                                      {%- endif -%}
-                                      {% render 'card-product',
-                                        card_product: product,
-                                        media_aspect_ratio: block.settings.image_ratio,
-                                        show_secondary_image: false,
-                                        lazy_load: false,
-                                        skip_styles: skip_card_product_styles,
-                                        quick_add: quick_add,
-                                        section_id: section.id,
-                                        horizontal_class: true,
-                                        horizontal_quick_add: true
-                                      %}
-                                    </li>
-                                    {%- assign skip_card_product_styles = true -%}
-                                  {%- endfor -%}
-                                </ul>
-                              </div>
-                            {%- endfor -%}
-                          </div>
-                          {%- if number_of_slides > 1 -%}
-                            <div class="slider-buttons">
-                              <button
-                                type="button"
-                                class="slider-button slider-button--prev"
-                                name="previous"
-                                aria-label="{{ 'general.slider.previous_slide' | t }}"
-                              >
-                                <span class="svg-wrapper">
-                                  {{- 'icon-caret.svg' | inline_asset_content -}}
-                                </span>
-                              </button>
-                              <div class="slider-counter slider-counter--{{ block.settings.pagination_style }}{% if block.settings.pagination_style == 'counter' or block.settings.pagination_style == 'numbers' %} caption{% endif %}">
-                                {%- if block.settings.pagination_style == 'counter' -%}
-                                  <span class="slider-counter--current">1</span>
-                                  <span aria-hidden="true"> / </span>
-                                  <span class="visually-hidden">{{ 'general.slider.of' | t }}</span>
-                                  <span class="slider-counter--total">{{ number_of_slides }}</span>
-                                {%- else -%}
-                                  <div class="slideshow__control-wrapper">
-                                    {%- for i in (1..number_of_slides) -%}
-                                      <button
-                                        class="slider-counter__link slider-counter__link--{{ block.settings.pagination_style }} link"
-                                        aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
-                                        aria-controls="Slider-{{ block.id }}"
-                                      >
-                                        {%- if block.settings.pagination_style == 'numbers' -%}
-                                          {{ forloop.index -}}
-                                        {%- else -%}
-                                          <span class="dot"></span>
-                                        {%- endif -%}
-                                      </button>
-                                    {%- endfor -%}
-                                  </div>
-                                {%- endif -%}
-                              </div>
-                              <button
-                                type="button"
-                                class="slider-button slider-button--next"
-                                name="next"
-                                aria-label="{{ 'general.slider.next_slide' | t }}"
-                              >
-                                <span class="svg-wrapper">
-                                  {{- 'icon-caret.svg' | inline_asset_content -}}
-                                </span>
-                              </button>
-                            </div>
-                          {%- endif -%}
-                        </slideshow-component>
-                        {%- if block.settings.make_collapsible_row -%}
-                          </details>
-                        {%- endif -%}
-                      </div>
-                    </aside>
                   {%- endif -%}
                   {{ 'component-card.css' | asset_url | stylesheet_tag }}
                   {%- if block.settings.enable_quick_add -%}
@@ -671,10 +518,6 @@
         </section>
       </div>
     </div>
-
-    {%- unless use_ds_gallery -%}
-      {% render 'product-media-modal', variant_images: variant_images %}
-    {%- endunless -%}
 
     {% assign popups = section.blocks | where: 'type', 'popup' %}
     {%- for block in popups -%}
@@ -701,11 +544,6 @@
         </div>
       </modal-dialog>
     {%- endfor -%}
-
-    {%- if product.media.size > 0 and use_ds_gallery == false -%}
-      <script src="{{ 'product-modal.js' | asset_url }}" defer="defer"></script>
-      <script src="{{ 'media-gallery.js' | asset_url }}" defer="defer"></script>
-    {%- endif -%}
 
     {%- if first_3d_model -%}
       <script type="application/json" id="ProductJSON-{{ product.id }}">
