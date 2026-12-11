@@ -98,8 +98,11 @@ export default async ({engine}) => {
       html,
       /<predictive-search|<search-form|class="[^"]*(?<![\w-])(?:field|field__[\w-]+|search__input|search__button|reset__button|predictive-search[\w-]*|loading-spinner)(?=[\s"])|name="options\[prefix\]"/,
     );
-    assert.match(html, /<details-modal class="header__search">/);
-    assert.match(html, /class="search-modal__close-button modal__close-button d-btn d-btn-ghost d-btn-square"/);
+    assert.match(html, /<details-modal class="header__search inline-flex leading-\[0\]">/);
+    // C22db: DS utilities, no Dawn modal classes; `modal-overlay` stays as the details-modal.js scrim hook.
+    assert.match(html, /<button\s+type="button"\s+class="d-btn d-btn-ghost d-btn-square [^"]*"\s+aria-label="Close"/);
+    assert.match(html, /<div class="modal-overlay block /);
+    assert.doesNotMatch(html, /search-modal__|modal__(?:content|toggle|close-button)/);
     assert.match(html, /data-search-prefix="last"/);
     assert.match(html, /action="\/en\/search"/);
   }

@@ -8,6 +8,9 @@
   const BUBBLE_SELECTOR = '[data-header-cart-count]';
   const VALUE_SELECTOR = '[data-header-cart-count-value]';
   const A11Y_SELECTOR = '[data-header-cart-count-a11y]';
+  // Same classes as the server-rendered bubble in sections/header.liquid.
+  const BUBBLE_CLASS =
+    'd-badge d-badge-xs absolute bottom-2 left-5.5 box-border min-w-5 border-0 bg-base-100 px-1 text-neutral [--size:20px] min-[990px]:d-badge-sm min-[990px]:bottom-2.5 min-[990px]:left-7 min-[990px]:min-w-6 min-[990px]:[--size:24px] [&[hidden]]:hidden';
 
   function formatA11y(count) {
     return count === 1 ? `${count} item` : `${count} items`;
@@ -31,7 +34,7 @@
 
     if (!bubble) {
       bubble = document.createElement('div');
-      bubble.className = 'cart-count-bubble';
+      bubble.className = BUBBLE_CLASS;
       bubble.setAttribute('data-header-cart-count', '');
       bubble.innerHTML = `<span aria-hidden="true" data-header-cart-count-value></span><span class="visually-hidden" data-header-cart-count-a11y></span>`;
       root.appendChild(bubble);
