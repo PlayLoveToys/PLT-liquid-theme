@@ -37,7 +37,16 @@ const menu = {
   ],
 };
 
-const scope = (menuType) => ({
+// C22db: layouts that decide which search toggle shows, and the cart bubble with an empty or three-digit cart.
+const variants = {
+  centre: {settings: {logo_position: 'top-center'}},
+  nomenu: {settings: {menu: null}},
+  'centre-nomenu': {settings: {logo_position: 'top-center', menu: null}},
+  'empty-cart': {cart: 0},
+  'full-cart': {cart: 120},
+};
+
+const scope = (menuType, {settings = {}, cart = 3} = {}) => ({
   section: {
     id: 'header-harness',
     blocks: [],
@@ -53,6 +62,7 @@ const scope = (menuType) => ({
       margin_bottom: 0,
       padding_top: 20,
       padding_bottom: 12,
+      ...settings,
     },
   },
   settings: {predictive_search_enabled: false, inputs_shadow_vertical_offset: 0},
@@ -60,7 +70,7 @@ const scope = (menuType) => ({
   routes: {root_url: '/', cart_url: '/cart', search_url: '/search', account_login_url: '/account/login'},
   request: {page_type: 'page'},
   search: {terms: ''},
-  cart: {item_count: 3},
+  cart: {item_count: cart},
   localization: {
     country: {iso_code: 'US', name: 'United States', currency: {iso_code: 'USD', symbol: '$'}},
     language: {iso_code: 'en', endonym_name: 'english'},
@@ -101,13 +111,19 @@ export default async ({engine}) => {
     .replace(/\{%-? endstyle -?%\}/g, '</style>')
     .replace(/<link rel="stylesheet"[^\n]*\n/g, '')
     .replace(/<script src=[^\n]*\n/g, '');
-  const render = (menuType) => engine.parseAndRender(bar, scope(menuType), {globals: scope(menuType)});
+  const render = (menuType, variant) =>
+    engine.parseAndRender(bar, scope(menuType, variant), {globals: scope(menuType, variant)});
   const mega = await render('mega');
   const dropdown = await render('dropdown');
+  const others = [];
+  for (const [name, variant] of Object.entries(variants)) {
+    others.push(`<template id="${name}"><div class="shopify-section section-header">${await render('mega', variant)}</div></template>`);
+  }
 
   return `${productionRoot}
 <template id="mega"><div class="shopify-section section-header">${mega}</div></template>
 <template id="dropdown"><div class="shopify-section section-header">${dropdown}</div></template>
+${others.join('\n')}
 <div id="stage"></div>
 <script>
   document.documentElement.classList.add('js');
@@ -141,8 +157,97 @@ function verifyHeaderSheets(root) {
   assert.match(base, /\.global-settings-popup\s*\{/, 'base.css keeps the quick add popup rule');
 }
 
+// C22db: icons, cart bubble and search drawer come from the DS and utilities, not from base.css.
+function verifyIconShell(root) {
+  const source = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+  assert.doesNotMatch(
+    source('assets/base.css'),
+    /\.header__icon|\.cart-count-bubble|\.header__search|\.search-modal|\.modal-overlay/,
+    'base.css: no header icon, cart bubble or search drawer rules',
+  );
+  const [, liquid] = source('sections/header.liquid').match(/<div\n\s*class="([^"]*)"\n\s*data-header-cart-count\n/);
+  const [, script] = source('assets/header-cart-bubble.js').match(/const BUBBLE_CLASS =\s*'([^']*)';/);
+  assert.equal(script, liquid, 'a bubble created by header-cart-bubble.js matches the server-rendered one');
+}
+
+// One search toggle per layout: [menu type or variant, width, side]. A centred logo without a menu has none below
+// 990px, as before C22db.
+const searchToggles = [
+  ['mega', 375, 'right'], ['mega', 1440, 'right'],
+  ['centre', 375, 'right'], ['centre', 1440, 'left'],
+  ['nomenu', 375, 'left'], ['nomenu', 1440, 'right'],
+  ['centre-nomenu', 375, null], ['centre-nomenu', 1440, 'left'],
+];
+
+async function verifyIconsAndSearch(browser, url) {
+  const page = await browser.newPage({viewport: {width: 375, height: 800}});
+  const load = async (name, width) => {
+    await page.setViewportSize({width, height: 800});
+    await page.goto('about:blank');
+    await page.goto(`${url}#${name}`);
+  };
+
+  for (const [name, width, side] of searchToggles) {
+    await load(name, width);
+    const toggles = await page.$$eval('#stage .header__search', (els) =>
+      els.filter((el) => el.checkVisibility()).map((el) => (el.getBoundingClientRect().left < innerWidth / 2 ? 'left' : 'right')),
+    );
+    assert.deepEqual(toggles, side ? [side] : [], `${name} ${width}px: search toggle`);
+  }
+
+  for (const width of [375, 990]) {
+    for (const [name, count] of [['empty-cart', null], ['mega', '3'], ['full-cart', '']]) {
+      await load(name, width);
+      const bubble = await page.$eval('#stage [data-header-cart-count]', (el) => {
+        const {width: w, height: h} = el.getBoundingClientRect();
+        return {visible: el.checkVisibility(), w, h, value: el.querySelector('[data-header-cart-count-value]')?.textContent.trim() ?? ''};
+      });
+      const tag = `${name} ${width}px: cart bubble`;
+      if (count === null) {
+        assert.equal(bubble.visible, false, `${tag} hidden`);
+        continue;
+      }
+      assert(bubble.visible, `${tag} shown`);
+      assert.equal(bubble.value, count, tag);
+      // A count of 100 or more shows an empty badge, never a collapsed one.
+      assert(bubble.w >= 20 && bubble.h >= 20, `${tag} ${bubble.w}x${bubble.h}`);
+    }
+
+    await load('mega', width);
+    const toggle = page.locator('#stage .header__search:visible summary');
+    await toggle.evaluate((el) => (el.parentElement.open = true));
+    const open = await page.$eval('#stage .header__search details[open]', (details) => {
+      const box = (selector) => details.querySelector(selector).getBoundingClientRect();
+      // The fallback form and the DS predictive search both render a field; only one of them shows.
+      const input = [...details.querySelectorAll('input[type="search"]')].find((el) => el.checkVisibility());
+      const field = input.getBoundingClientRect();
+      const panel = box('.search-modal');
+      const close = box('.search-modal button[aria-label]');
+      const scrim = getComputedStyle(details.querySelector('.modal-overlay'), '::after');
+      const hit = (r) => document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return {
+        field: [field.left, field.top, field.right, field.width],
+        panel: [panel.top, panel.bottom],
+        fieldOnTop: hit(field)?.matches('input[type="search"], label') ?? false,
+        close: [close.width, close.height, close.right],
+        scrim: [scrim.content, scrim.position, parseFloat(scrim.height)],
+        viewport: innerWidth,
+      };
+    });
+    const tag = `search drawer ${width}px`;
+    const [left, top, right, fieldWidth] = open.field;
+    assert(left >= 0 && top >= 0 && right <= open.viewport && fieldWidth >= 200, `${tag}: field ${open.field}`);
+    assert(open.fieldOnTop, `${tag}: nothing paints over the field`);
+    assert(open.close[0] >= 40 && open.close[1] >= 40 && open.close[2] <= open.viewport, `${tag}: close ${open.close}`);
+    assert(open.scrim[0] === '""' && open.scrim[1] === 'absolute' && open.scrim[2] >= 800, `${tag}: scrim ${open.scrim}`);
+    await page.screenshot({path: path.join(path.dirname(harnessOutPath(process.cwd(), CASE)), `${CASE}-search-${width}.png`)});
+  }
+  await page.close();
+}
+
 export async function verify({root}) {
   verifyHeaderSheets(root);
+  verifyIconShell(root);
   // R20/R21: Dawn's cart icons are retired. snippets/icon-accordion.liquid builds file names from the merchant's icon
   // setting (cart_empty -> icon-cart-empty.svg, cart -> icon-cart.svg), so no section or block may offer those values.
   assertRetiredAsset(root, 'icon-cart-empty.svg');
@@ -161,6 +266,7 @@ export async function verify({root}) {
   const browser = await chromium.launch({headless: true});
   const url = pathToFileURL(harnessOutPath(root, CASE)).href;
   try {
+    await verifyIconsAndSearch(browser, url);
     for (const type of ['mega', 'dropdown']) {
       for (const width of [375, 768, 990, 1440]) {
         const tag = `${type} ${width}px`;

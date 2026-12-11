@@ -6,7 +6,24 @@ import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 
 const theme = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
-const readCss = (file) => fs.readFileSync(path.join(theme, 'assets', file), 'utf8');
+// theme.css and base.css come from render.mjs with the production cascade (base.css in @layer legacy). Loading
+// base.css again here, unlayered, would beat the DS utilities that size the icons since C22db.
+// C22db: the fixtures take their classes from the real markup, so the icons are measured with what Shopify renders.
+const headerSource = fs.readFileSync(path.join(theme, 'sections', 'header.liquid'), 'utf8');
+const classOf = (pattern) => {
+  const [, value] = headerSource.match(pattern) ?? [];
+  if (!value) throw new Error(`header.liquid: no classes for ${pattern}`);
+  return value.replace(/\{%.*?%\}/g, '').trim();
+};
+const cartClass = classOf(/class="(header__icon header__icon--cart[^"]*)" id="cart-icon-bubble"/);
+const accountClass = classOf(/class="(header__icon header__icon--account.*?)"\n/);
+const iconsClass = classOf(/<div class="(header__icons .*?)\{% if/);
+const bubbleClass = classOf(/<div\n\s*class="([^"]*)"\n\s*data-header-cart-count\n/);
+const accountWrapper = classOf(/<span class="(svg-wrapper[^"]*)">\{\{ 'icon-account\.svg'/);
+const cartWrapper = classOf(/<span class="(svg-wrapper[^"]*)" aria-hidden="true">\n\s*<svg/);
+const toggleWrapper = fs
+  .readFileSync(path.join(theme, 'snippets', 'header-drawer.liquid'), 'utf8')
+  .match(/<span class="(svg-wrapper[^"]*)">\s*\{\{- 'icon-hamburger\.svg'/)[1];
 
 const sectionFixture = {
   id: 'header-harness',
@@ -86,7 +103,7 @@ const drawerToggle = `
   <header-drawer>
     <plt-navbar class="flex">
       <button type="button" class="header__icon header__icon--menu plt-navbar__icon-action d-btn d-btn-ghost d-btn-square box-border" aria-label="Menu">
-        <span class="svg-wrapper">
+        <span class="${toggleWrapper}">
           <svg class="icon icon-hamburger" viewBox="0 0 18 16"><path d="M1 2h16M1 8h16M1 14h16" stroke="currentColor" stroke-width="1"/></svg>
         </span>
       </button>
@@ -102,14 +119,14 @@ export default async ({engine}) => {
 
   const renderCartAnchor = async (cart) => {
     const tpl = `
-      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart plt-navbar__icon-action link focus-inset" id="cart-icon-bubble">
-        <span class="svg-wrapper" aria-hidden="true">
+      <a href="{{ routes.cart_url }}" class="${cartClass}" id="cart-icon-bubble">
+        <span class="${cartWrapper}" aria-hidden="true">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
             <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/>
           </svg>
         </span>
         <span class="visually-hidden">Cart</span>
-        <div class="cart-count-bubble" data-header-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>
+        <div class="${bubbleClass}" data-header-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>
           {% if cart.item_count < 100 %}
             <span aria-hidden="true" data-header-cart-count-value>{{ cart.item_count }}</span>
           {% endif %}
@@ -129,20 +146,13 @@ export default async ({engine}) => {
   const bubble0 = await renderCartAnchor(cartEmpty);
   const bubble3 = await renderCartAnchor(cartBusy);
 
-  const extraStyles = [
-    'base.css',
-    'theme.css',
-  ]
-    .map((f) => readCss(f))
-    .join('\n');
-
   const searchIcon = fs.readFileSync(path.join(theme, 'assets', 'icon-search.svg'), 'utf8');
   const searchModal = (
     await engine.parseAndRender(
       `{% render 'header-search', input_id: 'Harness-Search' %}`,
       {section: sectionFixture, settings: {predictive_search_enabled: false}, routes, search: {terms: ''}},
     )
-  ).replace('<span class="svg-wrapper">icon-search.svg</span>', `<span class="svg-wrapper">${searchIcon}</span>`);
+  ).replace(/(<span class="svg-wrapper[^"]*">)icon-search\.svg(<\/span>)/, (match, open, close) => open + searchIcon + close);
 
   const mobileHeaderShell = (caseId) => `
   <div class="shopify-section section-header" data-harness-case="${caseId}">
@@ -151,10 +161,10 @@ export default async ({engine}) => {
       <a href="/" class="header__heading-link link link--text focus-inset">
         <div class="header__heading-logo-wrapper" style="width:130px;height:32px;background:#eee" aria-hidden="true"></div>
       </a>
-      <div class="header__icons">
+      <div class="${iconsClass}">
         ${searchModal}
-        <a href="/account" class="header__icon header__icon--account plt-navbar__icon-action small-hide link focus-inset" aria-label="Account">
-          <span class="svg-wrapper" aria-hidden="true"><svg class="icon icon-account" viewBox="0 0 18 19"><path d="M9 9a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9c0-4 3-7 8-7s8 3 8 7" fill="none" stroke="currentColor"/></svg></span>
+        <a href="/account" class="${accountClass} small-hide" aria-label="Account">
+          <span class="${accountWrapper}" aria-hidden="true"><svg class="icon icon-account" viewBox="0 0 18 19"><path d="M9 9a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9c0-4 3-7 8-7s8 3 8 7" fill="none" stroke="currentColor"/></svg></span>
         </a>
         ${bubble3}
       </div>
@@ -162,7 +172,6 @@ export default async ({engine}) => {
   </div>`;
 
   return `
-<style data-harness="header-components">${extraStyles}</style>
 ${dawnRootTypo}
 <style>
   a { color: #f4436c; } /* Simulate the theme's global accent overriding Dawn's layered links. */
@@ -314,7 +323,9 @@ export async function verify({root}) {
               return {width: rect.width, height: rect.height};
             },
           );
-          if (cartGlyph.width !== 44 || cartGlyph.height !== 44) {
+          // The size the real section renders at 990/1440, before and after C22db: the 44px wrapper, squeezed by the
+          // button's border box. The 44x44 measured before came from loading base.css unlayered in this fixture.
+          if (cartGlyph.width !== 38 || cartGlyph.height !== 44) {
             throw new Error(`desktop cart glyph changed to ${cartGlyph.width}x${cartGlyph.height}px`);
           }
           await assertHeaderIcons(page, 'header-desktop-icons-1440', true, 'rgb(255, 255, 255)', false);
