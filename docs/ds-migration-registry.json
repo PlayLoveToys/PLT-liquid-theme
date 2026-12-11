@@ -1583,6 +1583,60 @@
         "preview_verified": false
       },
       "note": "C80gb (2026-12-11): surface only. Shopify Preview pending (C01)."
+    },
+    {
+      "id": "section-wrapper",
+      "source": "snippets/section.liquid",
+      "status": "partial",
+      "work_package": "WP-06",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Section surface (data-plt-surface via _plt-surface, C80i)"
+        ]
+      },
+      "legacy_dependencies": [
+        "color-* class for the Dawn CSS and Shopify gradients (exception EX-1, until C80k)",
+        "inline <style> for section layout, overlay and preview rules",
+        "page-width / section / spacing-style / layout-panel-flex markup"
+      ],
+      "consumers": [
+        "templates/404.json",
+        "templates/article.json",
+        "templates/blog.blog-pilar.json",
+        "templates/blog.custom-blog.json",
+        "templates/blog.custom-mansory-blog.json",
+        "templates/blog.json",
+        "templates/blog.masonry-blog.json",
+        "templates/cart.json",
+        "templates/collection.json",
+        "templates/collection.lingerie.json",
+        "templates/collection.plt.json",
+        "templates/collection.sanity-content-collection.json",
+        "templates/index.json",
+        "templates/list-collections.json",
+        "templates/metaobject/glossary_term.json",
+        "templates/metaobject/html_pages.json",
+        "templates/metaobject/local_page.json",
+        "templates/metaobject/location_page.json",
+        "templates/metaobject/region.json",
+        "templates/metaobject/seo_collection.json",
+        "templates/page.age-restricted.json",
+        "templates/page.contact.json",
+        "templates/page.general-blogs.json",
+        "templates/page.json",
+        "templates/page.our-locations.json",
+        "templates/page.test.json",
+        "templates/product.json",
+        "templates/product.lingerie-product.json",
+        "templates/product.promocional-product.json",
+        "templates/search.json"
+      ],
+      "evidence": {
+        "functional_tests": "wp06-section-surfaces harness (C80i): renders the real snippet with every mapped scheme, a blank value and an object-like color_scheme value. Static: one style attribute on the wrapper, custom section height kept, _blocks and custom_section render the snippet and default to scheme-1. Browser at 375 and 1440 px with the Shopify scheme rules before theme.css: the DS surface wins over the scheme colours, content takes the surface ink, a Shopify gradient stays as background-image with the inverse ink, no horizontal overflow. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C80i (2026-12-11): surface only, shared by the _blocks and custom_section sections. Shopify Preview pending (C01)."
     }
   ],
   "file_inventory": "ds-file-inventory.json",
