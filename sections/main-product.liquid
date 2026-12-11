@@ -5,13 +5,9 @@
   data-product-id="{{ product.id }}"
   data-update-url="true"
   data-url="{{ product.url }}"
-  {% if section.settings.image_zoom == 'hover' %}
-    data-zoom-on-hover
-  {% endif %}
 >
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
   {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
-  {{ 'component-slider.css' | asset_url | stylesheet_tag }}
   {{ 'component-rating.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
 
@@ -45,9 +41,6 @@
     <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
   {%- endif -%}
 
-  {% if section.settings.image_zoom == 'hover' %}
-    <script id="EnableZoomOnHover-main" src="{{ 'magnify.js' | asset_url }}" defer="defer"></script>
-  {% endif %}
   {%- if request.design_mode -%}
     <script src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>
   {%- endif -%}
@@ -72,42 +65,40 @@
   {%- endif -%}
 
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
-  {%- liquid
-    # DS Product Gallery (thumbnail track under one main frame) for the thumbnail layouts with mobile
-    # thumbnails shown. stacked/columns and mobile hide/columns have no DS variant yet: legacy gallery.
-    assign use_ds_gallery = false
-    if section.settings.gallery_layout contains 'thumbnail' and section.settings.mobile_thumbnails == 'show'
-      assign use_ds_gallery = true
-    endif
-  -%}
   <div class="page-width">
     <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
       <div class="grid__item product__media-wrapper">
-        {%- if use_ds_gallery -%}
-          {%- liquid
-            case section.settings.media_size
-              when 'large'
-                assign gallery_vw = 65
-              when 'small'
-                assign gallery_vw = 45
-              else
-                assign gallery_vw = 55
-            endcase
-            assign gallery_sizes = '(min-width: 990px) calc(' | append: gallery_vw | append: 'vw - 10rem), (min-width: 750px) calc(100vw - 11.5rem), calc(100vw - 4rem)'
-            assign gallery_id = 'ProductGallery-' | append: section.id
-          -%}
-          {% render 'product-gallery',
-            product: product,
-            variant_images: variant_images,
-            hide_variants: section.settings.hide_variants,
-            image_zoom: section.settings.image_zoom,
-            loop: section.settings.enable_video_looping,
-            sizes: gallery_sizes,
-            gallery_id: gallery_id
-          %}
-        {%- else -%}
-          {% render 'product-media-gallery', variant_images: variant_images %}
-        {%- endif -%}
+        {%- liquid
+          case section.settings.media_size
+            when 'large'
+              assign gallery_vw = 65
+            when 'small'
+              assign gallery_vw = 45
+            else
+              assign gallery_vw = 55
+          endcase
+          assign gallery_columns = 1
+          if section.settings.gallery_layout == 'columns'
+            assign gallery_columns = 2
+          endif
+          assign gallery_mobile_columns = 1
+          if section.settings.mobile_thumbnails == 'columns'
+            assign gallery_mobile_columns = 2
+          endif
+          assign gallery_sizes = '(min-width: 990px) calc((' | append: gallery_vw | append: 'vw - 10rem) / ' | append: gallery_columns | append: '), (min-width: 750px) calc((100vw - 11.5rem) / ' | append: gallery_columns | append: '), calc((100vw - 4rem) / ' | append: gallery_mobile_columns | append: ')'
+          assign gallery_id = 'ProductGallery-' | append: section.id
+        -%}
+        {% render 'product-gallery',
+          product: product,
+          variant_images: variant_images,
+          hide_variants: section.settings.hide_variants,
+          image_zoom: section.settings.image_zoom,
+          loop: section.settings.enable_video_looping,
+          sizes: gallery_sizes,
+          gallery_id: gallery_id,
+          layout: section.settings.gallery_layout,
+          mobile_layout: section.settings.mobile_thumbnails
+        %}
       </div>
       <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
         <section
@@ -528,10 +519,6 @@
       </div>
     </div>
 
-    {%- unless use_ds_gallery -%}
-      {% render 'product-media-modal', variant_images: variant_images %}
-    {%- endunless -%}
-
     {% assign popups = section.blocks | where: 'type', 'popup' %}
     {%- for block in popups -%}
       <modal-dialog id="PopupModal-{{ block.id }}" class="product-popup-modal" {{ block.shopify_attributes }}>
@@ -557,11 +544,6 @@
         </div>
       </modal-dialog>
     {%- endfor -%}
-
-    {%- if product.media.size > 0 and use_ds_gallery == false -%}
-      <script src="{{ 'product-modal.js' | asset_url }}" defer="defer"></script>
-      <script src="{{ 'media-gallery.js' | asset_url }}" defer="defer"></script>
-    {%- endif -%}
 
     {%- if first_3d_model -%}
       <script type="application/json" id="ProductJSON-{{ product.id }}">

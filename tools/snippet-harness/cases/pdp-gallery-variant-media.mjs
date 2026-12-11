@@ -3,7 +3,8 @@
 // flow, as on the PDP. With the same slides the live <plt-product-gallery> is kept and
 // selectMedia(featured media id) is called; when the slide set changes (hide_variants, or
 // featured-product's single media) the server-rendered gallery replaces it, already selecting the
-// variant's media, and its "View in your space" wrapper is synced again.
+// variant's media, and its "View in your space" wrapper is synced again. C12c: grid layouts put the
+// selected media first, so a variant change also takes the server-rendered gallery.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -50,6 +51,7 @@ const HOSTS = {
   same: {hide_variants: false, limit: null},
   hide: {hide_variants: true, limit: null},
   single: {hide_variants: false, limit: 1},
+  grid: {hide_variants: false, limit: null, layout: 'columns'},
 };
 
 export default async ({engine}) => {
@@ -73,10 +75,10 @@ export default async ({engine}) => {
         },
       ],
     };
-    const {hide_variants, limit} = HOSTS[sectionId];
+    const {hide_variants, limit, layout = null} = HOSTS[sectionId];
     const gallery = await engine.parseAndRender(
-      "{% render 'product-gallery', product: product, variant_images: variant_images, hide_variants: hide_variants, limit: limit, gallery_id: gallery_id %}",
-      {product, variant_images: ['files/302.jpg', 'files/303.jpg'], hide_variants, limit, gallery_id: `ProductGallery-${sectionId}`},
+      "{% render 'product-gallery', product: product, variant_images: variant_images, hide_variants: hide_variants, limit: limit, gallery_id: gallery_id, layout: layout %}",
+      {product, variant_images: ['files/302.jpg', 'files/303.jpg'], hide_variants, limit, layout, gallery_id: `ProductGallery-${sectionId}`},
     );
     const picker = await engine.parseAndRender(
       "{% render 'product-variant-picker', product: product, block: block, product_form_id: form_id, section: section %}",
@@ -245,11 +247,23 @@ export async function verify({root}) {
       assert.deepEqual(await visible('single'), ['303']);
       assert.equal(await page.locator('#host-single [data-plt-gallery-thumb]').count(), 0);
 
+      // Grid layout: the new variant's media moves to the top of the grid (one tile on phones).
+      const grid = (ids) => (width >= 750 ? ids : [ids[0]]);
+      assert.deepEqual(await slideIds('grid'), ['302', '301', '303', '304']);
+      assert.deepEqual(await visible('grid'), grid(['302', '301', '303', '304']));
+      await mark('grid');
+      await choose('grid', 12);
+      await page.waitForFunction(() => !document.querySelector('#host-grid plt-product-gallery').dataset.harnessOriginal);
+      assert.deepEqual(await slideIds('grid'), ['303', '301', '302', '304'], 'grid: order from the server');
+      assert.deepEqual(await visible('grid'), grid(['303', '301', '302', '304']), `grid: replacement upgraded (${width})`);
+      assert.equal(await page.locator('#host-grid plt-product-gallery').count(), 1);
+
       assert.deepEqual(requests, [
         '/products/demo?section_id=same&option_values=12',
         '/products/demo?section_id=same&option_values=11',
         '/products/demo?section_id=hide&option_values=12',
         '/products/demo?section_id=single&option_values=12',
+        '/products/demo?section_id=grid&option_values=12',
       ]);
       assert(
         await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1),
