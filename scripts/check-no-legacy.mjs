@@ -72,6 +72,10 @@ const RETIRED_ASSET_FILENAMES = [
   'icon-share.svg',
   // C13e: Dawn complementary products sheet, without consumers (every page renders product-detail-complementary).
   'component-complementary-products.css',
+  // C12c: the Dawn PDP gallery (media-gallery, its media modal and hover magnifier); every gallery is snippets/product-gallery.liquid.
+  'media-gallery.js',
+  'product-modal.js',
+  'magnify.js',
 ];
 
 const SKIP_DIR_NAMES = new Set([
@@ -103,6 +107,8 @@ const DAWN_IN_MULTICOLUMN = new RegExp(
 const GUARDED_FILES = {
   'sections/footer.liquid': /(?:section-footer|component-(?:newsletter|list-menu|list-social|list-payment))\.css|field__|list-menu__item|plt-gradient-background|<localization-form\b|render\s+['"](?:country|language)-localization['"]/,
   'snippets/social-icons.liquid': /list-social/,
+  // C12c: the DS Product Gallery adapter, never the Dawn gallery or media classes.
+  'snippets/product-gallery.liquid': /<(?:media-gallery|slider-component|modal-opener|deferred-media)\b|global-media-settings|product__media|class="button\b|(?:section|component)-[\w-]+\.css/,
   // C44a, C44b: multicolumn and multicolumn-2x2 share snippets/ds-multicolumn.liquid.
   'sections/multicolumn.liquid': DAWN_IN_MULTICOLUMN,
   'sections/multicolumn-2x2.liquid': DAWN_IN_MULTICOLUMN,

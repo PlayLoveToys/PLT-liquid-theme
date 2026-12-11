@@ -183,3 +183,14 @@ R24 (2026-12-08): `assets/icon-minus.svg` deleted (no consumers). Quantities ren
 R27 (2026-12-08): `assets/icon-share.svg` deleted (no consumers). The share button keeps `share-hub-icon.svg`; the `main-product-pdp-shell` harness asserts the retirement.
 
 C13e (2026-12-11): complementary products over several pages on the DS Carousel with the page indicator of `pagination_style`; `assets/component-complementary-products.css` deleted. Of 3.5, only the blocks and the PDP shell listed above remain.
+
+## WP-03.4 — Layout modes and legacy gallery retirement (cycle C12c, 2026-12-11)
+
+U3 (in the DS pin since #238) gives `<plt-product-gallery>` the `layout` (`thumbnail`, `thumbnail_slider`, `stacked`, `columns`) and `mobile-layout` (`show`, `hide`, `columns`) attributes, the same values as the section settings `gallery_layout` and `mobile_thumbnails`. The adapter passes them through, so `main-product` always renders it. Where every media is shown as a grid (desktop stacked/columns, mobile hide/columns) the selected variant's media is rendered first, as the Dawn gallery did, and a variant change takes the server-rendered gallery because the slide order differs. A single media always uses the default frame. `sizes` follow the number of columns.
+
+Deleted: `snippets/product-media-gallery.liquid`, `product-thumbnail.liquid`, `product-media-modal.liquid`, `product-media.liquid`, `assets/media-gallery.js`, `product-modal.js`, `magnify.js`; the `component-slider.css` load of `main-product`; the legacy branch of `product-info.js` `updateMedia` and the modal / magnifier hooks of `theme-editor.js`. The `product-gallery` record is `migrated` and guarded. Schema and templates are unchanged.
+
+Visible changes (`product.lingerie-product`, `product.promocional-product`): DS square frames and lightbox/hover zoom; the DS grid has no gap between tiles; on phones `mobile_thumbnails: hide` stacks every media instead of the Dawn swipe slider with counter; `media_fit`, `constrain_to_viewport` and the sticky media column of `enable_sticky_info` no longer apply (as already on `product.json`); the 3D "View in your space" button is offered once, for the first model.
+
+Left for WP-10: the unreferenced `product__media-*` and thumbnail rules of `section-main-product.css` and `.media-modal` in `base.css`. Not verified: Shopify Preview; touch devices; real model viewer and XR; quick view of a grid-layout product.
+
