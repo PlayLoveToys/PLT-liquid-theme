@@ -133,7 +133,7 @@ Not verified: Shopify Preview; the complementary-products collapsible row (C13c)
 
 ## WP-03.5 — Complementary products (cycle C13c)
 
-`main-product` delegates its `complementary` block to the Shopify data adapter `snippets/product-detail-complementary.liquid` when the recommendations fit on one page (`recommendations.products_count` ≤ `products_per_page`, so one slide in Dawn terms). Both live templates (`product.lingerie-product`, `product.promocional-product`: collapsible row, 3 products, 3 per page, quick add) take this path. Schema, block type and settings are unchanged.
+`main-product` delegates its `complementary` block to the Shopify data adapter `snippets/product-detail-complementary.liquid` when the recommendations fit on one page (`recommendations.products_count` ≤ `products_per_page`, so one slide in Dawn terms). Both live templates (`product.lingerie-product`, `product.promocional-product`: collapsible row, 3 products, 3 per page, quick add) take this path. Schema, block type and settings are unchanged. Longer lists moved to the DS Carousel in C13e (below).
 
 - Markup: the `aside` (complementary-products label, editor attributes) holds either the DS Faq / product-details disclosure of C13b (`.plt-faq`, `<details class="d-collapse d-collapse-arrow theme-bordered" open>`, `theme-label-bold` h2, merchant icon with `fill="currentColor"`) or, without the collapsible row, a `theme-headline-sm` h2. The products are `card-product` ProductCards in a DS ProductGrid (`plt-product-grid` with the column hint `--cols-2|3|4` from the number of products shown); the grid steps down in narrow columns (3-up in the desktop info column, one per row on phones as the DS 3-up grid does). The cards no longer get `horizontal_class`/`horizontal_quick_add`: those only hooked rules of the retired Dawn horizontal card, so the cards and their quick add now render like every other product grid. No Dawn slider, `complementary-*`, `accordion`, `h3`/`h4` or `list-unstyled` classes; only DS classes and utilities already in `theme.css` (no CSS rebuild).
 - Shopify contracts kept: the `<product-recommendations>` host (classes, `data-url` with `limit` and `intent=complementary`, `data-section-id`, `data-product-id`), `Details-<block>-<section>` open by default and `ProductAccordion-<block>-<section>` on the panel, `image_ratio`, quick add (`quick-add.css`/`quick-add.js`) and `component-card.css` for the card (C30). `ProductRecommendations` in `global.js` kept the block only if the response contained a `slideshow-component`; it now looks for the `data-complementary-products` hook that both the DS and the legacy `aside` carry, so an empty response still removes the block.
@@ -142,6 +142,20 @@ Not verified: Shopify Preview; the complementary-products collapsible row (C13c)
 Harness `pdp-complementary` renders the real `when 'complementary'` branch of the section with the real `card-product` for the live setup, a plain heading with two products and no quick add, a five-product list at two per page (legacy) and the first render before recommendations are performed; at 375 and 1440 px it checks DS label/headline typography, the open disclosure and its click/Enter toggle, the list reset, ProductGrid columns and rows, cards inside the column, quick add per setting and no overflow, then runs the production `ProductRecommendations` against those Section Rendering responses (DS and legacy kept, empty removed). `snippets/product-detail-complementary.liquid` is added to `GUARDED_FILES`.
 
 Not verified: Shopify Preview; real recommendations from Shopify Search & Discovery; the card's quick add modal (C32); the legacy multi-page slideshow; `global.js` still wires `[id^="Details-"]` summaries only at page load, so the complementary summary (loaded later) relies on native `<details>` semantics as before.
+
+## WP-03.5 — Complementary products over several pages (cycle C13e)
+
+The multi-page list leaves the Dawn `slideshow-component`: every recommendation list now renders `snippets/product-detail-complementary.liquid`, and `assets/component-complementary-products.css` is deleted. Schema, block type and settings are unchanged. The live templates (3 products, 3 per page) still fit on one page and look as before.
+
+- Markup: a list longer than `products_per_page` is the theme's DS Carousel shell (`snippets/ds-carousel.liquid`) with one full-width `plt-product-grid` per page (column hint from the page size, 2–4), previous/next buttons with chevron icons and the DS page indicator for `pagination_style` (`dots`, `counter`, `numbers`; the hooks of the DS Carousel contract, U4). Cards are the same vertical ProductCards as the one-page list, no longer Dawn's horizontal ones.
+- Shopify contracts kept: the `<product-recommendations>` host, `component-card.css`, the quick view bridge, `Details-<block>-<section>`, `ProductAccordion-<block>-<section>`, the `Slide-<block>-<page>` ids with `role="group"`, `aria-roledescription` and "n of m" labels, and the translated labels (`general.slider.*`, `sections.slideshow.load_slide`). The old `Slider-<block>` id on the track is gone; nothing referenced it.
+- Behaviour (`assets/plt-carousel.js`): the DS leaves paging to the consumer. Page buttons scroll to their page; scrolling updates `aria-current` or the counter; on a paged carousel one swipe turns one page. Previous/next wrap, as Dawn's slideshow did. `window.PltCarousel.scan(element)` wires carousels inserted after load and `ProductRecommendations` (global.js) calls it after Section Rendering; a carousel is wired once.
+
+**Visible changes** (lists over several pages only): DS square buttons on the left with the indicator centred below them, instead of Dawn's single centred row; vertical cards; DS heading typography.
+
+Harness `pdp-complementary` covers three paged setups (dots in the disclosure, counter under a plain heading, numbers at one per page) at 375 and 1440 px: page width, buttons, wrap, keyboard, page buttons, native scroll, swipe, and the carousel inserted by `ProductRecommendations`. `check-no-legacy` retires the sheet and bans the slideshow classes in `main-product`.
+
+Not verified: Shopify Preview; real recommendations; a real touch device (the swipe is simulated with synthetic touch events); screen reader output; the quick view of a card on a page other than the first.
 
 ## WP-03.5 — Featured product (cycle C13d)
 
@@ -167,3 +181,16 @@ R23 (2026-12-08): `assets/icon-copy.svg` deleted (no consumers). The share butto
 R24 (2026-12-08): `assets/icon-minus.svg` deleted (no consumers). Quantities render `plt-quantity-selector`, which draws its own buttons; the `main-product-quantity` harness asserts the retirement.
 
 R27 (2026-12-08): `assets/icon-share.svg` deleted (no consumers). The share button keeps `share-hub-icon.svg`; the `main-product-pdp-shell` harness asserts the retirement.
+
+C13e (2026-12-11): complementary products over several pages on the DS Carousel with the page indicator of `pagination_style`; `assets/component-complementary-products.css` deleted. Of 3.5, only the blocks and the PDP shell listed above remain.
+
+## WP-03.4 — Layout modes and legacy gallery retirement (cycle C12c, 2026-12-11)
+
+U3 (in the DS pin since #238) gives `<plt-product-gallery>` the `layout` (`thumbnail`, `thumbnail_slider`, `stacked`, `columns`) and `mobile-layout` (`show`, `hide`, `columns`) attributes, the same values as the section settings `gallery_layout` and `mobile_thumbnails`. The adapter passes them through, so `main-product` always renders it. Where every media is shown as a grid (desktop stacked/columns, mobile hide/columns) the selected variant's media is rendered first, as the Dawn gallery did, and a variant change takes the server-rendered gallery because the slide order differs. A single media always uses the default frame. `sizes` follow the number of columns.
+
+Deleted: `snippets/product-media-gallery.liquid`, `product-thumbnail.liquid`, `product-media-modal.liquid`, `product-media.liquid`, `assets/media-gallery.js`, `product-modal.js`, `magnify.js`; the `component-slider.css` load of `main-product`; the legacy branch of `product-info.js` `updateMedia` and the modal / magnifier hooks of `theme-editor.js`. The `product-gallery` record is `migrated` and guarded. Schema and templates are unchanged.
+
+Visible changes (`product.lingerie-product`, `product.promocional-product`): DS square frames and lightbox/hover zoom; the DS grid has no gap between tiles; on phones `mobile_thumbnails: hide` stacks every media instead of the Dawn swipe slider with counter; `media_fit`, `constrain_to_viewport` and the sticky media column of `enable_sticky_info` no longer apply (as already on `product.json`); the 3D "View in your space" button is offered once, for the first model.
+
+Left for WP-10: the unreferenced `product__media-*` and thumbnail rules of `section-main-product.css` and `.media-modal` in `base.css`. Not verified: Shopify Preview; touch devices; real model viewer and XR; quick view of a grid-layout product.
+

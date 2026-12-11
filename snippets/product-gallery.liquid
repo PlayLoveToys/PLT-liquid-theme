@@ -1,6 +1,12 @@
 {% doc %}
   Shopify data adapter for the DS ProductDetail gallery (<plt-product-gallery>).
 
+  `layout` and `mobile_layout` map the section settings to the element's `layout` /
+  `mobile-layout` attributes (DS U3). Where every media is shown as a grid (desktop
+  stacked/columns, mobile hide/columns) the selected variant's media comes first, so a
+  variant change brings its media to the top (product-info.js takes the server-rendered
+  gallery when the order changes). A single media always uses the default frame.
+
   Renders the contract markup and hooks (slides, thumbnails, thumbnail track,
   zoom/lightbox, no-JS fallback list) straight from `product.media`, using the
   DS classes and `data-plt-gallery-*` hooks. The synchronized
@@ -24,6 +30,8 @@
   @param {boolean} [loop] - Loop videos
   @param {string} [sizes] - `sizes` attribute for slide images
   @param {string} [gallery_id] - Optional id for the gallery element; also keys the model poster ids
+  @param {string} [layout] - thumbnail_slider (default), thumbnail, stacked or columns
+  @param {string} [mobile_layout] - show (default), hide or columns
 {% enddoc %}
 {%- liquid
   assign selected_media = product.selected_or_first_available_variant.featured_media
@@ -47,7 +55,22 @@
   assign visible_count = 0
   assign xr_model = null
 
-  for media in product.media
+  assign desktop_mode = layout | default: 'thumbnail_slider'
+  assign mobile_mode = mobile_layout | default: 'show'
+  assign ordered_media = product.media
+  assign selected_first = false
+  if desktop_mode == 'stacked' or desktop_mode == 'columns' or mobile_mode == 'hide' or mobile_mode == 'columns'
+    if selected_media
+      assign selected_head = product.media | where: 'id', selected_media.id
+      assign ordered_media = selected_head | concat: product.media
+      assign selected_first = true
+    endif
+  endif
+
+  for media in ordered_media
+    if selected_first and forloop.first == false and media.id == selected_media.id
+      continue
+    endif
     if limit == 1 and media.id != selected_media.id
       continue
     endif
@@ -62,6 +85,11 @@
     endif
     assign visible_count = visible_count | plus: 1
   endfor
+
+  if visible_count < 2
+    assign desktop_mode = 'thumbnail_slider'
+    assign mobile_mode = 'show'
+  endif
 -%}
 {%- if visible_count > 0 -%}
   <plt-product-gallery
@@ -69,14 +97,19 @@
       id="{{ gallery_id | escape }}"
     {% endif %}
     class="plt-product-detail__gallery"
+    layout="{{ desktop_mode | escape }}"
+    mobile-layout="{{ mobile_mode | escape }}"
     selected-index="{{ selected_index }}"
     role="region"
     aria-label="{{ 'products.product.media.gallery_viewer' | t | escape }}"
   >
     <div class="plt-product-detail__gallery-main">
       {%- assign position = 0 -%}
-      {%- for media in product.media -%}
+      {%- for media in ordered_media -%}
         {%- liquid
+          if selected_first and forloop.first == false and media.id == selected_media.id
+            continue
+          endif
           if limit == 1 and media.id != selected_media.id
             continue
           endif
@@ -210,8 +243,11 @@
           aria-label="{{ 'products.product.media.gallery_viewer' | t | escape }}"
         >
           {%- assign position = 0 -%}
-          {%- for media in product.media -%}
+          {%- for media in ordered_media -%}
             {%- liquid
+              if selected_first and forloop.first == false and media.id == selected_media.id
+                continue
+              endif
               if hide_variants and media.id != selected_media.id and variant_images contains media.src
                 continue
               endif
@@ -261,8 +297,11 @@
       </div>
       <ul data-plt-fallback class="plt-product-detail__fallback">
         {%- assign position = 0 -%}
-        {%- for media in product.media -%}
+        {%- for media in ordered_media -%}
           {%- liquid
+            if selected_first and forloop.first == false and media.id == selected_media.id
+              continue
+            endif
             if hide_variants and media.id != selected_media.id and variant_images contains media.src
               continue
             endif

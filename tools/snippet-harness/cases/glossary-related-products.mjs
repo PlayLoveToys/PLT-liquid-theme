@@ -79,18 +79,20 @@ export default async function build({engine}) {
 
   // Commercial states the card must keep showing (parity with the former card-product).
   const onSale = await render([{...product(1), compare_at_price: 1500}]);
-  assert.match(onSale, /plt-product-card__compare-price">\s*\$15\.00/, 'compare-at price on sale');
-  assert.match(onSale, /class="d-badge d-badge-secondary theme-label-bold price__badge-sale"/, 'sale badge visible');
+  assert.match(onSale, /class="plt-product-card__compare-price" data-plt-price-compare>\$15\.00</, 'compare-at price on sale');
+  assert.match(onSale, /class="d-badge d-badge-secondary theme-label-bold">Sale</, 'sale badge visible');
 
   const soldOut = await render([{...product(1), available: false}]);
-  assert.match(soldOut, /price__badge-sold-out">\s*Sold out/, 'sold-out badge');
+  assert.match(soldOut, /class="d-badge theme-label-bold">Sold out</, 'sold-out badge');
 
   const varies = await render([{...product(1), price_varies: true, price_max: 3000}]);
   assert.match(varies, /From \$10\.00/, '"From" price when variants differ');
 
   const regular = await render(products.slice(0, 1));
-  assert.doesNotMatch(regular, /plt-product-card__compare-price|price__badge-sold-out/);
-  assert.doesNotMatch(regular, /price__badge/, 'no badge container at regular price');
+  assert.doesNotMatch(regular, /plt-product-card__compare-price/);
+  assert.doesNotMatch(regular, /d-badge/, 'no badge at regular price');
+  // C80e: the card sits on its own base surface, so the price is the DS adapter, not the Dawn price sheet hooks.
+  assert.doesNotMatch(html + onSale + soldOut, /class="[^"]*(?<![\w-])price(?:__|--)?(?=[\s"_-])/, 'no Dawn price hooks');
 
   assert.equal((await render([])).trim(), '', 'empty list renders nothing');
   assert.equal((await render(null)).trim(), '', 'blank list renders nothing');

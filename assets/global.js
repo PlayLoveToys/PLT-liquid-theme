@@ -1232,10 +1232,13 @@ class ProductRecommendations extends HTMLElement {
         }
 
         // Complementary products: keep the block only when the response rendered its list
-        // (DS adapter or legacy slideshow, both marked data-complementary-products).
+        // (the DS adapter, marked data-complementary-products).
         if (!this.querySelector('[data-complementary-products]') && this.classList.contains('complementary-products')) {
           this.remove();
         }
+
+        // A DS Carousel in the response (complementary products over several pages) is wired after insertion.
+        window.PltCarousel?.scan(this);
 
         if (html.querySelector('.grid__item')) {
           this.classList.add('product-recommendations--loaded');

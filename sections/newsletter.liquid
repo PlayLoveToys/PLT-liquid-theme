@@ -12,9 +12,9 @@
   }
 {%- endstyle -%}
 
-<div class="color-{{ section.settings.color_scheme }} section-{{ section.id }}-padding{% if section.settings.full_width == false %} page-width{% endif %}">
+<div class="color-{{ section.settings.color_scheme }} section-{{ section.id }}-padding{% if section.settings.full_width == false %} page-width{% endif %}" {% render '_plt-surface', scheme_id: section.settings.color_scheme %}>
   <section class="plt-newsletter">
-    <div class="d-card bg-base-100 theme-bordered theme-elevated plt-newsletter__card">
+    <div class="d-card bg-base-100 theme-bordered theme-elevated plt-newsletter__card" data-plt-surface="base">
       <div class="d-card-body plt-newsletter__content">
         {%- for block in section.blocks -%}
           {%- case block.type -%}

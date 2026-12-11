@@ -70,6 +70,12 @@ const RETIRED_ASSET_FILENAMES = [
   'icon-plus.svg',
   // R27: Dawn share icon of the share button, without consumers (snippets/share-button.liquid paints share-hub-icon.svg).
   'icon-share.svg',
+  // C13e: Dawn complementary products sheet, without consumers (every page renders product-detail-complementary).
+  'component-complementary-products.css',
+  // C12c: the Dawn PDP gallery (media-gallery, its media modal and hover magnifier); every gallery is snippets/product-gallery.liquid.
+  'media-gallery.js',
+  'product-modal.js',
+  'magnify.js',
 ];
 
 const SKIP_DIR_NAMES = new Set([
@@ -101,6 +107,8 @@ const DAWN_IN_MULTICOLUMN = new RegExp(
 const GUARDED_FILES = {
   'sections/footer.liquid': /(?:section-footer|component-(?:newsletter|list-menu|list-social|list-payment))\.css|field__|list-menu__item|plt-gradient-background|<localization-form\b|render\s+['"](?:country|language)-localization['"]/,
   'snippets/social-icons.liquid': /list-social/,
+  // C12c: the DS Product Gallery adapter, never the Dawn gallery or media classes.
+  'snippets/product-gallery.liquid': /<(?:media-gallery|slider-component|modal-opener|deferred-media)\b|global-media-settings|product__media|class="button\b|(?:section|component)-[\w-]+\.css/,
   // C44a, C44b: multicolumn and multicolumn-2x2 share snippets/ds-multicolumn.liquid.
   'sections/multicolumn.liquid': DAWN_IN_MULTICOLUMN,
   'sections/multicolumn-2x2.liquid': DAWN_IN_MULTICOLUMN,
@@ -113,7 +121,9 @@ const GUARDED_FILES = {
   'layout/theme.liquid': /settings\.type_(?:body|header)_font/,
   'snippets/article-card.liquid': /class="[^"]*(?<![\w-])(?:card(?:__|--|-wrapper\b|\s|")|article-card__)|component-article-card\.css/,
   // C32: complementary quick add on the DS Quick View bridge, never Dawn quick-add.css / quick-add.js again.
-  'sections/main-product.liquid': /plt_qty_host_attrs\s*=.*\bclass="[^"]*\bquantity(?=[\s"])|quick-add\.(?:css|js)\b/,
+  // C13e: every page of complementary products on product-detail-complementary, never the Dawn slideshow markup.
+  'sections/main-product.liquid':
+    /plt_qty_host_attrs\s*=.*\bclass="[^"]*\bquantity(?=[\s"])|quick-add\.(?:css|js)\b|component-complementary-products\.css|complementary-(?:slide|slider|products__container)\b/,
   // C13d: price block on product-detail-price (no Dawn price snippet or sheet), DS view-details link.
   'sections/featured-product.liquid':
     /component-price\.css|render\s+'price'|class="[^"]*(?<![\w-])(?:product__view-details|animate-arrow|volume-pricing-note|product__tax)(?=[\s"])/,

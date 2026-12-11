@@ -11,6 +11,12 @@
  * <product-model> whose poster loads the viewer through the production product-model.js /
  * DeferredMedia, the "View in your space" wrapper stays hidden until Shopify XR clears
  * data-shopify-xr-hidden, and main-product/featured-product render the adapter.
+ *
+ * C12c: the DS gallery is the only PDP gallery. `layout` / `mobile_layout` reach the element; in the
+ * grid modes (desktop stacked/columns, mobile hide/columns) the selected media comes first, every
+ * media is visible in one or two columns of square frames without the thumbnail track, and below or
+ * above 750 px the other mode of the pair keeps its own behaviour. The legacy gallery, its media
+ * modal, media-gallery.js, product-modal.js and magnify.js stay deleted.
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -73,6 +79,15 @@ const product = (featured, items = media) => ({
 
 const named = (args) => Object.fromEntries(args.filter(Array.isArray));
 
+// desktop / mobile: columns of the grid at that width, or 0 for one selected slide + thumbnails.
+const GRID_CASES = {
+  stacked: {layout: 'stacked', mobile_layout: 'show', desktop: 1, mobile: 0},
+  columns: {layout: 'columns', mobile_layout: 'show', desktop: 2, mobile: 0},
+  'mobile-hide': {layout: 'thumbnail_slider', mobile_layout: 'hide', desktop: 0, mobile: 1},
+  'mobile-columns': {layout: 'thumbnail', mobile_layout: 'columns', desktop: 0, mobile: 2},
+  'both-columns': {layout: 'columns', mobile_layout: 'columns', desktop: 2, mobile: 2},
+};
+
 export default async ({engine}) => {
   // R13: the Dawn video modal sheet is retired; sections/video.liquid plays inline with its own sheets.
   assertRetiredAsset(process.cwd(), 'component-modal-video.css');
@@ -103,8 +118,8 @@ export default async ({engine}) => {
 
   const render = (params) =>
     engine.parseAndRender(
-      `{% render 'product-gallery', product: product, variant_images: variant_images, hide_variants: hide_variants, limit: limit, image_zoom: image_zoom, loop: loop, gallery_id: gallery_id %}`,
-      {variant_images: [], hide_variants: false, limit: null, image_zoom: 'lightbox', loop: false, gallery_id: '', ...params},
+      `{% render 'product-gallery', product: product, variant_images: variant_images, hide_variants: hide_variants, limit: limit, image_zoom: image_zoom, loop: loop, gallery_id: gallery_id, layout: layout, mobile_layout: mobile_layout %}`,
+      {variant_images: [], hide_variants: false, limit: null, image_zoom: 'lightbox', loop: false, gallery_id: '', layout: null, mobile_layout: null, ...params},
     );
   const slides = (html) => [...html.matchAll(/data-plt-gallery-slide\s+data-media-id="(\d+)"/g)].map((m) => m[1]);
 
@@ -202,38 +217,62 @@ export default async ({engine}) => {
   assert.doesNotMatch(onlyModel, /data-media-id="106"\s+hidden/);
   assert.match(onlyModel, /data-shopify-model3d-id="106"/);
 
-  // Switch-over (C12b). main-product: thumbnail layouts with mobile thumbnails shown use the DS
-  // adapter; stacked/columns and mobile hide/columns keep the legacy gallery (no DS variant yet).
+  // Layout modes (C12c): defaults keep the product order; grid modes put the selected media first.
+  assert.match(full, /layout="thumbnail_slider"\s+mobile-layout="show"/);
+  const grids = {};
+  for (const [name, {layout, mobile_layout}] of Object.entries(GRID_CASES)) {
+    grids[name] = await render({product: product(media[1]), layout, mobile_layout, gallery_id: `Gallery-${name}`});
+    assert.match(grids[name], new RegExp(`layout="${layout}"\\s+mobile-layout="${mobile_layout}"`), name);
+    assert.deepEqual(slides(grids[name]), ['102', '101', '103', '104', '105', '106'], `${name}: selected media first, each once`);
+    assert.match(grids[name], /selected-index="0"/, name);
+    assert.equal((grids[name].match(/data-plt-gallery-thumb\b(?!-)/g) || []).length, 6, `${name}: one thumbnail per slide`);
+    assert.equal((grids[name].match(/<li>/g) || []).length, 5, `${name}: fallback links every other media`);
+  }
+  const gridHidden = await render({
+    product: product(media[2]),
+    layout: 'columns',
+    mobile_layout: 'show',
+    variant_images: ['files/102.jpg', 'files/103.jpg'],
+    hide_variants: true,
+  });
+  assert.deepEqual(slides(gridHidden), ['103', '101', '104', '105', '106'], 'grid + hide_variants');
+  const gridSingle = await render({product: product(media[0], [media[0]]), layout: 'columns', mobile_layout: 'columns'});
+  assert.match(gridSingle, /layout="thumbnail_slider"\s+mobile-layout="show"/, 'a single media keeps the full frame');
+
+  // Switch-over (C12c): both sections render only the DS adapter; the legacy gallery is gone.
   const source = (file) => fs.readFileSync(path.join(process.cwd(), file), 'utf8');
   const main = source('sections/main-product.liquid');
-  assert.match(
-    main,
-    /if section\.settings\.gallery_layout contains 'thumbnail' and section\.settings\.mobile_thumbnails == 'show'\s+assign use_ds_gallery = true/,
-  );
-  assert.match(main, /{%- if use_ds_gallery -%}[\s\S]*?render 'product-gallery',[\s\S]*?{%- else -%}\s*{% render 'product-media-gallery'/);
+  assert.match(main, /render 'product-gallery',[\s\S]*?layout: section\.settings\.gallery_layout,\s+mobile_layout: section\.settings\.mobile_thumbnails/);
   for (const param of ['hide_variants: section.settings.hide_variants', 'image_zoom: section.settings.image_zoom', 'loop: section.settings.enable_video_looping', 'gallery_id: gallery_id']) {
     assert(main.includes(param), `main-product passes ${param}`);
   }
-  assert.match(main, /{%- unless use_ds_gallery -%}\s*{% render 'product-media-modal'/, 'legacy media modal only with the legacy gallery');
-  assert.match(main, /product\.media\.size > 0 and use_ds_gallery == false -%}\s*<script src="{{ 'product-modal\.js'/);
   const featured = source('sections/featured-product.liquid');
   assert.match(featured, /render 'product-gallery',[\s\S]*?limit: 1,/);
-  assert.doesNotMatch(featured, /product-media-gallery|product-media-modal|media-gallery\.js|product-modal\.js/);
-  // The templates in use: product.json takes the DS gallery; lingerie (columns) and promocional
-  // (mobile thumbnails hidden) stay on the legacy one.
+  for (const [file, content] of [['main-product', main], ['featured-product', featured]]) {
+    assert.doesNotMatch(content, /use_ds_gallery|render 'product-(?:media|thumbnail)|<(?:media-gallery|product-modal)\b|(?:media-gallery|product-modal|magnify)\.js|data-zoom-on-hover/, file);
+  }
+  for (const asset of ['media-gallery.js', 'product-modal.js', 'magnify.js']) assertRetiredAsset(process.cwd(), asset);
+  for (const snippet of ['product-media-gallery', 'product-thumbnail', 'product-media-modal', 'product-media']) {
+    assert.equal(fs.existsSync(path.join(process.cwd(), 'snippets', `${snippet}.liquid`)), false, `${snippet} deleted`);
+  }
+  // Every layout a template in use asks for is one the element accepts.
   const template = (file) => {
     const json = JSON.parse(source(file).replace(/^\s*\/\*[\s\S]*?\*\//, ''));
     return Object.values(json.sections).find((s) => s.type === 'main-product').settings;
   };
-  const usesDs = ({gallery_layout, mobile_thumbnails}) => gallery_layout.includes('thumbnail') && mobile_thumbnails === 'show';
-  assert.equal(usesDs(template('templates/product.json')), true);
-  assert.equal(usesDs(template('templates/product.lingerie-product.json')), false);
-  assert.equal(usesDs(template('templates/product.promocional-product.json')), false);
+  for (const file of ['templates/product.json', 'templates/product.lingerie-product.json', 'templates/product.promocional-product.json']) {
+    const {gallery_layout, mobile_thumbnails} = template(file);
+    assert.ok(['thumbnail', 'thumbnail_slider', 'stacked', 'columns'].includes(gallery_layout), file);
+    assert.ok(['show', 'hide', 'columns'].includes(mobile_thumbnails), file);
+  }
 
   return [
     `<section class="case" id="case-full"><div style="max-width:560px">${full}</div></section>`,
     `<section class="case" id="case-hover"><div style="max-width:560px">${hover}</div></section>`,
     `<section class="case" id="case-single"><div style="max-width:560px">${single}</div></section>`,
+    ...Object.entries(grids).map(
+      ([name, html]) => `<section class="case" id="case-${name}"><div style="max-width:560px">${html}</div></section>`,
+    ),
   ].join('\n');
 };
 
@@ -342,6 +381,47 @@ export async function verify({root}) {
       const single = page.locator('#case-single plt-product-gallery');
       assert.equal(await single.locator('[data-plt-gallery-slide]:not([hidden])').count(), 1);
       assert.equal(await single.locator('[data-plt-gallery-thumb]').count(), 0);
+
+      // Layout modes at both sides of the 750 px breakpoint.
+      for (const [name, {desktop, mobile}] of Object.entries(GRID_CASES)) {
+        const columns = width >= 750 ? desktop : mobile;
+        const grid = page.locator(`#case-${name} plt-product-gallery`);
+        const boxes = await grid.evaluate((el) =>
+          [...el.querySelectorAll('[data-plt-gallery-slide]')]
+            .filter((slide) => !slide.hidden)
+            .map((slide) => {
+              const {x, y, width: w, height: h} = slide.getBoundingClientRect();
+              return {id: slide.dataset.mediaId, x, y, w, h};
+            }),
+        );
+        const thumbsShown = await grid.locator('.plt-product-detail__thumbs-wrap').isVisible();
+        if (!columns) {
+          assert.deepEqual(boxes.map((box) => box.id), ['102'], `${name} ${width}: one selected slide`);
+          assert.equal(thumbsShown, true, `${name} ${width}: thumbnail track`);
+          continue;
+        }
+        assert.deepEqual(boxes.map((box) => box.id), ['102', '101', '103', '104', '105', '106'], `${name} ${width}: every media`);
+        assert.equal(thumbsShown, false, `${name} ${width}: no thumbnail track`);
+        assert.equal(new Set(boxes.map((box) => Math.round(box.x))).size, columns, `${name} ${width}: columns`);
+        for (const box of boxes) {
+          assert(Math.abs(box.w - box.h) <= 2, `${name} ${width}: square frame ${box.id} (${box.w}x${box.h})`);
+        }
+        boxes.forEach((box, i) => {
+          const below = boxes[i + columns];
+          if (below) assert(below.y >= box.y + box.h - 1, `${name} ${width}: ${below.id} must not overlap ${box.id}`);
+        });
+        // Selecting a variant's media keeps the grid and marks it; the lightbox works from any tile.
+        assert.equal(await grid.evaluate((el) => el.selectMedia('103')), true);
+        assert.equal(await grid.locator('[data-plt-gallery-slide]:not([hidden])').count(), 6);
+        assert.equal(await grid.locator('[data-selected]').getAttribute('data-media-id'), '103');
+        const tile = grid.locator('[data-media-id="101"] [data-plt-gallery-zoom-open]');
+        await tile.click();
+        const lightbox = grid.locator('dialog[data-plt-gallery-lightbox]');
+        assert.equal(await lightbox.evaluate((d) => d.open), true, `${name} ${width}: lightbox`);
+        assert.equal(await lightbox.locator('[data-plt-gallery-lightbox-image]').getAttribute('src'), await tile.getAttribute('href'));
+        await page.keyboard.press('Escape');
+        assert.equal(await lightbox.evaluate((d) => d.open), false);
+      }
 
       // Hover zoom wraps the image; the main frame keeps the DS square aspect.
       const box = await page.locator('#case-hover .plt-product-detail__gallery-main').boundingBox();
