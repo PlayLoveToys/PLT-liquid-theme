@@ -17,6 +17,8 @@
  * media is visible in one or two columns of square frames without the thumbnail track, and below or
  * above 750 px the other mode of the pair keeps its own behaviour. The legacy gallery, its media
  * modal, media-gallery.js, product-modal.js and magnify.js stay deleted.
+ *
+ * R28: icon-3d-model.svg, the model badge of the retired thumbnails, stays deleted and no icon setting asks for it.
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -252,6 +254,14 @@ export default async ({engine}) => {
     assert.doesNotMatch(content, /use_ds_gallery|render 'product-(?:media|thumbnail)|<(?:media-gallery|product-modal)\b|(?:media-gallery|product-modal|magnify)\.js|data-zoom-on-hover/, file);
   }
   for (const asset of ['media-gallery.js', 'product-modal.js', 'magnify.js']) assertRetiredAsset(process.cwd(), asset);
+  // R28: the 3D model badge of the Dawn thumbnails left with them. snippets/icon-accordion.liquid builds file names from
+  // the merchant's icon setting (3d_model -> icon-3d-model.svg), so no theme file may offer or save that value.
+  assertRetiredAsset(process.cwd(), 'icon-3d-model.svg');
+  for (const dir of ['sections', 'blocks', 'config', 'snippets', 'templates']) {
+    for (const file of fs.readdirSync(path.join(process.cwd(), dir), {recursive: true})) {
+      if (/\.(?:liquid|json)$/.test(file)) assert.doesNotMatch(source(path.join(dir, file)), /['"]3d_model['"]/, `${dir}/${file}`);
+    }
+  }
   for (const snippet of ['product-media-gallery', 'product-thumbnail', 'product-media-modal', 'product-media']) {
     assert.equal(fs.existsSync(path.join(process.cwd(), 'snippets', `${snippet}.liquid`)), false, `${snippet} deleted`);
   }
