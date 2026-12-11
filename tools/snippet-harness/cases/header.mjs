@@ -1,4 +1,4 @@
-// Visual harness for fase-3-header: cart bubble, mega menu (open), drawer (open).
+// Visual harness for fase-3-header: cart bubble, mega menu (open) and the bar icons on mobile/tablet/desktop.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -81,26 +81,16 @@ const legacyCartBubble = `
     <p class="theme-meta">main @ c9b6948: Bulma b-icon + Alpine x-show/x-text</p>
   </a>`;
 
-const drawerMarkup = (open = true) => `
-  <header-drawer data-breakpoint="tablet">
-    <details id="Details-menu-drawer-container" class="menu-drawer-container"${open ? ' open' : ''}>
-      <summary class="header__icon header__icon--menu header__icon--summary plt-navbar__icon-action link focus-inset" aria-label="Menu">
-        <span aria-hidden="true">
+// The drawer toggle of snippets/header-drawer.liquid; the open drawer itself is covered by the header-drawer case (C22c).
+const drawerToggle = `
+  <header-drawer>
+    <plt-navbar class="flex">
+      <button type="button" class="header__icon header__icon--menu plt-navbar__icon-action d-btn d-btn-ghost d-btn-square box-border" aria-label="Menu">
+        <span class="svg-wrapper">
           <svg class="icon icon-hamburger" viewBox="0 0 18 16"><path d="M1 2h16M1 8h16M1 14h16" stroke="currentColor" stroke-width="1"/></svg>
-          <svg class="icon icon-close" viewBox="0 0 18 17"><path d="M1 1l16 15M17 1L1 16" stroke="currentColor" stroke-width="1"/></svg>
         </span>
-      </summary>
-      <div id="menu-drawer" class="gradient menu-drawer motion-reduce color-scheme-1">
-        <div class="menu-drawer__inner-container">
-          <nav class="menu-drawer__navigation">
-            <ul class="menu-drawer__menu list-menu" role="list">
-              <li><a class="menu-drawer__menu-item list-menu__item link link--text" href="/collections/all">Shop</a></li>
-              <li><a class="menu-drawer__menu-item list-menu__item link link--text" href="/pages/about">About</a></li>
-            </ul>
-          </nav>
-        </div>
-      </div>
-    </details>
+      </button>
+    </plt-navbar>
   </header-drawer>`;
 
 export default async ({engine}) => {
@@ -142,8 +132,6 @@ export default async ({engine}) => {
   const extraStyles = [
     'base.css',
     'component-list-menu.css',
-    'component-menu-drawer.css',
-    'plt-header-nav-compat.css',
     'theme.css',
   ]
     .map((f) => readCss(f))
@@ -157,10 +145,10 @@ export default async ({engine}) => {
     )
   ).replace('<span class="svg-wrapper">icon-search.svg</span>', `<span class="svg-wrapper">${searchIcon}</span>`);
 
-  const mobileHeaderShell = (caseId, drawerOpen = true) => `
+  const mobileHeaderShell = (caseId) => `
   <div class="shopify-section section-header" data-harness-case="${caseId}">
       <header class="header header--middle-left header--mobile-center drawer-menu page-width header--has-menu" style="--plt-navbar-icon-color:#ffffff;background:linear-gradient(100deg,#26232d 0%,#533278 65%,#f4436c 100%)">
-        ${drawerMarkup(drawerOpen)}
+        ${drawerToggle}
       <a href="/" class="header__heading-link link link--text focus-inset">
         <div class="header__heading-logo-wrapper" style="width:130px;height:32px;background:#eee" aria-hidden="true"></div>
       </a>
@@ -185,7 +173,6 @@ ${dawnRootTypo}
     min-height: 64px;
   }
   .harness-viewport { max-width: 100%; margin: 0 auto; }
-  details[open].menu-drawer-container .menu-drawer { visibility: visible; transform: translateX(0); }
   .header__inline-menu { display: inline-flex; }
   @media (max-width: 989px) { .header__inline-menu { display: none; } }
 </style>
@@ -210,16 +197,16 @@ ${dawnRootTypo}
   </div>
 </section>
 
-<section class="case" data-harness-case="header-tablet-768"><h3>Tablet 768 — drawer abierto</h3>
+<section class="case" data-harness-case="header-tablet-768"><h3>Tablet 768 — iconos del header</h3>
   ${mobileHeaderShell('header-tablet-768')}
 </section>
 
-<section class="case" data-harness-case="header-mobile-390"><h3>Móvil 390 — drawer abierto</h3>
+<section class="case" data-harness-case="header-mobile-390"><h3>Móvil 390 — iconos del header</h3>
   ${mobileHeaderShell('header-mobile-390')}
 </section>
 
 <section class="case" data-harness-case="header-tablet-788"><h3>Tablet 788 — iconos del header</h3>
-  ${mobileHeaderShell('header-tablet-788', false)}
+  ${mobileHeaderShell('header-tablet-788')}
 </section>
 
 <section class="case" data-harness-case="header-desktop-icons-1440"><h3>Desktop 1440 — tamaño previo del carrito</h3>
@@ -242,7 +229,7 @@ export async function verify({root}) {
 
   const assertHeaderIcons = async (page, caseId, includeAccount = false, expectedColor = 'rgb(255, 255, 255)', checkGeometry = true) => {
     const iconSelectors = [
-      ['menu', `[data-harness-case="${caseId}"] summary.header__icon--menu`],
+      ['menu', `[data-harness-case="${caseId}"] button.header__icon--menu`],
       ['search', `[data-harness-case="${caseId}"] summary.header__icon--search`],
       ...(includeAccount
         ? [['account', `[data-harness-case="${caseId}"] .header__icon--account`]]
@@ -281,13 +268,6 @@ export async function verify({root}) {
         'header-mobile-390',
         {width: 390, height: 900},
         async (page) => {
-          const itemFont = await page.$eval(
-            '#Details-menu-drawer-container .menu-drawer__menu-item',
-            (el) => parseFloat(getComputedStyle(el).fontSize),
-          );
-          if (itemFont < 20) {
-            throw new Error(`móvil drawer: font-size ${itemFont}px < 20px`);
-          }
           const headerH = await page.$eval('[data-harness-case="header-mobile-390"] .header', (el) =>
             el.getBoundingClientRect().height,
           );
@@ -301,19 +281,6 @@ export async function verify({root}) {
         'header-tablet-768',
         {width: 768, height: 900},
         async (page) => {
-          const drawerW = await page.$eval('#menu-drawer.menu-drawer', (el) =>
-            el.getBoundingClientRect().width,
-          );
-          if (drawerW < 600) {
-            throw new Error(`tablet drawer ancho ${drawerW}px < 600px`);
-          }
-          const itemFont = await page.$eval(
-            '#Details-menu-drawer-container .menu-drawer__menu-item',
-            (el) => parseFloat(getComputedStyle(el).fontSize),
-          );
-          if (itemFont < 20) {
-            throw new Error(`tablet drawer: font-size ${itemFont}px < 20px`);
-          }
           await assertHeaderIcons(page, 'header-tablet-768', true);
         },
       ],

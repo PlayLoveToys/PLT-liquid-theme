@@ -2,8 +2,8 @@
 //
 // Renders the real section with 12 countries, the production root scale, base.css in @layer legacy and the sheets the
 // header still loads, and drives the production scripts (global.js, details-disclosure.js). Checks the native
-// localization forms, flags, currencies, popular countries first, the filter, focus out / Escape, the drawer (its
-// MenuDrawer handlers must ignore the selector) and that every panel stays on screen.
+// localization forms, flags, currencies, popular countries first, the filter, focus out / Escape, the drawer (Escape
+// closes the selector before the modal drawer) and that every panel stays on screen.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -92,7 +92,7 @@ export default async ({engine}) => {
     .replace(/<script src=[^\n]*\n/g, '');
   const html = await engine.parseAndRender(bar, scope, {globals: scope});
   return `${productionRoot}
-${['component-list-menu.css', 'component-menu-drawer.css', 'plt-header-nav-compat.css'].map(sheet).join('\n')}
+${sheet('component-list-menu.css')}
 <script>document.documentElement.classList.add('js')</script>
 <div class="shopify-section section-header" id="stage">${html}</div>
 <button id="outside">Outside</button>
@@ -179,7 +179,7 @@ export async function verify({root}) {
       assert.equal(await isOpen(country), false, `${width}: Escape closes`);
       assert(await summary.evaluate((el) => el === document.activeElement), `${width}: focus returns`);
       assert.equal(await summary.getAttribute('aria-expanded'), 'false');
-      if (drawer) assert(await page.locator('#Details-menu-drawer-container').evaluate((el) => el.open), `${width}: drawer stays open`);
+      if (drawer) assert(await page.locator('#menu-drawer').evaluate((el) => el.open), `${width}: drawer stays open`);
 
       const language = details('Language');
       await summary.click();

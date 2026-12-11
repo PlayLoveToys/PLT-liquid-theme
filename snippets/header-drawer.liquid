@@ -1,202 +1,212 @@
 {% comment %}
-  Renders a header drawer menu for mobile and desktop.
+  Header menu drawer (mobile, and desktop with menu_type_desktop: drawer).
+
+  DS anatomy (WP-04, C22c): the Navbar modal drawer. <plt-navbar> drives a [data-plt-navbar-toggle] and a
+  dialog[data-plt-navbar-drawer] (showModal: focus trap, Escape, backdrop, page scroll lock, focus return). The menu is
+  a d-menu where the three Shopify levels nest as native `li > details > summary`, as in header-dropdown-menu.
+  `commandfor` / `command` open and close the dialog without JavaScript where the browser has invoker commands.
+  <header-drawer> (global.js) makes Escape close an open submenu or market selector before the drawer.
+  The current link is DaisyUI's active item; its label sits in a `text-neutral-content` span (see header-dropdown-menu).
 
   Usage:
   {% render 'header-drawer' %}
 {% endcomment %}
 
-<header-drawer data-breakpoint="{% if section.settings.menu_type_desktop == 'drawer' %}desktop{% else %}tablet{% endif %}">
-  <details id="Details-menu-drawer-container" class="menu-drawer-container">
-    <summary
-      class="header__icon header__icon--menu header__icon--summary plt-navbar__icon-action d-btn d-btn-ghost d-btn-square box-border"
-      aria-label="{{ 'sections.header.menu' | t }}"
+{%- liquid
+  assign menu_label = 'sections.header.menu' | t
+  assign close_label = 'accessibility.close' | t
+-%}
+
+<header-drawer>
+  <plt-navbar class="flex">
+    <button
+      type="button"
+      class="header__icon header__icon--menu plt-navbar__icon-action d-btn d-btn-ghost d-btn-square box-border"
+      aria-label="{{ menu_label | escape }}"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls="menu-drawer"
+      commandfor="menu-drawer"
+      command="show-modal"
+      data-plt-navbar-toggle
+      data-label-open="{{ menu_label | escape }}"
+      data-label-close="{{ close_label | escape }}"
     >
-      <span>
+      <span class="svg-wrapper">
         {{- 'icon-hamburger.svg' | inline_asset_content -}}
-        {{- 'icon-close.svg' | inline_asset_content -}}
       </span>
-    </summary>
-    <div id="menu-drawer" class="menu-drawer plt-surface-reset motion-reduce">
-      <div class="menu-drawer__inner-container">
-        <div class="menu-drawer__navigation-container">
-          <nav class="menu-drawer__navigation">
-            <ul class="menu-drawer__menu has-submenu list-menu d-menu w-full" role="list">
-              {%- for link in section.settings.menu.links -%}
-                <li>
-                  {%- if link.links != blank -%}
-                    <details id="Details-menu-drawer-menu-item-{{ forloop.index }}">
-                      <summary
-                        id="HeaderDrawer-{{ link.handle }}"
-                        class="menu-drawer__menu-item list-menu__item d-link d-link-hover focus-inset{% if link.child_active %} menu-drawer__menu-item--active{% endif %}"
+    </button>
+    {%- comment -%} No display utility on the dialog itself: it would show it while closed. {%- endcomment -%}
+    <dialog id="menu-drawer" class="plt-surface-reset" aria-label="{{ menu_label | escape }}" data-plt-navbar-drawer>
+      <div class="flex h-full flex-col overflow-y-auto">
+        <div class="flex p-2">
+          <button
+            type="button"
+            class="d-btn d-btn-ghost d-btn-square box-border min-h-11 min-w-11"
+            aria-label="{{ close_label | escape }}"
+            commandfor="menu-drawer"
+            command="close"
+            data-plt-navbar-drawer-close
+          >
+            <span class="inline-flex w-5">
+              {{- 'icon-close.svg' | inline_asset_content -}}
+            </span>
+          </button>
+        </div>
+        <nav aria-label="{{ menu_label | escape }}">
+          <ul class="d-menu box-border w-full theme-body-lg" role="list">
+            {%- for link in section.settings.menu.links -%}
+              <li>
+                {%- if link.links != blank -%}
+                  <details id="Details-menu-drawer-menu-item-{{ forloop.index }}">
+                    <summary id="HeaderDrawer-{{ link.handle }}" class="min-h-11 theme-body-lg">
+                      <span
+                        {%- if link.child_active %}
+                          class="underline underline-offset-4"
+                        {% endif %}
                       >
-                        {{ link.title | escape }}
-                        <span class="svg-wrapper">
-                          {{- 'icon-arrow.svg' | inline_asset_content -}}
-                        </span>
-                        <span class="svg-wrapper">
-                          {{- 'icon-caret.svg' | inline_asset_content -}}
-                        </span>
-                      </summary>
-                      <div
-                        id="link-{{ link.handle | escape }}"
-                        class="menu-drawer__submenu has-submenu plt-surface-reset motion-reduce"
-                        tabindex="-1"
-                      >
-                        <div class="menu-drawer__inner-submenu">
-                          <button class="menu-drawer__close-button d-link d-link-hover focus-inset" aria-expanded="true">
-                            <span class="svg-wrapper">
-                              {{- 'icon-arrow.svg' | inline_asset_content -}}
-                            </span>
-                            {{ link.title | escape }}
-                          </button>
-                          <ul class="menu-drawer__menu list-menu d-menu w-full" role="list" tabindex="-1">
-                            {%- for childlink in link.links -%}
-                              <li>
-                                {%- if childlink.links == blank -%}
-                                  <a
-                                    id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
-                                    href="{{ childlink.url }}"
-                                    class="menu-drawer__menu-item d-link d-link-hover list-menu__item focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
-                                    {% if childlink.current %}
-                                      aria-current="page"
-                                    {% endif %}
-                                  >
-                                    {{ childlink.title | escape }}
-                                  </a>
-                                {%- else -%}
-                                  <details id="Details-menu-drawer-{{ link.handle }}-{{ childlink.handle }}">
-                                    <summary
-                                      id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
-                                      class="menu-drawer__menu-item d-link d-link-hover list-menu__item focus-inset"
-                                    >
-                                      {{ childlink.title | escape }}
-                                      <span class="svg-wrapper">
-                                        {{- 'icon-arrow.svg' | inline_asset_content -}}
-                                      </span>
-                                      <span class="svg-wrapper">
-                                        {{- 'icon-caret.svg' | inline_asset_content -}}
-                                      </span>
-                                    </summary>
-                                    <div
-                                      id="childlink-{{ childlink.handle | escape }}"
-                                      class="menu-drawer__submenu has-submenu plt-surface-reset motion-reduce"
-                                    >
-                                      <button
-                                        class="menu-drawer__close-button d-link d-link-hover focus-inset"
-                                        aria-expanded="true"
-                                      >
-                                        <span class="svg-wrapper">
-                                          {{- 'icon-arrow.svg' | inline_asset_content -}}
-                                        </span>
-                                        {{ childlink.title | escape }}
-                                      </button>
-                                      <ul
-                                        class="menu-drawer__menu list-menu d-menu w-full"
-                                        role="list"
-                                        tabindex="-1"
-                                      >
-                                        {%- for grandchildlink in childlink.links -%}
-                                          <li>
-                                            <a
-                                              id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
-                                              href="{{ grandchildlink.url }}"
-                                              class="menu-drawer__menu-item d-link d-link-hover list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %}"
-                                              {% if grandchildlink.current %}
-                                                aria-current="page"
-                                              {% endif %}
-                                            >
-                                              {{ grandchildlink.title | escape }}
-                                            </a>
-                                          </li>
-                                        {%- endfor -%}
-                                      </ul>
-                                    </div>
-                                  </details>
-                                {%- endif -%}
-                              </li>
-                            {%- endfor -%}
-                          </ul>
-                        </div>
-                      </div>
-                    </details>
-                  {%- else -%}
-                    <a
-                      id="HeaderDrawer-{{ link.handle }}"
-                      href="{{ link.url }}"
-                      class="menu-drawer__menu-item list-menu__item d-link d-link-hover focus-inset{% if link.current %} menu-drawer__menu-item--active{% endif %}"
-                      {% if link.current %}
-                        aria-current="page"
-                      {% endif %}
-                    >
-                      {{ link.title | escape }}
-                    </a>
-                  {%- endif -%}
-                </li>
-              {%- endfor -%}
-            </ul>
-          </nav>
-          <div class="menu-drawer__utility-links">
-            {%- if shop.customer_accounts_enabled -%}
-              <a
-                href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
-                class="menu-drawer__account d-link d-link-hover medium-hide large-up-hide"
-                rel="nofollow"
-              >
-                {%- if section.settings.enable_customer_avatar -%}
-                  <account-icon>
-                    {%- if customer and customer.has_avatar? -%}
-                      {{ customer | avatar }}
-                    {%- else -%}
-                      <span class="svg-wrapper">
-                        {{- 'icon-account.svg' | inline_asset_content -}}
+                        {{- link.title | escape -}}
                       </span>
-                    {%- endif -%}
-                  </account-icon>
+                    </summary>
+                    <ul id="link-{{ link.handle | escape }}" role="list">
+                      {%- for childlink in link.links -%}
+                        <li>
+                          {%- if childlink.links == blank -%}
+                            <a
+                              id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
+                              href="{{ childlink.url }}"
+                              class="min-h-11 content-center theme-body-lg no-underline"
+                              {% if childlink.current %}
+                                aria-current="page"
+                              {% endif %}
+                            >
+                              {%- if childlink.current -%}
+                                <span class="text-neutral-content">{{ childlink.title | escape }}</span>
+                              {%- else -%}
+                                {{ childlink.title | escape }}
+                              {%- endif -%}
+                            </a>
+                          {%- else -%}
+                            <details id="Details-menu-drawer-{{ link.handle }}-{{ childlink.handle }}">
+                              <summary
+                                id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
+                                class="min-h-11 theme-body-lg"
+                              >
+                                <span
+                                  {%- if childlink.child_active %}
+                                    class="underline underline-offset-4"
+                                  {% endif %}
+                                >
+                                  {{- childlink.title | escape -}}
+                                </span>
+                              </summary>
+                              <ul id="childlink-{{ childlink.handle | escape }}" role="list">
+                                {%- for grandchildlink in childlink.links -%}
+                                  <li>
+                                    <a
+                                      id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+                                      href="{{ grandchildlink.url }}"
+                                      class="min-h-11 content-center theme-body-lg no-underline"
+                                      {% if grandchildlink.current %}
+                                        aria-current="page"
+                                      {% endif %}
+                                    >
+                                      {%- if grandchildlink.current -%}
+                                        <span class="text-neutral-content">{{ grandchildlink.title | escape }}</span>
+                                      {%- else -%}
+                                        {{ grandchildlink.title | escape }}
+                                      {%- endif -%}
+                                    </a>
+                                  </li>
+                                {%- endfor -%}
+                              </ul>
+                            </details>
+                          {%- endif -%}
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  </details>
                 {%- else -%}
-                  <span class="svg-wrapper">
-                    {{- 'icon-account.svg' | inline_asset_content -}}
-                  </span>
+                  <a
+                    id="HeaderDrawer-{{ link.handle }}"
+                    href="{{ link.url }}"
+                    class="min-h-11 content-center theme-body-lg no-underline"
+                    {% if link.current %}
+                      aria-current="page"
+                    {% endif %}
+                  >
+                    {%- if link.current -%}
+                      <span class="text-neutral-content">{{ link.title | escape }}</span>
+                    {%- else -%}
+                      {{ link.title | escape }}
+                    {%- endif -%}
+                  </a>
                 {%- endif -%}
-                {%- liquid
-                  if customer
-                    echo 'customer.account_fallback' | t
-                  else
-                    echo 'customer.log_in' | t
-                  endif
-                -%}
-              </a>
-            {%- endif -%}
-            {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
-              <div class="flex flex-wrap items-center gap-2 large-up-hide">
-                {%- if localization.available_countries.size > 1 -%}
-                  <details-disclosure>
-                    {%- render 'ds-market-selector',
-                      id: 'HeaderCountryMobile',
-                      show_country: true,
-                      show_language: false,
-                      detailed: true,
-                      placement: 'top-start',
-                      group: 'HeaderMarketMobile'
-                    -%}
-                  </details-disclosure>
-                {%- endif -%}
-                {%- if localization.available_languages.size > 1 -%}
-                  <details-disclosure>
-                    {%- render 'ds-market-selector',
-                      id: 'HeaderLanguageMobile',
-                      show_country: false,
-                      show_language: true,
-                      placement: 'top-start',
-                      group: 'HeaderMarketMobile'
-                    -%}
-                  </details-disclosure>
-                {%- endif -%}
-              </div>
-            {%- endif -%}
-            {%- render 'social-icons' -%}
-          </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+        <div class="mt-auto flex flex-col items-start gap-2 bg-base-200 p-4">
+          {%- if shop.customer_accounts_enabled -%}
+            <a
+              href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+              class="d-btn d-btn-ghost box-border min-h-11 gap-2 theme-body-lg no-underline medium-hide large-up-hide"
+              rel="nofollow"
+            >
+              {%- if section.settings.enable_customer_avatar -%}
+                <account-icon>
+                  {%- if customer and customer.has_avatar? -%}
+                    {{ customer | avatar }}
+                  {%- else -%}
+                    <span class="inline-flex w-5">
+                      {{- 'icon-account.svg' | inline_asset_content -}}
+                    </span>
+                  {%- endif -%}
+                </account-icon>
+              {%- else -%}
+                <span class="inline-flex w-5">
+                  {{- 'icon-account.svg' | inline_asset_content -}}
+                </span>
+              {%- endif -%}
+              {%- liquid
+                if customer
+                  echo 'customer.account_fallback' | t
+                else
+                  echo 'customer.log_in' | t
+                endif
+              -%}
+            </a>
+          {%- endif -%}
+          {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
+            <div class="flex flex-wrap items-center gap-2 large-up-hide">
+              {%- if localization.available_countries.size > 1 -%}
+                <details-disclosure>
+                  {%- render 'ds-market-selector',
+                    id: 'HeaderCountryMobile',
+                    show_country: true,
+                    show_language: false,
+                    detailed: true,
+                    placement: 'top-start',
+                    group: 'HeaderMarketMobile'
+                  -%}
+                </details-disclosure>
+              {%- endif -%}
+              {%- if localization.available_languages.size > 1 -%}
+                <details-disclosure>
+                  {%- render 'ds-market-selector',
+                    id: 'HeaderLanguageMobile',
+                    show_country: false,
+                    show_language: true,
+                    placement: 'top-start',
+                    group: 'HeaderMarketMobile'
+                  -%}
+                </details-disclosure>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          {%- render 'social-icons' -%}
         </div>
       </div>
-    </div>
-  </details>
+    </dialog>
+  </plt-navbar>
 </header-drawer>
