@@ -9,7 +9,9 @@
   The current link is DaisyUI's active item; its label sits in a `text-neutral-content` span (see header-dropdown-menu).
 
   Usage:
-  {% render 'header-drawer' %}
+  {% render 'header-drawer', class: drawer_class %}
+
+  - class: {String} Grid placement and visibility of the toggle, decided by header.liquid
 {% endcomment %}
 
 {%- liquid
@@ -17,7 +19,7 @@
   assign close_label = 'accessibility.close' | t
 -%}
 
-<header-drawer>
+<header-drawer{% if class != blank %} class="{{ class }}"{% endif %}>
   <plt-navbar class="flex">
     <button
       type="button"
@@ -150,11 +152,11 @@
           {%- if shop.customer_accounts_enabled -%}
             <a
               href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
-              class="d-btn d-btn-ghost box-border min-h-11 gap-2 theme-body-lg no-underline medium-hide large-up-hide"
+              class="d-btn d-btn-ghost box-border min-h-11 gap-2 theme-body-lg no-underline min-[750px]:hidden"
               rel="nofollow"
             >
               {%- if section.settings.enable_customer_avatar -%}
-                <account-icon>
+                <account-icon class="flex">
                   {%- if customer and customer.has_avatar? -%}
                     {{ customer | avatar }}
                   {%- else -%}

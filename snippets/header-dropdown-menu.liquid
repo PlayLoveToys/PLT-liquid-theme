@@ -21,7 +21,7 @@
   assign caret = 'icon-caret.svg' | inline_asset_content | replace: 'class="icon icon-caret"', caret_classes
 -%}
 
-<nav class="header__inline-menu" aria-label="{{ 'sections.header.menu' | t | escape }}">
+<nav class="header__inline-menu{% if class != blank %} {{ class }}{% endif %}" aria-label="{{ 'sections.header.menu' | t | escape }}">
   <ul class="m-0 flex flex-nowrap list-none items-center p-0" role="list">
     {%- for link in section.settings.menu.links -%}
       <li>

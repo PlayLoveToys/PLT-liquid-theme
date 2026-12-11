@@ -36,7 +36,7 @@
       bubble = document.createElement('div');
       bubble.className = BUBBLE_CLASS;
       bubble.setAttribute('data-header-cart-count', '');
-      bubble.innerHTML = `<span aria-hidden="true" data-header-cart-count-value></span><span class="visually-hidden" data-header-cart-count-a11y></span>`;
+      bubble.innerHTML = `<span aria-hidden="true" data-header-cart-count-value></span><span class="sr-only" data-header-cart-count-a11y></span>`;
       root.appendChild(bubble);
     }
 

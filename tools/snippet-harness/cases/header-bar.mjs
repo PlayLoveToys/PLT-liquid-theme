@@ -44,9 +44,18 @@ const variants = {
   'centre-nomenu': {settings: {logo_position: 'top-center', menu: null}},
   'empty-cart': {cart: 0},
   'full-cart': {cart: 120},
+  // C22dc: the grid and logo layouts.
+  'top-left': {settings: {logo_position: 'top-left'}, logo: true},
+  'middle-left': {logo: true},
+  'middle-center': {settings: {logo_position: 'middle-center'}, logo: true},
+  'top-center': {settings: {logo_position: 'top-center'}, logo: true},
+  'drawer-type': {settings: {menu_type_desktop: 'drawer'}, logo: true},
+  'mobile-left': {settings: {mobile_logo_position: 'left'}, logo: true},
+  reduce: {settings: {sticky_header_type: 'reduce-logo-size', show_line_separator: true}, logo: true},
+  home: {logo: true, index: true},
 };
 
-const scope = (menuType, {settings = {}, cart = 3} = {}) => ({
+const scope = (menuType, {settings = {}, cart = 3, logo = false, index = false} = {}) => ({
   section: {
     id: 'header-harness',
     blocks: [],
@@ -65,10 +74,15 @@ const scope = (menuType, {settings = {}, cart = 3} = {}) => ({
       ...settings,
     },
   },
-  settings: {predictive_search_enabled: false, inputs_shadow_vertical_offset: 0},
+  settings: {
+    predictive_search_enabled: false,
+    inputs_shadow_vertical_offset: 0,
+    logo: logo ? {aspect_ratio: 4, alt: 'Logo'} : null,
+    logo_width: 130,
+  },
   shop: {name: 'Play Love Toys', customer_accounts_enabled: true},
   routes: {root_url: '/', cart_url: '/cart', search_url: '/search', account_login_url: '/account/login'},
-  request: {page_type: 'page'},
+  request: {page_type: index ? 'index' : 'page'},
   search: {terms: ''},
   cart: {item_count: cart},
   localization: {
@@ -103,6 +117,12 @@ const sheet = (file) => `<style data-source="${file}">${read(`assets/${file}`)}<
 export default async ({engine}) => {
   engine.registerFilter('inline_asset_content', (file) => read(path.join('assets', file)).trim());
   engine.registerFilter('stylesheet_tag', () => '');
+  const logoSrc = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="260" height="65"/>');
+  engine.registerFilter('image_url', () => logoSrc);
+  engine.registerFilter('image_tag', (url, ...args) => {
+    const options = Object.fromEntries(args.filter(Array.isArray));
+    return `<img src="${url}" class="${options.class}" width="${options.width}" height="${options.height}" alt="${options.alt}">`;
+  });
 
   const source = read('sections/header.liquid');
   const bar = source
@@ -168,6 +188,99 @@ function verifyIconShell(root) {
   const [, liquid] = source('sections/header.liquid').match(/<div\n\s*class="([^"]*)"\n\s*data-header-cart-count\n/);
   const [, script] = source('assets/header-cart-bubble.js').match(/const BUBBLE_CLASS =\s*'([^']*)';/);
   assert.equal(script, liquid, 'a bubble created by header-cart-bubble.js matches the server-rendered one');
+}
+
+// C22dc: grid, logo and drawer placement come from utilities in the section, not from base.css.
+const DESKTOP_LAYOUTS = [
+  // [variant, grid areas, logo placement, menu row]
+  ['middle-left', '"heading navigation icons"', 'left', 'inline'],
+  ['top-left', '"heading icons" "navigation navigation"', 'left', 'below'],
+  ['middle-center', '"navigation heading icons"', 'centre', 'inline'],
+  ['top-center', '"left-icons heading icons" "navigation navigation navigation"', 'centre', 'below'],
+  ['drawer-type', '"navigation heading icons"', null, null],
+];
+
+async function verifyLayouts(browser, url) {
+  const page = await browser.newPage({viewport: {width: 1440, height: 800}, reducedMotion: 'reduce'});
+  const load = async (name, width) => {
+    await page.setViewportSize({width, height: 800});
+    await page.goto('about:blank');
+    await page.goto(`${url}#${name}`);
+  };
+  const measure = () =>
+    page.evaluate(() => {
+      const header = document.querySelector('#stage .header');
+      const style = getComputedStyle(header);
+      const box = (selector) => {
+        const el = document.querySelector(`#stage ${selector}`);
+        if (!el || !el.checkVisibility()) return null;
+        const {left, right, top, bottom, width} = el.getBoundingClientRect();
+        return {left, right, top, bottom, width, centreX: left + width / 2};
+      };
+      return {
+        areas: style.gridTemplateAreas,
+        padding: [style.paddingTop, style.paddingLeft].map(parseFloat),
+        root: parseFloat(getComputedStyle(document.documentElement).fontSize),
+        header: box('.header'),
+        logo: box('.header a[href="/"] img'),
+        nav: box('.header .header__inline-menu'),
+        drawer: box('header-drawer'),
+        border: getComputedStyle(document.querySelector('#stage .header-wrapper')).borderBottomWidth,
+        overflow: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+
+  for (const [name, areas, logo, menuRow] of DESKTOP_LAYOUTS) {
+    await load(name, 1440);
+    const m = await measure();
+    const tag = `${name} 1440px`;
+    assert.equal(m.areas, areas, `${tag}: grid areas`);
+    assert.equal(m.overflow, 0, `${tag}: no horizontal overflow`);
+    assert.equal(m.padding[0], 20, `${tag}: padding_top setting`);
+    assert(Math.abs(m.padding[1] - 3 * m.root) < 0.1, `${tag}: side padding follows the root scale, got ${m.padding[1]}`);
+    if (logo === 'left') assert(m.logo.left < 80, `${tag}: logo on the left, got ${m.logo.left}`);
+    if (logo === 'centre') assert(Math.abs(m.logo.centreX - m.header.centreX) < 2, `${tag}: logo centred, got ${m.logo.centreX}`);
+    if (menuRow === 'inline') assert(m.nav.top < m.logo.bottom && m.nav.bottom > m.logo.top, `${tag}: menu on the logo row`);
+    if (menuRow === 'below') assert(m.nav.top >= m.logo.bottom, `${tag}: menu below the logo`);
+    assert.equal(Boolean(m.drawer), name === 'drawer-type', `${tag}: menu toggle`);
+    // An open modal drawer stays rendered: inside display: none it would leave the page inert.
+    const display = await page.$eval('#stage header-drawer', (el) => {
+      el.querySelector('dialog').showModal();
+      return getComputedStyle(el).display;
+    });
+    assert.notEqual(display, 'none', `${tag}: open drawer stays rendered`);
+  }
+
+  for (const [name, side] of [['middle-left', 'centre'], ['top-center', 'centre'], ['mobile-left', 'left']]) {
+    await load(name, 375);
+    const m = await measure();
+    const tag = `${name} 375px`;
+    assert.equal(m.areas, '"left-icons heading icons"', `${tag}: grid areas`);
+    assert.equal(m.overflow, 0, `${tag}: no horizontal overflow`);
+    assert.deepEqual(m.padding, [13, 30], `${tag}: padding`);
+    assert.equal(m.nav, null, `${tag}: inline menu hidden`);
+    assert(m.drawer.left < m.logo.left, `${tag}: menu toggle before the logo`);
+    // The icon column is wider than its 1fr share on phones, so the logo sits a few px left of the middle.
+    if (side === 'centre') assert(Math.abs(m.logo.centreX - m.header.centreX) < 8, `${tag}: logo centred, got ${m.logo.centreX}`);
+    if (side === 'left') assert(m.logo.left - m.drawer.right < 12, `${tag}: logo next to the toggle, got ${m.logo.left}`);
+  }
+
+  await load('home', 1440);
+  assert.equal(await page.locator('#stage h1 a[href="/"] img').count(), 1, 'home: the logo sits in the h1');
+  assert((await measure()).logo.left < 80, 'home: logo on the left');
+
+  // reduce-logo-size: the logo shrinks to 75% once sticky-header.js marks the section; the separator follows the setting.
+  await load('reduce', 1440);
+  const full = await measure();
+  assert.equal(full.border, '1px', 'separator line');
+  await page.$eval('#stage .section-header', (el) => el.classList.add('scrolled-past-header'));
+  await page.waitForFunction(
+    (width) => document.querySelector('#stage .header a[href="/"] img').getBoundingClientRect().width < width * 0.8,
+    full.logo.width,
+  );
+  await load('middle-left', 1440);
+  assert.equal((await measure()).border, '0px', 'no separator line');
+  await page.close();
 }
 
 // One search toggle per layout: [menu type or variant, width, side]. A centred logo without a menu has none below
@@ -245,8 +358,23 @@ async function verifyIconsAndSearch(browser, url) {
   await page.close();
 }
 
+// C22dc: no header grid, logo or menu rules left in base.css, and no raw <style> in the section.
+function verifyShell(root) {
+  const source = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+  assert.doesNotMatch(
+    source('assets/base.css'),
+    /\.header(?![\w-])(?!\s+predictive-search)|\.header--|\.header__heading|\.header__inline-menu|\.header-wrapper|drawer-menu|header-drawer|account-icon/,
+    'base.css: no header grid or logo rules',
+  );
+  const header = source('sections/header.liquid');
+  assert.doesNotMatch(header, /<style\b/, 'header.liquid: no raw <style>');
+  const registry = JSON.parse(source('docs/ds-migration-registry.json'));
+  assert.equal(registry.components.find(({id}) => id === 'header').status, 'migrated');
+}
+
 export async function verify({root}) {
   verifyHeaderSheets(root);
+  verifyShell(root);
   verifyIconShell(root);
   // R20/R21: Dawn's cart icons are retired. snippets/icon-accordion.liquid builds file names from the merchant's icon
   // setting (cart_empty -> icon-cart-empty.svg, cart -> icon-cart.svg), so no section or block may offer those values.
@@ -267,6 +395,7 @@ export async function verify({root}) {
   const url = pathToFileURL(harnessOutPath(root, CASE)).href;
   try {
     await verifyIconsAndSearch(browser, url);
+    await verifyLayouts(browser, url);
     for (const type of ['mega', 'dropdown']) {
       for (const width of [375, 768, 990, 1440]) {
         const tag = `${type} ${width}px`;

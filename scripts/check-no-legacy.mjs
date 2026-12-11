@@ -115,9 +115,10 @@ const DAWN_IN_MULTICOLUMN = new RegExp(
 );
 const GUARDED_FILES = {
   // C22b: country and language selectors on ds-market-selector. C22da: no Dawn sheet or menu CSS in the section.
-  // C22db: cart bubble and search drawer on DS classes (header stays partial until C22dc).
+  // C22db: cart bubble and search drawer on DS classes. C22dc: grid and logo in utilities; no raw <style>, Dawn
+  // page-width / heading / visibility classes or header BEM modifiers.
   'sections/header.liquid':
-    /<localization-form\b|render\s+['"](?:country|language)-localization['"]|<link\s[^>]*rel="stylesheet"|stylesheet_tag|(?<![\w-])\.list-menu|(?<![\w-])cart-count-bubble(?![\w-])/,
+    /<localization-form\b|render\s+['"](?:country|language)-localization['"]|<link\s[^>]*rel="stylesheet"|stylesheet_tag|<style\b|(?<![\w-])(?:\.list-menu|cart-count-bubble|page-width|header__heading[\w-]*|header--[a-z][\w-]*|drawer-menu|small-hide|medium-hide|large-up-hide|visually-hidden|focus-inset|motion-reduce|(?<![<\/])h[0-6](?=["' ]))(?![\w-])/,
   'snippets/header-search.liquid': /search-modal__|modal__(?:content|toggle|close-button)(?![\w-])|(?:section|component)-[\w-]+\.css/,
   // C22c: DS Navbar modal drawer and d-menu, never the Dawn drawer classes.
   'snippets/header-drawer.liquid': /<localization-form\b|render\s+['"](?:country|language)-localization['"]|<menu-drawer\b|menu-drawer__|list-menu|(?<![\w-])link--text(?![\w-])|(?:section|component)-[\w-]+\.css/,
