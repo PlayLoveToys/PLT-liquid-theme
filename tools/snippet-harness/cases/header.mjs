@@ -131,7 +131,6 @@ export default async ({engine}) => {
 
   const extraStyles = [
     'base.css',
-    'component-list-menu.css',
     'theme.css',
   ]
     .map((f) => readCss(f))

@@ -114,8 +114,10 @@ const DAWN_IN_MULTICOLUMN = new RegExp(
   `${DAWN_IN_MIGRATED.source}|<slider-component|slider-counter|aria-disabled|class="[^"]*(?<![\\w-])(?:page-width|scroll-trigger|animate--[\\w-]+|rte|inline-richtext|h0|hxl|hxxl)(?=[\\s"])`,
 );
 const GUARDED_FILES = {
-  // C22b: country and language selectors on ds-market-selector (header stays partial until C22d).
-  'sections/header.liquid': /<localization-form\b|render\s+['"](?:country|language)-localization['"]/,
+  // C22b: country and language selectors on ds-market-selector. C22da: no Dawn sheet or menu CSS in the section
+  // (header stays partial until C22dc).
+  'sections/header.liquid':
+    /<localization-form\b|render\s+['"](?:country|language)-localization['"]|<link\s[^>]*rel="stylesheet"|stylesheet_tag|(?<![\w-])\.list-menu/,
   // C22c: DS Navbar modal drawer and d-menu, never the Dawn drawer classes.
   'snippets/header-drawer.liquid': /<localization-form\b|render\s+['"](?:country|language)-localization['"]|<menu-drawer\b|menu-drawer__|list-menu|(?<![\w-])link--text(?![\w-])|(?:section|component)-[\w-]+\.css/,
   'sections/footer.liquid': /(?:section-footer|component-(?:newsletter|list-menu|list-social|list-payment))\.css|field__|list-menu__item|plt-gradient-background|<localization-form\b|render\s+['"](?:country|language)-localization['"]/,

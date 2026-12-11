@@ -106,7 +106,6 @@ export default async ({engine}) => {
   const dropdown = await render('dropdown');
 
   return `${productionRoot}
-${sheet('component-list-menu.css')}
 <template id="mega"><div class="shopify-section section-header">${mega}</div></template>
 <template id="dropdown"><div class="shopify-section section-header">${dropdown}</div></template>
 <div id="stage"></div>
@@ -118,7 +117,32 @@ ${sheet('component-list-menu.css')}
 </script>`;
 };
 
+// C22da: the header loads no Dawn sheet, and the price sheet it used to load site-wide goes with its consumers.
+function verifyHeaderSheets(root) {
+  const source = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+  const header = source('sections/header.liquid');
+  assert.doesNotMatch(header, /rel="stylesheet"|stylesheet_tag/, 'header.liquid loads no sheet');
+  assert.doesNotMatch(header, /component-(?:list-menu|price)\.css|\.list-menu/, 'header.liquid: no Dawn menu or price CSS');
+
+  const layout = source('layout/theme.liquid');
+  const priceOnSearch =
+    /if settings\.predictive_search_enabled and template\.name == 'search' -%\}\s*<link[^>]*'component-price\.css'[^>]*>\s*\{%- endif -%\}\s*\{% sections 'header-group' %\}/;
+  assert.match(layout, priceOnSearch, 'search template: price sheet for the Dawn predictive search, before the header');
+  assert.equal(layout.match(/'component-price\.css'/g).length, 1, 'the layout loads the price sheet only there');
+  assert.match(source('sections/main-order.liquid'), /'component-price\.css'[^\n]*\n[^\n]*'customer\.css'/, 'order page: .unit-price sheet');
+
+  // Every section that renders a snippet with Dawn price classes still loads their sheet.
+  for (const file of ['featured-collection', 'main-collection', 'main-collection-sanity', 'quick-order-list']) {
+    assert.match(source(`sections/${file}.liquid`), /'component-price\.css'/, file);
+  }
+
+  const base = source('assets/base.css');
+  assert.doesNotMatch(base, /\.header__(?:menu(?![\w-])|menu-item|active-menu-item|submenu)|\.list-menu/, 'base.css: dead menu rules');
+  assert.match(base, /\.global-settings-popup\s*\{/, 'base.css keeps the quick add popup rule');
+}
+
 export async function verify({root}) {
+  verifyHeaderSheets(root);
   // R20/R21: Dawn's cart icons are retired. snippets/icon-accordion.liquid builds file names from the merchant's icon
   // setting (cart_empty -> icon-cart-empty.svg, cart -> icon-cart.svg), so no section or block may offer those values.
   assertRetiredAsset(root, 'icon-cart-empty.svg');

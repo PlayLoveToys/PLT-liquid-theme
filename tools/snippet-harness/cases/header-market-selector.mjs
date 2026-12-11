@@ -92,7 +92,6 @@ export default async ({engine}) => {
     .replace(/<script src=[^\n]*\n/g, '');
   const html = await engine.parseAndRender(bar, scope, {globals: scope});
   return `${productionRoot}
-${sheet('component-list-menu.css')}
 <script>document.documentElement.classList.add('js')</script>
 <div class="shopify-section section-header" id="stage">${html}</div>
 <button id="outside">Outside</button>
