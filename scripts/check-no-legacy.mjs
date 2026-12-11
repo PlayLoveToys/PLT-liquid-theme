@@ -82,6 +82,9 @@ const RETIRED_ASSET_FILENAMES = [
   'component-localization-form.css',
   // R28: Dawn 3D model badge icon of the gallery thumbnails, without consumers since C12c.
   'icon-3d-model.svg',
+  // C22c: the Dawn header drawer sheet and its compat sheet (EX-2); the drawer is the DS Navbar modal drawer.
+  'component-menu-drawer.css',
+  'plt-header-nav-compat.css',
 ];
 
 const SKIP_DIR_NAMES = new Set([
@@ -113,7 +116,8 @@ const DAWN_IN_MULTICOLUMN = new RegExp(
 const GUARDED_FILES = {
   // C22b: country and language selectors on ds-market-selector (header stays partial until C22d).
   'sections/header.liquid': /<localization-form\b|render\s+['"](?:country|language)-localization['"]/,
-  'snippets/header-drawer.liquid': /<localization-form\b|render\s+['"](?:country|language)-localization['"]/,
+  // C22c: DS Navbar modal drawer and d-menu, never the Dawn drawer classes.
+  'snippets/header-drawer.liquid': /<localization-form\b|render\s+['"](?:country|language)-localization['"]|<menu-drawer\b|menu-drawer__|list-menu|(?<![\w-])link--text(?![\w-])|(?:section|component)-[\w-]+\.css/,
   'sections/footer.liquid': /(?:section-footer|component-(?:newsletter|list-menu|list-social|list-payment))\.css|field__|list-menu__item|plt-gradient-background|<localization-form\b|render\s+['"](?:country|language)-localization['"]/,
   'snippets/social-icons.liquid': /list-social/,
   // C12c: the DS Product Gallery adapter, never the Dawn gallery or media classes.

@@ -2,8 +2,8 @@
 //
 // Renders the real snippet (snippets/header-dropdown-menu.liquid) inside the production header shell
 // (`header-wrapper plt-gradient-surface`), with the production cascade: base.css in @layer legacy
-// (render.mjs) and component-list-menu.css unlayered, as header.liquid loads it (C22a: the bar no longer
-// needs plt-header-nav-compat.css). Checks the Dawn dropdown classes and the `.header__menu-item.link--text` adapter are gone, the
+// (render.mjs) and component-list-menu.css unlayered, as header.liquid loads it. Checks the Dawn dropdown classes
+// and the `.header__menu-item.link--text` adapter are gone, the
 // Shopify ids and aria-current are kept, and then drives the production behaviour (details-disclosure.js
 // `<header-menu>` and the global.js `[id^="Details-"] summary` wiring) with pointer and keyboard.
 import assert from 'node:assert/strict';

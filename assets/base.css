@@ -2332,10 +2332,6 @@ input[type='checkbox'] {
   top: calc(-1 * var(--header-height));
 }
 
-.shopify-section-header-hidden.menu-open {
-  top: 0;
-}
-
 .section-header.animate {
   transition: top 0.15s ease-out;
 }
@@ -2575,17 +2571,6 @@ input[type='checkbox'] {
   margin-right: -1.2rem;
 }
 
-.header__icon--menu[aria-expanded='true']::before {
-  content: '';
-  top: 100%;
-  left: 0;
-  height: calc(var(--viewport-height, 100vh) - (var(--header-bottom-position, 100%)));
-  width: 100%;
-  display: block;
-  position: absolute;
-  background: rgba(var(--color-foreground), 0.5);
-}
-
 .header__icon--account shop-user-avatar {
   --shop-avatar-size: 2.8rem;
 }
@@ -2603,10 +2588,6 @@ account-icon {
 }
 
 /* Search */
-menu-drawer+.header__search {
-  display: none;
-}
-
 .header>.header__search {
   grid-area: left-icons;
   justify-self: start;
@@ -2723,32 +2704,6 @@ details[open] .modal-overlay::after {
     position: initial;
     margin-left: 0.5rem;
   }
-}
-
-/* Header menu drawer */
-.header__icon--menu .icon {
-  display: block;
-  position: absolute;
-  opacity: 1;
-  transform: scale(1);
-  transition: transform 150ms ease, opacity 150ms ease;
-}
-
-details:not([open])>.header__icon--menu .icon-close,
-details[open]>.header__icon--menu .icon-hamburger {
-  visibility: hidden;
-  opacity: 0;
-  transform: scale(0.8);
-}
-
-.js details[open]:not(.menu-opening)>.header__icon--menu .icon-close {
-  visibility: hidden;
-}
-
-.js details[open]:not(.menu-opening)>.header__icon--menu .icon-hamburger {
-  visibility: visible;
-  opacity: 1;
-  transform: scale(1.07);
 }
 
 .js details>.header__submenu {

@@ -1,5 +1,4 @@
 <link rel="stylesheet" href="{{ 'component-list-menu.css' | asset_url }}" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ 'component-menu-drawer.css' | asset_url }}" media="print" onload="this.media='all'">
 
 {%- comment -%}
   C21: the header search no longer renders snippets/price.liquid. The sheet still reaches product cards in
@@ -15,6 +14,10 @@
     margin-left: -1.2rem;
   }
 
+  header-drawer shop-user-avatar {
+    --shop-avatar-size: 2.4rem;
+  }
+
   {%- if section.settings.sticky_header_type == 'reduce-logo-size' -%}
     .scrolled-past-header .header__heading-logo-wrapper {
       width: 75%;
@@ -23,15 +26,12 @@
 
   {%- if section.settings.menu_type_desktop != "drawer" -%}
     @media screen and (min-width: 990px) {
-      header-drawer {
+      /* An open modal drawer stays rendered: inside display: none it would leave the page inert. */
+      header-drawer:not(:has(dialog[open])) {
         display: none;
       }
     }
   {%- endif -%}
-
-  .menu-drawer-container {
-    display: flex;
-  }
 
   .list-menu {
     list-style: none;
@@ -92,8 +92,6 @@
     }
   }
 {%- endstyle -%}
-
-{{ 'plt-header-nav-compat.css' | asset_url | stylesheet_tag }}
 
 <script src="{{ 'sticky-header.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'header-cart-bubble.js' | asset_url }}" defer="defer"></script>

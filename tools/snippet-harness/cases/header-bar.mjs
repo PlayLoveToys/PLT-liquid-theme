@@ -4,7 +4,7 @@
 // types, with the production cascade: base.css in @layer legacy (render.mjs), then the sheets and inline styles the
 // section and layout/theme.liquid load unlayered, and the production root scale. Checks that icon actions use
 // `plt-navbar__icon-action`, that triggers no longer carry Dawn's header__menu-item classes, and the resulting
-// geometry on mobile, tablet and desktop. The drawer keeps Dawn until C22c.
+// geometry on mobile, tablet and desktop. The drawer itself is covered by header-drawer (C22c).
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -106,7 +106,7 @@ export default async ({engine}) => {
   const dropdown = await render('dropdown');
 
   return `${productionRoot}
-${['component-list-menu.css', 'component-menu-drawer.css', 'plt-header-nav-compat.css'].map(sheet).join('\n')}
+${sheet('component-list-menu.css')}
 <template id="mega"><div class="shopify-section section-header">${mega}</div></template>
 <template id="dropdown"><div class="shopify-section section-header">${dropdown}</div></template>
 <div id="stage"></div>
@@ -132,10 +132,6 @@ export async function verify({root}) {
       assert.doesNotMatch(source, /"(?:value|default|icon(?:_\d+)?)"\s*:\s*"cart"|\bicon:\s*['"]cart['"]/, `${dir}/${file}`);
     }
   }
-
-  // Nothing of the bar is left in the compat sheet: it only serves the Dawn drawer until C22c.
-  const compat = fs.readFileSync(path.join(root, 'assets/plt-header-nav-compat.css'), 'utf8');
-  assert.doesNotMatch(compat, /header__|icon-caret|localization|\.header\b/);
 
   const {chromium} = await import('playwright');
   const browser = await chromium.launch({headless: true});
