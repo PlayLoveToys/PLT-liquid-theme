@@ -116,3 +116,40 @@ Commit: `b16d66dcd5af33d32156e89ca6f2f5685c4f6984` (`dev-ai`, PR #137 merged). P
 | `check:plt`, `check:theme-css`, `check:tailwind-arbitrary`, `check:theme-check`, `test:harness` | no ejecutables en este entorno (requieren `npm ci`: DS privado, tailwind, @shopify/cli, liquidjs) | en CI del PR |
 
 WO-001 sigue parcial: falta la clasificación semántica completa, la revisión manual de dinámicos/app blocks y la evidencia de Preview antes de marcar `inventory_complete: true`.
+
+## Inventario recalculado sobre HEAD — ciclo C00 (2026-12-11)
+
+Commit: `8fbbcd88da049f673b724e23e0e842a10d1411f8` (`dev-ai`). Pin DS: `f6a38ecfbbda4b59eb44312ea532f376d79b0685`. Ejecución local con `node scripts/inventory-ds.mjs` (stdlib, sin dependencias instaladas); self-test PASS. Grafo JSON válido.
+
+### Métricas estáticas (delta vs. C00 2026-12-05 sobre b16d66d, 470 archivos)
+
+| Métrica | C00 (b16d66d) | C00 (8fbbcd8) |
+|---|---:|---:|
+| Archivos en raíces del escáner (assets/blocks/config/layout/sections/snippets/styles/templates) | 470 | 444 |
+| assets / blocks / config / layout / sections / snippets / styles / templates | 201 / 36 / 2 / 2 / 64 / 115 / 3 / 47 | 164 / 36 / 2 / 2 / 65 / 126 / 3 / 46 |
+| Aristas resueltas | 742 | 715 |
+| Rutas candidatas alcanzables | 331 | 323 |
+| Referenciadas sin raíz alcanzable | 16 | 14 |
+| Sin referencia literal | 123 | 107 |
+| Referencias no resueltas | 0 | 0 |
+| Entradas dinámicas/ambiguas | 134 | 133 |
+
+- Entradas dinámicas por tipo (133): bloques de sección `blocks` 96, theme/app blocks 19, `render` dinámico 11, import externo/paquete 4, `asset_url` 2, `inline_asset_content` 1.
+- Liquid candidato alcanzable de sections/snippets/blocks: 165 archivos. Señales heurísticas: 86 solo DS, 13 ambas, 4 solo Dawn, 62 sin señal. Los contadores de señal no prueban conformidad.
+- CSS candidato alcanzable: 42 bajo `assets/` + `styles/global.css` (43 en total). Consumidores directos más altos: `blocks/breadcrumb.liquid` (29), `sections/custom_section.liquid` (29), `snippets/_plt-surface.liquid` (26), `assets/plt-web-components.bundle.js` (15), `sections/collection-list.liquid` y `sections/featured-collection.liquid` (12 cada uno).
+- `styles/plt/variant-picker.css` y `styles/plt/web-components.css` siguen sin referencia literal (se cargan desde el bundle/sincronización, no por import Liquid).
+- Consumidores de las fichas del [registro](ds-migration-registry.json) recalculados desde el grafo (61 fichas; 6 actualizadas: product-card, location-map, product-detail-price, main-password-header, main-password-footer, section-wrapper). Quince secciones no tienen referencia literal y quedan marcadas como seleccionables desde el editor: `aa-email-signup`, `aa-newsletter`, `blog-mansory`, `collapsible-content`, `custom-liquid`, `featured-product`, `image-with-text`, `multirow`, `pickup-availability`, `plt-predictive-search-results`, `predictive-search`, `quick-order-list`, `rich-text`, `slideshow`, `video`.
+
+### Duración de los gates medida en esta sesión (Node 22.23.5, árbol descargado de la API de GitHub)
+
+| Gate | Resultado | Duración |
+|---|---|---:|
+| `inventory:ds --self-test` | PASS | ~0.12 s |
+| `inventory:ds` (grafo completo) | JSON válido, 444 archivos | ~0.26 s |
+| `check:theme-schemas` | ok | ~0.37 s |
+| `test:templates:ci` | OK 42/42 | ~0.13 s |
+| `check:no-legacy` | ok | ~0.25 s |
+| `check:branch-flow --self-test` | ok | ~0.11 s |
+| `check:plt`, `check:theme-css`, `check:tailwind-arbitrary`, `check:theme-check`, `test:harness` | no ejecutables en este entorno (requieren `npm ci`: DS privado, tailwind, @shopify/cli, liquidjs) | en CI del PR |
+
+WO-001 sigue parcial: falta la clasificación semántica completa, la revisión manual de dinámicos/app blocks y la evidencia de Preview antes de marcar `inventory_complete: true`.
