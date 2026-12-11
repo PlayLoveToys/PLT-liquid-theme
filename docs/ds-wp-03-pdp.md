@@ -184,6 +184,8 @@ R27 (2026-12-08): `assets/icon-share.svg` deleted (no consumers). The share butt
 
 R28 (2026-12-11): `assets/icon-3d-model.svg` deleted (no consumers since C12c removed the Dawn thumbnails). No icon setting offers `3d_model`; the `pdp-gallery-media` harness asserts the retirement.
 
+R29 (2026-12-11): `assets/icon-zoom.svg` deleted (no consumers since C12c removed the Dawn media modal opener). No icon setting offers `zoom`; the same harness asserts the retirement.
+
 C13e (2026-12-11): complementary products over several pages on the DS Carousel with the page indicator of `pagination_style`; `assets/component-complementary-products.css` deleted. Of 3.5, only the blocks and the PDP shell listed above remain.
 
 ## WP-03.4 — Layout modes and legacy gallery retirement (cycle C12c, 2026-12-11)
