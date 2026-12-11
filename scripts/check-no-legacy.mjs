@@ -76,6 +76,10 @@ const RETIRED_ASSET_FILENAMES = [
   'media-gallery.js',
   'product-modal.js',
   'magnify.js',
+  // C22b: Dawn localization forms, without consumers (header, drawer and footer render ds-market-selector).
+  'localization-form.js',
+  'localization-country-flags.js',
+  'component-localization-form.css',
   // R28: Dawn 3D model badge icon of the gallery thumbnails, without consumers since C12c.
   'icon-3d-model.svg',
 ];
@@ -107,6 +111,9 @@ const DAWN_IN_MULTICOLUMN = new RegExp(
   `${DAWN_IN_MIGRATED.source}|<slider-component|slider-counter|aria-disabled|class="[^"]*(?<![\\w-])(?:page-width|scroll-trigger|animate--[\\w-]+|rte|inline-richtext|h0|hxl|hxxl)(?=[\\s"])`,
 );
 const GUARDED_FILES = {
+  // C22b: country and language selectors on ds-market-selector (header stays partial until C22d).
+  'sections/header.liquid': /<localization-form\b|render\s+['"](?:country|language)-localization['"]/,
+  'snippets/header-drawer.liquid': /<localization-form\b|render\s+['"](?:country|language)-localization['"]/,
   'sections/footer.liquid': /(?:section-footer|component-(?:newsletter|list-menu|list-social|list-payment))\.css|field__|list-menu__item|plt-gradient-background|<localization-form\b|render\s+['"](?:country|language)-localization['"]/,
   'snippets/social-icons.liquid': /list-social/,
   // C12c: the DS Product Gallery adapter, never the Dawn gallery or media classes.

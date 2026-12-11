@@ -166,32 +166,30 @@
                 -%}
               </a>
             {%- endif -%}
-            {%- if localization.available_countries or localization.available_languages -%}
-              <div class="menu-drawer__localization header-localization">
-                {%- if localization.available_countries and localization.available_countries.size > 1 -%}
-                  <localization-form>
-                    {%- form 'localization', id: 'HeaderCountryMobileForm', class: 'localization-form' -%}
-                      <div>
-                        <h2 class="visually-hidden" id="HeaderCountryMobileLabel">
-                          {{ 'localization.country_label' | t }}
-                        </h2>
-                        {%- render 'country-localization', localPosition: 'HeaderCountryMobile' -%}
-                      </div>
-                    {%- endform -%}
-                  </localization-form>
-                {% endif %}
-
-                {%- if localization.available_languages and localization.available_languages.size > 1 -%}
-                  <localization-form>
-                    {%- form 'localization', id: 'HeaderLanguageMobileForm', class: 'localization-form' -%}
-                      <div>
-                        <h2 class="visually-hidden" id="HeaderLanguageMobileLabel">
-                          {{ 'localization.language_label' | t }}
-                        </h2>
-                        {%- render 'language-localization', localPosition: 'HeaderLanguageMobile' -%}
-                      </div>
-                    {%- endform -%}
-                  </localization-form>
+            {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
+              <div class="flex flex-wrap items-center gap-2 large-up-hide">
+                {%- if localization.available_countries.size > 1 -%}
+                  <details-disclosure>
+                    {%- render 'ds-market-selector',
+                      id: 'HeaderCountryMobile',
+                      show_country: true,
+                      show_language: false,
+                      detailed: true,
+                      placement: 'top-start',
+                      group: 'HeaderMarketMobile'
+                    -%}
+                  </details-disclosure>
+                {%- endif -%}
+                {%- if localization.available_languages.size > 1 -%}
+                  <details-disclosure>
+                    {%- render 'ds-market-selector',
+                      id: 'HeaderLanguageMobile',
+                      show_country: false,
+                      show_language: true,
+                      placement: 'top-start',
+                      group: 'HeaderMarketMobile'
+                    -%}
+                  </details-disclosure>
                 {%- endif -%}
               </div>
             {%- endif -%}

@@ -106,7 +106,7 @@ export default async ({engine}) => {
   const dropdown = await render('dropdown');
 
   return `${productionRoot}
-${['component-list-menu.css', 'component-menu-drawer.css', 'component-localization-form.css', 'plt-header-nav-compat.css'].map(sheet).join('\n')}
+${['component-list-menu.css', 'component-menu-drawer.css', 'plt-header-nav-compat.css'].map(sheet).join('\n')}
 <template id="mega"><div class="shopify-section section-header">${mega}</div></template>
 <template id="dropdown"><div class="shopify-section section-header">${dropdown}</div></template>
 <div id="stage"></div>
@@ -179,7 +179,7 @@ export async function verify({root}) {
               label: info(el.querySelector('span')),
               caret: el.querySelector('svg') && info(el.querySelector('svg')),
             })),
-            selectors: visible('.disclosure__button').map(info),
+            selectors: visible('plt-market-selector summary').map(info),
           };
         });
 

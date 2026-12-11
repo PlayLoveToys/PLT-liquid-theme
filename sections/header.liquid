@@ -233,30 +233,18 @@
       {%- endif -%}
     {%- endif -%}
 
-    <div class="header__icons{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization header-localization min-[990px]:gap-2{% endif %}">
-      <div class="desktop-localization-wrapper">
-        {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
-          <localization-form class="small-hide medium-hide" data-prevent-hide>
-            {%- form 'localization', id: 'HeaderCountryForm', class: 'localization-form' -%}
-              <div>
-                <h2 class="visually-hidden" id="HeaderCountryLabel">{{ 'localization.country_label' | t }}</h2>
-                {%- render 'country-localization', localPosition: 'HeaderCountry' -%}
-              </div>
-            {%- endform -%}
-          </localization-form>
-        {% endif %}
-
-        {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
-          <localization-form class="small-hide medium-hide" data-prevent-hide>
-            {%- form 'localization', id: 'HeaderLanguageForm', class: 'localization-form' -%}
-              <div>
-                <h2 class="visually-hidden" id="HeaderLanguageLabel">{{ 'localization.language_label' | t }}</h2>
-                {%- render 'language-localization', localPosition: 'HeaderLanguage' -%}
-              </div>
-            {%- endform -%}
-          </localization-form>
-        {%- endif -%}
-      </div>
+    <div class="header__icons{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization items-center min-[990px]:gap-2{% endif %}">
+      {%- comment -%} <header-menu> and the Details- id: close on focus out and Escape, as in header-dropdown-menu. {%- endcomment -%}
+      {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
+        <header-menu id="Details-HeaderCountry" class="small-hide medium-hide flex">
+          {%- render 'ds-market-selector', id: 'HeaderCountry', show_country: true, show_language: false, detailed: true, group: 'HeaderMarket' -%}
+        </header-menu>
+      {%- endif -%}
+      {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
+        <header-menu id="Details-HeaderLanguage" class="small-hide medium-hide flex">
+          {%- render 'ds-market-selector', id: 'HeaderLanguage', show_country: false, show_language: true, group: 'HeaderMarket' -%}
+        </header-menu>
+      {%- endif -%}
       {% render 'header-search', input_id: 'Search-In-Modal' %}
 
       {%- if shop.customer_accounts_enabled -%}
