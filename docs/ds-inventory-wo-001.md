@@ -116,3 +116,14 @@ Commit: `b16d66dcd5af33d32156e89ca6f2f5685c4f6984` (`dev-ai`, PR #137 merged). P
 | `check:plt`, `check:theme-css`, `check:tailwind-arbitrary`, `check:theme-check`, `test:harness` | no ejecutables en este entorno (requieren `npm ci`: DS privado, tailwind, @shopify/cli, liquidjs) | en CI del PR |
 
 WO-001 sigue parcial: falta la clasificación semántica completa, la revisión manual de dinámicos/app blocks y la evidencia de Preview antes de marcar `inventory_complete: true`.
+
+## Inventario recalculado sobre HEAD — ciclo C00 (2026-12-11)
+
+- **Base**: `dev-ai` @ `8fbbcd88da049f673b724e23e0e842a10d1411f8` (HEAD en el momento de la ejecución).
+- **Grafo** (`npm run --silent inventory:ds`, JSON válido): 444 archivos en los raíces del escáner (assets 164, blocks 36, config 2, layout 2, sections 65, snippets 126, styles 3, templates 46); 715 aristas; 323 candidatos alcanzables; 0 referencias sin resolver; 133 dinámicas.
+- **Comparativa con el inventario anterior** (2026-12-05, `b16d66d`): archivos 470 → 444; aristas 742 → 715.
+- **Alcanzables por tipo**: 169 liquid (señales: 88 solo DS, 14 ambos, 4 solo Dawn, 63 sin señal) y 43 CSS (42 assets + `styles/global.css`).
+- **Mayores consumidores**: `blocks/breadcrumb.liquid` (29), `sections/custom_section.liquid` (29), `snippets/_plt-surface.liquid` (26), `assets/plt-web-components.bundle.js` (15), `sections/collection-list.liquid` (12), `sections/featured-collection.liquid` (12), `assets/icon-error.svg` (10), `snippets/pagination.liquid` (10).
+- **Secciones sin referencia literal** (15): aa-email-signup, aa-newsletter, blog-mansory, collapsible-content, custom-liquid, featured-product, image-with-text, multirow, pickup-availability, plt-predictive-search-results, predictive-search, quick-order-list, rich-text, slideshow, video.
+- **Fichas del registro actualizadas**: product-card, location-map, product-detail-price, main-password-header, main-password-footer, section-wrapper (consumidores recalculados desde el grafo, sin auto-referencias).
+- **Duración de los gates locales** (Node 22.23.5): `inventory-ds --self-test` ~0.12 s; `inventory-ds` ~0.26 s; `check:theme-schemas` ~0.37 s; `test:templates-ci` ~0.13 s (42/42 ok); `check-no-legacy` ~0.25 s; `check-branch-flow --self-test` ~0.11 s. Los gates que requieren `npm ci` (`check:plt`, `check:theme-css`, `check-tailwind-arbitrary`, `check:theme-check`, `test:harness`) quedan para CI del PR.

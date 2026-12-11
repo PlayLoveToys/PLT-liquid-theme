@@ -7,7 +7,7 @@
     "ds_candidate": "22ddc7502f3eae1a15c8e69eb49ab79afb6318d6"
   },
   "inventory_complete": false,
-  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media). C31a (2026-12-06): ficha main-search (ProductGrid DS, sin hojas Dawn de card/price) y product-card actualizadas. C31b (2026-12-06): ficha featured-collection (ProductGrid DS sin slider, sin hojas Dawn de card/price salvo quick add bulk) y product-card actualizadas. C31c (2026-12-06): ficha related-products (ProductGrid DS con utilidades DS, sin hojas Dawn de card/price) y product-card actualizadas. C32 (2026-12-06): ficha product-card-quick-add (quick add standard sobre el botón DS y el Quick View DS); product-card, featured-collection, product-detail-title y product-detail-complementary actualizadas. C40 (2026-12-06): ficha image-banner bloqueada (U6). C41 (2026-12-06): ficha image-with-text bloqueada (U7). C42 (2026-12-06): ficha slideshow bloqueada (U8, con U4 y U6); desbloqueada el mismo día por decisión de WP-06 (alcance recortado, U8 descartada). C42 (2026-12-06): ficha slideshow migrada (Carousel DS + Hero DS vía snippets/ds-hero.liquid, alcance recortado). C43 (2026-12-06): ficha multirow bloqueada (U7, como image-with-text). C41 y C43 (2026-12-06): fichas image-with-text y multirow desbloqueadas por decisión de WP-06 (alcance recortado al SplitCta, U7 descartada). C41 (2026-12-06): ficha image-with-text migrada (SplitCta DS vía el nuevo adaptador snippets/ds-split-cta.liquid, alcance recortado) y ficha ds-split-cta. C43 (2026-12-06): ficha multirow migrada (un SplitCta DS por fila vía snippets/ds-split-cta.liquid, alcance recortado); ds-split-cta con multirow como consumidor. C60b (2026-12-06): ficha rich-text parcial (texto en plt-prose, botones d-btn, posición y alineación con primitivas DS; encabezado y antetítulo en Dawn hasta U1). C62 (2026-12-06): ficha location-map migrada (bloques location_map y service-area-link-list sobre SectionHeader/plt-prose/d-btn/plt-location-card; harness location-map-schema y service-area-link-list verdes; schema recortado a contenido; JSON-LD e iframe url_encode conservados). Corrección C62 (2026-12-06): el commit de C62 (#181) truncó este archivo (JSON inválido, 386 líneas borradas desde la ficha rich-text, incluidas las fichas collapsible-content … masonry-collections y current_dependency) y no añadió la ficha location-map que anunciaba; se repone el contenido de d54a053 y se añade la ficha location-map. C70 (2026-12-07): fichas main-login (migrada) y main-register, main-reset-password y main-activate-account (nuevas, migradas): formularios de cliente sobre controles DS; customer.css sigue cargada por main-account, main-addresses y main-order (C71). C71 (2026-12-07): fichas main-account y main-addresses (nuevas, migradas): página de cuenta (d-table, d-btn, d-link) y libreta de direcciones (d-label + d-input / d-select, d-card, d-btn) sobre primitivas DS; customer.css solo la carga main-order (sin ciclo en el backlog). C60a (2026-12-07): ficha main-page (nueva, migrada): título con el adaptador sincronizado plt-section-header (h1) y page.content en plt-prose; desbloqueada por el pin P1 (U10). C21 (2026-12-07): ficha header actualizada (búsqueda predictiva sobre plt-predictive-search). C44a (2026-12-07): ficha multicolumn actualizada (Carousel DS solo móvil, cinco tamaños de encabezado, plt-prose); sigue partial por EX-1. Tarjetas horizontales en móvil (2026-12-07): ficha product-card actualizada (row_mobile, solo colecciones). C80d (2026-12-09): fichas page y custom-liquid (superficie DS vía _plt-surface; partial hasta C80k). C80f (2026-12-10): fichas featured-blog, video (nueva) e image-banner con superficie DS vía _plt-surface (la caja de image-banner mapea color_scheme; partial hasta C80k).",
+  "notes": "Component records from initial inspection plus increments integrated through 2026-12-05 (PR #137); C12a (2026-12-05): ficha product-gallery. Ciclo C00 (2026-12-05): inventario recalculado sobre dev-ai@b16d66d (470 archivos en los raíces del escáner; ver docs/ds-inventory-wo-001.md) y consumidores completados desde el grafo. Semantic classification and dependency review remain open. No verified coverage percentage until complete. C13a (2026-12-06): fichas product-detail-price y product-detail-title; main-product y product-card actualizadas. C13b (2026-12-06): ficha product-detail-disclosure; main-product actualizada. C30 (2026-12-06): ficha product-card actualizada (product-card-price, d-rating, hover media). C31a (2026-12-06): ficha main-search (ProductGrid DS, sin hojas Dawn de card/price) y product-card actualizadas. C31b (2026-12-06): ficha featured-collection (ProductGrid DS sin slider, sin hojas Dawn de card/price salvo quick add bulk) y product-card actualizadas. C31c (2026-12-06): ficha related-products (ProductGrid DS con utilidades DS, sin hojas Dawn de card/price) y product-card actualizadas. C32 (2026-12-06): ficha product-card-quick-add (quick add standard sobre el botón DS y el Quick View DS); product-card, featured-collection, product-detail-title y product-detail-complementary actualizadas. C40 (2026-12-06): ficha image-banner bloqueada (U6). C41 (2026-12-06): ficha image-with-text bloqueada (U7). C42 (2026-12-06): ficha slideshow bloqueada (U8, con U4 y U6); desbloqueada el mismo día por decisión de WP-06 (alcance recortado, U8 descartada). C42 (2026-12-06): ficha slideshow migrada (Carousel DS + Hero DS vía snippets/ds-hero.liquid, alcance recortado). C43 (2026-12-06): ficha multirow bloqueada (U7, como image-with-text). C41 y C43 (2026-12-06): fichas image-with-text y multirow desbloqueadas por decisión de WP-06 (alcance recortado al SplitCta, U7 descartada). C41 (2026-12-06): ficha image-with-text migrada (SplitCta DS vía el nuevo adaptador snippets/ds-split-cta.liquid, alcance recortado) y ficha ds-split-cta. C43 (2026-12-06): ficha multirow migrada (un SplitCta DS por fila vía snippets/ds-split-cta.liquid, alcance recortado); ds-split-cta con multirow como consumidor. C60b (2026-12-06): ficha rich-text parcial (texto en plt-prose, botones d-btn, posición y alineación con primitivas DS; encabezado y antetítulo en Dawn hasta U1). C62 (2026-12-06): ficha location-map migrada (bloques location_map y service-area-link-list sobre SectionHeader/plt-prose/d-btn/plt-location-card; harness location-map-schema y service-area-link-list verdes; schema recortado a contenido; JSON-LD e iframe url_encode conservados). Corrección C62 (2026-12-06): el commit de C62 (#181) truncó este archivo (JSON inválido, 386 líneas borradas desde la ficha rich-text, incluidas las fichas collapsible-content … masonry-collections y current_dependency) y no añadió la ficha location-map que anunciaba; se repone el contenido de d54a053 y se añade la ficha location-map. C70 (2026-12-07): fichas main-login (migrada) y main-register, main-reset-password y main-activate-account (nuevas, migradas): formularios de cliente sobre controles DS; customer.css sigue cargada por main-account, main-addresses y main-order (C71). C71 (2026-12-07): fichas main-account y main-addresses (nuevas, migradas): página de cuenta (d-table, d-btn, d-link) y libreta de direcciones (d-label + d-input / d-select, d-card, d-btn) sobre primitivas DS; customer.css solo la carga main-order (sin ciclo en el backlog). C60a (2026-12-07): ficha main-page (nueva, migrada): título con el adaptador sincronizado plt-section-header (h1) y page.content en plt-prose; desbloqueada por el pin P1 (U10). C21 (2026-12-07): ficha header actualizada (búsqueda predictiva sobre plt-predictive-search). C44a (2026-12-07): ficha multicolumn actualizada (Carousel DS solo móvil, cinco tamaños de encabezado, plt-prose); sigue partial por EX-1. Tarjetas horizontales en móvil (2026-12-07): ficha product-card actualizada (row_mobile, solo colecciones). C80d (2026-12-09): fichas page y custom-liquid (superficie DS vía _plt-surface; partial hasta C80k). C80f (2026-12-10): fichas featured-blog, video (nueva) e image-banner con superficie DS vía _plt-surface (la caja de image-banner mapea color_scheme; partial hasta C80k). Ciclo C00 (2026-12-11): inventario recalculado sobre dev-ai@8fbbcd8 (444 archivos en los raíces del escáner, 715 aristas, 323 candidatos alcanzables, 0 sin resolver; ver docs/ds-inventory-wo-001.md) y consumidores recalculados desde el grafo.",
   "components": [
     {
       "id": "multicolumn",
@@ -482,9 +482,9 @@
         "sections/featured-collection.liquid",
         "sections/main-collection-sanity.liquid",
         "sections/main-collection.liquid",
-        "sections/main-product.liquid",
         "sections/main-search.liquid",
-        "sections/related-products.liquid"
+        "sections/related-products.liquid",
+        "snippets/product-detail-complementary.liquid"
       ],
       "evidence": {
         "functional_tests": "product-card harness (C30): real card-product with the Dawn price, card and collection sheets loaded unlayered at 375/1440 px: regular, sale (current price visible in the DS accent font and primary colour, compare struck, Sale badge, 33% OFF savings badge, type), sold out, From price, volume pricing range, unit price, editor placeholder; rating 4.5/3.2/3.8 as a d-rating of half stars lit up to the Dawn-rounded rating in the DS warning colour with the review count; secondary image as the DS hover layer (hidden at rest, shown on hover, empty alt, both aspect ratios, not rendered with one photo or the setting off); no Dawn price/rating hooks; no horizontal overflow. Shopify Preview pending. product-card-quick-add harness (C32): see the product-card-quick-add record.",
@@ -890,10 +890,9 @@
       },
       "legacy_dependencies": [],
       "consumers": [
-        "templates/metaobject/location_page.json",
         "templates/metaobject/local_page.json",
-        "templates/metaobject/region.json",
-        "templates/page.our-locations.json"
+        "templates/metaobject/location_page.json",
+        "templates/metaobject/region.json"
       ],
       "evidence": {
         "functional_tests": "location-map-schema harness (C62 assertions): map iframe keeps url_encode, JSON-LD Service areaServed emits plain names; no ai-map-* classes or page-width wrapper; plt-container and theme-bordered wrapper present. service-area-link-list harness (C62 assertions): one plt-location-card per location, plt-section-header for the title, no region-locations__* classes. Shopify Preview pending (C01)",
@@ -1175,8 +1174,8 @@
         "shopify-payment-terms (Shopify installments, third-party surface)"
       ],
       "consumers": [
-        "sections/main-product.liquid",
-        "sections/featured-product.liquid"
+        "sections/featured-product.liquid",
+        "sections/main-product.liquid"
       ],
       "evidence": {
         "functional_tests": "pdp-title-price harness (C13a): regular, sale, sold out, compare suppressed, volume range, currency code, unit price, tax/shipping note with Dawn PDP sheets loaded unlayered; live VariantSelects + product-info.js Section Rendering swap of #price-<section>, unavailable combination hidden, installment variant id; 375/1440 px. featured-product-price harness (C13d): same adapter inside featured-product, editor placeholder and live Section Rendering. Shopify Preview pending",
@@ -1575,6 +1574,7 @@
         "color-* class for the Dawn CSS and Shopify gradients (exception EX-1, until C80k)"
       ],
       "consumers": [
+        "config/settings_data.json",
         "layout/password.liquid"
       ],
       "evidence": {
@@ -1600,6 +1600,7 @@
         "color-* class for the Dawn CSS and Shopify gradients (exception EX-1, until C80k)"
       ],
       "consumers": [
+        "config/settings_data.json",
         "layout/password.liquid"
       ],
       "evidence": {
@@ -1625,36 +1626,8 @@
         "page-width / section / spacing-style / layout-panel-flex markup"
       ],
       "consumers": [
-        "templates/404.json",
-        "templates/article.json",
-        "templates/blog.blog-pilar.json",
-        "templates/blog.custom-blog.json",
-        "templates/blog.custom-mansory-blog.json",
-        "templates/blog.json",
-        "templates/blog.masonry-blog.json",
-        "templates/cart.json",
-        "templates/collection.json",
-        "templates/collection.lingerie.json",
-        "templates/collection.plt.json",
-        "templates/collection.sanity-content-collection.json",
-        "templates/index.json",
-        "templates/list-collections.json",
-        "templates/metaobject/glossary_term.json",
-        "templates/metaobject/html_pages.json",
-        "templates/metaobject/local_page.json",
-        "templates/metaobject/location_page.json",
-        "templates/metaobject/region.json",
-        "templates/metaobject/seo_collection.json",
-        "templates/page.age-restricted.json",
-        "templates/page.contact.json",
-        "templates/page.general-blogs.json",
-        "templates/page.json",
-        "templates/page.our-locations.json",
-        "templates/page.test.json",
-        "templates/product.json",
-        "templates/product.lingerie-product.json",
-        "templates/product.promocional-product.json",
-        "templates/search.json"
+        "sections/_blocks.liquid",
+        "sections/custom_section.liquid"
       ],
       "evidence": {
         "functional_tests": "wp06-section-surfaces harness (C80i): renders the real snippet with every mapped scheme, a blank value and an object-like color_scheme value. Static: one style attribute on the wrapper, custom section height kept, _blocks and custom_section render the snippet and default to scheme-1. Browser at 375 and 1440 px with the Shopify scheme rules before theme.css: the DS surface wins over the scheme colours, content takes the surface ink, a Shopify gradient stays as background-image with the inverse ink, no horizontal overflow. Shopify Preview pending (C01)",

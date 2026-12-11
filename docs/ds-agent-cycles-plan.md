@@ -59,7 +59,7 @@ Leyenda: ✓ ejecutable · ✂ dividido para cumplir E3 · ⛓ espera un gate (m
 
 | ID | Tipo | Alcance | Prueba | Veredicto |
 | --- | --- | --- | --- | --- |
-| C00 | A | `inventory:ds` sobre HEAD; actualizar [WO-001](ds-inventory-wo-001.md); completar consumidores en las fichas; medir la duración de los gates | Gates + JSON válido | ✓ |
+| C00 | A | `inventory:ds` sobre HEAD; actualizar [WO-001](ds-inventory-wo-001.md); completar consumidores en las fichas; medir la duración de los gates | Gates + JSON válido | ✓ hecho (2026-12-11, dev-ai@8fbbcd8) |
 | C01 | V | `tools/verify-preview.mjs` parametrizado (`PREVIEW_URL`, rutas, locales, viewports 375/768/990/1024/1440) a partir de `tools/verify48-preview.mjs`. Identifica la revisión comparando el hash de `assets/theme.css` servido con el de HEAD; capturas y estilos computados | Ejecución contra el preview; aborta si el hash no coincide | ⛔ blocked (2026-12-05; confirmado 2026-12-08). **Motivo:** el proxy de salida de las sesiones cloud rechaza `*.shopifypreview.com` (`CONNECT tunnel failed, response 403`; Playwright `net::ERR_TUNNEL_CONNECTION_FAILED`), por lo que C01 no puede correr en esa sesión. **Diagnóstico adicional:** desde Pop!_OS local `cdn.shopify.com` responde 200 y el hostname del preview responde HTTP 404 (conectividad sí; preview no entrega una página válida desde este entorno). **Falta:** permitir `*.shopifypreview.com` y `cdn.shopify.com` en la allowlist del proxy cloud y confirmar que el preview está activo. No se elimina el bloqueo hasta verificar el hash de `assets/theme.css`. V-n depende de C01 |
 
 ### Ola 1 — Tema, sin cambios DS (paralelizable entre WPs)
