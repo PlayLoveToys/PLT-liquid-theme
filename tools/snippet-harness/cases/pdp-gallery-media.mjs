@@ -19,6 +19,7 @@
  * modal, media-gallery.js, product-modal.js and magnify.js stay deleted.
  *
  * R28: icon-3d-model.svg, the model badge of the retired thumbnails, stays deleted and no icon setting asks for it.
+ * R29: same for icon-zoom.svg, the zoom icon of the retired media modal opener (setting value zoom).
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -257,9 +258,11 @@ export default async ({engine}) => {
   // R28: the 3D model badge of the Dawn thumbnails left with them. snippets/icon-accordion.liquid builds file names from
   // the merchant's icon setting (3d_model -> icon-3d-model.svg), so no theme file may offer or save that value.
   assertRetiredAsset(process.cwd(), 'icon-3d-model.svg');
+  // R29: the zoom icon of the Dawn media modal opener left with it; the icon setting value would be zoom.
+  assertRetiredAsset(process.cwd(), 'icon-zoom.svg');
   for (const dir of ['sections', 'blocks', 'config', 'snippets', 'templates']) {
     for (const file of fs.readdirSync(path.join(process.cwd(), dir), {recursive: true})) {
-      if (/\.(?:liquid|json)$/.test(file)) assert.doesNotMatch(source(path.join(dir, file)), /['"]3d_model['"]/, `${dir}/${file}`);
+      if (/\.(?:liquid|json)$/.test(file)) assert.doesNotMatch(source(path.join(dir, file)), /['"](?:3d_model|zoom)['"]/, `${dir}/${file}`);
     }
   }
   for (const snippet of ['product-media-gallery', 'product-thumbnail', 'product-media-modal', 'product-media']) {

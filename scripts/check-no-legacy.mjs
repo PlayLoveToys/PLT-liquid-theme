@@ -82,6 +82,8 @@ const RETIRED_ASSET_FILENAMES = [
   'component-localization-form.css',
   // R28: Dawn 3D model badge icon of the gallery thumbnails, without consumers since C12c.
   'icon-3d-model.svg',
+  // R29: Dawn zoom icon of the media modal opener, without consumers since C12c.
+  'icon-zoom.svg',
   // C22c: the Dawn header drawer sheet and its compat sheet (EX-2); the drawer is the DS Navbar modal drawer.
   'component-menu-drawer.css',
   'plt-header-nav-compat.css',
