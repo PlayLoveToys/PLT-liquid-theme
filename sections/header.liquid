@@ -54,7 +54,7 @@
   {% if header_tag == 'sticky-header' %}
     data-sticky-type="{{ section.settings.sticky_header_type }}"
   {% endif %}
-  class="header-wrapper plt-gradient-surface color-{{ section.settings.color_scheme }} relative block{% if section.settings.show_line_separator %} border-b{% endif %}"
+  class="header-wrapper plt-gradient-surface relative block{% if section.settings.show_line_separator %} border-b{% endif %}"
 >
   {%- liquid
     # header-layout (C22dc): the grid and the logo, in utilities. 990px is Dawn's desktop breakpoint.
