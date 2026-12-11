@@ -84,6 +84,8 @@ const RETIRED_ASSET_FILENAMES = [
   'icon-3d-model.svg',
   // R29: Dawn zoom icon of the media modal opener, without consumers since C12c.
   'icon-zoom.svg',
+  // R30: Dawn list menu sheet, without consumers since C22da (the header menus are DS d-menu and plt-megamenu).
+  'component-list-menu.css',
   // C22c: the Dawn header drawer sheet and its compat sheet (EX-2); the drawer is the DS Navbar modal drawer.
   'component-menu-drawer.css',
   'plt-header-nav-compat.css',
