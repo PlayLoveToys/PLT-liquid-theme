@@ -11,7 +11,7 @@ PLT-design-system y se integra aquí.
 
 ## Excepciones temporales
 
-Estado al 2026-12-08 (pin DS `9c560b6`). Responsable funcional de las decisiones de variantes y recortes de schema: Alejandro.
+Estado al 2026-12-11 (pin DS `f6a38ec`). Responsable funcional de las decisiones de variantes y recortes de schema: Alejandro.
 
 | ID | Excepción | Motivo | Retirada | Prueba de cierre | Estado |
 | --- | --- | --- | --- | --- | --- |

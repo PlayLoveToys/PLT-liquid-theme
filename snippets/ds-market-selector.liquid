@@ -5,6 +5,8 @@
   @param {boolean} show_country - Whether to offer the country selector
   @param {boolean} show_language - Whether to offer the language selector
   @param {string} [placement] - MarketSelector dropdown placement
+  @param {boolean} [detailed] - Header country selector: flags, currency symbols and, with more than 9 countries, popular countries first and a filter
+  @param {string} [group] - Native details group shared with another selector; defaults to id
 {% enddoc %}
 {%- if show_country and localization.available_countries.size > 1 -%}
   {%- assign country_form_id = id | append: '-country' -%}
@@ -15,9 +17,36 @@
     | append: ': ' | append: localization.country.name
     | append: ' (' | append: country_currency | append: ')'
   -%}
+  {%- liquid
+    assign countries = localization.available_countries
+    if detailed
+      assign current_country_label = ''
+      assign current_country_code = localization.country.iso_code
+      assign current_currency_symbol = localization.country.currency.symbol
+      assign current_currency_code = country_currency
+      assign currencies = countries | map: 'currency' | map: 'iso_code' | uniq
+      if countries.size > 9
+        assign filter_countries = true
+        assign country_filter_label = 'localization.search' | t
+        assign country_filter_empty_label = 'localization.country_results_count' | t: count: 0
+        assign popular_countries = countries | where: 'popular?' | sort: 'name'
+        if popular_countries.size > 1
+          assign other_countries = countries | where: 'popular?', false
+          assign countries = popular_countries | concat: other_countries
+        endif
+      endif
+    endif
+  -%}
   {%- capture country_options -%}
-    {%- for country in localization.available_countries -%}
-      <li>
+    {%- for country in countries -%}
+      {%- comment -%} tabindex: Safari does not focus a clicked button, and losing focus closes the header panels. {%- endcomment -%}
+      <li
+        tabindex="-1"
+        {% if detailed %}
+          data-plt-market-option
+          data-search="{{ country.name | escape }} {{ country.iso_code | escape }} {{ country.currency.iso_code | escape }}"
+        {% endif %}
+      >
         <button
           type="submit"
           form="{{ country_form_id | escape }}"
@@ -25,7 +54,15 @@
           value="{{ country.iso_code | escape }}"
           {% if country.iso_code == localization.country.iso_code %}aria-current="true"{% endif %}
         >
-          {{ country.name | escape }} ({{ country.currency.iso_code | escape }})
+          {%- if detailed -%}
+            <span class="plt-market-selector__country-flag" data-plt-country-flag data-country-code="{{ country.iso_code | escape }}" aria-hidden="true"></span>
+            <span class="plt-market-selector__country-label">{{ country.name | escape }}</span>
+            {%- if currencies.size > 1 -%}
+              <span class="plt-market-selector__country-currency">{{ country.currency.symbol | escape }} {{ country.currency.iso_code | escape }}</span>
+            {%- endif -%}
+          {%- else -%}
+            {{ country.name | escape }} ({{ country.currency.iso_code | escape }})
+          {%- endif -%}
         </button>
       </li>
     {%- endfor -%}
@@ -41,7 +78,7 @@
   -%}
   {%- capture language_options -%}
     {%- for language in localization.available_languages -%}
-      <li>
+      <li tabindex="-1">
         <button
           type="submit"
           form="{{ language_form_id | escape }}"
@@ -57,13 +94,21 @@
   {%- endcapture -%}
 {%- endif -%}
 
+{%- assign group = group | default: id -%}
 {%- render 'plt-market-selector',
   country_options: country_options,
   language_options: language_options,
   country_aria_label: country_aria_label,
   language_aria_label: language_aria_label,
   current_country_label: current_country_label,
+  current_country_code: current_country_code,
+  current_currency_symbol: current_currency_symbol,
+  current_currency_code: current_currency_code,
+  filter_countries: filter_countries,
+  country_filter_label: country_filter_label,
+  country_filter_placeholder: country_filter_label,
+  country_filter_empty_label: country_filter_empty_label,
   current_language_label: current_language_label,
   placement: placement,
-  group_name: id
+  group_name: group
 -%}
