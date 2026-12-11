@@ -6,6 +6,8 @@
   @param {string} scheme_id — section.settings.color_scheme (Shopify returns an object; it is read as its id)
   @param {boolean} [attribute_only] — omit the style attribute; for an element that already has one,
     where the caller adds the gradient background-image itself.
+  @param {boolean} [ink_class] — print, instead of the attributes, the utility that gives a Dawn link-styled
+    control the one ink of a solid surface (nothing on `base` and `muted`, where the link colour stays).
 {%- endcomment -%}
 {%- liquid
   assign surface = 'base'
@@ -23,4 +25,10 @@
       assign surface = 'base'
   endcase
 -%}
+{%- if ink_class -%}
+  {%- if surface == 'inverse' or surface == 'accent' or surface == 'info' -%}
+    text-base-content
+  {%- endif -%}
+{%- else -%}
 data-plt-surface="{{ surface }}"{% unless attribute_only %} style="background-image: var(--gradient-background);"{% endunless %}
+{%- endif -%}
