@@ -427,6 +427,8 @@ export async function verify({root}) {
   // setting (cart_empty -> icon-cart-empty.svg, cart -> icon-cart.svg), so no section or block may offer those values.
   assertRetiredAsset(root, 'icon-cart-empty.svg');
   assertRetiredAsset(root, 'icon-cart.svg');
+  // R30: Dawn's list menu sheet had no loader left after C22da.
+  assertRetiredAsset(root, 'component-list-menu.css');
   for (const dir of ['sections', 'blocks', 'snippets', 'templates']) {
     for (const file of fs.readdirSync(path.join(root, dir), {recursive: true})) {
       if (!/\.(?:liquid|json)$/.test(file)) continue;
