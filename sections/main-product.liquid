@@ -1,6 +1,7 @@
 <product-info
   id="MainProduct-{{ section.id }}"
   class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}"
+  {% render '_plt-surface', scheme_id: section.settings.color_scheme %}
   data-section="{{ section.id }}"
   data-product-id="{{ product.id }}"
   data-update-url="true"
@@ -427,7 +428,7 @@
                 >
                   <button
                     id="ProductPopup-{{ block.id }}"
-                    class="product-popup-modal__button link"
+                    class="product-popup-modal__button link {% render '_plt-surface', scheme_id: section.settings.color_scheme, ink_class: true %}"
                     type="button"
                     aria-haspopup="dialog"
                   >

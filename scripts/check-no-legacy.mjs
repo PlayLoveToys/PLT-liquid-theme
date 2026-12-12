@@ -76,6 +76,19 @@ const RETIRED_ASSET_FILENAMES = [
   'media-gallery.js',
   'product-modal.js',
   'magnify.js',
+  // C22b: Dawn localization forms, without consumers (header, drawer and footer render ds-market-selector).
+  'localization-form.js',
+  'localization-country-flags.js',
+  'component-localization-form.css',
+  // R28: Dawn 3D model badge icon of the gallery thumbnails, without consumers since C12c.
+  'icon-3d-model.svg',
+  // R29: Dawn zoom icon of the media modal opener, without consumers since C12c.
+  'icon-zoom.svg',
+  // R30: Dawn list menu sheet, without consumers since C22da (the header menus are DS d-menu and plt-megamenu).
+  'component-list-menu.css',
+  // C22c: the Dawn header drawer sheet and its compat sheet (EX-2); the drawer is the DS Navbar modal drawer.
+  'component-menu-drawer.css',
+  'plt-header-nav-compat.css',
 ];
 
 const SKIP_DIR_NAMES = new Set([
@@ -105,6 +118,14 @@ const DAWN_IN_MULTICOLUMN = new RegExp(
   `${DAWN_IN_MIGRATED.source}|<slider-component|slider-counter|aria-disabled|class="[^"]*(?<![\\w-])(?:page-width|scroll-trigger|animate--[\\w-]+|rte|inline-richtext|h0|hxl|hxxl)(?=[\\s"])`,
 );
 const GUARDED_FILES = {
+  // C22b: country and language selectors on ds-market-selector. C22da: no Dawn sheet or menu CSS in the section.
+  // C22db: cart bubble and search drawer on DS classes. C22dc: grid and logo in utilities; no raw <style>, Dawn
+  // page-width / heading / visibility classes or header BEM modifiers.
+  'sections/header.liquid':
+    /<localization-form\b|render\s+['"](?:country|language)-localization['"]|<link\s[^>]*rel="stylesheet"|stylesheet_tag|<style\b|(?<![\w-])(?:\.list-menu|cart-count-bubble|page-width|header__heading[\w-]*|header--[a-z][\w-]*|drawer-menu|small-hide|medium-hide|large-up-hide|visually-hidden|focus-inset|motion-reduce|(?<![<\/])h[0-6](?=["' ]))(?![\w-])/,
+  'snippets/header-search.liquid': /search-modal__|modal__(?:content|toggle|close-button)(?![\w-])|(?:section|component)-[\w-]+\.css/,
+  // C22c: DS Navbar modal drawer and d-menu, never the Dawn drawer classes.
+  'snippets/header-drawer.liquid': /<localization-form\b|render\s+['"](?:country|language)-localization['"]|<menu-drawer\b|menu-drawer__|list-menu|(?<![\w-])link--text(?![\w-])|(?:section|component)-[\w-]+\.css/,
   'sections/footer.liquid': /(?:section-footer|component-(?:newsletter|list-menu|list-social|list-payment))\.css|field__|list-menu__item|plt-gradient-background|<localization-form\b|render\s+['"](?:country|language)-localization['"]/,
   'snippets/social-icons.liquid': /list-social/,
   // C12c: the DS Product Gallery adapter, never the Dawn gallery or media classes.

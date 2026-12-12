@@ -4,7 +4,7 @@
 //
 // Renders the four real sections (schema stripped) on scheme-1 (muted), scheme-2 (base), scheme-4 (inverse),
 // scheme-ad2f… (accent) and scheme-95e… (info) with the Shopify scheme rules of layout/theme.liquid placed before
-// theme.css and the sheets each section loads (plus the header's component-price.css and the layout's
+// theme.css and the sheets each section loads (plus component-price.css, which another section may load, and the layout's
 // a-plt-custom-style.css). Static checks: surface on
 // every section wrapper and on every card. Browser checks at 375 and 1440 px: the DS surface wins over the scheme
 // colours, cards are light on every surface, and heading, description, view all, slider counter and card text

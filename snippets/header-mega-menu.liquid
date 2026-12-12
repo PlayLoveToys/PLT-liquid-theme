@@ -12,7 +12,7 @@
 -%}
 
 <plt-navbar class="plt-header-mega-menu" hover-delay="150">
-  <nav class="header__inline-menu" aria-label="{{ 'sections.header.menu' | t | escape }}">
+  <nav class="header__inline-menu{% if class != blank %} {{ class }}{% endif %}" aria-label="{{ 'sections.header.menu' | t | escape }}">
     <ul class="m-0 flex flex-nowrap list-none items-center p-0" role="list">
       {%- for link in section.settings.menu.links -%}
         <li>
@@ -47,11 +47,17 @@
       {%- endfor -%}
     </ul>
 
-    {%- for link in section.settings.menu.links -%}
-      {%- if link.links != blank -%}
-        {% assign megamenu_id = 'PLT-MegaMenu-' | append: link.handle %}
-        {% render 'plt-megamenu', id: megamenu_id, label: link.title, child_links: link.links %}
-      {%- endif -%}
-    {%- endfor -%}
+    {%- comment -%}
+      The panels open from the gradient bar: `plt-surface-reset` gives them the DS light surface (DS «Gradient
+      surface»). The synced plt-megamenu takes no class, so a `contents` wrapper carries the hook.
+    {%- endcomment -%}
+    <div class="plt-surface-reset contents">
+      {%- for link in section.settings.menu.links -%}
+        {%- if link.links != blank -%}
+          {% assign megamenu_id = 'PLT-MegaMenu-' | append: link.handle %}
+          {% render 'plt-megamenu', id: megamenu_id, label: link.title, child_links: link.links %}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
   </nav>
 </plt-navbar>

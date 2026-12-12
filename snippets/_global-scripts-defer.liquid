@@ -1,8 +1,4 @@
 <!-- DEFER JS SCRIPTS -->
-{%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
-  <script src="{{ 'localization-form.js' | asset_url }}" defer="defer"></script>
-  <script src="{{ 'localization-country-flags.js' | asset_url }}" defer="defer"></script>
-{%- endif -%}
 {% render '_global-constants' %}
 <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>

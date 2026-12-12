@@ -1,8 +1,8 @@
 // WP-03.5 (C13a): main-product title and price blocks on the DS Product Detail contract.
 //
 // Renders the real adapters (snippets/product-detail-title.liquid, snippets/product-detail-price.liquid)
-// next to the Dawn sheets a PDP still loads unlayered (section-main-product.css, component-price.css from
-// the header's predictive search, component-volume-pricing.css) and checks that DS styles win:
+// next to the Dawn sheets a PDP still loads unlayered (section-main-product.css, component-price.css when
+// another section loads it, component-volume-pricing.css) and checks that DS styles win:
 // sale price visible (Dawn `.price--on-sale .price__regular` used to hide it), compare struck through,
 // DS badges, title typography, tax/shipping note, installment form and the quick-add title toggle.
 // A live host then runs the production VariantSelects + product-info.js Section Rendering flow and

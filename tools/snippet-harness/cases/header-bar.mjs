@@ -4,7 +4,8 @@
 // types, with the production cascade: base.css in @layer legacy (render.mjs), then the sheets and inline styles the
 // section and layout/theme.liquid load unlayered, and the production root scale. Checks that icon actions use
 // `plt-navbar__icon-action`, that triggers no longer carry Dawn's header__menu-item classes, and the resulting
-// geometry on mobile, tablet and desktop. The drawer keeps Dawn until C22c.
+// geometry on mobile, tablet and desktop. The drawer itself is covered by header-drawer (C22c).
+// C80j: the section carries no Shopify color class, and every panel it opens takes the DS light surface.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -37,7 +38,25 @@ const menu = {
   ],
 };
 
-const scope = (menuType) => ({
+// C22db: layouts that decide which search toggle shows, and the cart bubble with an empty or three-digit cart.
+const variants = {
+  centre: {settings: {logo_position: 'top-center'}},
+  nomenu: {settings: {menu: null}},
+  'centre-nomenu': {settings: {logo_position: 'top-center', menu: null}},
+  'empty-cart': {cart: 0},
+  'full-cart': {cart: 120},
+  // C22dc: the grid and logo layouts.
+  'top-left': {settings: {logo_position: 'top-left'}, logo: true},
+  'middle-left': {logo: true},
+  'middle-center': {settings: {logo_position: 'middle-center'}, logo: true},
+  'top-center': {settings: {logo_position: 'top-center'}, logo: true},
+  'drawer-type': {settings: {menu_type_desktop: 'drawer'}, logo: true},
+  'mobile-left': {settings: {mobile_logo_position: 'left'}, logo: true},
+  reduce: {settings: {sticky_header_type: 'reduce-logo-size', show_line_separator: true}, logo: true},
+  home: {logo: true, index: true},
+};
+
+const scope = (menuType, {settings = {}, cart = 3, logo = false, index = false} = {}) => ({
   section: {
     id: 'header-harness',
     blocks: [],
@@ -53,14 +72,20 @@ const scope = (menuType) => ({
       margin_bottom: 0,
       padding_top: 20,
       padding_bottom: 12,
+      ...settings,
     },
   },
-  settings: {predictive_search_enabled: false, inputs_shadow_vertical_offset: 0},
+  settings: {
+    predictive_search_enabled: false,
+    inputs_shadow_vertical_offset: 0,
+    logo: logo ? {aspect_ratio: 4, alt: 'Logo'} : null,
+    logo_width: 130,
+  },
   shop: {name: 'Play Love Toys', customer_accounts_enabled: true},
   routes: {root_url: '/', cart_url: '/cart', search_url: '/search', account_login_url: '/account/login'},
-  request: {page_type: 'page'},
+  request: {page_type: index ? 'index' : 'page'},
   search: {terms: ''},
-  cart: {item_count: 3},
+  cart: {item_count: cart},
   localization: {
     country: {iso_code: 'US', name: 'United States', currency: {iso_code: 'USD', symbol: '$'}},
     language: {iso_code: 'en', endonym_name: 'english'},
@@ -81,7 +106,8 @@ const productionRoot = `<style data-harness="production-root">
   *, *::before, *::after { box-sizing: inherit; }
   html { box-sizing: border-box; font-size: max(62.5%, calc(1.1 * 0.8 * 62.5%)); }
   body { margin: 0; font-size: max(16px, 1.5rem); letter-spacing: 0.06rem; }
-  .color-scheme-4 { --color-foreground: 255,255,255; --color-background: 28,34,40; }
+  /* The dark scheme the header group uses, with the DS tokens layout/theme.liquid declares for it: none may reach the header. */
+  .color-scheme-4 { --color-foreground: 255,255,255; --color-background: 28,34,40; --plt-color-base-100: #1c2228; --plt-color-base-200: #252b31; --plt-color-base-content: #ffffff; --plt-color-neutral: #ffffff; --plt-color-neutral-content: #1c2228; }
   @media screen and (min-width: 769px) { html { font-size: calc(1.1 * 62.5%); } }
   @media screen and (min-width: 1024px) { html { font-size: calc(1.1 * 1.1 * 62.5%); } }
   @media screen and (min-width: 1216px) { html { font-size: calc(1.1 * 1.2 * 62.5%); } }
@@ -93,6 +119,12 @@ const sheet = (file) => `<style data-source="${file}">${read(`assets/${file}`)}<
 export default async ({engine}) => {
   engine.registerFilter('inline_asset_content', (file) => read(path.join('assets', file)).trim());
   engine.registerFilter('stylesheet_tag', () => '');
+  const logoSrc = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="260" height="65"/>');
+  engine.registerFilter('image_url', () => logoSrc);
+  engine.registerFilter('image_tag', (url, ...args) => {
+    const options = Object.fromEntries(args.filter(Array.isArray));
+    return `<img src="${url}" class="${options.class}" width="${options.width}" height="${options.height}" alt="${options.alt}">`;
+  });
 
   const source = read('sections/header.liquid');
   const bar = source
@@ -101,14 +133,19 @@ export default async ({engine}) => {
     .replace(/\{%-? endstyle -?%\}/g, '</style>')
     .replace(/<link rel="stylesheet"[^\n]*\n/g, '')
     .replace(/<script src=[^\n]*\n/g, '');
-  const render = (menuType) => engine.parseAndRender(bar, scope(menuType), {globals: scope(menuType)});
+  const render = (menuType, variant) =>
+    engine.parseAndRender(bar, scope(menuType, variant), {globals: scope(menuType, variant)});
   const mega = await render('mega');
   const dropdown = await render('dropdown');
+  const others = [];
+  for (const [name, variant] of Object.entries(variants)) {
+    others.push(`<template id="${name}"><div class="shopify-section section-header">${await render('mega', variant)}</div></template>`);
+  }
 
   return `${productionRoot}
-${['component-list-menu.css', 'component-menu-drawer.css', 'component-localization-form.css', 'plt-header-nav-compat.css'].map(sheet).join('\n')}
 <template id="mega"><div class="shopify-section section-header">${mega}</div></template>
 <template id="dropdown"><div class="shopify-section section-header">${dropdown}</div></template>
+${others.join('\n')}
 <div id="stage"></div>
 <script>
   document.documentElement.classList.add('js');
@@ -118,11 +155,280 @@ ${['component-list-menu.css', 'component-menu-drawer.css', 'component-localizati
 </script>`;
 };
 
+// C22da: the header loads no Dawn sheet, and the price sheet it used to load site-wide goes with its consumers.
+function verifyHeaderSheets(root) {
+  const source = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+  const header = source('sections/header.liquid');
+  assert.doesNotMatch(header, /rel="stylesheet"|stylesheet_tag/, 'header.liquid loads no sheet');
+  assert.doesNotMatch(header, /component-(?:list-menu|price)\.css|\.list-menu/, 'header.liquid: no Dawn menu or price CSS');
+
+  const layout = source('layout/theme.liquid');
+  const priceOnSearch =
+    /if settings\.predictive_search_enabled and template\.name == 'search' -%\}\s*<link[^>]*'component-price\.css'[^>]*>\s*\{%- endif -%\}\s*\{% sections 'header-group' %\}/;
+  assert.match(layout, priceOnSearch, 'search template: price sheet for the Dawn predictive search, before the header');
+  assert.equal(layout.match(/'component-price\.css'/g).length, 1, 'the layout loads the price sheet only there');
+  assert.match(source('sections/main-order.liquid'), /'component-price\.css'[^\n]*\n[^\n]*'customer\.css'/, 'order page: .unit-price sheet');
+
+  // Every section that renders a snippet with Dawn price classes still loads their sheet.
+  for (const file of ['featured-collection', 'main-collection', 'main-collection-sanity', 'quick-order-list']) {
+    assert.match(source(`sections/${file}.liquid`), /'component-price\.css'/, file);
+  }
+
+  const base = source('assets/base.css');
+  assert.doesNotMatch(base, /\.header__(?:menu(?![\w-])|menu-item|active-menu-item|submenu)|\.list-menu/, 'base.css: dead menu rules');
+  assert.match(base, /\.global-settings-popup\s*\{/, 'base.css keeps the quick add popup rule');
+}
+
+// C22db: icons, cart bubble and search drawer come from the DS and utilities, not from base.css.
+function verifyIconShell(root) {
+  const source = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+  assert.doesNotMatch(
+    source('assets/base.css'),
+    /\.header__icon|\.cart-count-bubble|\.header__search|\.search-modal|\.modal-overlay/,
+    'base.css: no header icon, cart bubble or search drawer rules',
+  );
+  const [, liquid] = source('sections/header.liquid').match(/<div\n\s*class="([^"]*)"\n\s*data-header-cart-count\n/);
+  const [, script] = source('assets/header-cart-bubble.js').match(/const BUBBLE_CLASS =\s*'([^']*)';/);
+  assert.equal(script, liquid, 'a bubble created by header-cart-bubble.js matches the server-rendered one');
+}
+
+// C22dc: grid, logo and drawer placement come from utilities in the section, not from base.css.
+const DESKTOP_LAYOUTS = [
+  // [variant, grid areas, logo placement, menu row]
+  ['middle-left', '"heading navigation icons"', 'left', 'inline'],
+  ['top-left', '"heading icons" "navigation navigation"', 'left', 'below'],
+  ['middle-center', '"navigation heading icons"', 'centre', 'inline'],
+  ['top-center', '"left-icons heading icons" "navigation navigation navigation"', 'centre', 'below'],
+  ['drawer-type', '"navigation heading icons"', null, null],
+];
+
+async function verifyLayouts(browser, url) {
+  const page = await browser.newPage({viewport: {width: 1440, height: 800}, reducedMotion: 'reduce'});
+  const load = async (name, width) => {
+    await page.setViewportSize({width, height: 800});
+    await page.goto('about:blank');
+    await page.goto(`${url}#${name}`);
+  };
+  const measure = () =>
+    page.evaluate(() => {
+      const header = document.querySelector('#stage .header');
+      const style = getComputedStyle(header);
+      const box = (selector) => {
+        const el = document.querySelector(`#stage ${selector}`);
+        if (!el || !el.checkVisibility()) return null;
+        const {left, right, top, bottom, width} = el.getBoundingClientRect();
+        return {left, right, top, bottom, width, centreX: left + width / 2};
+      };
+      return {
+        areas: style.gridTemplateAreas,
+        padding: [style.paddingTop, style.paddingLeft].map(parseFloat),
+        root: parseFloat(getComputedStyle(document.documentElement).fontSize),
+        header: box('.header'),
+        logo: box('.header a[href="/"] img'),
+        nav: box('.header .header__inline-menu'),
+        drawer: box('header-drawer'),
+        border: getComputedStyle(document.querySelector('#stage .header-wrapper')).borderBottomWidth,
+        overflow: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+
+  for (const [name, areas, logo, menuRow] of DESKTOP_LAYOUTS) {
+    await load(name, 1440);
+    const m = await measure();
+    const tag = `${name} 1440px`;
+    assert.equal(m.areas, areas, `${tag}: grid areas`);
+    assert.equal(m.overflow, 0, `${tag}: no horizontal overflow`);
+    assert.equal(m.padding[0], 20, `${tag}: padding_top setting`);
+    assert(Math.abs(m.padding[1] - 3 * m.root) < 0.1, `${tag}: side padding follows the root scale, got ${m.padding[1]}`);
+    if (logo === 'left') assert(m.logo.left < 80, `${tag}: logo on the left, got ${m.logo.left}`);
+    if (logo === 'centre') assert(Math.abs(m.logo.centreX - m.header.centreX) < 2, `${tag}: logo centred, got ${m.logo.centreX}`);
+    if (menuRow === 'inline') assert(m.nav.top < m.logo.bottom && m.nav.bottom > m.logo.top, `${tag}: menu on the logo row`);
+    if (menuRow === 'below') assert(m.nav.top >= m.logo.bottom, `${tag}: menu below the logo`);
+    assert.equal(Boolean(m.drawer), name === 'drawer-type', `${tag}: menu toggle`);
+    // An open modal drawer stays rendered: inside display: none it would leave the page inert.
+    const display = await page.$eval('#stage header-drawer', (el) => {
+      el.querySelector('dialog').showModal();
+      return getComputedStyle(el).display;
+    });
+    assert.notEqual(display, 'none', `${tag}: open drawer stays rendered`);
+  }
+
+  for (const [name, side] of [['middle-left', 'centre'], ['top-center', 'centre'], ['mobile-left', 'left']]) {
+    await load(name, 375);
+    const m = await measure();
+    const tag = `${name} 375px`;
+    assert.equal(m.areas, '"left-icons heading icons"', `${tag}: grid areas`);
+    assert.equal(m.overflow, 0, `${tag}: no horizontal overflow`);
+    assert.deepEqual(m.padding, [13, 30], `${tag}: padding`);
+    assert.equal(m.nav, null, `${tag}: inline menu hidden`);
+    assert(m.drawer.left < m.logo.left, `${tag}: menu toggle before the logo`);
+    // The icon column is wider than its 1fr share on phones, so the logo sits a few px left of the middle.
+    if (side === 'centre') assert(Math.abs(m.logo.centreX - m.header.centreX) < 8, `${tag}: logo centred, got ${m.logo.centreX}`);
+    if (side === 'left') assert(m.logo.left - m.drawer.right < 12, `${tag}: logo next to the toggle, got ${m.logo.left}`);
+  }
+
+  await load('home', 1440);
+  assert.equal(await page.locator('#stage h1 a[href="/"] img').count(), 1, 'home: the logo sits in the h1');
+  assert((await measure()).logo.left < 80, 'home: logo on the left');
+
+  // reduce-logo-size: the logo shrinks to 75% once sticky-header.js marks the section; the separator follows the setting.
+  await load('reduce', 1440);
+  const full = await measure();
+  assert.equal(full.border, '1px', 'separator line');
+  await page.$eval('#stage .section-header', (el) => el.classList.add('scrolled-past-header'));
+  await page.waitForFunction(
+    (width) => document.querySelector('#stage .header a[href="/"] img').getBoundingClientRect().width < width * 0.8,
+    full.logo.width,
+  );
+  await load('middle-left', 1440);
+  assert.equal((await measure()).border, '0px', 'no separator line');
+  await page.close();
+}
+
+// One search toggle per layout: [menu type or variant, width, side]. A centred logo without a menu has none below
+// 990px, as before C22db.
+const searchToggles = [
+  ['mega', 375, 'right'], ['mega', 1440, 'right'],
+  ['centre', 375, 'right'], ['centre', 1440, 'left'],
+  ['nomenu', 375, 'left'], ['nomenu', 1440, 'right'],
+  ['centre-nomenu', 375, null], ['centre-nomenu', 1440, 'left'],
+];
+
+async function verifyIconsAndSearch(browser, url) {
+  const page = await browser.newPage({viewport: {width: 375, height: 800}});
+  const load = async (name, width) => {
+    await page.setViewportSize({width, height: 800});
+    await page.goto('about:blank');
+    await page.goto(`${url}#${name}`);
+  };
+
+  for (const [name, width, side] of searchToggles) {
+    await load(name, width);
+    const toggles = await page.$$eval('#stage .header__search', (els) =>
+      els.filter((el) => el.checkVisibility()).map((el) => (el.getBoundingClientRect().left < innerWidth / 2 ? 'left' : 'right')),
+    );
+    assert.deepEqual(toggles, side ? [side] : [], `${name} ${width}px: search toggle`);
+  }
+
+  for (const width of [375, 990]) {
+    for (const [name, count] of [['empty-cart', null], ['mega', '3'], ['full-cart', '']]) {
+      await load(name, width);
+      const bubble = await page.$eval('#stage [data-header-cart-count]', (el) => {
+        const {width: w, height: h} = el.getBoundingClientRect();
+        return {visible: el.checkVisibility(), w, h, value: el.querySelector('[data-header-cart-count-value]')?.textContent.trim() ?? ''};
+      });
+      const tag = `${name} ${width}px: cart bubble`;
+      if (count === null) {
+        assert.equal(bubble.visible, false, `${tag} hidden`);
+        continue;
+      }
+      assert(bubble.visible, `${tag} shown`);
+      assert.equal(bubble.value, count, tag);
+      // A count of 100 or more shows an empty badge, never a collapsed one.
+      assert(bubble.w >= 20 && bubble.h >= 20, `${tag} ${bubble.w}x${bubble.h}`);
+    }
+
+    await load('mega', width);
+    const toggle = page.locator('#stage .header__search:visible summary');
+    await toggle.evaluate((el) => (el.parentElement.open = true));
+    const open = await page.$eval('#stage .header__search details[open]', (details) => {
+      const box = (selector) => details.querySelector(selector).getBoundingClientRect();
+      // The fallback form and the DS predictive search both render a field; only one of them shows.
+      const input = [...details.querySelectorAll('input[type="search"]')].find((el) => el.checkVisibility());
+      const field = input.getBoundingClientRect();
+      const panel = box('.search-modal');
+      const close = box('.search-modal button[aria-label]');
+      const scrim = getComputedStyle(details.querySelector('.modal-overlay'), '::after');
+      const hit = (r) => document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return {
+        field: [field.left, field.top, field.right, field.width],
+        panel: [panel.top, panel.bottom],
+        fieldOnTop: hit(field)?.matches('input[type="search"], label') ?? false,
+        close: [close.width, close.height, close.right],
+        scrim: [scrim.content, scrim.position, parseFloat(scrim.height)],
+        viewport: innerWidth,
+      };
+    });
+    const tag = `search drawer ${width}px`;
+    const [left, top, right, fieldWidth] = open.field;
+    assert(left >= 0 && top >= 0 && right <= open.viewport && fieldWidth >= 200, `${tag}: field ${open.field}`);
+    assert(open.fieldOnTop, `${tag}: nothing paints over the field`);
+    assert(open.close[0] >= 40 && open.close[1] >= 40 && open.close[2] <= open.viewport, `${tag}: close ${open.close}`);
+    assert(open.scrim[0] === '""' && open.scrim[1] === 'absolute' && open.scrim[2] >= 800, `${tag}: scrim ${open.scrim}`);
+    await assertLightPanel(page, '#stage .header__search details[open] .search-modal', tag);
+    await page.screenshot({path: path.join(path.dirname(harnessOutPath(process.cwd(), CASE)), `${CASE}-search-${width}.png`)});
+  }
+  await page.close();
+}
+
+// C80j: an open panel is a light ground, and each of its texts reads on it (WCAG AA, 4.5:1).
+async function assertLightPanel(page, selector, tag) {
+  const panel = await page.$eval(selector, (root) => {
+    const canvas = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
+    const rgba = (color) => {
+      canvas.clearRect(0, 0, 1, 1);
+      canvas.fillStyle = color;
+      canvas.fillRect(0, 0, 1, 1);
+      return [...canvas.getImageData(0, 0, 1, 1).data];
+    };
+    const luminance = (color) => {
+      const [r, g, b] = color.map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const ground = (el) => {
+      for (let node = el; node; node = node.parentElement) {
+        const color = rgba(getComputedStyle(node).backgroundColor);
+        if (color[3] === 255) return color.slice(0, 3);
+      }
+      return [255, 255, 255];
+    };
+    const texts = [...root.querySelectorAll('*')].filter(
+      (el) =>
+        el.checkVisibility({visibilityProperty: true}) &&
+        !el.closest('.sr-only') &&
+        [...el.childNodes].some((node) => node.nodeType === 3 && node.textContent.trim()),
+    );
+    return {
+      ground: luminance(ground(root)),
+      texts: texts.map((el) => {
+        const back = ground(el);
+        const [r, g, b, a] = rgba(getComputedStyle(el).color);
+        const ink = [r, g, b].map((v, i) => (v * a + back[i] * (255 - a)) / 255);
+        const [high, low] = [luminance(ink), luminance(back)].sort((x, y) => y - x);
+        return {text: el.textContent.trim(), ratio: (high + 0.05) / (low + 0.05)};
+      }),
+    };
+  });
+  assert(panel.ground > 0.8, `${tag}: light surface, got luminance ${panel.ground.toFixed(2)}`);
+  assert(panel.texts.length > 0, `${tag}: the panel has text`);
+  assert.deepEqual(panel.texts.filter(({ratio}) => ratio < 4.5), [], `${tag}: legible text`);
+}
+
+// C22dc: no header grid, logo or menu rules left in base.css, and no raw <style> in the section.
+function verifyShell(root) {
+  const source = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+  assert.doesNotMatch(
+    source('assets/base.css'),
+    /\.header(?![\w-])(?!\s+predictive-search)|\.header--|\.header__heading|\.header__inline-menu|\.header-wrapper|drawer-menu|header-drawer|account-icon/,
+    'base.css: no header grid or logo rules',
+  );
+  const header = source('sections/header.liquid');
+  assert.doesNotMatch(header, /<style\b/, 'header.liquid: no raw <style>');
+  assert.doesNotMatch(header, /\bcolor-\{\{/, 'header.liquid: no Shopify color class (EX-1)');
+  const registry = JSON.parse(source('docs/ds-migration-registry.json'));
+  assert.equal(registry.components.find(({id}) => id === 'header').status, 'migrated');
+}
+
 export async function verify({root}) {
+  verifyHeaderSheets(root);
+  verifyShell(root);
+  verifyIconShell(root);
   // R20/R21: Dawn's cart icons are retired. snippets/icon-accordion.liquid builds file names from the merchant's icon
   // setting (cart_empty -> icon-cart-empty.svg, cart -> icon-cart.svg), so no section or block may offer those values.
   assertRetiredAsset(root, 'icon-cart-empty.svg');
   assertRetiredAsset(root, 'icon-cart.svg');
+  // R30: Dawn's list menu sheet had no loader left after C22da.
+  assertRetiredAsset(root, 'component-list-menu.css');
   for (const dir of ['sections', 'blocks', 'snippets', 'templates']) {
     for (const file of fs.readdirSync(path.join(root, dir), {recursive: true})) {
       if (!/\.(?:liquid|json)$/.test(file)) continue;
@@ -133,14 +439,12 @@ export async function verify({root}) {
     }
   }
 
-  // Nothing of the bar is left in the compat sheet: it only serves the Dawn drawer until C22c.
-  const compat = fs.readFileSync(path.join(root, 'assets/plt-header-nav-compat.css'), 'utf8');
-  assert.doesNotMatch(compat, /header__|icon-caret|localization|\.header\b/);
-
   const {chromium} = await import('playwright');
   const browser = await chromium.launch({headless: true});
   const url = pathToFileURL(harnessOutPath(root, CASE)).href;
   try {
+    await verifyIconsAndSearch(browser, url);
+    await verifyLayouts(browser, url);
     for (const type of ['mega', 'dropdown']) {
       for (const width of [375, 768, 990, 1440]) {
         const tag = `${type} ${width}px`;
@@ -179,7 +483,7 @@ export async function verify({root}) {
               label: info(el.querySelector('span')),
               caret: el.querySelector('svg') && info(el.querySelector('svg')),
             })),
-            selectors: visible('.disclosure__button').map(info),
+            selectors: visible('plt-market-selector summary').map(info),
           };
         });
 
@@ -234,12 +538,26 @@ export async function verify({root}) {
           await page.focus('#HeaderMenu-shop');
           await page.waitForFunction(() => document.getElementById('HeaderMenu-shop').getAttribute('aria-expanded') === 'true');
           assert.equal(await rotate(), '180deg', `${tag}: caret flips when open`);
+          await assertLightPanel(page, '#stage #PLT-MegaMenu-shop', `${tag}: mega menu`);
           await page.keyboard.press('Escape');
           await page.waitForFunction(() => document.getElementById('HeaderMenu-shop').getAttribute('aria-expanded') === 'false');
         }
         await page.locator('#stage').screenshot({
           path: path.join(path.dirname(harnessOutPath(root, CASE)), `${CASE}-${type}-${width}.png`),
         });
+        if (type === 'dropdown' && width >= 990) {
+          await page.click('#HeaderMenu-shop');
+          await assertLightPanel(page, '#HeaderMenu-MenuList-1', `${tag}: dropdown`);
+        }
+        // Country list and drawer, both opened from the bar.
+        if (type === 'mega' && width >= 990) {
+          await page.click('#stage #Details-HeaderCountry summary');
+          await assertLightPanel(page, '#stage #Details-HeaderCountry ul', `${tag}: country list`);
+        }
+        if (type === 'mega' && width < 990) {
+          await page.click('#stage header-drawer [data-plt-navbar-toggle]');
+          await assertLightPanel(page, '#stage #menu-drawer', `${tag}: drawer`);
+        }
         await page.close();
       }
     }
