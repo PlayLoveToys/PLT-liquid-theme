@@ -10,4 +10,11 @@ keeping the original order, on desktop and mobile and in the EN-CA, FR-CA, EN-US
 
 #### Scenario: A theme sync drops an image reference
 - **WHEN** a brand block has no image or no link
-- **THEN** `npm run check:home-brands` fails
+- **THEN** `npm run check:home-images` fails
+
+### Requirement: Home motto logo and value icons are present
+The home page SHALL keep the logo of the motto section and one icon on each "Our Values" card.
+
+#### Scenario: A theme sync drops one of these references
+- **WHEN** the motto logo or a value icon is missing
+- **THEN** `npm run check:home-images` fails

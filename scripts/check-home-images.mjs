@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * The home "Brands" cards are drawn only from their image setting, and a Shopify theme sync can drop
- * those references (commit 1cad12c). Every brand block needs a logo and a link; the original brands keep
+ * A Shopify theme sync can drop image references from templates/index.json (commit 1cad12c): the brand
+ * logos, the motto logo and the "Our Values" icons. Every brand block needs a logo and a link; the original brands keep
  * their logo, collection and relative order. Brands added in the theme editor are allowed.
  */
 import assert from 'node:assert/strict';
@@ -39,4 +39,9 @@ const cards = section.block_order
   });
 
 assert.deepEqual(cards.filter((card) => BRANDS.includes(card)), BRANDS, 'original brands, logos or order changed');
-console.log(`check:home-brands OK (${cards.length} brand cards)`);
+assert.ok(template.sections.a_logo_motto_47YBzW?.settings.logo, 'motto section without logo');
+const values = template.sections.multicolumn2;
+for (const id of values.block_order) {
+  assert.ok(values.blocks[id].settings.image, `"Our Values" card without icon: ${id}`);
+}
+console.log(`check:home-images OK (${cards.length} brand cards, motto logo, ${values.block_order.length} value icons)`);

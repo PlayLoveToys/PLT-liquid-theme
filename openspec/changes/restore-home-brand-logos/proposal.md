@@ -8,10 +8,10 @@ only from its image, title, text or link label, so each card is empty. The image
 ## What Changes
 
 - Restore the 13 `image` references from the initial commit `f5446a9`. Links, order and section settings are unchanged.
-- Add a CI check (`check:home-brands`) and a browser harness case (`home-brands`) for desktop and mobile.
+- Add a CI check (`check:home-images`) and a browser harness case (`home-brands`) for desktop and mobile.
 - No Liquid, CSS or Design System changes.
 
 ## Impact
 
 - `templates/index.json`, CI, snippet harness. The one template serves EN-CA, FR-CA, EN-US and ES-US.
-- Out of scope: the same commit also removed the logo of `a-logo-motto` and the three "Our Values" icons.
+- The same commit removed the logo of `a-logo-motto` and the three "Our Values" icons; both are restored too.
