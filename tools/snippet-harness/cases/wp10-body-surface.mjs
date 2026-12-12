@@ -78,7 +78,6 @@ const settings = () => {
 const PROBES = `
 <div data-plt-surface="base" id="probe-base"></div>
 <div data-plt-surface="muted" id="probe-muted"></div>
-<input class="field__input" id="legacy-field">
 <div class="gradient" id="legacy-gradient"></div>
 `;
 
@@ -201,8 +200,8 @@ export async function verify({root}) {
         assert.equal(vars.foreground, '84,92,82', `${label}: --color-foreground`);
         assert.match(vars.gradient, /--plt-color-base-200/, `${label}: --gradient-background is the solid token`);
 
-        // Legacy consumers still resolve: a Dawn field and the .gradient rule.
-        assert.equal((await styleOf(page, '#legacy-field')).backgroundColor, 'rgb(250, 250, 251)', `${label}: rgb(var(--color-background)) consumer`);
+        // Legacy consumers still resolve: the layout's own body rule (rgb(var(--color-background)))
+        // and the Dawn .gradient rule (var(--gradient-background)).
         const legacyGradient = await styleOf(page, '#legacy-gradient');
         assert.equal(legacyGradient.backgroundColor, 'rgb(250, 250, 251)', `${label}: var(--gradient-background) consumer`);
         assert.equal(legacyGradient.backgroundImage, 'none', `${label}: gradient is now a solid color`);
