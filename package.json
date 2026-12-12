@@ -6,6 +6,7 @@
     "watch:css": "tailwindcss -i styles/global.css -o assets/theme.css --watch",
     "sync:plt": "node scripts/sync-plt.mjs",
     "check:plt": "node scripts/sync-plt.mjs --check",
+    "check:home-brands": "node scripts/check-home-brands.mjs",
     "check:theme-css": "node scripts/check-theme-css.mjs",
     "check:theme-schemas": "node scripts/check-theme-schemas.mjs",
     "check:tailwind-arbitrary": "node scripts/check-tailwind-arbitrary.mjs --build",
