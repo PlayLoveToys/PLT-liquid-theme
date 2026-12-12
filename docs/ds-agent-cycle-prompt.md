@@ -63,7 +63,7 @@ Según el tipo de ciclo:
 - **R**: borra un único asset y solo si `npm run --silent inventory:ds` muestra cero consumidores. Revisa a mano las referencias dinámicas antes de borrar.
 
 ## 4. Límites — nunca
-- Hacer merge, ni tocar `stage` o `main`, ni hacer force-push a ramas compartidas.
+- Hacer merge a `stage` o `main` (ni tocarlas), hacer merge con CI roja o pendiente, ni hacer force-push a ramas compartidas.
 - Editar `snippets/plt-*.liquid` ni el bundle DS fuera de un ciclo P.
 - Añadir CSS visual local, redefinir tokens o reintroducir hojas Dawn.
 - Subir baselines (`ci/theme-check-baseline.json`, allowlists), desactivar o saltar tests, o debilitar asserts para pasar CI.
@@ -73,10 +73,11 @@ Según el tipo de ciclo:
 ## 5. Cerrar
 - Push y PR a `dev-ai`. Título: `<tipo>(<wp>): <ID> <resumen>`. Cuerpo: la tarjeta, el cambio, los gates ejecutados con su resultado y lo que queda sin verificar.
 - `gh pr checks <n> --watch`. Si CI falla, haz hasta 2 intentos de corrección de la causa raíz. Si sigue rojo, convierte el PR a draft con el informe `blocked` (fallo, hipótesis, siguiente paso).
+- Con la CI en verde sobre el SHA exacto de la cabeza, sin conflictos ni cambios pedidos en revisión, haz merge del PR a `dev-ai` (`AGENTS.md`).
 - Commits con: `Co-Authored-By: Claude <noreply@anthropic.com>`.
 - Informe final de la sesión, en 5 líneas:
   1. ciclo y PR;
-  2. estado (listo para revisión / blocked / sin ciclo elegible);
+  2. estado (merged / blocked / sin ciclo elegible);
   3. gates (pasan / fallan);
   4. qué no se verificó;
   5. siguiente ciclo que queda elegible tras el merge.

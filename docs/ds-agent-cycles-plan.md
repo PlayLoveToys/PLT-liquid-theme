@@ -6,7 +6,7 @@ Este documento trocea el trabajo pendiente del [plan de implementación](ds-impl
 
 ## 1. Definición de ciclo y prueba de ejecutabilidad
 
-Un ciclo es una sesión de agente que empieza en `origin/dev-ai` y termina con **un PR a `dev-ai` con CI verde**, o con un PR en draft con informe `blocked`. El agente nunca hace merge.
+Un ciclo es una sesión de agente que empieza en `origin/dev-ai` y termina con **un PR a `dev-ai` con CI verde**, y su merge, o con un PR en draft con informe `blocked`. El agente hace merge a `dev-ai` (y a sus subramas) con la CI en verde sobre el SHA exacto de la cabeza, según `AGENTS.md`; nunca a `stage` ni a `main`.
 
 Un ciclo es **ejecutable** solo si su tarjeta cumple las 7 condiciones:
 
@@ -42,14 +42,14 @@ Una tarea que falla E1, E3 o E4 se divide o se encadena. Una que falla E2 necesi
 5. Actualizar la ficha del registro y el doc del WP. Si el componente pasa a `migrated`, añadirlo a `GUARDED_FILES` en `scripts/check-no-legacy.mjs`.
 6. Rebase sobre `origin/dev-ai`. Si el ciclo tocó `styles/global.css`, ejecutar `npm run build:css`.
 7. Gates locales: `check:plt`, `check:theme-css`, `check:theme-schemas`, `check:tailwind-arbitrary`, `check:no-legacy`, `test:templates:ci`, `check:theme-check`, `test:harness`.
-8. Push, PR a `dev-ai` y `gh pr checks --watch`. Hasta 2 intentos de corrección; si CI sigue rojo, dejar el PR en draft con informe `blocked`.
+8. Push, PR a `dev-ai` y esperar la CI. Con todo en verde sobre el SHA exacto de la cabeza, sin conflictos ni cambios pedidos en revisión, hacer merge. Hasta 2 intentos de corrección; si CI sigue rojo, dejar el PR en draft con informe `blocked`.
 9. **Parada inmediata**, sin buscar rodeos, si: hace falta un cambio en el DS (abrir tarjeta U), hace falta una decisión de negocio, o un gate solo pasaría subiendo su baseline.
 
 ## 4. Prerrequisitos humanos (una sola vez)
 
 - **H1** — URL de preview estable del tema `PLT-liquid-theme/dev-ai`. Las URLs de `tools/verify48-preview.mjs` son de un tema antiguo.
 - **H2** — Acceso del entorno cloud a `PlayLoveToys/PLT-design-system` (`npm ci` instala `github:PlayLoveToys/PLT-design-system#920198b…`) y a la descarga de Chromium de Playwright.
-- **H3** — Merge humano de los PRs a `dev-ai` (el executor de AGOS Core no está verificado) y de los PRs al DS.
+- **H3** — Merge humano de los PRs al DS. Los PRs a `dev-ai` y a sus subramas los fusiona el agente con la CI en verde (`AGENTS.md`, 2026-12-12).
 
 ## 5. Backlog de ciclos validado
 
