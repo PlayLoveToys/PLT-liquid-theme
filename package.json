@@ -6,6 +6,7 @@
     "watch:css": "tailwindcss -i styles/global.css -o assets/theme.css --watch",
     "sync:plt": "node scripts/sync-plt.mjs",
     "check:plt": "node scripts/sync-plt.mjs --check",
+    "check:home-images": "node scripts/check-home-images.mjs",
     "check:theme-css": "node scripts/check-theme-css.mjs",
     "check:theme-schemas": "node scripts/check-theme-schemas.mjs",
     "check:tailwind-arbitrary": "node scripts/check-tailwind-arbitrary.mjs --build",
@@ -19,7 +20,7 @@
     "inventory:ds": "node scripts/inventory-ds.mjs"
   },
   "dependencies": {
-    "@playlovetoys/platform": "github:PlayLoveToys/PLT-design-system#f6a38ecfbbda4b59eb44312ea532f376d79b0685",
+    "@playlovetoys/platform": "github:PlayLoveToys/PLT-design-system#00b5c04a9b173d457ea778d7756bc96bb3660a40",
     "@tailwindcss/cli": "^4.3.2",
     "tailwindcss": "^4.3.2"
   },

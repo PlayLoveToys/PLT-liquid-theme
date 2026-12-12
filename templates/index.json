@@ -187,6 +187,7 @@
       "type": "a-logo-motto",
       "name": "AA Logo Motto",
       "settings": {
+        "logo": "shopify://shop_images/Logo-PlayLoveToys-3by2-800x534.png",
         "motto_title": "Embrace Your Sexual Wellness",
         "motto": "We aim to promote a philosophy centred on encouraging the public to prioritize their overall sexual health and happiness. Our dedication is to establish a safe, inclusive, and empowering environment for everyone."
       }
@@ -308,6 +309,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/kiiroo.webp",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -319,6 +321,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/Womanizer_logo.png",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -330,6 +333,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/dorcel.webp",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -341,6 +345,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/satisfyer_b3a89b80-25b3-4ec5-8a57-a3b1ca9b27e1.webp",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -352,6 +357,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/b-vibe-Photoroom_1.webp",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -363,6 +369,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/love-to-love.webp",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -374,6 +381,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/tenga_logo_9b39df2f-48d0-4861-9228-aa7b025da25b.png",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -385,6 +393,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/jo-lubricants.avif",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -396,6 +405,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/je-joue_d4c59e83-0441-490c-8cc3-e4cdf3fb1d4b.webp",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -407,6 +417,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/emojibator.avif",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -418,6 +429,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/LELO_Logo.png",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -430,6 +442,7 @@
           "name": "wevibe",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/We-Vibe_logo_2018.png",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -442,6 +455,7 @@
           "name": "lovense",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/lovense-logo.webp",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -500,6 +514,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/editor_choice_50dp_533278_FILL0_wght400_GRAD0_opsz48.svg",
             "cloudinary_src": "",
             "title": "<strong>Quality and Safe Products</strong>",
             "text": "<p>We carefully select products that are safe, high-quality, and ethically sourced.</p>",
@@ -511,6 +526,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/diversity_1_50dp_533278_FILL0_wght400_GRAD0_opsz48_1.svg",
             "cloudinary_src": "",
             "title": "<strong>Inclusivity & Respect</strong>",
             "text": "<p>We believe in pleasure for all, regardless of gender, orientation, or relationship status.</p>",
@@ -522,6 +538,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/verified_user_50dp_533278_FILL0_wght400_GRAD0_opsz48.svg",
             "cloudinary_src": "",
             "title": "Privacy & Discretion",
             "text": "<p>Your privacy is our priority. We ensure discreet packaging and secure transactions.</p>",
