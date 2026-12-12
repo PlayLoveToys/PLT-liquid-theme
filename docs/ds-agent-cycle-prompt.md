@@ -24,8 +24,9 @@ Parámetros (pueden venir vacíos):
 
 ## 1. Elegir el ciclo
 - Lista los PRs de agente: `gh pr list --state all --limit 200 --json number,state,headRefName,title` y filtra las ramas `agent/*`.
-  - Un ciclo está **hecho** si existe un PR MERGED con la rama `agent/<ID>-*`.
+  - Un ciclo está **hecho** si existe un PR MERGED con la rama `agent/<ID>-*`: el ID exacto del plan, distinguiendo mayúsculas, seguido de guion (`agent/C80k-…` no es `C80ka`).
   - Está **en curso** si ese PR está OPEN (incluido draft).
+  - Las ramas `agent/ops-*` no son ciclos: ignóralas aquí y en §6.
 - Si CYCLE_ID viene informado, usa ese ciclo. Si no, toma el primero del backlog §5 (Ola 0, luego Ola 1, en el orden de la tabla) que cumpla todo esto:
   - no está hecho ni en curso;
   - todas sus dependencias ⛓ están hechas (merged);
@@ -85,6 +86,6 @@ Según el tipo de ciclo:
 
 ## Notas de operación
 
-- El estado del backlog vive en GitHub: rama `agent/<ID>-*` con merge = ciclo hecho. No crear ramas `agent/*` a mano, porque el agente las contaría como ciclos.
+- El estado del backlog vive en GitHub: rama `agent/<ID>-*` con merge = ciclo hecho. El trabajo de agente que no es un ciclo (docs, política, arreglos) va en `agent/ops-<slug>`; no uses `agent/<algo>-*` con un prefijo que se parezca a un ID del plan. Convención completa en «Branch naming» de `AGENTS.md`.
 - Sin `PREVIEW_URL`, los ciclos elegibles son los de Ola 0 y Ola 1 que no dependen de H1 (por ejemplo C00 y C10).
 - Una sesión con acceso solo al repo del tema reporta los ciclos U como bloqueados.

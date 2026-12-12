@@ -35,7 +35,7 @@ Una tarea que falla E1, E3 o E4 se divide o se encadena. Una que falla E2 necesi
 
 ## 3. Protocolo común
 
-1. `git fetch origin dev-ai` y crear la rama `agent/<id>-<slug>` desde `origin/dev-ai`.
+1. `git fetch origin dev-ai` y crear la rama `agent/<ID>-<slug>` desde `origin/dev-ai`, con el ID exacto de §5 (mayúsculas incluidas). El trabajo que no es un ciclo usa `agent/ops-<slug>` (convención en «Branch naming» de `AGENTS.md`).
 2. Leer la tarjeta, la ficha del [registro](ds-migration-registry.json) y el contrato del adaptador en `node_modules/@playlovetoys/platform/packages/design-system/contracts/components.md`.
 3. Implementar reutilizando `snippets/plt-*.liquid`. Sin CSS visual local nuevo.
 4. Añadir o extender un caso en `tools/snippet-harness/cases/` (patrones: `article-card.mjs`, `pdp-variant-swatches.mjs`; helpers en `tools/snippet-harness/lib/`).
