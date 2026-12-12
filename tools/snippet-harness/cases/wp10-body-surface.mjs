@@ -194,11 +194,14 @@ export async function verify({root}) {
             background: cs.getPropertyValue('--color-background').trim(),
             foreground: cs.getPropertyValue('--color-foreground').trim(),
             gradient: cs.getPropertyValue('--gradient-background').trim(),
+            muted: cs.getPropertyValue('--plt-color-base-200').trim(),
           };
         });
         assert.equal(vars.background, '250,250,251', `${label}: --color-background`);
         assert.equal(vars.foreground, '84,92,82', `${label}: --color-foreground`);
-        assert.match(vars.gradient, /--plt-color-base-200/, `${label}: --gradient-background is the solid token`);
+        // Computed custom properties have already substituted var() references.
+        assert.ok(vars.muted, `${label}: muted DS token resolves`);
+        assert.equal(vars.gradient, vars.muted, `${label}: --gradient-background resolves to the solid token`);
 
         // Legacy consumer: the Dawn .gradient rule resolves var(--gradient-background), which in
         // :root is the solid token var(--plt-color-base-200). Until C80kc the scheme loop still
