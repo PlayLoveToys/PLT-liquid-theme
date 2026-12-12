@@ -5,9 +5,32 @@ This repo uses a three-branch promotion line. **Do not open pull requests direct
 ## Branch flow
 
 ```text
-feature/cursor-*  →  dev-ai  →  stage  →  main
-     (PR)              (PR)        (PR)
+agent/* · feature/* · cursor/*  →  dev-ai  →  stage  →  main
+              (PR)                  (PR)       (PR)
 ```
+
+## Branch naming
+
+```text
+main                          ← production · only from stage · Alejandro approves
+ └─ stage                     ← QA · only from dev-ai · Alejandro approves
+     └─ dev-ai                ← AI integration · agents may merge (green CI)
+         ├─ agent/<ID>-<slug>        plan cycle (counts as done once merged)
+         │    e.g. agent/C80ka-body-surface, agent/R31-<asset>
+         ├─ agent/ops-<slug>         agent work that is not a cycle
+         │    e.g. agent/ops-merge-policy
+         ├─ feature/<slug>           human work
+         └─ cursor/<slug>            other tools
+```
+
+| Part | Format | Rule |
+| --- | --- | --- |
+| Prefix | `agent/`, `feature/`, `cursor/` | Never `dev-ai/…`: Git cannot hold `dev-ai` and `dev-ai/x` at the same time |
+| `<ID>` | `C80ka`, `R30`, `U13`… | Exactly as in `docs/ds-agent-cycles-plan.md` §5, same letter case |
+| `ops-` | literal | Marks agent work that is not a plan cycle; cycle detection ignores it |
+| `<slug>` | `lowercase-with-hyphens` | Short and descriptive |
+
+A cycle is **done** when a merged PR has a head branch that starts with `agent/<ID>-`, matched case-sensitively, with the hyphen right after the ID (so `agent/C80k-…` never matches `C80ka`). `agent/ops-*` branches never count as cycles.
 
 | Step | Base branch | Head branch | Who may merge |
 |------|-------------|-------------|----------------|
@@ -28,7 +51,7 @@ A human maintainer with repository permissions may also merge. Merge automation 
 
 ## Rules for agents
 
-1. **Branch from `origin/dev-ai`** for new theme work (fetch first; `dev-ai` moves after integration PRs).
+1. **Branch from `origin/dev-ai`** for new theme work (fetch first; `dev-ai` moves after integration PRs), named as in *Branch naming*: `agent/<ID>-<slug>` for a plan cycle, `agent/ops-<slug>` for any other agent work.
 2. **Target `dev-ai`** as the PR base for feature, integration, and port stack PRs.
 3. **Merge** your PR into `dev-ai` (or the `dev-ai` sub-branch it targets) once the conditions in *Integration authority* hold. Do **not** merge to `stage` or `main` unless the user explicitly requests promotion and approval is in place.
 4. Do **not** force-push shared branches (`dev-ai`, `stage`, `main`).
