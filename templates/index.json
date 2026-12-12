@@ -308,6 +308,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/kiiroo.webp",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -319,6 +320,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/Womanizer_logo.png",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -330,6 +332,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/dorcel.webp",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -341,6 +344,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/satisfyer_b3a89b80-25b3-4ec5-8a57-a3b1ca9b27e1.webp",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -352,6 +356,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/b-vibe-Photoroom_1.webp",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -363,6 +368,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/love-to-love.webp",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -374,6 +380,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/tenga_logo_9b39df2f-48d0-4861-9228-aa7b025da25b.png",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -385,6 +392,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/jo-lubricants.avif",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -396,6 +404,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/je-joue_d4c59e83-0441-490c-8cc3-e4cdf3fb1d4b.webp",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -407,6 +416,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/emojibator.avif",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -418,6 +428,7 @@
           "type": "column",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/LELO_Logo.png",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -430,6 +441,7 @@
           "name": "wevibe",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/We-Vibe_logo_2018.png",
             "cloudinary_src": "",
             "title": "",
             "text": "",
@@ -442,6 +454,7 @@
           "name": "lovense",
           "settings": {
             "image_source": "shopify",
+            "image": "shopify://shop_images/lovense-logo.webp",
             "cloudinary_src": "",
             "title": "",
             "text": "",
