@@ -61,6 +61,9 @@ jobs:
       - name: check:plt
         run: npm run check:plt
 
+      - name: check:home-images
+        run: npm run check:home-images
+
       - name: check:theme-css
         run: npm run check:theme-css
 
