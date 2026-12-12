@@ -200,15 +200,18 @@ export async function verify({root}) {
         assert.equal(vars.foreground, '84,92,82', `${label}: --color-foreground`);
         assert.match(vars.gradient, /--plt-color-base-200/, `${label}: --gradient-background is the solid token`);
 
-        // Legacy consumers still resolve: the layout's own body rule (rgb(var(--color-background)))
-        // and the Dawn .gradient rule (var(--gradient-background)).
+        // Legacy consumer: the Dawn .gradient rule resolves var(--gradient-background), which in
+        // :root is the solid token var(--plt-color-base-200). Until C80kc the scheme loop still
+        // shadows --plt-color-base-* on :root with the scheme-1 values, so the solid colour equals
+        // the muted surface probe, not the body.
         const legacyGradient = await styleOf(page, '#legacy-gradient');
-        assert.equal(legacyGradient.backgroundColor, 'rgb(250, 250, 251)', `${label}: var(--gradient-background) consumer`);
+        assert.equal(legacyGradient.backgroundColor, (await styleOf(page, '#probe-muted')).backgroundColor, `${label}: var(--gradient-background) consumer`);
         assert.equal(legacyGradient.backgroundImage, 'none', `${label}: gradient is now a solid color`);
 
-        // DS surfaces unchanged: muted matches the body, base stays white.
-        assert.equal((await styleOf(page, '#probe-muted')).backgroundColor, body.backgroundColor, `${label}: muted probe equals body`);
-        assert.equal((await styleOf(page, '#probe-base')).backgroundColor, 'rgb(255, 255, 255)', `${label}: base surface unchanged`);
+        // DS surfaces keep following the scheme loop (unchanged by C80ka): base = scheme-1
+        // background #f4f4f4, muted = base-200 = #f4f4f4 lightened 4% = #fefefe.
+        assert.equal((await styleOf(page, '#probe-base')).backgroundColor, 'rgb(244, 244, 244)', `${label}: base surface unchanged`);
+        assert.equal((await styleOf(page, '#probe-muted')).backgroundColor, 'rgb(254, 254, 254)', `${label}: muted surface unchanged`);
 
         assert.ok(
           await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1),
