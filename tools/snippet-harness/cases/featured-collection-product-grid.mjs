@@ -4,7 +4,7 @@
 // configuration (5 desktop / 1 mobile, 10 of 12 products, view all); the defaults (4 desktop / 2 mobile) with a
 // sale price and a long title; the editor placeholder (no collection, 3 desktop columns); a mobile + desktop
 // slider (index / cart / page); and the bulk quick add (markup only). The Dawn sheets the section keeps
-// (component-slider.css, template-collection.css) and the header's component-price.css (predictive search) are
+// (component-slider.css, template-collection.css) and component-price.css (another section of the page may load it) are
 // added unlayered, base.css sits in the legacy layer as in layout/theme.liquid. Checks, at 375, 768 and 1440 px:
 // the section loads the Dawn card and price sheets only for the bulk quick add; without a slider the products
 // are a `plt-product-grid` list without Dawn grid hooks, the column cap follows the settings at the Dawn
@@ -155,7 +155,7 @@ const DAWN_ROOT = `<style data-harness="dawn-root-type">
   @media screen and (min-width: 1408px) { html { font-size: calc(var(--font-body-scale) * var(--font-scale-fullhd) * 62.5%); } }
 </style>`;
 
-// Kept by the section, plus the header's component-price.css (predictive search enabled).
+// Kept by the section, plus component-price.css, which another section of the page may load.
 const DAWN_SHEETS = ['component-slider.css', 'template-collection.css', 'component-price.css'];
 const DAWN_GRID_HOOKS = /class="[^"]*(?<![\w-])(?:grid|product-grid|grid__item|grid--[\w-]+|slider|slider__slide)(?=[\s"])/;
 const DAWN_CARD_SHEETS = /component-(?:card|price)\.css/;

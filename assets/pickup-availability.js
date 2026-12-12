@@ -73,6 +73,8 @@ if (!customElements.get('pickup-availability')) {
         colorClassesToApply.forEach((colorClass) => {
           document.querySelector('pickup-availability-drawer').classList.add(colorClass);
         });
+        const surface = this.dataset.productPageSurface;
+        if (surface) document.querySelector('pickup-availability-drawer').dataset.pltSurface = surface;
 
         const button = this.querySelector('button');
         if (button)

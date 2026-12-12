@@ -182,6 +182,10 @@ R24 (2026-12-08): `assets/icon-minus.svg` deleted (no consumers). Quantities ren
 
 R27 (2026-12-08): `assets/icon-share.svg` deleted (no consumers). The share button keeps `share-hub-icon.svg`; the `main-product-pdp-shell` harness asserts the retirement.
 
+R28 (2026-12-11): `assets/icon-3d-model.svg` deleted (no consumers since C12c removed the Dawn thumbnails). No icon setting offers `3d_model`; the `pdp-gallery-media` harness asserts the retirement.
+
+R29 (2026-12-11): `assets/icon-zoom.svg` deleted (no consumers since C12c removed the Dawn media modal opener). No icon setting offers `zoom`; the same harness asserts the retirement.
+
 C13e (2026-12-11): complementary products over several pages on the DS Carousel with the page indicator of `pagination_style`; `assets/component-complementary-products.css` deleted. Of 3.5, only the blocks and the PDP shell listed above remain.
 
 ## WP-03.4 — Layout modes and legacy gallery retirement (cycle C12c, 2026-12-11)
@@ -194,3 +198,12 @@ Visible changes (`product.lingerie-product`, `product.promocional-product`): DS 
 
 Left for WP-10: the unreferenced `product__media-*` and thumbnail rules of `section-main-product.css` and `.media-modal` in `base.css`. Not verified: Shopify Preview; touch devices; real model viewer and XR; quick view of a grid-layout product.
 
+## WP-03 — Section surfaces (cycle C80h, 2026-12-11)
+
+`main-product`, `featured-product` (the section and the box it holds) and `quick-order-list` set `data-plt-surface` through `snippets/_plt-surface.liquid` on their `color-*` wrappers (C80a mapping; the class stays for gradients and the Dawn CSS until C80k, exception EX-1). The bulk quick add modal takes the surface on its content panel. In `buy-buttons` the error alert sits on a nested `base` surface, and `pickup-availability.js` copies `data-product-page-surface` to the drawer it moves to `<body>`.
+
+The size guide and share triggers are Dawn link-styled controls that read the scheme link colour. On a solid surface (`inverse`, `accent`, `info`) they take `text-base-content`, the one ink of the surface (`_plt-surface` with `ink_class: true`); on `base` and `muted` they keep the merchant link colour.
+
+Visible changes on the product templates in use (`scheme-1`, `scheme-2`): `muted` / `base` surface and no more Dawn 75 % text opacity. Found and left alone: the `scheme-1` link colour is about 3.4:1 on a light ground; the quick order list total bar keeps the scheme colour from 990 px (`quick-order-list.css`); the multi-variant bulk quick add never loads its list because the `bulk-quick-order-list` section that `global.js` fetches is not in the theme.
+
+Harness: `product-page-surfaces` (new), `product-card-quick-add`. Not verified: Shopify Preview.

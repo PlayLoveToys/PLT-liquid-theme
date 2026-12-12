@@ -3,8 +3,8 @@
 // Renders the real info column of sections/featured-product.liquid (the block loop and the
 // view-details link) with text / title / price / sku / variant_picker blocks, next to the Dawn sheets
 // the section still loads unlayered (section-main-product.css, section-featured-product.css,
-// component-volume-pricing.css) plus component-price.css, which the header loads site-wide with
-// predictive search. Checks: the price block is product-detail-price (sale price visible, compare
+// component-volume-pricing.css) plus component-price.css, which another section of the page may load
+// (the header no longer does, C22da). Checks: the price block is product-detail-price (sale price visible, compare
 // struck, DS badges, tax note, installment form with an id), the editor placeholder (sample price, no
 // badge, no installment form, disabled link), and the DS view-details link. A live host then runs the
 // production VariantSelects + product-info.js Section Rendering flow: #price-<section> follows the
