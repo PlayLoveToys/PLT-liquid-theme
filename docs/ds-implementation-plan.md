@@ -227,4 +227,3 @@ Objetivo final: 100% de componentes visuales activos bajo control de PLT inventa
 - [WP-03 — PDP](ds-wp-03-pdp.md) · [WP-03.3d — Dropdown Swatches](ds-wp-03-dropdown-swatches.md)
 - [Colisiones de clases Dawn/Tailwind](dawn-tailwind-class-collisions.md)
 - Históricos: [plan de port](ds-port-plan.md), [plan JS 2b](ds-port-2b-js-plan.md), [inventario Alpine](ds-port-alpine-inventory.md), informes `fase1-*`.
-
