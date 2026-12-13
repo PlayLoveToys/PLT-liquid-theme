@@ -204,17 +204,18 @@ export async function verify({root}) {
         assert.equal(vars.gradient, vars.muted, `${label}: --gradient-background resolves to the solid token`);
 
         // Legacy consumer: the Dawn .gradient rule resolves var(--gradient-background), which in
-        // :root is the solid token var(--plt-color-base-200). Until C80kc the scheme loop still
-        // shadows --plt-color-base-* on :root with the scheme-1 values, so the solid colour equals
-        // the muted surface probe, not the body.
+        // :root is the solid token var(--plt-color-base-200). The DS surface primitive
+        // resets its palette to the canonical root DS tokens, not the merchant scheme colours.
         const legacyGradient = await styleOf(page, '#legacy-gradient');
         assert.equal(legacyGradient.backgroundColor, (await styleOf(page, '#probe-muted')).backgroundColor, `${label}: var(--gradient-background) consumer`);
         assert.equal(legacyGradient.backgroundImage, 'none', `${label}: gradient is now a solid color`);
 
-        // DS surfaces keep following the scheme loop (unchanged by C80ka): base = scheme-1
-        // background #f4f4f4, muted = base-200 = #f4f4f4 lightened 4% = #fefefe.
-        assert.equal((await styleOf(page, '#probe-base')).backgroundColor, 'rgb(244, 244, 244)', `${label}: base surface unchanged`);
-        assert.equal((await styleOf(page, '#probe-muted')).backgroundColor, 'rgb(254, 254, 254)', `${label}: muted surface unchanged`);
+        // The pinned DS defines base-100 = #fff and base-200 = #fafafb.
+        // Explicit surfaces reset to that palette; the legacy Shopify scheme is not their contract.
+        const base = await styleOf(page, '#probe-base');
+        const muted = await styleOf(page, '#probe-muted');
+        assert.deepEqual(base, {backgroundColor: 'rgb(255, 255, 255)', backgroundImage: 'none'}, `${label}: base DS surface (${JSON.stringify(base)})`);
+        assert.deepEqual(muted, {backgroundColor: 'rgb(250, 250, 251)', backgroundImage: 'none'}, `${label}: muted DS surface (${JSON.stringify(muted)})`);
 
         assert.ok(
           await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1),
