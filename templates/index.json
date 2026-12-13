@@ -44,7 +44,7 @@
             "main_collection": "sex-toys-for-women",
             "collections_card_title": "",
             "priority_desktop": true,
-            "priority_mobile": true,
+            "priority_mobile": false,
             "collection_1": "g-spot-stimulation",
             "collection_1_title": "G-Spot",
             "collection_2": "clitoral-stimulators",
