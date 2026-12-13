@@ -294,7 +294,9 @@ export async function verify({root}) {
         for (const host of document.querySelectorAll('.shopify-section')) {
           const {label, surface} = host.dataset;
           const expected = background(document.getElementById(`probe-${surface}`));
-          for (const wrapper of host.querySelectorAll('[data-plt-surface]:is([class*="color-"])')) {
+          // C80kb: wrappers carry no color-* class; check every surface wrapper except the nested base alert.
+          for (const wrapper of host.querySelectorAll('[data-plt-surface]')) {
+            if (wrapper.closest('[data-plt-product-error]')) continue;
             if (background(wrapper) !== expected) failures.push(`${host.id}: ground ${background(wrapper)} != ${expected}`);
           }
           for (const el of host.querySelectorAll(TEXT)) {
