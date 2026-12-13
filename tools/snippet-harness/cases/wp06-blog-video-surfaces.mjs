@@ -1,15 +1,14 @@
 // WP-06 (C80f): sections/featured-blog.liquid and sections/video.liquid map color_scheme to a DS
-// section surface (data-plt-surface via snippets/_plt-surface.liquid) on the color-* wrapper, and
-// sections/image-banner.liquid maps it to the text box (covered by image-banner-hero). The
-// color-* / gradient classes stay for Shopify gradients until C80k (EX-1); schemas and
-// assets/theme.css are unchanged.
+// section surface (data-plt-surface via snippets/_plt-surface.liquid), and
+// sections/image-banner.liquid maps it to the text box (covered by image-banner-hero). C80kb
+// retires the color-* / gradient wrapper classes (EX-1); schemas and assets/theme.css are unchanged.
 //
 // Renders both real sections (schema stripped) with scheme-1, scheme-2, blank, scheme-4 and a
 // Shopify gradient scheme. Static checks: schemas keep color_scheme; surface mapping on the
 // wrappers (scheme-1 -> muted, scheme-2 / blank -> base, scheme-4 / gradient -> inverse). Browser
 // checks at 375 and 1440 px with the Shopify scheme rules of layout/theme.liquid placed before
-// theme.css: the DS surface wins over the scheme colours, a Shopify gradient stays as
-// background-image with the inverse ink, the color-* class is kept, no horizontal overflow.
+// theme.css: the DS surface wins over the scheme colours, C80kb paints no Shopify
+// gradient and keeps no color-* class on the wrapper, no horizontal overflow.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -158,12 +157,12 @@ export default async ({engine}) => {
   for (const [scheme, surface] of SURFACES) {
     assert.match(
       await renderBlog('probe', scheme),
-      new RegExp(`class="blog color-${scheme} gradient"\\s+data-plt-surface="${surface}"`),
+      new RegExp(`class="blog[^"]*"\\s+data-plt-surface="${surface}"`),  // C80kb: no color-*/gradient class
       `featured-blog color_scheme "${scheme}" -> ${surface}`,
     );
     assert.match(
       await renderVideo('probe', scheme),
-      new RegExp(`class="color-${scheme} gradient"\\s+data-plt-surface="${surface}"`),
+      new RegExp(`<div\\s+data-plt-surface="${surface}"`),  // C80kb: no color-*/gradient class
       `video color_scheme "${scheme}" -> ${surface}`,
     );
   }
@@ -220,15 +219,15 @@ export async function verify({root}) {
       assert.deepEqual(await style(wrapper('vid_inverse'), ground), inverse, `${width}: video scheme-4 on inverse`);
       assert.notEqual(inverse.backgroundColor, inverse.color, 'inverse ink differs from its ground');
 
-      // A Shopify gradient stays as background-image on top of its surface, with the inverse ink.
+      // C80kb: no Shopify gradient is painted; the gradient scheme renders exactly the inverse surface.
       const gradient = await style(wrapper('fb_gradient'), ground);
-      assert.match(gradient.backgroundImage, /^linear-gradient/, `${width}: Shopify gradient kept`);
-      assert.equal(gradient.color, inverse.color, `${width}: gradient text uses the inverse ink`);
+      assert.equal(gradient.backgroundImage, 'none', `${width}: C80kb, no Shopify gradient on the wrapper`);
+      assert.deepEqual(gradient, inverse, `${width}: gradient scheme renders the inverse surface`);
 
-      // The wrappers still carry the color-* class (Shopify gradients until C80k).
+      // C80kb: the wrappers carry no color-*/gradient class.
       for (const id of Object.keys(RENDERS)) {
         const cls = await page.evaluate((sel) => document.querySelector(sel).className, wrapper(id));
-        assert.match(cls, /color-/, `${width} ${id}: color-* class kept until C80k`);
+        assert.doesNotMatch(cls, /color-|gradient/, `${width} ${id}: no color-*/gradient class (C80kb)`);
       }
 
       assert(

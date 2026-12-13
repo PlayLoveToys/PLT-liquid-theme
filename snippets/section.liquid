@@ -5,9 +5,9 @@
   @param {string} children - The children of the section
 {%- enddoc -%}
 
-<div class="section-background color-{{ section_object.settings.color_scheme }}"></div>
+<div class="section-background"></div>
 <div
-  class="page-width section section--{{ section_object.settings.section_width }} color-{{ section_object.settings.color_scheme }}"
+  class="page-width section section--{{ section_object.settings.section_width }}"
   {% render '_plt-surface', scheme_id: section_object.settings.color_scheme, attribute_only: true %}
 
   {% if request.visual_preview_mode %}
@@ -15,7 +15,6 @@
   {% endif %}
 
   style="
-    background-image: var(--gradient-background);
     {% if section_object.settings.section_height == 'custom' %}
       --section-min-height: {{ section_object.settings.section_height_custom }}svh;
     {% elsif section_object.settings.section_height == 'full-screen' %}

@@ -194,7 +194,7 @@ export default async ({engine}) => {
     assert.match(out, new RegExp(`<h2 class="${cls} m-0">`), `heading_size ${size} → ${cls}`);
   }
 
-  // C80a: Shopify schemes map to the five semantic DS surfaces. Existing Shopify gradients remain layered.
+  // C80a: Shopify schemes map to the five semantic DS surfaces. C80kb: no color-*/gradient class, no layered Shopify gradient.
   const surfaceCases = [
     ['scheme-1', 'muted'], ['scheme-2', 'base'], ['scheme-3', 'muted'],
     ['scheme-4', 'inverse'], ['scheme-5', 'inverse'],
@@ -211,7 +211,9 @@ export default async ({engine}) => {
     assert.match(out, new RegExp(`data-plt-surface=\"${surface}\"`), `${scheme} → ${surface}`);
   }
   const gradientSurface = await render('mc-gradient-surface', {...base, color_scheme: 'scheme-017ef066-9f36-43bb-9764-26433e015017'}, [column(1)]);
-  assert.match(gradientSurface, /background-image: var\(--gradient-background\)/, 'Shopify gradient is preserved over the DS surface');
+  assert.match(gradientSurface, /data-plt-surface="inverse"/, 'gradient scheme still maps to the inverse surface');
+  assert.doesNotMatch(gradientSurface, /background-image: var\(--gradient-background\)/, 'C80kb: the wrapper paints no Shopify gradient');
+  assert.doesNotMatch(gradientSurface, /color-017ef066|class="[^"]*\bgradient\b/, 'C80kb: no color-*/gradient class on the wrapper');
 
   const section = (id, title, body) =>
     `<div class="case"><h3>${title}</h3><section id="shopify-section-${id}" class="shopify-section section">${body}</section></div>`;

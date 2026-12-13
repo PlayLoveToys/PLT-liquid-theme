@@ -3,7 +3,7 @@
 // d-collapse-title summary, theme-label-bold heading, d-collapse-content panel, plt-prose body through the synced
 // RichText adapter). C80c: the section surface, the container_color_scheme wrappers (layouts section and row) and the
 // header heading (DS headline scale, U1) move to the DS. Partial migration: the caption (no DS variant), the image,
-// the layouts on collapsible-content.css and the color-* gradient classes (EX-1, until C80k) stay on Dawn.
+// the layouts on collapsible-content.css stay on Dawn; C80kb retires the color-*/gradient classes (EX-1).
 //
 // Renders the real section (schema stripped) three times: layout `none` with the first row open and three rows
 // (heading + icon + rich text; no heading and no icon, so the page title and page content; rich text then page
@@ -152,13 +152,13 @@ export default async ({engine}) => {
     const flatHtml = html.replace(/\s+/g, ' ');
     assert.match(
       flatHtml,
-      new RegExp(`<div class="color-${settings.color_scheme} gradient"\\s+data-plt-surface="${SURFACES[settings.color_scheme]}"`),
+      new RegExp(`<div\\s+data-plt-surface="${SURFACES[settings.color_scheme]}"`)  // C80kb: no color-*/gradient class,
       `${id}: section surface`,
     );
     if (settings.layout === 'section') {
       assert.match(
         flatHtml,
-        new RegExp(`<div class="collapsible-content__wrapper section-${id}-padding content-container color-${settings.container_color_scheme} gradient"\\s+data-plt-surface="${SURFACES[settings.container_color_scheme]}"`),
+        new RegExp(`<div class="collapsible-content__wrapper section-${id}-padding content-container"\\s+data-plt-surface="${SURFACES[settings.container_color_scheme]}"`),
         `${id}: section-layout container surface`,
       );
     }
@@ -173,7 +173,7 @@ export default async ({engine}) => {
       if (settings.layout === 'row') {
         assert.match(
           flat,
-          new RegExp(`<div class="content-container color-${settings.container_color_scheme} gradient px-4 mb-4"\\s+data-plt-surface="${SURFACES[settings.container_color_scheme]}"[^>]*${attrs}\\s*>`),
+          new RegExp(`<div class="content-container px-4 mb-4"\\s+data-plt-surface="${SURFACES[settings.container_color_scheme]}"[^>]*${attrs}\\s*>`),
           `${id}: row wrapper of ${b} with its container surface`,
         );
       } else {
