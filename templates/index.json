@@ -18,8 +18,8 @@
           "settings": {
             "main_collection": "best-sex-toys",
             "collections_card_title": "",
-            "priority_desktop": false,
-            "priority_mobile": false,
+            "priority_desktop": true,
+            "priority_mobile": true,
             "collection_1": "sex-toys-for-women",
             "collection_1_title": "Women",
             "collection_2": "sex-toys-for-men",
