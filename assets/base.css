@@ -2713,7 +2713,8 @@ details-disclosure>details {
 
   .scroll-trigger.animate--fade-in,
   .scroll-trigger.animate--slide-in {
-    opacity: 0.01;
+    /* Keep text legible before it enters the viewport and during audits. */
+    opacity: 1;
   }
 
   .scroll-trigger.animate--slide-in {
@@ -2747,7 +2748,7 @@ details-disclosure>details {
   @keyframes slideIn {
     from {
       transform: translateY(2rem);
-      opacity: 0.01;
+      opacity: 1;
     }
 
     to {
@@ -2758,7 +2759,7 @@ details-disclosure>details {
 
   @keyframes fadeIn {
     from {
-      opacity: 0.01;
+      opacity: 1;
     }
 
     to {

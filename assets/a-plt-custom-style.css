@@ -218,7 +218,7 @@ article.d-card.plt-legacy-bulma-link-card.plt-collection-carousel-card {
 /* base.css h3 { color: rgb(var(--color-foreground)); font-weight: var(--font-heading-weight) } wins without h3 + !important */
 .plt-legacy-bulma-link-card h2.plt-collection-carousel-card__title,
 .plt-legacy-bulma-link-card h3.plt-collection-carousel-card__title {
-  color: #fff !important;
+  color: var(--plt-color-secondary-content) !important;
   font-family: var(--font-body-family) !important;
   font-weight: 700 !important;
   font-size: clamp(16px, 0.3883vw + 14.544px, 22px) !important;
@@ -226,7 +226,7 @@ article.d-card.plt-legacy-bulma-link-card.plt-collection-carousel-card {
 }
 
 .plt-legacy-bulma-link-card .plt-collection-carousel-card__body {
-  color: #fff;
+  color: var(--plt-color-secondary-content);
   font-family: inherit;
 }
 
