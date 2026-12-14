@@ -189,6 +189,12 @@ export default async ({engine}) => {
   assert.equal((grid.match(/text-center items-center/g) ?? []).length, 3, 'centered columns');
   assert.doesNotMatch(grid, /d-btn-primary/, 'no section button without a label');
 
+  const unnamedBrand = column(1, {title: '', text: '', link_label: '', image: {...image('#fff', ''), alt: ''}, link: '/collections/kiiroo-sex-toys-for-men-strokers'});
+  const brandHtml = await render('mc-brand-link', base, [unnamedBrand]);
+  assert.match(brandHtml, /aria-label="kiiroo sex toys for men strokers"/, 'image-only brand link has a readable destination name');
+  const namedHtml = await render('mc-named-link', base, [column(1, {title: 'Toys &amp; More'})]);
+  assert.match(namedHtml, /aria-label="Toys &amp; More"/, 'rich text title is safely escaped for the accessible name');
+
   for (const [size, cls] of Object.entries(SIZES)) {
     const out = await render(`mc-size-${size}`, {...base, heading_size: size}, [column(1)]);
     assert.match(out, new RegExp(`<h2 class="${cls} m-0">`), `heading_size ${size} → ${cls}`);
