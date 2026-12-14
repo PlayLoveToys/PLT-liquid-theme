@@ -7,6 +7,7 @@
     "sync:plt": "node scripts/sync-plt.mjs",
     "check:plt": "node scripts/sync-plt.mjs --check",
     "check:home-images": "node scripts/check-home-images.mjs",
+    "check:location-pages": "node scripts/check-location-pages.mjs",
     "check:theme-css": "node scripts/check-theme-css.mjs",
     "check:theme-schemas": "node scripts/check-theme-schemas.mjs",
     "check:tailwind-arbitrary": "node scripts/check-tailwind-arbitrary.mjs --build",

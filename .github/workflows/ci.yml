@@ -64,6 +64,9 @@ jobs:
       - name: check:home-images
         run: npm run check:home-images
 
+      - name: check:location-pages (offline fixtures)
+        run: npm run check:location-pages -- --self-test
+
       - name: check:theme-css
         run: npm run check:theme-css
 
