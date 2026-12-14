@@ -125,7 +125,23 @@
         {%- if block.settings.image != blank or block.settings.cloudinary_src != blank -%}
           <figure class="m-0 {{ image_width_class }}{{ image_margin }}{% if section.settings.image_width != 'full' %} mt-4{% endif %}">
             {%- if block.settings.link != blank -%}
-              <a href="{{ block.settings.link }}" class="block w-full">
+              {%- liquid
+                assign link_aria_label = ''
+                if block.settings.image == blank or block.settings.image.alt == blank
+                  if block.settings.title != blank
+                    assign link_aria_label = block.settings.title | strip_html | escape
+                  elsif block.settings.link_label != blank
+                    assign link_aria_label = block.settings.link_label | escape
+                  else
+                    assign link_aria_label = block.settings.link | split: '/' | last | split: '?' | first | replace: '-', ' ' | capitalize | escape
+                  endif
+                endif
+              -%}
+              <a
+                href="{{ block.settings.link }}"
+                class="block w-full"
+                {% if link_aria_label != blank %}aria-label="{{ link_aria_label }}"{% endif %}
+              >
             {%- endif -%}
             {%- liquid
               case section.settings.image_ratio

@@ -1,0 +1,99 @@
+{% doc %}
+  Renders a horizontal animated marquee strip.
+
+  @param {string} id - Unique identifier for the marquee instance
+  @param {object[]} [blocks] - Section blocks with item settings (text, url, icon)
+  @param {string} [messages] - Newline-separated messages (hero block mode)
+  @param {string} [direction] - Animation direction: normal or reverse
+  @param {number} [gap] - Gap between items in pixels
+  @param {number} [speed_factor] - Speed multiplier for animation
+  @param {string} [color_scheme] - daisyUI color scheme: primary, secondary, warning, accent, base-100
+  @param {number} [padding_y] - Vertical padding in pixels
+  @param {string} [shopify_attributes] - Optional Shopify block attributes
+
+  @example
+  {% render 'marquee', id: section.id, blocks: section.blocks, direction: section.settings.movement_direction %}
+{% enddoc %}
+
+{% liquid
+  assign marquee_id = id | default: 'marquee'
+  assign marquee_direction = direction | default: 'normal'
+  assign marquee_gap = gap | default: 32
+  assign marquee_speed = speed_factor | default: 25
+  assign marquee_padding = padding_y | default: 16
+  assign marquee_scheme = color_scheme | default: 'primary'
+
+  case marquee_scheme
+    when 'secondary'
+      assign marquee_bg = 'bg-secondary'
+      assign marquee_text = 'text-secondary-content'
+    when 'warning'
+      assign marquee_bg = 'bg-warning'
+      assign marquee_text = 'text-warning-content'
+    when 'accent'
+      assign marquee_bg = 'bg-accent'
+      assign marquee_text = 'text-accent-content'
+    when 'base-100'
+      assign marquee_bg = 'bg-base-100'
+      assign marquee_text = 'text-base-content'
+    else
+      assign marquee_bg = 'bg-primary'
+      assign marquee_text = 'text-primary-content'
+  endcase
+
+  assign has_items = false
+  if blocks != blank and blocks.size > 0
+    assign has_items = true
+  endif
+  if messages != blank
+    assign has_items = true
+    assign message_lines = messages | newline_to_br | split: '<br />'
+  endif
+%}
+
+{% if has_items %}
+  <div
+    class="marquee w-full overflow-hidden theme-border-y {{ marquee_bg }} {{ marquee_text }}"
+    style="--marquee-gap: {{ marquee_gap }}px; --marquee-direction: {{ marquee_direction }}; padding-block: {{ marquee_padding }}px;"
+    data-marquee
+    data-speed-factor="{{ marquee_speed }}"
+    id="marquee-{{ marquee_id }}"
+    role="region"
+    aria-label="{{ 'marquee.aria_label' | t }}"
+    {{ shopify_attributes }}
+  >
+    <div class="marquee__wrapper" data-marquee-wrapper>
+      <div class="marquee__content" data-marquee-content>
+        <div class="marquee__items" data-marquee-items>
+          {% if blocks != blank and blocks.size > 0 %}
+            {% for block in blocks %}
+              {% if block.settings.text != blank %}
+                <span class="marquee__item theme-headline-sm theme-label-bold uppercase whitespace-nowrap inline-flex items-center gap-3" {{ block.shopify_attributes }}>
+                  {% if block.settings.icon != blank %}
+                    <span class="material-symbols-outlined text-[1.25em] leading-none" aria-hidden="true">{{ block.settings.icon }}</span>
+                  {% endif %}
+                  {% if block.settings.url != blank %}
+                    <a class="d-link d-link-hover {{ marquee_text }}" href="{{ block.settings.url }}">{{ block.settings.text | escape }}</a>
+                  {% else %}
+                    <span>{{ block.settings.text | escape }}</span>
+                  {% endif %}
+                </span>
+              {% endif %}
+            {% endfor %}
+          {% elsif messages != blank %}
+            {% for line in message_lines %}
+              {% assign trimmed_line = line | strip %}
+              {% if trimmed_line != blank %}
+                <span class="marquee__item theme-headline-sm theme-label-bold uppercase whitespace-nowrap inline-flex items-center gap-3">
+                  <span>{{ trimmed_line | escape }}</span>
+                </span>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endif %}
+

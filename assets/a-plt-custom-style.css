@@ -73,6 +73,7 @@ article.d-card.plt-legacy-bulma-info-light-card {
   font-family: var(--font-body-family);
 }
 
+article.plt-legacy-bulma-info-light-card h2,
 article.plt-legacy-bulma-info-light-card h3 {
   color: inherit;
   font-family: var(--font-body-family);
@@ -175,7 +176,7 @@ article.d-card.plt-legacy-bulma-link-card.plt-collection-carousel-card {
   box-shadow:
     0 0.5em 1em -0.125em hsla(221deg, 14%, 4%, 0.1),
     0 0 0 1px hsla(221deg, 14%, 4%, 0.02);
-  background-color: hsl(346deg 89% 61%);
+  background-color: var(--plt-surface-accent, #d62a54);
   color: #fff;
   font-family: var(--font-body-family);
 }
@@ -215,6 +216,7 @@ article.d-card.plt-legacy-bulma-link-card.plt-collection-carousel-card {
 }
 
 /* base.css h3 { color: rgb(var(--color-foreground)); font-weight: var(--font-heading-weight) } wins without h3 + !important */
+.plt-legacy-bulma-link-card h2.plt-collection-carousel-card__title,
 .plt-legacy-bulma-link-card h3.plt-collection-carousel-card__title {
   color: #fff !important;
   font-family: var(--font-body-family) !important;
