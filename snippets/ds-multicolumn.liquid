@@ -119,13 +119,32 @@
       if empty_column
         assign item_class = item_class | append: ' hidden lg:block'
       endif
+      assign image_link_name = block.settings.title | strip_html | strip
+      if image_link_name == blank
+        assign image_link_name = block.settings.image.alt | strip_html | strip
+      endif
+      if image_link_name == blank
+        assign image_link_name = block.settings.link_label | strip_html | strip
+      endif
+      if image_link_name == blank and block.settings.link != blank
+        assign link_path = block.settings.link | split: '?' | first | split: '#' | first
+        assign link_handle = link_path | split: '/' | last
+        assign linked_collection = collections[link_handle]
+        assign image_link_name = linked_collection.title | strip_html | strip
+        if image_link_name == blank
+          assign image_link_name = link_handle | replace: '-', ' ' | strip_html | strip
+        endif
+      endif
+      if image_link_name == blank
+        assign image_link_name = 'general.continue_shopping' | t
+      endif
     -%}
     <{{ item_tag }} class="{{ item_class }}" {{ block.shopify_attributes }}>
       <div class="{{ card_class }}">
         {%- if block.settings.image != blank or block.settings.cloudinary_src != blank -%}
           <figure class="m-0 {{ image_width_class }}{{ image_margin }}{% if section.settings.image_width != 'full' %} mt-4{% endif %}">
             {%- if block.settings.link != blank -%}
-              <a href="{{ block.settings.link }}" class="block w-full">
+              <a href="{{ block.settings.link }}" class="block w-full" aria-label="{{ image_link_name | escape_once }}">
             {%- endif -%}
             {%- liquid
               case section.settings.image_ratio
