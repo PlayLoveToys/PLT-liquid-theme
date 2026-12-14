@@ -31,6 +31,7 @@ From the repo root after `npm ci`:
 |---------|-------------|
 | `npx @shopify/cli@3.91.0 theme check -o json` | 6 errors / 362 warnings (or `npm run check:theme-check`) |
 | `npm run check:plt` | OK |
+| `npm run check:location-pages -- --self-test` | OK (without `--self-test` it checks the live city pages; run it after changing city content or head tags) |
 | `npm run check:theme-css` | OK |
 | `npm run check:tailwind-arbitrary` | OK (`--self-test` for fixtures) |
 | `npm run check:theme-schemas` | OK |
