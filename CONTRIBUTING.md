@@ -43,6 +43,7 @@ From the repo root after `npm ci`:
 ## Docs
 
 - `AGENTS.md` — Cloud Agent / automation rules.
+- `docs/seo-technical-audit.md` — Technical SEO audit: results, open findings and progress (Spanish).
 - `docs/branch-protection.md` — **Proposed** GitHub branch protection (not applied in-repo).
 - `docs/ds-implementation-plan.md` — Current design-system migration plan (work packages, status, next work orders).
 - `docs/ds-architecture.md` — Presentation contract and active visual exceptions.
