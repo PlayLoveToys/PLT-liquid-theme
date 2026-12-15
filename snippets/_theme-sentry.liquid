@@ -51,6 +51,6 @@
       Sentry.setTag('theme', window.Shopify && window.Shopify.theme ? window.Shopify.theme.name : 'unknown');
     };
   </script>
-    <script src="https://js.sentry-cdn.com/{{ settings.sentry_public_key | escape }}.min.js" crossorigin="anonymous"></script>
+    <script async src="https://js.sentry-cdn.com/{{ settings.sentry_public_key | escape }}.min.js" crossorigin="anonymous"></script>
   {%- endif -%}
 {%- endif -%}
