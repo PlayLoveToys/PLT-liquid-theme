@@ -73,7 +73,7 @@
     endif
 
     assign card_title = article.title | truncate: 100
-    assign card_action_label = 'general.read_more' | t
+    assign card_action_label = 'general.read_more' | t | append: ': ' | append: card_title
   -%}
   <div class="article-card-wrapper h-full">
     {%- render 'plt-article-card',
