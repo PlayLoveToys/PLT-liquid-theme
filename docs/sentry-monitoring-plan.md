@@ -1,6 +1,6 @@
 # Plan: monitoreo de errores del navegador con Sentry
 
-**Fecha:** 2026-12-15 · **Base:** `dev-ai` en `f30fe3f` · **Estado:** S1 completado; implementación S2/S3/S5/S6 pendiente.
+**Fecha:** 2026-12-15 · **Base:** `dev-ai` en `fd48df4` · **Estado:** S1 y S2 completados; implementación S3/S5/S6 pendiente.
 
 Este documento es solo el plan. No cambia código del tema ni crea nada en Sentry. La implementación se reparte en los ciclos de §10, que un agente puede tomar uno por uno según `AGENTS.md` y el protocolo de [ds-agent-cycles-plan.md](ds-agent-cycles-plan.md) §3.
 
@@ -168,7 +168,7 @@ Prefijo `S` (no usado en el backlog actual). Rama `agent/S<n>-<slug>`, PR a `dev
 | --- | --- | --- | --- | --- |
 | S0 | Humano | Crear el proyecto `plt-liquid-theme` en `aa-digital-business`; anotar la clave pública del loader y el host de ingesta; reglas de alerta (§4). Decidir consentimiento (§7) | — | — |
 | S1 | A | Confirmar con el HTML servido las rutas de assets para `allowUrls`; revisar cabeceras CSP de las dos tiendas; Lighthouse base en producto. Solo docs: completa §6 y §8 de este plan | Evidencia en el PR | — |
-| S2 | I | `snippets/_theme-sentry.liquid` (loader + `sentryOnLoad` con §5.3, §6, §7), `snippets/_theme-sentry-release.liquid`, render en `layout/theme.liquid` tras `content_for_header`, ajustes de §5.2 en `settings_schema.json` y locales. Apagado por defecto: sin cambio visible ni de red mientras `sentry_enabled` sea `false` | Gates; caso de harness nuevo `sentry-snippet` (apagado no pinta nada; encendido pinta el loader con la clave, `allowUrls` y sin `sendDefaultPii`; en `editor` no inicia) | S1 |
+| S2 | I | **Completado en PR #313:** `snippets/_theme-sentry.liquid` (loader + `sentryOnLoad` con §5.3, §6, §7), `snippets/_theme-sentry-release.liquid`, render en `layout/theme.liquid` tras `content_for_header`, ajustes de §5.2 en `settings_schema.json` y locales. Apagado por defecto: sin cambio visible ni de red mientras `sentry_enabled` sea `false` | Gates; caso de harness `sentry-snippet` (apagado no pinta nada; encendido pinta el loader con la clave, `allowUrls` y sin `sendDefaultPii`; en `editor` no inicia) | S1 |
 | S3 | I | `beforeSend`: limpieza de URLs y breadcrumbs (§7), filtro de mensajes de apps en línea si S4 muestra ruido. Ganchos de prueba `?plt_sentry_test=1` fuera de producción | Caso de harness con eventos de ejemplo: query string eliminada, `user` descartado | S2 |
 | S4 | V | Activar el ajuste en el tema `dev-ai` (editor de temas) y seguir §8. Luego `stage`, luego `main` tras su promoción con aprobación de Alejandro | Evidencia en el PR de docs | S0, S3, promoción |
 | S5 | I | Chequeo de CI: un PR con base `main` debe cambiar la cadena de `_theme-sentry-release.liquid`. Script con `--self-test` | Gates + self-test | S2 |
