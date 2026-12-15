@@ -117,7 +117,7 @@ ignoreErrors: [
 - Errores: `sampleRate: 1.0` (todos). Con el filtro de §6 el volumen esperado es bajo; si se acerca a la cuota del plan, se baja aquí antes que tocar el filtro.
 - Tracing: `tracesSampleRate` desde el ajuste `sentry_traces_sample_rate`, a 0 en el primer corte. Sentry recomienda errores, tracing y logs juntos; aquí se empieza solo con errores porque el objetivo es detectar fallos de JS y el tracing gasta cuota por visita. Se puede activar al 1–5 % cuando los errores estén estables, sin cambiar código.
 - Session Replay: **no**. Decidido por Alejandro el 2026-12-15 (D3, §11): no lo quiere, ya tiene replay por otro medio.
-- Decisión de configuración (2026-12-15, §11 D5): plan gratuito de Sentry, solo captura de errores, tracing apagado o al mínimo. Prima el rendimiento de la página y la cuota gratuita de eventos.
+- Decisión de configuración (2026-12-15, §11 D5): plan gratuito de Sentry, solo captura de errores, tracing apagado o al mínimo. Prima el rendimiento de la página y la cuota gratuita de eventos. Solo se captura la información necesaria para diagnosticar y resolver problemas.
 
 **Peso**
 - El loader pesa pocos KB y se carga asíncrono; el SDK se baja después. S1 dejó la línea base de Lighthouse (móvil, categoría Performance, ejecución 2026-12-15) en una plantilla de producto. La URL `.com` redirigió a `.ca` en este entorno, por lo que no constituye una medición independiente:
@@ -186,4 +186,4 @@ Activar el ajuste en un tema publicado y crear cosas en Sentry son pasos de Alej
 | D2 | ¿Conectar el conector de Sentry de Claude a `aa-digital-business`? | Sí, para que los agentes lean issues y verifiquen S4 |
 | D3 | ¿Session Replay? | **Decidido (Alejandro, 2026-12-15):** no. No lo quiere; ya tiene replay por otro medio |
 | D4 | Formato de release | Fecha + contador, actualizado en la promoción a `stage` |
-| D5 | Configuración al activar (S4 y S7) | **Decidido (Alejandro, 2026-12-15):** plan gratuito de Sentry; «lo más básico posible»: solo errores, sin Replay, tracing apagado (`sentry_traces_sample_rate` en 0) o al mínimo, para cuidar el rendimiento de la página y la cuota gratuita de eventos |
+| D5 | Configuración al activar (S4 y S7) | **Decidido (Alejandro, 2026-12-15):** plan gratuito de Sentry; «lo más básico posible»: solo errores, sin Replay, tracing apagado (`sentry_traces_sample_rate` en 0) o al mínimo, para cuidar el rendimiento de la página y la cuota gratuita de eventos. Objetivo, en sus palabras: «quiero obtener la información, solo la información que necesito para resolver los problemas»: cada error con el contexto justo para arreglarlo (pila, archivo, plantilla, navegador, breadcrumbs), sin telemetría adicional |
