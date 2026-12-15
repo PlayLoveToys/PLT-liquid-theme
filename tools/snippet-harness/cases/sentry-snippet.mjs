@@ -68,7 +68,14 @@ export default async ({engine}) => {
     breadcrumbs: [
       {category: 'console', level: 'info'},
       {category: 'console', level: 'error'},
-      {category: 'navigation', data: {url: '/products/demo?token=private'}},
+      {
+        category: 'navigation',
+        data: {
+          url: '/products/demo?token=private',
+          from: 'https://playlovetoys.ca/search?q=private',
+          to: 'https://playlovetoys.ca/products/demo?email=private@example.com',
+        },
+      },
       {category: 'fetch', message: 'https://playlovetoys.ca/cart.js?token=private'},
       {category: 'ui.click', message: 'typed private text', data: {selector: '#cart-button', text: 'private'}},
     ],
@@ -78,6 +85,8 @@ export default async ({engine}) => {
   assert.equal(event.breadcrumbs.length, 4);
   assert.equal(event.breadcrumbs[0].level, 'error');
   assert.equal(event.breadcrumbs[1].data.url, 'https://playlovetoys.ca/products/demo');
+  assert.equal(event.breadcrumbs[1].data.from, 'https://playlovetoys.ca/search');
+  assert.equal(event.breadcrumbs[1].data.to, 'https://playlovetoys.ca/products/demo');
   assert.equal(event.breadcrumbs[2].message, 'https://playlovetoys.ca/cart.js');
   assert.equal(event.breadcrumbs[3].data.selector, '#cart-button');
   assert.equal(Object.keys(event.breadcrumbs[3].data).length, 1);

@@ -62,8 +62,10 @@
                 return breadcrumb.level === 'error' || breadcrumb.level === 'warning';
               }
               if (breadcrumb.category === 'navigation' || breadcrumb.category === 'fetch') {
-                if (breadcrumb.data && breadcrumb.data.url) {
-                  breadcrumb.data.url = cleanUrl(breadcrumb.data.url);
+                if (breadcrumb.data) {
+                  ['url', 'from', 'to'].forEach(function (field) {
+                    if (breadcrumb.data[field]) breadcrumb.data[field] = cleanUrl(breadcrumb.data[field]);
+                  });
                 }
                 if (breadcrumb.message) breadcrumb.message = cleanUrl(breadcrumb.message);
               }
