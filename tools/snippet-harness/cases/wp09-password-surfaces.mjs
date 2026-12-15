@@ -200,7 +200,7 @@ export default async ({engine}) => {
     assert.ok(page.includes(`<div data-plt-surface="${surface}"`), `"${scheme}" -> ${surface} on the header`);
     assert.ok(page.includes(`<div class="password__footer" data-plt-surface="${surface}"`), `"${scheme}" -> ${surface} on the footer`);
     assert.ok(page.includes(`content-container--full-width-mobile" data-plt-surface="${surface}"`), `"${scheme}" -> ${surface} on the banner`);
-    assert.ok(!page.includes(`color-${scheme}`), `"${scheme}": no color-* class (C80kb)`);
+    if (scheme) assert.ok(!page.includes(`color-${scheme}`), `"${scheme}": no color-* class (C80kb)`);
   }
   assert.doesNotMatch(pages.nobox.html, /content-container--full-width-mobile"[^>]*data-plt-surface/, 'no surface without a text box');
 

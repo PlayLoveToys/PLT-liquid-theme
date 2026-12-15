@@ -152,7 +152,7 @@ export default async ({engine}) => {
     const flatHtml = html.replace(/\s+/g, ' ');
     assert.match(
       flatHtml,
-      new RegExp(`<div\\s+data-plt-surface="${SURFACES[settings.color_scheme]}"`)  // C80kb: no color-*/gradient class,
+      new RegExp(`<div\\s+data-plt-surface="${SURFACES[settings.color_scheme]}"`), // C80kb: no color-*/gradient class
       `${id}: section surface`,
     );
     if (settings.layout === 'section') {

@@ -164,7 +164,7 @@ export default async ({engine}) => {
         assert.match(html, new RegExp(`<div class="featured-product [^"]*"\\s+data-plt-surface="${surface}"`), `${id}: box surface`);
       }
       if (name === 'quick-order-list') {
-        assert.match(html, new RegExp(`<div class="quick-order-list-container"\\s+data-plt-surface="${surface}"`), `${id}: section surface`);
+        assert.match(html, new RegExp(`<div\\s+class="quick-order-list-container"\\s+data-plt-surface="${surface}"`), `${id}: section surface`);
       }
       if (name !== 'quick-order-list') {
         assert.match(html, /<div class="rounded-box mb-4" data-plt-surface="base">\s*<div class="d-alert d-alert-error">/, `${id}: alert on base`);

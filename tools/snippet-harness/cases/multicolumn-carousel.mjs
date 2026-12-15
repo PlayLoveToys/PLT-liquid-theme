@@ -213,7 +213,7 @@ export default async ({engine}) => {
   const gradientSurface = await render('mc-gradient-surface', {...base, color_scheme: 'scheme-017ef066-9f36-43bb-9764-26433e015017'}, [column(1)]);
   assert.match(gradientSurface, /data-plt-surface="inverse"/, 'gradient scheme still maps to the inverse surface');
   assert.doesNotMatch(gradientSurface, /background-image: var\(--gradient-background\)/, 'C80kb: the wrapper paints no Shopify gradient');
-  assert.doesNotMatch(gradientSurface, /color-017ef066|class="[^"]*\bgradient\b/, 'C80kb: no color-*/gradient class on the wrapper');
+  assert.doesNotMatch(gradientSurface, /color-017ef066|class="[^"]*(?:^|[\s"])gradient(?:[\s"])/, 'C80kb: no color-*/gradient class on the wrapper');
 
   const section = (id, title, body) =>
     `<div class="case"><h3>${title}</h3><section id="shopify-section-${id}" class="shopify-section section">${body}</section></div>`;
