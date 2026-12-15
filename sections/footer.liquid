@@ -284,16 +284,16 @@
     <div>
       <div class="theme-meta flex flex-wrap items-center gap-x-4 gap-y-2">
         <small
-          >&copy; {{ 'now' | date: '%Y' }}, {{ shop.name | link_to: routes.root_url, class: 'd-link d-link-hover' -}}
+          >&copy; {{ 'now' | date: '%Y' }}, {{ shop.name | link_to: routes.root_url, class: 'd-link d-link-hover inline-flex items-center min-h-6' -}}
         </small>
-        <small>{{ powered_by_link | replace: '<a ', '<a class="d-link d-link-hover" ' }}</small>
+        <small>{{ powered_by_link | replace: '<a ', '<a class="d-link d-link-hover inline-flex items-center min-h-6" ' }}</small>
         {%- if section.settings.show_policy -%}
-          <ul class="m-0 flex list-none flex-wrap gap-x-4 p-0">
+          <ul class="m-0 flex list-none flex-wrap gap-x-4 gap-y-2 p-0">
             {%- for policy in shop.policies -%}
               {%- if policy != blank -%}
                 <li>
                   <small
-                    ><a class="d-link d-link-hover" href="{{ policy.url }}">{{ policy.title | escape }}</a></small
+                    ><a class="d-link d-link-hover inline-flex items-center min-h-6" href="{{ policy.url }}">{{ policy.title | escape }}</a></small
                   >
                 </li>
               {%- endif -%}

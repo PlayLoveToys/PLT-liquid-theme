@@ -1,0 +1,39 @@
+{% doc %}
+  Orchestrates appearance tokens: contrast override block and utility class names.
+
+  @param {object} settings - Section or block settings with optional appearance keys
+  @param {string} scope_id - section.id or block.id
+  @param {string} [part] - Output mode: class or contrast
+
+  @example
+  <section
+    class="w-full py-12 spacing-style{% render 'section-appearance', settings: section.settings, scope_id: section.id, part: 'class' %}"
+    style="{% render 'spacing-style', settings: section.settings %}"
+  >
+  {% render 'section-appearance', settings: section.settings, scope_id: section.id, part: 'contrast' %}
+{% enddoc %}
+
+{% liquid
+  assign part_name = part | default: 'class'
+
+  assign has_custom_color = false
+  if settings.background_color != blank
+    assign has_custom_color = true
+  endif
+  if settings.text_color != blank
+    assign has_custom_color = true
+  endif
+
+  case part_name
+    when 'contrast'
+      if has_custom_color
+        render 'contrast-override', background_color: settings.background_color, text_color: settings.text_color, scope_id: scope_id
+      endif
+    when 'class'
+      echo ' spacing-style'
+      if has_custom_color
+        echo ' color-custom-'
+        echo scope_id
+      endif
+  endcase
+%}
