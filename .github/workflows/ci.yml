@@ -35,6 +35,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -72,6 +74,16 @@ jobs:
 
       - name: check:theme-schemas
         run: npm run check:theme-schemas -- --self-test && npm run check:theme-schemas
+
+      - name: check:sentry-release self-test
+        run: npm run check:sentry-release -- --self-test
+
+      - name: check:sentry-release for production promotions
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: npm run check:sentry-release
 
       - name: check:tailwind-arbitrary
         run: npm run check:tailwind-arbitrary
