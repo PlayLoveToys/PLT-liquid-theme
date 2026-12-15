@@ -1,6 +1,6 @@
 # Plan: monitoreo de errores del navegador con Sentry
 
-**Fecha:** 2026-12-15 · **Base:** `dev-ai` en `9f2fd18` · **Estado:** propuesta, sin implementar.
+**Fecha:** 2026-12-15 · **Base:** `dev-ai` en `f30fe3f` · **Estado:** S1 completado; implementación S2/S3/S5/S6 pendiente.
 
 Este documento es solo el plan. No cambia código del tema ni crea nada en Sentry. La implementación se reparte en los ciclos de §10, que un agente puede tomar uno por uno según `AGENTS.md` y el protocolo de [ds-agent-cycles-plan.md](ds-agent-cycles-plan.md) §3.
 
@@ -107,7 +107,7 @@ ignoreErrors: [
 ],
 ```
 
-- `allowUrls` filtra por los marcos de la pila, no por la URL de la página. Las rutas exactas de los assets (`/cdn/shop/t/<id>/assets/` y su equivalente en `cdn.shopify.com`) se confirman en S1 leyendo el HTML servido.
+- `allowUrls` filtra por los marcos de la pila, no por la URL de la página. S1 (2026-12-15) confirmó en ambas tiendas la ruta `/cdn/shop/t/169/assets/` para assets como `global.js`, `theme.css` y `plt-carousel.js`. No se observó una URL de la forma `cdn.shopify.com/s/files/.../t/<id>/assets/`; se conserva esa segunda expresión para cubrir el formato alternativo del CDN si aparece en otro tema o respuesta.
 - La tercera expresión deja pasar los `<script>` en línea; excluye `/cdn/` para que no entren los scripts de Shopify (`/cdn/shopifycloud/`, `/cdn/wpm/`) que comparten dominio. Las apps que inyectan scripts en línea también tendrán la URL de la página como marco: si generan ruido, se filtran en `beforeSend` por el contenido del mensaje (S3).
 - Los eventos sin pila no se filtran por `allowUrls`; por eso `ignoreErrors` cubre `Script error.`.
 
@@ -119,7 +119,14 @@ ignoreErrors: [
 - Session Replay: **no**. Graba la pantalla del visitante en una tienda para adultos; no se activa sin una decisión explícita de Alejandro.
 
 **Peso**
-- El loader pesa pocos KB y se carga asíncrono; el SDK se baja después. S1 mide el impacto en LCP/INP con Lighthouse antes y después en una plantilla de producto.
+- El loader pesa pocos KB y se carga asíncrono; el SDK se baja después. S1 dejó la línea base de Lighthouse (móvil, categoría Performance, ejecución 2026-12-15) en una plantilla de producto. La URL `.com` redirigió a `.ca` en este entorno, por lo que no constituye una medición independiente:
+
+| URL solicitada | URL final | Performance | FCP | LCP | TBT | CLS | Speed Index | Solicitudes | Transferencia |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `playlovetoys.ca/products/lovense-solace-pro-ai-thrusting-stroker` | `.ca/...` | 80 | 1.7 s | 3.0 s | 430 ms | 0.006 | 4.2 s | 366 | 2,941 KiB |
+| `playlovetoys.com/products/lovense-solace-pro-ai-thrusting-stroker` | `.ca/...?...` (redirección) | 74 | 2.2 s | 3.7 s | 400 ms | 0.006 | 5.0 s | 401 | 3,079 KiB |
+
+Se repetirá la misma auditoría después de S2, con `sentry_enabled` apagado y encendido por separado, para atribuir cualquier cambio al loader.
 
 **Privacidad (sin datos personales)**
 - `sendDefaultPii: false` (sin IP ni cookies).
@@ -128,12 +135,19 @@ ignoreErrors: [
 - No se llama a `Sentry.setUser`. Nunca se envían datos de `customer`.
 
 **Consentimiento**
-- Shopify expone el consentimiento de cookies con la Customer Privacy API. El tema no la consulta hoy; S1 anota si las tiendas muestran banner y en qué regiones.
+- Shopify expone el consentimiento de cookies con la Customer Privacy API. La respuesta HTML de ambas tiendas incluye los hooks de `consent-tracking-api`, pero una petición sin navegador/región no permite afirmar si el banner está visible; Alejandro debe confirmarlo en las regiones objetivo antes de activar el ajuste.
 - Decisión por defecto: los errores sin datos personales se envían sin esperar consentimiento, como monitoreo técnico necesario para que la tienda funcione. Si Alejandro prefiere tratarlo como analítica, `sentryOnLoad` espera a `Shopify.customerPrivacy.analyticsProcessingAllowed()` y se pierden los errores de quien no acepte. **Pendiente de su decisión** (ver §11).
 
 ## 8. CSP y verificación tras publicar
 
-**CSP**: el tema no declara una. Shopify envía sus propias cabeceras; S1 confirma con `curl -sI` en ambas tiendas que no hay `script-src` ni `connect-src` que bloqueen `js.sentry-cdn.com` ni `*.ingest.sentry.io` (o el host de ingesta que muestre el proyecto). Si los hubiera, el plan se detiene ahí y pasa a decisión.
+**CSP**: el tema no declara una. Shopify envía sus propias cabeceras; S1 revisó el `HEAD` de ambas tiendas el 2026-12-15:
+
+| Tienda | CSP observada | Resultado para Sentry |
+| --- | --- | --- |
+| `playlovetoys.ca` | `block-all-mixed-content; frame-ancestors 'none'; upgrade-insecure-requests` | No hay `script-src` ni `connect-src`; no bloquea el loader ni la ingesta HTTPS prevista |
+| `playlovetoys.com` | `block-all-mixed-content; frame-ancestors 'none'; upgrade-insecure-requests` | No hay `script-src` ni `connect-src`; no bloquea el loader ni la ingesta HTTPS prevista |
+
+No se activa Sentry en este ciclo. Si el proyecto usa un host de ingesta distinto, se debe repetir la comprobación con ese host antes de activar el ajuste.
 
 **Verificación en cada tema** (S4, manual o con navegador):
 1. Con `sentry_enabled` activo en el tema `dev-ai`, abrir una página de producto con `?plt_sentry_test=1`. El snippet, solo con ese parámetro y fuera de `production`, lanza `throw new Error('PLT Sentry test')` desde un asset del tema.
