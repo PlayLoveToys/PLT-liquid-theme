@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import vm from 'node:vm';
 
 const baseSettings = {
   sentry_enabled: false,
@@ -31,6 +32,13 @@ export default async ({engine}) => {
   assert.match(enabled, /sampleRate: 1\.0/);
   assert.match(enabled, /tracesSampleRate: 0/);
   assert.match(enabled, /sendDefaultPii: false/);
+  assert.match(enabled, /beforeSend: function \(event\)/);
+  assert.match(enabled, /new URL\(value, window\.location\.origin\)/);
+  assert.match(enabled, /delete event\.user/);
+  assert.match(enabled, /breadcrumb\.category === 'console'/);
+  assert.match(enabled, /breadcrumb\.category === 'ui\.click'/);
+  assert.match(enabled, /plt_sentry_test=1/);
+  assert.match(enabled, /PLT Sentry test/);
   assert.match(enabled, /\/cdn\\\/shop\\\/t\\\/\\d\+\\\/assets/);
   assert.match(enabled, /cdn\\\.shopify\\\.com\\\/s\\\/files/);
   assert.match(enabled, /initialScope/);
@@ -38,5 +46,40 @@ export default async ({engine}) => {
   assert.match(enabled, /locale: 'en-CA'/);
   assert.match(enabled, /template: 'product\.quick'/);
   assert.doesNotMatch(enabled, /replaysSessionSampleRate|replaysOnErrorSampleRate|Replay/);
+
+  const initCalls = [];
+  const script = enabled.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const sandbox = {
+    window: {
+      location: {origin: 'https://playlovetoys.ca', search: ''},
+      Shopify: {theme: {name: 'dev-ai'}},
+    },
+    URL,
+    Sentry: {
+      init: (options) => initCalls.push(options),
+      setTag: () => {},
+    },
+  };
+  vm.runInNewContext(script, sandbox);
+  sandbox.window.sentryOnLoad();
+  const event = initCalls[0].beforeSend({
+    request: {url: 'https://playlovetoys.ca/products/demo?email=private@example.com#details'},
+    user: {email: 'private@example.com'},
+    breadcrumbs: [
+      {category: 'console', level: 'info'},
+      {category: 'console', level: 'error'},
+      {category: 'navigation', data: {url: '/products/demo?token=private'}},
+      {category: 'fetch', message: 'https://playlovetoys.ca/cart.js?token=private'},
+      {category: 'ui.click', message: 'typed private text', data: {selector: '#cart-button', text: 'private'}},
+    ],
+  });
+  assert.equal(event.request.url, 'https://playlovetoys.ca/products/demo');
+  assert.equal(event.user, undefined);
+  assert.equal(event.breadcrumbs.length, 4);
+  assert.equal(event.breadcrumbs[0].level, 'error');
+  assert.equal(event.breadcrumbs[1].data.url, 'https://playlovetoys.ca/products/demo');
+  assert.equal(event.breadcrumbs[2].message, 'https://playlovetoys.ca/cart.js');
+  assert.equal(event.breadcrumbs[3].data.selector, '#cart-button');
+  assert.equal(Object.keys(event.breadcrumbs[3].data).length, 1);
   return enabled;
 };
