@@ -40,6 +40,44 @@
           'ResizeObserver loop limit exceeded',
           'ResizeObserver loop completed with undelivered notifications'
         ],
+        beforeSend: function (event) {
+          var cleanUrl = function (value) {
+            if (!value) return value;
+            try {
+              var url = new URL(value, window.location.origin);
+              return url.origin + url.pathname;
+            } catch (_error) {
+              return String(value).split(/[?#]/)[0];
+            }
+          };
+
+          if (event.request && event.request.url) {
+            event.request.url = cleanUrl(event.request.url);
+          }
+          delete event.user;
+
+          if (Array.isArray(event.breadcrumbs)) {
+            event.breadcrumbs = event.breadcrumbs.filter(function (breadcrumb) {
+              if (breadcrumb.category === 'console') {
+                return breadcrumb.level === 'error' || breadcrumb.level === 'warning';
+              }
+              if (breadcrumb.category === 'navigation' || breadcrumb.category === 'fetch') {
+                if (breadcrumb.data && breadcrumb.data.url) {
+                  breadcrumb.data.url = cleanUrl(breadcrumb.data.url);
+                }
+                if (breadcrumb.message) breadcrumb.message = cleanUrl(breadcrumb.message);
+              }
+              if (breadcrumb.category === 'ui.click') {
+                var selector = breadcrumb.data && breadcrumb.data.selector;
+                breadcrumb.data = selector ? {selector: selector} : {};
+                delete breadcrumb.message;
+              }
+              return true;
+            });
+          }
+
+          return event;
+        },
         initialScope: {
           tags: {
             store: '{{ request.host | escape }}',
@@ -49,6 +87,12 @@
         }
       });
       Sentry.setTag('theme', window.Shopify && window.Shopify.theme ? window.Shopify.theme.name : 'unknown');
+
+      if (environment !== 'production' && window.location.search.indexOf('plt_sentry_test=1') !== -1) {
+        window.setTimeout(function () {
+          throw new Error('PLT Sentry test');
+        }, 0);
+      }
     };
   </script>
     <script async src="https://js.sentry-cdn.com/{{ settings.sentry_public_key | escape }}.min.js" crossorigin="anonymous"></script>
