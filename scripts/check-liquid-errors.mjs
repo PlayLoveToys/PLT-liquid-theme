@@ -42,6 +42,7 @@ export function findLiquidErrors(html) {
 async function get(url, attempt = 1) {
   try {
     const response = await fetch(url, {
+      redirect: 'manual',
       headers: {'accept-language': ''},
       signal: AbortSignal.timeout(30000),
     });
