@@ -1,3 +1,14 @@
+---
+id: plt-presentation-architecture
+type: architecture-design
+title: Arquitectura de presentación del tema PLT
+status: draft
+parent: plt-liquid-theme-goal
+tags:
+  - design-system
+  - presentation
+---
+
 # Arquitectura de presentación
 
 | Repositorio / sistema | Responsabilidad |
