@@ -1,6 +1,6 @@
 # Plan: monitoreo de errores del navegador con Sentry
 
-**Fecha:** 2026-12-15 · **Base:** `dev-ai` en `fd48df4` · **Estado:** S1 y S2 completados; implementación S3/S5/S6 pendiente.
+**Fecha:** 2026-12-15 · **Base:** `dev-ai` en `5f4be80` · **Estado:** S1, S2, S3, S5 y S6 completados; S0, S4 y S7 no ejecutados.
 
 Este documento es solo el plan. No cambia código del tema ni crea nada en Sentry. La implementación se reparte en los ciclos de §10, que un agente puede tomar uno por uno según `AGENTS.md` y el protocolo de [ds-agent-cycles-plan.md](ds-agent-cycles-plan.md) §3.
 
@@ -167,12 +167,12 @@ Prefijo `S` (no usado en el backlog actual). Rama `agent/S<n>-<slug>`, PR a `dev
 | ID | Tipo | Alcance | Prueba | Depende de |
 | --- | --- | --- | --- | --- |
 | S0 | Humano | Crear el proyecto `plt-liquid-theme` en `aa-digital-business`; anotar la clave pública del loader y el host de ingesta; reglas de alerta (§4). Decidir consentimiento (§7) | — | — |
-| S1 | A | Confirmar con el HTML servido las rutas de assets para `allowUrls`; revisar cabeceras CSP de las dos tiendas; Lighthouse base en producto. Solo docs: completa §6 y §8 de este plan | Evidencia en el PR | — |
+| S1 | A | **Completado en PR #312:** confirmar con el HTML servido las rutas de assets para `allowUrls`; revisar cabeceras CSP de las dos tiendas; Lighthouse base en producto. Solo docs: completa §6 y §8 de este plan | Evidencia en el PR | — |
 | S2 | I | **Completado en PR #313:** `snippets/_theme-sentry.liquid` (loader + `sentryOnLoad` con §5.3, §6, §7), `snippets/_theme-sentry-release.liquid`, render en `layout/theme.liquid` tras `content_for_header`, ajustes de §5.2 en `settings_schema.json` y locales. Apagado por defecto: sin cambio visible ni de red mientras `sentry_enabled` sea `false` | Gates; caso de harness `sentry-snippet` (apagado no pinta nada; encendido pinta el loader con la clave, `allowUrls` y sin `sendDefaultPii`; en `editor` no inicia) | S1 |
-| S3 | I | `beforeSend`: limpieza de URLs y breadcrumbs (§7), filtro de mensajes de apps en línea si S4 muestra ruido. Ganchos de prueba `?plt_sentry_test=1` fuera de producción | Caso de harness con eventos de ejemplo: query string eliminada, `user` descartado | S2 |
+| S3 | I | **Completado en PR #315 y corrección #316:** `beforeSend` limpia URLs y breadcrumbs (§7), filtra mensajes de apps en línea si S4 muestra ruido y añade el gancho `?plt_sentry_test=1` fuera de producción | Harness con eventos de ejemplo: query string, fragmento, `from`/`to` y `user` eliminados; consola filtrada y clic reducido al selector | S2 |
 | S4 | V | Activar el ajuste en el tema `dev-ai` (editor de temas) y seguir §8. Luego `stage`, luego `main` tras su promoción con aprobación de Alejandro | Evidencia en el PR de docs | S0, S3, promoción |
-| S5 | I | Chequeo de CI: un PR con base `main` debe cambiar la cadena de `_theme-sentry-release.liquid`. Script con `--self-test` | Gates + self-test | S2 |
-| S6 | I | `scripts/check-liquid-errors.mjs` (§9) con `--self-test` en CI | Self-test en CI; ejecución en vivo adjunta | — |
+| S5 | I | **Completado en PR #317:** chequeo de CI; un PR con base `main` debe cambiar la cadena de `_theme-sentry-release.liquid`. Script con `--self-test` | Gates + self-test | S2 |
+| S6 | I | **Completado en PR #318 y corrección #319:** `scripts/check-liquid-errors.mjs` (§9) con `--self-test` en CI; rechaza redirecciones para no validar otra tienda o locale | Self-test en CI; ejecución en vivo pendiente de una promoción a `main` | — |
 | S7 | I (opcional) | Tracing al 1–5 % vía ajuste; revisar cuota tras una semana | Dashboard de Sentry | S4 estable |
 
 Activar el ajuste en un tema publicado y crear cosas en Sentry son pasos de Alejandro o de un agente con su autorización explícita; los ciclos de código terminan con el ajuste apagado.
