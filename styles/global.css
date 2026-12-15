@@ -101,6 +101,12 @@
   color: var(--color-primary-content); /* 10:1 on primary */
 }
 
+/* Editorial cards place the title link on a light card surface; use the DS primary
+ * token instead of the global accent link, which is not AA on base surfaces. */
+.plt-editorial-card .plt-media-card__title a {
+  color: var(--plt-color-primary);
+}
+
 .collection-card-wrapper .d-card-actions a,
 .collection-card-wrapper .d-card-actions a:hover {
   color: var(--color-primary-content); /* 10:1 on primary */
