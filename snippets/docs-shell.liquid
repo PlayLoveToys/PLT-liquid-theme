@@ -32,7 +32,7 @@
 
   assign grid_classes = 'grid grid-cols-1 gap-8 items-start'
   if has_left and has_right
-    assign grid_classes = grid_classes | append: ' md:grid-cols-[220px_1fr] md:gap-6 min-[1200px]:grid-cols-[220px_1fr_240px] min-[1200px]:gap-6'
+    assign grid_classes = grid_classes | append: ' md:max-[1199px]:grid-cols-[220px_1fr] md:gap-6 min-[1200px]:grid-cols-[220px_1fr_240px] min-[1200px]:gap-6'
   elsif has_left
     assign grid_classes = grid_classes | append: ' md:grid-cols-[220px_1fr] md:gap-6'
   elsif has_right
@@ -46,7 +46,7 @@
     <details class="docs-shell__nav-accordion md:hidden d-card bg-base-100 theme-bordered p-0" data-testid="docs-shell-{{ variant }}-nav-accordion">
       <summary class="theme-label-bold uppercase text-primary px-4 py-3 cursor-pointer list-none flex items-center justify-between gap-2">
         {{ left_nav_label }}
-        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_more</span>
+        <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
       </summary>
       <div class="px-4 pb-4">
         {{ left_nav_html }}
@@ -79,7 +79,7 @@
     <details class="docs-shell__aside-accordion min-[1200px]:hidden{% if has_left %} md:col-span-2{% endif %} d-card bg-base-100 theme-bordered p-0" data-testid="docs-shell-{{ variant }}-aside-accordion">
       <summary class="theme-label-bold uppercase text-primary px-4 py-3 cursor-pointer list-none flex items-center justify-between gap-2">
         {{ right_label }}
-        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_more</span>
+        <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
       </summary>
       <div class="px-4 pb-4">
         {{ right_html }}
