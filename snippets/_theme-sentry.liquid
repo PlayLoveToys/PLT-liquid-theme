@@ -1,0 +1,102 @@
+{%- if settings.sentry_enabled -%}
+  {%- if settings.sentry_public_key != blank -%}
+    {%- capture sentry_release -%}{% render '_theme-sentry-release' %}{%- endcapture -%}
+    {%- assign sentry_template = template.name -%}
+    {%- if template.suffix != blank -%}
+      {%- assign sentry_template = sentry_template | append: '.' | append: template.suffix -%}
+    {%- endif -%}
+  <script>
+    window.sentryOnLoad = function () {
+      var environment = 'preview';
+      if (window.Shopify && window.Shopify.designMode) {
+        environment = 'editor';
+      } else if (window.Shopify && window.Shopify.theme && window.Shopify.theme.role === 'main') {
+        environment = 'production';
+      }
+
+      if (environment === 'editor') return;
+
+      Sentry.init({
+        environment: environment,
+        release: 'plt-liquid-theme@{{ sentry_release | strip | escape }}',
+        sampleRate: 1.0,
+        tracesSampleRate: {{ settings.sentry_traces_sample_rate | divided_by: 100.0 }},
+        sendDefaultPii: false,
+        allowUrls: [
+          /\/cdn\/shop\/t\/\d+\/assets\//,
+          /cdn\.shopify\.com\/s\/files\/.+\/t\/\d+\/assets\//,
+          /^https:\/\/(www\.)?playlovetoys\.(ca|com)\/(?!cdn\/)/
+        ],
+        denyUrls: [
+          /^(chrome|moz|safari(-web)?)-extension:\/\//,
+          /\/cdn\/shopifycloud\//,
+          /\/cdn\/wpm\//,
+          /cdn\.shopify\.com\/extensions\//,
+          /server\.avendano\.site/,
+          /tracking\.aadigitalbusiness\.com/
+        ],
+        ignoreErrors: [
+          /^Script error\.?$/,
+          'ResizeObserver loop limit exceeded',
+          'ResizeObserver loop completed with undelivered notifications'
+        ],
+        beforeSend: function (event) {
+          var cleanUrl = function (value) {
+            if (!value) return value;
+            try {
+              var url = new URL(value, window.location.origin);
+              return url.origin + url.pathname;
+            } catch (_error) {
+              return String(value).split(/[?#]/)[0];
+            }
+          };
+
+          if (event.request && event.request.url) {
+            event.request.url = cleanUrl(event.request.url);
+          }
+          delete event.user;
+
+          if (Array.isArray(event.breadcrumbs)) {
+            event.breadcrumbs = event.breadcrumbs.filter(function (breadcrumb) {
+              if (breadcrumb.category === 'console') {
+                return breadcrumb.level === 'error' || breadcrumb.level === 'warning';
+              }
+              if (breadcrumb.category === 'navigation' || breadcrumb.category === 'fetch') {
+                if (breadcrumb.data) {
+                  ['url', 'from', 'to'].forEach(function (field) {
+                    if (breadcrumb.data[field]) breadcrumb.data[field] = cleanUrl(breadcrumb.data[field]);
+                  });
+                }
+                if (breadcrumb.message) breadcrumb.message = cleanUrl(breadcrumb.message);
+              }
+              if (breadcrumb.category === 'ui.click') {
+                var selector = breadcrumb.data && breadcrumb.data.selector;
+                breadcrumb.data = selector ? {selector: selector} : {};
+                delete breadcrumb.message;
+              }
+              return true;
+            });
+          }
+
+          return event;
+        },
+        initialScope: {
+          tags: {
+            store: '{{ request.host | escape }}',
+            locale: '{{ request.locale.iso_code | escape }}',
+            template: '{{ sentry_template | escape }}'
+          }
+        }
+      });
+      Sentry.setTag('theme', window.Shopify && window.Shopify.theme ? window.Shopify.theme.name : 'unknown');
+
+      if (environment !== 'production' && window.location.search.indexOf('plt_sentry_test=1') !== -1) {
+        window.setTimeout(function () {
+          throw new Error('PLT Sentry test');
+        }, 0);
+      }
+    };
+  </script>
+    <script async src="https://js.sentry-cdn.com/{{ settings.sentry_public_key | escape }}.min.js" crossorigin="anonymous"></script>
+  {%- endif -%}
+{%- endif -%}
