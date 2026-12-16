@@ -8,6 +8,8 @@
   assign index = entry.index.value
   assign entry_locale = entry.locale.value | downcase
   assign payload_locale = index.locale | downcase
+  assign prefix = routes.root_url
+  assign prefix_size = prefix.size
 %}
 <div data-wagtail-index data-min-chars="1" data-no-results="{{ 'glossary_index.no_results' | t | escape }}" data-glossary-locale="{{ locale | escape }}" class="plt-container plt-section-stack">
   {% assign heading = 'glossary_index.title' | t %}
@@ -34,19 +36,25 @@
             <ul role="list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 list-none p-0">
               {% for item in group.items %}
                 {% if item.term != blank and item.handle != blank %}
-                  {% assign term_entry = shop.metaobjects.glossary_term[item.handle] %}
-                  {% assign term_path = term_entry.system.url | default: item.path %}
-                  {% assign prefix = routes.root_url | split: '/' | join: '/' %}
-                  {% if term_path != blank %}
-                    {% assign prefix_size = prefix.size %}
-                    {% assign start = term_path | slice: 0, prefix_size %}
-                    {% if prefix != blank and prefix != '/' and start != prefix %}
+                  {% comment %}
+                    item.path comes precomputed from Wagtail (custom.index_listings). Do NOT look terms up
+                    with shop.metaobjects.glossary_term[item.handle] here: Shopify caps dynamic metaobject
+                    lookups per page, and past the cap `assign` silently keeps the previous value, which
+                    made every link after the 19th point at the same term.
+                  {% endcomment %}
+                  {% assign term_path = item.path | default: '' %}
+                  {% if term_path == blank %}
+                    {% assign term_path = '/pages/glossary/' | append: item.handle %}
+                  {% endif %}
+                  {% if prefix != blank and prefix != '/' %}
+                    {% assign prefix_start = term_path | slice: 0, prefix_size %}
+                    {% if prefix_start != prefix %}
                       {% assign term_path = prefix | append: term_path %}
                     {% endif %}
-                    <li data-item-title="{{ item.term | escape }}">
-                      <a class="d-card d-card-body theme-bordered bg-base-100 d-link d-link-hover" href="{{ term_path | escape }}">{{ item.term | escape }}</a>
-                    </li>
                   {% endif %}
+                  <li data-item-title="{{ item.term | escape }}">
+                    <a class="d-card d-card-body theme-bordered bg-base-100 d-link d-link-hover" href="{{ term_path | escape }}">{{ item.term | escape }}</a>
+                  </li>
                 {% endif %}
               {% endfor %}
             </ul>

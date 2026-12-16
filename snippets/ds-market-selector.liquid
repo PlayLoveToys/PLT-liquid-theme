@@ -72,6 +72,24 @@
 {%- if show_language and localization.available_languages.size > 1 -%}
   {%- assign language_form_id = id | append: '-language' -%}
   {%- form 'localization', id: language_form_id, class: 'hidden' -%}{%- endform -%}
+  {%- comment -%}
+    Glossary terms are independent entries per locale (no translation links), so switching
+    language from a term lands on the glossary index of the chosen language instead of a
+    term that may not exist there.
+  {%- endcomment -%}
+  {%- if request.page_type == 'metaobject' and metaobject.system.type == 'glossary_term' -%}
+    <script>
+      (function () {
+        var form = document.getElementById({{ language_form_id | json }});
+        if (!form) return;
+        form.addEventListener('submit', function () {
+          form.querySelectorAll('input[name="return_to"]').forEach(function (input) {
+            input.value = '/pages/glossary/';
+          });
+        });
+      })();
+    </script>
+  {%- endif -%}
   {%- assign current_language_label = localization.language.endonym_name | capitalize -%}
   {%- assign language_aria_label = 'localization.language_label' | t
     | append: ': ' | append: current_language_label
