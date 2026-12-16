@@ -8,6 +8,21 @@
  * ------------------------------------------------------------
  */
 {
+  "local_page": {
+    "categories": "Shop by category",
+    "best_sellers": "Best sellers in {{ city }}",
+    "view_all": "View all",
+    "brands": "Brands we carry",
+    "values_heading": "Our values",
+    "value_quality_label": "Quality and safe products",
+    "value_quality_body": "We curate high-quality, body-safe adult toys and wellness products for {{ city }}.",
+    "value_privacy_label": "Privacy and discretion",
+    "value_privacy_body": "Every order to {{ city }} ships in plain, unmarked packaging.",
+    "value_inclusive_label": "Inclusivity and respect",
+    "value_inclusive_body": "Pleasure for everyone in {{ city }}, whatever your gender, orientation or relationship.",
+    "faq_heading": "Frequently asked questions",
+    "map_frame_title": "Map of {{ place }}"
+  },
   "glossary": {
     "browse_nav_label": "Browse glossary",
     "related_terms": "Related terms",

@@ -8,6 +8,21 @@
  * ------------------------------------------------------------
  */
 {
+  "local_page": {
+    "categories": "Magasiner par catégorie",
+    "best_sellers": "Meilleurs vendeurs à {{ city }}",
+    "view_all": "Tout voir",
+    "brands": "Nos marques",
+    "values_heading": "Nos valeurs",
+    "value_quality_label": "Produits sûrs et de qualité",
+    "value_quality_body": "Nous sélectionnons des jouets pour adultes et des produits de bien-être de qualité et sans danger pour le corps pour {{ city }}.",
+    "value_privacy_label": "Confidentialité et discrétion",
+    "value_privacy_body": "Chaque commande vers {{ city }} est livrée dans un emballage neutre, sans marque.",
+    "value_inclusive_label": "Inclusion et respect",
+    "value_inclusive_body": "Le plaisir pour tout le monde à {{ city }}, peu importe le genre, l’orientation ou la relation.",
+    "faq_heading": "Questions fréquentes",
+    "map_frame_title": "Carte de {{ place }}"
+  },
   "glossary": {
     "browse_nav_label": "Parcourir le glossaire",
     "related_terms": "Termes associés",
