@@ -115,8 +115,9 @@ ignoreErrors: [
 
 **Muestreo**
 - Errores: `sampleRate: 1.0` (todos). Con el filtro de §6 el volumen esperado es bajo; si se acerca a la cuota del plan, se baja aquí antes que tocar el filtro.
-- Tracing: `tracesSampleRate` desde el ajuste `sentry_traces_sample_rate`, a 0 en el primer corte. Sentry recomienda errores, tracing y logs juntos; aquí se empieza solo con errores porque el objetivo es detectar fallos de JS y el tracing gasta cuota por visita. Se puede activar al 1–5 % cuando los errores estén estables, sin cambiar código.
-- Session Replay: **no**. Graba la pantalla del visitante en una tienda para adultos; no se activa sin una decisión explícita de Alejandro.
+- Tracing: `tracesSampleRate` desde el ajuste `sentry_traces_sample_rate`. Por D5 se activa al **1 %** (el mínimo distinto de cero del ajuste): una de cada cien visitas lleva traza, suficiente para ver la petición, la carga de la página y los pasos previos alrededor de un error, sin agotar la cuota gratuita ni pesar en la página. Si en la primera semana el uso de la cuota lo permite y faltan indicios, se sube a 2–3 % sin cambiar código; si se acerca al límite, se vuelve a 0 y los errores siguen llegando completos.
+- Session Replay: **no**. Decidido por Alejandro el 2026-12-15 (D3, §11): no lo quiere, ya tiene replay por otro medio.
+- Decisión de configuración (2026-12-15, §11 D5): plan gratuito de Sentry; errores completos con su contexto, trazas limitadas al 1 % y sin Replay. Solo se captura la información necesaria para diagnosticar y resolver problemas, sin telemetría adicional.
 
 **Peso**
 - El loader pesa pocos KB y se carga asíncrono; el SDK se baja después. S1 dejó la línea base de Lighthouse (móvil, categoría Performance, ejecución 2026-12-15) en una plantilla de producto. La URL `.com` redirigió a `.ca` en este entorno, por lo que no constituye una medición independiente:
@@ -170,10 +171,10 @@ Prefijo `S` (no usado en el backlog actual). Rama `agent/S<n>-<slug>`, PR a `dev
 | S1 | A | **Completado en PR #312:** confirmar con el HTML servido las rutas de assets para `allowUrls`; revisar cabeceras CSP de las dos tiendas; Lighthouse base en producto. Solo docs: completa §6 y §8 de este plan | Evidencia en el PR | — |
 | S2 | I | **Completado en PR #313:** `snippets/_theme-sentry.liquid` (loader + `sentryOnLoad` con §5.3, §6, §7), `snippets/_theme-sentry-release.liquid`, render en `layout/theme.liquid` tras `content_for_header`, ajustes de §5.2 en `settings_schema.json` y locales. Apagado por defecto: sin cambio visible ni de red mientras `sentry_enabled` sea `false` | Gates; caso de harness `sentry-snippet` (apagado no pinta nada; encendido pinta el loader con la clave, `allowUrls` y sin `sendDefaultPii`; en `editor` no inicia) | S1 |
 | S3 | I | **Completado en PR #315 y corrección #316:** `beforeSend` limpia URLs y breadcrumbs (§7), filtra mensajes de apps en línea si S4 muestra ruido y añade el gancho `?plt_sentry_test=1` fuera de producción | Harness con eventos de ejemplo: query string, fragmento, `from`/`to` y `user` eliminados; consola filtrada y clic reducido al selector | S2 |
-| S4 | V | Activar el ajuste en el tema `dev-ai` (editor de temas) y seguir §8. Luego `stage`, luego `main` tras su promoción con aprobación de Alejandro | Evidencia en el PR de docs | S0, S3, promoción |
+| S4 | V | Activar el ajuste en el tema `dev-ai` (editor de temas) con la configuración de D5 (`sentry_traces_sample_rate` en 1 %, sin Replay; en los ajustes del Loader Script del proyecto en Sentry, rendimiento activado y Session Replay desactivado) y seguir §8: comprobar que un error de prueba llega con pila, release, etiquetas y breadcrumbs. Luego `stage`, luego `main` tras su promoción con aprobación de Alejandro | Evidencia en el PR de docs | S0, S3, promoción |
 | S5 | I | **Completado en PR #317:** chequeo de CI; un PR con base `main` debe cambiar la cadena de `_theme-sentry-release.liquid`. Script con `--self-test` | Gates + self-test | S2 |
 | S6 | I | **Completado en PR #318 y corrección #319:** `scripts/check-liquid-errors.mjs` (§9) con `--self-test` en CI; rechaza redirecciones para no validar otra tienda o locale | Self-test en CI; ejecución en vivo pendiente de una promoción a `main` | — |
-| S7 | I (opcional) | Tracing al 1–5 % vía ajuste; revisar cuota tras una semana | Dashboard de Sentry | S4 estable |
+| S7 | I (opcional) | Una semana después de S4: revisar en Sentry el uso de la cuota gratuita y si las trazas dan los indicios necesarios; ajustar `sentry_traces_sample_rate` entre 0 y 3 % según eso. Sin cambio de código | Dashboard de Sentry | S4 estable |
 
 Activar el ajuste en un tema publicado y crear cosas en Sentry son pasos de Alejandro o de un agente con su autorización explícita; los ciclos de código terminan con el ajuste apagado.
 
@@ -183,5 +184,6 @@ Activar el ajuste en un tema publicado y crear cosas en Sentry son pasos de Alej
 | --- | --- | --- |
 | D1 | ¿Los errores esperan el consentimiento de cookies? | No: sin datos personales, se envían siempre |
 | D2 | ¿Conectar el conector de Sentry de Claude a `aa-digital-business`? | Sí, para que los agentes lean issues y verifiquen S4 |
-| D3 | ¿Session Replay? | No |
+| D3 | ¿Session Replay? | **Decidido (Alejandro, 2026-12-15):** no. No lo quiere; ya tiene replay por otro medio |
 | D4 | Formato de release | Fecha + contador, actualizado en la promoción a `stage` |
+| D5 | Configuración al activar (S4 y S7) | **Decidido (Alejandro, 2026-12-15):** plan gratuito de Sentry, lo más básico posible. Objetivo, en sus palabras: «quiero obtener la información, solo la información que necesito para resolver los problemas». Errores siempre, cada uno con el contexto para arreglarlo: pila, archivo y línea, release, entorno, etiquetas (`store`, `locale`, `template`, `theme`), navegador y breadcrumbs (ya en S2 y S3). Trazas «limitadas, pero suficientes para darme los indicios que necesito para resolver el error»: 1 % de las visitas, revisable en S7. Sin Session Replay (lo tiene por otro medio). Sin logs ni otra telemetría |
