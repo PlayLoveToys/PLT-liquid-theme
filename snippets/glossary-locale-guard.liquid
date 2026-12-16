@@ -1,0 +1,18 @@
+{%- comment -%}
+  Glossary terms are independent entries per locale (no translation links).
+  If a term whose `locale` differs from the storefront language is requested
+  (e.g. /es/pages/glossary/dominance-submission serves the English entry),
+  keep it out of the index and send the visitor to the glossary index of the
+  current language.
+{%- endcomment -%}
+{%- if request.page_type == 'metaobject' and metaobject.system.type == 'glossary_term' -%}
+  {%- assign term_locale = metaobject.locale.value | strip | downcase -%}
+  {%- assign store_locale = request.locale.iso_code | downcase -%}
+  {%- if term_locale != blank and term_locale != store_locale -%}
+    {%- assign glossary_index_url = routes.root_url | append: '/pages/glossary/' | replace: '//', '/' -%}
+    <meta name="robots" content="noindex, follow">
+    <script>
+      window.location.replace({{ glossary_index_url | json }});
+    </script>
+  {%- endif -%}
+{%- endif -%}

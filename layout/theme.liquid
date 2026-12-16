@@ -15,13 +15,13 @@
     {% render 'meta-tags' %}
     <!-- hreflang -->
     {% render '_theme-hreflang' %}
+    {% render 'glossary-locale-guard' %}
     {% render 'global_favicon_renderer' %}
 
     {%- comment -%} Load deferred scripts {%- endcomment -%}
     {% render '_global-scripts-defer' %}
 
     {{ content_for_header }}
-    {% render '_theme-sentry' %}
     {%- comment -%}
       Load storefront web components loader
       {% render 'storefront-web-components-loader' %}
@@ -101,26 +101,6 @@
       }
 
       :root {
-        /* C80ka (2026-12-12): el body vive en la superficie `muted` del DS (data-plt-surface="muted"),
-           sin la clase `gradient`. Los --color-* de Dawn que aún consumen las hojas legacy de
-           assets/ resuelven en :root desde los tokens del DS (pin vigente), como tripletes de
-           canales; --gradient-background pasa a color sólido derivado del token. C80kc retirará
-           el bucle por esquema. */
-        --color-background: 250,250,251; /* --plt-color-base-200 #fafafb (muted) */
-        --gradient-background: var(--plt-color-base-200);
-        --color-foreground: 84,92,82; /* --plt-color-base-content #545c52 */
-        --color-background-contrast: 84,92,82;
-        --color-shadow: 84,92,82;
-        --color-button: 83,50,120; /* --plt-color-primary #533278 */
-        --color-button-text: 255,255,255; /* --plt-color-primary-content #fff */
-        --color-secondary-button: 250,250,251;
-        --color-secondary-button-text: 84,92,82;
-        --color-link: 244,67,108; /* --plt-color-accent #f4436c */
-        --color-badge-foreground: 84,92,82;
-        --color-badge-background: 250,250,251;
-        --color-badge-border: 84,92,82;
-        --payment-terms-background-color: rgb(var(--color-background));
-
         /* Dawn markup reads the design-system typography tokens. */
         --font-body-family: var(--plt-font-body);
         --font-body-style: normal;
@@ -344,6 +324,10 @@
       @import url('{{ 'base.css' | asset_url }}') layer(legacy);
     </style>
 
+    {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
+      {% render 'defer-stylesheet', asset: 'component-localization-form.css' %}
+    {%- endif -%}
+
     {%- comment -%}
       C21: the header search is <plt-predictive-search> (plt-predictive-search-bridge.js). The Dawn
       predictive search sheet and script stay only for sections/main-search.liquid (C31a).
@@ -436,23 +420,10 @@
     {% render 'global_seo_snippets' %}
   </head>
 
-  <body data-plt-surface="muted"{% if settings.animations_hover_elements != 'none' %} class="animate--hover-{{ settings.animations_hover_elements }}"{% endif %}>
+  <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>
-
-    {%- comment -%}
-      C22da: the header no longer loads component-price.css. The Dawn predictive search of the search template
-      renders snippets/price.liquid; the link keeps its former place in the cascade (the header opened the body).
-    {%- endcomment -%}
-    {%- if settings.predictive_search_enabled and template.name == 'search' -%}
-      <link
-        rel="stylesheet"
-        href="{{ 'component-price.css' | asset_url }}"
-        media="print"
-        onload="this.media='all'"
-      >
-    {%- endif -%}
 
     {% sections 'header-group' %}
 
