@@ -15,12 +15,14 @@
     {% render 'meta-tags' %}
     <!-- hreflang -->
     {% render '_theme-hreflang' %}
+    {% render 'glossary-locale-guard' %}
     {% render 'global_favicon_renderer' %}
 
     {%- comment -%} Load deferred scripts {%- endcomment -%}
     {% render '_global-scripts-defer' %}
 
     {{ content_for_header }}
+    {% render '_theme-sentry' %}
     {%- comment -%}
       Load storefront web components loader
       {% render 'storefront-web-components-loader' %}

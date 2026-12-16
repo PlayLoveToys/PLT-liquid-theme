@@ -1547,6 +1547,35 @@
     ]
   },
   {
+    "name": "t:settings_schema.sentry.name",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "sentry_enabled",
+        "label": "t:settings_schema.sentry.settings.enabled.label",
+        "info": "t:settings_schema.sentry.settings.enabled.info",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "sentry_public_key",
+        "label": "t:settings_schema.sentry.settings.public_key.label",
+        "info": "t:settings_schema.sentry.settings.public_key.info"
+      },
+      {
+        "type": "range",
+        "id": "sentry_traces_sample_rate",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "unit": "%",
+        "label": "t:settings_schema.sentry.settings.traces_sample_rate.label",
+        "info": "t:settings_schema.sentry.settings.traces_sample_rate.info",
+        "default": 0
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.hreflang.name",
     "settings": [
       {

@@ -8,6 +8,26 @@
  * ------------------------------------------------------------
  */
 {
+  "glossary": {
+    "browse_nav_label": "Explorar glosario",
+    "related_terms": "Términos relacionados",
+    "synonyms": "Sinónimos",
+    "related_topics": "Temas relacionados",
+    "external_references": "Referencias externas",
+    "related_collections": "Colecciones relacionadas",
+    "related_products": "Productos relacionados",
+    "related_articles": "Artículos relacionados",
+    "read_article": "Leer artículo",
+    "term_unavailable": "Este término no está disponible en tu idioma y país."
+  },
+  "glossary_index": {
+    "title": "Glosario",
+    "search": "Buscar en el glosario",
+    "navigation": "Explorar las secciones del glosario",
+    "count": "{{ count }} términos",
+    "empty": "No hay términos disponibles para este idioma y país.",
+    "no_results": "No se encontraron términos."
+  },
   "general": {
     "password_page": {
       "login_form_heading": "Entrar a la tienda usando contraseña:",

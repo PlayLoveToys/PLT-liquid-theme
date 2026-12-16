@@ -1,0 +1,68 @@
+{% comment %} Adapted from plt-editorial-liquid-theme wagtail-root-index parse/sections. Wagtail root_page is the authoritative index. {% endcomment %}
+{% liquid
+  assign language = localization.language.iso_code | downcase | split: '-' | first
+  assign country = localization.country.iso_code | downcase
+  assign locale = language | append: '-' | append: country
+  assign handle = 'glossary-' | append: locale
+  assign entry = shop.metaobjects.root_page[handle]
+  assign index = entry.index.value
+  assign entry_locale = entry.locale.value | downcase
+  assign payload_locale = index.locale | downcase
+  assign prefix = routes.root_url
+  assign prefix_size = prefix.size
+%}
+<div data-wagtail-index data-min-chars="1" data-no-results="{{ 'glossary_index.no_results' | t | escape }}" data-glossary-locale="{{ locale | escape }}" class="plt-container plt-section-stack">
+  {% assign heading = 'glossary_index.title' | t %}
+  {% render 'plt-section-header', title: heading, as: 'h1' %}
+  {% if entry_locale == locale and payload_locale == locale and index.version == 1 and index.count > 0 %}
+    <p class="theme-meta" data-wagtail-index-count data-count-label="{{ 'glossary_index.count' | t: count: '__COUNT__' | escape }}" aria-live="polite">{{ 'glossary_index.count' | t: count: index.count }}</p>
+    <label class="flex flex-col gap-2 theme-label-bold">
+      {{ 'glossary_index.search' | t }}
+      <input class="d-input w-full" type="search" aria-controls="glossary-list-{{ section_id | escape }}">
+    </label>
+    <nav aria-label="{{ 'glossary_index.navigation' | t | escape }}" class="flex flex-wrap gap-2">
+      {% for group in index.sections %}
+        {% if group.items.size > 0 %}
+          <a class="d-btn d-btn-ghost d-btn-sm" href="#glossary-{{ section_id | escape }}-{{ forloop.index }}">{{ group.label | default: group.key | escape }}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+    <p data-wagtail-no-results hidden aria-live="polite"></p>
+    <div id="glossary-list-{{ section_id | escape }}" data-wagtail-index-list>
+      {% for group in index.sections %}
+        {% if group.items.size > 0 %}
+          <section id="glossary-{{ section_id | escape }}-{{ forloop.index }}" data-wagtail-section class="mb-8">
+            <h2 class="theme-headline-sm mb-4">{{ group.label | default: group.key | escape }}</h2>
+            <ul role="list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 list-none p-0">
+              {% for item in group.items %}
+                {% if item.term != blank and item.handle != blank %}
+                  {% comment %}
+                    item.path comes precomputed from Wagtail (custom.index_listings). Do NOT look terms up
+                    with shop.metaobjects.glossary_term[item.handle] here: Shopify caps dynamic metaobject
+                    lookups per page, and past the cap `assign` silently keeps the previous value, which
+                    made every link after the 19th point at the same term.
+                  {% endcomment %}
+                  {% assign term_path = item.path | default: '' %}
+                  {% if term_path == blank %}
+                    {% assign term_path = '/pages/glossary/' | append: item.handle %}
+                  {% endif %}
+                  {% if prefix != blank and prefix != '/' %}
+                    {% assign prefix_start = term_path | slice: 0, prefix_size %}
+                    {% if prefix_start != prefix %}
+                      {% assign term_path = prefix | append: term_path %}
+                    {% endif %}
+                  {% endif %}
+                  <li data-item-title="{{ item.term | escape }}">
+                    <a class="d-card d-card-body theme-bordered bg-base-100 d-link d-link-hover" href="{{ term_path | escape }}">{{ item.term | escape }}</a>
+                  </li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </section>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="theme-body-lg" role="status">{{ 'glossary_index.empty' | t }}</p>
+  {% endif %}
+</div>

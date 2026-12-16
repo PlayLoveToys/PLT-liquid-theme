@@ -1,0 +1,92 @@
+{% doc %}
+  Right-sidebar "Related terms" content for the glossary DocsShell.
+  Built from synonyms, related_links, and native related_glossary_terms refs.
+  Renders nothing (blank) when the term has no relations, so the caller can
+  hide the sidebar column entirely rather than leaving empty space.
+
+  @param term - Glossary term metaobject
+{% enddoc %}
+
+{% liquid
+  assign has_synonyms = false
+  if term.synonyms.value != blank
+    assign has_synonyms = true
+  endif
+
+  assign has_native_terms = false
+  if term.related_glossary_terms.value != blank
+    assign has_native_terms = true
+  endif
+
+  assign has_related_links = false
+  if term.related_links != blank and term.related_links.value != blank
+    assign has_related_links = true
+  endif
+%}
+
+{% if has_synonyms or has_native_terms or has_related_links %}
+  <div class="d-card bg-base-100 theme-bordered p-5 flex flex-col gap-6">
+    <h2 class="theme-headline-sm uppercase text-primary">{{ 'glossary.related_terms' | t }}</h2>
+
+    {% if has_synonyms %}
+      <div>
+        <p class="theme-label-bold text-xs text-base-content/60 uppercase mb-2">{{ 'glossary.synonyms' | t }}</p>
+        <ul class="flex flex-wrap list-none p-0 m-0 theme-body text-base-content gap-x-1" role="list">
+          {%- assign synonym_shown = false -%}
+          {% for synonym in term.synonyms.value %}
+            {% if synonym != blank %}
+              <li>{% if synonym_shown %}, {% endif %}{{ synonym | escape }}</li>
+              {%- assign synonym_shown = true -%}
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    {% if has_native_terms %}
+      <div>
+        <p class="theme-label-bold text-xs text-base-content/60 uppercase mb-2">{{ 'glossary.related_terms' | t }}</p>
+        <div class="flex flex-wrap gap-2">
+          {% for related_term in term.related_glossary_terms.value %}
+            <div class="d-badge d-badge-neutral d-badge-outline theme-label-bold hover:text-accent hover:bg-base-200 transition-all duration-300">
+              <a href="{{ related_term.system.url | escape }}">{{ related_term.term.value | escape }}</a>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if has_related_links %}
+      <div>
+        <p class="theme-label-bold text-xs text-base-content/60 uppercase mb-2">{{ 'glossary.related_topics' | t }}</p>
+        <ul class="d-list d-list-none flex flex-col gap-2 p-0 m-0">
+          {% for link in term.related_links.value %}
+            {% liquid
+              if link.url != blank
+                assign link_url = link.url
+              elsif link.link != blank
+                assign link_url = link.link.value.url
+              else
+                assign link_url = '#'
+              endif
+
+              if link.label != blank
+                assign link_label = link.label
+              elsif link.link != blank
+                assign link_label = link.link.value.term.value
+              else
+                assign link_label = link_url
+              endif
+            %}
+            <li>
+              <a href="{{ link_url | escape }}" class="d-link d-link-hover group inline-flex items-center gap-2 text-accent no-underline">
+                <span class="theme-body">{{ link_label | escape }}</span>
+                <svg class="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+{% endif %}

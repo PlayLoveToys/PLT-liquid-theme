@@ -77,56 +77,20 @@
   {%- comment -%}No alternates for cart, 404, account, password, gift card pages.{%- endcomment -%}
 {% elsif glossary_hreflang %}
   {% comment %}
-    Translations are read from the entry's own `translations` references. Scanning
-    metaobjects.glossary_term.values only returns 50 entries and translated terms differ.
+    Glossary terms are independent entries per locale (no translation links),
+    so each one only declares itself. Entries served under a different locale
+    prefix are noindexed by glossary-locale-guard and get no hreflang.
   {% endcomment %}
   {% liquid
-    assign glossary_default_url = metaobject.system.url | default: canonical_url
-    assign current_locale = metaobject.locale.value
-    assign translations = metaobject.translations.value
-    assign x_default_url = glossary_default_url
-    if current_locale != 'en'
-      for translation in translations
-        if translation.locale.value == 'en' and translation.system.url != blank
-          assign x_default_url = translation.system.url
-          break
-        endif
-      endfor
-    endif
-    assign seen_locales = ',' | append: current_locale | append: ','
+    assign term_locale = metaobject.locale.value | strip | downcase
+    assign store_locale = request.locale.iso_code | downcase
   %}
-
-  <link
-    rel="alternate"
-    hreflang="x-default"
-    href="{{ x_default_url }}"
-  >
-
-  {% if current_locale != blank %}
-    <link
-      rel="alternate"
-      hreflang="{{ current_locale }}"
-      href="{{ glossary_default_url }}"
-    >
-  {% endif %}
-
-  {% for translation in translations %}
-    {% liquid
-      assign translation_locale = translation.locale.value
-      assign translation_url = translation.system.url
-      assign locale_marker = ',' | append: translation_locale | append: ','
-    %}
-    {% if translation_locale != blank and translation_url != blank %}
-      {% unless seen_locales contains locale_marker %}
-        <link
-          rel="alternate"
-          hreflang="{{ translation_locale }}"
-          href="{{ translation_url }}"
-        >
-        {% assign seen_locales = seen_locales | append: translation_locale | append: ',' %}
-      {% endunless %}
+  {% if term_locale != blank and term_locale == store_locale %}
+    <link rel="alternate" hreflang="{{ term_locale }}" href="{{ canonical_url }}">
+    {% if term_locale == 'en' %}
+      <link rel="alternate" hreflang="x-default" href="{{ canonical_url }}">
     {% endif %}
-  {% endfor %}
+  {% endif %}
 
 {% elsif ca_index_only %}
   <link

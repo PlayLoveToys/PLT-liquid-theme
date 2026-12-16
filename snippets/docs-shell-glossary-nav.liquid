@@ -1,0 +1,62 @@
+{% doc %}
+  Left-nav for the glossary DocsShell: full term index grouped by category if the
+  precomputed index reports 50+ terms, otherwise an alphabetical A-Z index.
+  Reads the same precomputed metafields the /pages/glossary index uses
+  (custom.index_listings, falling back to custom.glossary_index), so no live
+  metaobject queries are needed here.
+
+  @param {string} [current_handle] - Handle of the term currently being viewed, marked aria-current.
+{% enddoc %}
+
+{% liquid
+  assign language = localization.language.iso_code | downcase | split: '-' | first
+  assign country = localization.country.iso_code | downcase
+  assign locale = language | append: '-' | append: country
+  assign handle = 'glossary-' | append: locale
+  assign entry = shop.metaobjects.root_page[handle]
+  assign index = entry.index.value
+  assign entry_locale = entry.locale.value | downcase
+  assign payload_locale = index.locale | downcase
+  assign has_index = false
+  if entry_locale == locale and payload_locale == locale and index.version == 1 and index.count > 0
+    assign has_index = true
+  endif
+%}
+
+{% if has_index %}
+  <nav class="d-card bg-base-100 theme-bordered p-4 flex flex-col gap-4" aria-label="{{ 'glossary.browse_nav_label' | t }}">
+    <h2 class="theme-headline-sm text-primary">{{ 'glossary.browse_nav_label' | t }}</h2>
+
+    {% for index_section in index.sections %}
+      {% liquid
+        assign section_label = index_section.label | default: index_section.key
+        if use_categories == false
+          assign section_label = index_section.key
+        endif
+      %}
+      <div>
+        <p class="theme-label-bold text-xs text-base-content/60 uppercase mb-2">{{ section_label | escape }}</p>
+        <ul class="flex flex-col gap-1" role="list">
+          {% for item in index_section.items %}
+            {% liquid
+              assign item_handle = item.handle
+              assign is_current = false
+              if current_handle != blank and item_handle == current_handle
+                assign is_current = true
+              endif
+            %}
+            <li>
+              <a
+                href="{% if routes.root_url != '/' %}{{ routes.root_url | escape }}{% endif %}{{ item.path | escape }}"
+                class="theme-meta block py-0.5 hover:text-primary{% if is_current %} text-primary theme-label-bold{% endif %}"
+                {% if is_current %}aria-current="page"{% endif %}
+              >
+                {{ item.term | escape }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  </nav>
+{% endif %}
