@@ -31,7 +31,7 @@
 
     when 'article'
       assign emit_hreflang = true
-      assign subfolder = 'blogs/' | append: article.blog.handle | append: '/'
+      assign subfolder = 'blogs/'
       assign handle_url = article.handle
 
     when 'page'
