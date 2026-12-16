@@ -8,6 +8,21 @@
  * ------------------------------------------------------------
  */
 {
+  "local_page": {
+    "categories": "Compra por categoría",
+    "best_sellers": "Lo más vendido en {{ city }}",
+    "view_all": "Ver todo",
+    "brands": "Marcas que vendemos",
+    "values_heading": "Nuestros valores",
+    "value_quality_label": "Productos seguros y de calidad",
+    "value_quality_body": "Seleccionamos juguetes para adultos y productos de bienestar de calidad y seguros para el cuerpo para {{ city }}.",
+    "value_privacy_label": "Privacidad y discreción",
+    "value_privacy_body": "Cada pedido a {{ city }} llega en un empaque discreto y sin marcas.",
+    "value_inclusive_label": "Inclusión y respeto",
+    "value_inclusive_body": "Placer para todos en {{ city }}, sin importar tu género, orientación o relación.",
+    "faq_heading": "Preguntas frecuentes",
+    "map_frame_title": "Mapa de {{ place }}"
+  },
   "glossary": {
     "browse_nav_label": "Explorar glosario",
     "related_terms": "Términos relacionados",
