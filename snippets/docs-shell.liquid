@@ -1,0 +1,89 @@
+{% doc %}
+  Reusable three-column "docs" layout: persistent left nav, center content,
+  optional contextual right sidebar. Used by the glossary term detail page;
+  built generically so future knowledge-base style pages can reuse it.
+
+  Callers capture each column's markup and pass it in as a string — snippets
+  can't yield block content, so this keeps the shell itself free of any
+  glossary/blog-specific markup.
+
+  @param {string} center_html - Required. Main content column markup.
+  @param {string} [left_nav_html] - Left nav markup (link list / index). Omit to render a 2-column (center + right) layout.
+  @param {string} [left_nav_label] - Accordion summary label for the mobile/tablet left nav toggle.
+  @param {string} [right_html] - Right sidebar markup. Blank hides the sidebar entirely (no reserved space).
+  @param {string} [right_label] - Accordion summary label for the mobile right sidebar toggle.
+  @param {string} [variant] - Identifier used for data-testid / aria scoping (e.g. "glossary").
+{% enddoc %}
+
+{% liquid
+  assign has_left = false
+  if left_nav_html != blank
+    assign has_left = true
+  endif
+
+  assign has_right = false
+  if right_html != blank
+    assign has_right = true
+  endif
+
+  assign variant = variant | default: 'docs'
+  assign left_nav_label = left_nav_label | default: 'Browse'
+  assign right_label = right_label | default: 'Related'
+
+  assign grid_classes = 'grid grid-cols-1 gap-8 items-start'
+  if has_left and has_right
+    assign grid_classes = grid_classes | append: ' md:grid-cols-[260px_1fr] md:gap-10 min-[1200px]:grid-cols-[260px_1fr_280px] min-[1200px]:gap-12'
+  elsif has_left
+    assign grid_classes = grid_classes | append: ' md:grid-cols-[260px_1fr] md:gap-10'
+  elsif has_right
+    assign grid_classes = grid_classes | append: ' min-[1200px]:grid-cols-[1fr_280px] min-[1200px]:gap-12'
+  endif
+%}
+
+<div class="docs-shell {{ grid_classes }}" data-testid="docs-shell-{{ variant }}">
+  {% if has_left %}
+    {%- comment -%} Mobile-only accordion (hidden from md up, where the sticky column takes over) {%- endcomment -%}
+    <details class="docs-shell__nav-accordion md:hidden d-card bg-base-100 theme-bordered p-0" data-testid="docs-shell-{{ variant }}-nav-accordion">
+      <summary class="theme-label-bold uppercase text-primary px-4 py-3 cursor-pointer list-none flex items-center justify-between gap-2">
+        {{ left_nav_label }}
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_more</span>
+      </summary>
+      <div class="px-4 pb-4">
+        {{ left_nav_html }}
+      </div>
+    </details>
+
+    <aside
+      class="docs-shell__nav hidden md:block md:sticky md:top-24 md:max-h-[calc(100vh-6rem)] md:overflow-y-auto"
+      aria-label="{{ left_nav_label }}"
+      data-testid="docs-shell-{{ variant }}-nav"
+    >
+      {{ left_nav_html }}
+    </aside>
+  {% endif %}
+
+  <div class="docs-shell__content min-w-0" data-testid="docs-shell-{{ variant }}-content">
+    {{ center_html }}
+  </div>
+
+  {% if has_right %}
+    <aside
+      class="docs-shell__aside hidden min-[1200px]:block min-[1200px]:sticky min-[1200px]:top-24 min-[1200px]:max-h-[calc(100vh-6rem)] min-[1200px]:overflow-y-auto"
+      aria-label="{{ right_label }}"
+      data-testid="docs-shell-{{ variant }}-aside"
+    >
+      {{ right_html }}
+    </aside>
+
+    {%- comment -%} Mobile + tablet accordion (hidden only at 1200px+, where the sticky column takes over) {%- endcomment -%}
+    <details class="docs-shell__aside-accordion min-[1200px]:hidden md:col-span-2 d-card bg-base-100 theme-bordered p-0" data-testid="docs-shell-{{ variant }}-aside-accordion">
+      <summary class="theme-label-bold uppercase text-primary px-4 py-3 cursor-pointer list-none flex items-center justify-between gap-2">
+        {{ right_label }}
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_more</span>
+      </summary>
+      <div class="px-4 pb-4">
+        {{ right_html }}
+      </div>
+    </details>
+  {% endif %}
+</div>

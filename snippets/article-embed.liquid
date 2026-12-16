@@ -1,0 +1,4 @@
+{% assign cover = blank %}
+{% if article.image %}{% assign cover = article.image | image_url: width: 480 %}{% endif %}
+{% assign action = 'glossary.read_article' | t %}
+{% render 'plt-article-card', title: article.title, url: article.url, image_url: cover, action_label: action %}
