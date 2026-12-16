@@ -9,19 +9,23 @@
   assign country = localization.country.iso_code | downcase
   assign active_locale = language | append: '-' | append: country
   assign term = metaobject
-  assign term_locale = term.locale.value | downcase
-  if term_locale != active_locale
+  assign term_locale = term.locale.value | downcase | replace: '_', '-'
+  assign locale_matches = false
+  if term_locale == language or term_locale == active_locale
+    assign locale_matches = true
+  endif
+  unless locale_matches
     for translation in metaobject.translations.value
-      assign translation_locale = translation.locale.value | downcase
-      if translation_locale == active_locale
+      assign translation_locale = translation.locale.value | downcase | replace: '_', '-'
+      if translation_locale == language or translation_locale == active_locale
         assign term = translation
-        assign term_locale = translation_locale
+        assign locale_matches = true
         break
       endif
     endfor
-  endif
+  endunless
 %}
-{% if term_locale == active_locale %}
+{% if locale_matches %}
 
 {% liquid
   assign current_handle = term.system.handle
