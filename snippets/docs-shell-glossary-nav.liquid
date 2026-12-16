@@ -30,9 +30,6 @@
     {% for index_section in index.sections %}
       {% liquid
         assign section_label = index_section.label | default: index_section.key
-        if use_categories == false
-          assign section_label = index_section.key
-        endif
       %}
       <div>
         <p class="theme-label-bold text-xs text-base-content/60 uppercase mb-2">{{ section_label | escape }}</p>

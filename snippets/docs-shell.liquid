@@ -32,11 +32,11 @@
 
   assign grid_classes = 'grid grid-cols-1 gap-8 items-start'
   if has_left and has_right
-    assign grid_classes = grid_classes | append: ' md:grid-cols-[260px_1fr] md:gap-10 min-[1200px]:grid-cols-[260px_1fr_280px] min-[1200px]:gap-12'
+    assign grid_classes = grid_classes | append: ' md:grid-cols-[220px_1fr] md:gap-6 min-[1200px]:grid-cols-[220px_1fr_240px] min-[1200px]:gap-6'
   elsif has_left
-    assign grid_classes = grid_classes | append: ' md:grid-cols-[260px_1fr] md:gap-10'
+    assign grid_classes = grid_classes | append: ' md:grid-cols-[220px_1fr] md:gap-6'
   elsif has_right
-    assign grid_classes = grid_classes | append: ' min-[1200px]:grid-cols-[1fr_280px] min-[1200px]:gap-12'
+    assign grid_classes = grid_classes | append: ' min-[1200px]:grid-cols-[1fr_240px] min-[1200px]:gap-6'
   endif
 %}
 
@@ -76,7 +76,7 @@
     </aside>
 
     {%- comment -%} Mobile + tablet accordion (hidden only at 1200px+, where the sticky column takes over) {%- endcomment -%}
-    <details class="docs-shell__aside-accordion min-[1200px]:hidden md:col-span-2 d-card bg-base-100 theme-bordered p-0" data-testid="docs-shell-{{ variant }}-aside-accordion">
+    <details class="docs-shell__aside-accordion min-[1200px]:hidden{% if has_left %} md:col-span-2{% endif %} d-card bg-base-100 theme-bordered p-0" data-testid="docs-shell-{{ variant }}-aside-accordion">
       <summary class="theme-label-bold uppercase text-primary px-4 py-3 cursor-pointer list-none flex items-center justify-between gap-2">
         {{ right_label }}
         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_more</span>

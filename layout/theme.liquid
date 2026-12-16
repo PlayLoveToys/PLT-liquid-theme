@@ -324,9 +324,7 @@
       @import url('{{ 'base.css' | asset_url }}') layer(legacy);
     </style>
 
-    {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
-      {% render 'defer-stylesheet', asset: 'component-localization-form.css' %}
-    {%- endif -%}
+    {%- comment -%} Localization controls are styled by the DS theme bundle. {%- endcomment -%}
 
     {%- comment -%}
       C21: the header search is <plt-predictive-search> (plt-predictive-search-bridge.js). The Dawn
