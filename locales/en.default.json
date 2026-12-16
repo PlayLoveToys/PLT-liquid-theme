@@ -8,6 +8,18 @@
  * ------------------------------------------------------------
  */
 {
+  "glossary": {
+    "browse_nav_label": "Browse glossary",
+    "related_terms": "Related terms",
+    "synonyms": "Synonyms",
+    "related_topics": "Related topics",
+    "external_references": "External references",
+    "related_collections": "Related collections",
+    "related_products": "Related products",
+    "related_articles": "Related articles",
+    "read_article": "Read article",
+    "term_unavailable": "This term is not available in your language and country."
+  },
   "glossary_index": {
     "title": "Glossary",
     "search": "Search glossary",
