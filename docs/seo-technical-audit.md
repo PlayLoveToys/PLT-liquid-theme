@@ -1,6 +1,6 @@
 # Auditoría SEO técnica del tema PLT
 
-Registro de resultados y avances. Corte: **13 de diciembre de 2026**.
+Registro de resultados y avances. Corte: **13 de diciembre de 2026**; revisión en vivo de hreflang el **16 de diciembre**.
 Hoja de trabajo (privada): https://claude.ai/artifact/SLEbXDTXtc4r7fkUzNhwq5
 
 Alcance: playlovetoys.ca (en-CA, fr-CA en `/fr`) y playlovetoys.com (en-US, es-US en `/es`).
@@ -17,7 +17,7 @@ Varias pruebas se hicieron sobre muestras; la evidencia indica cuándo.
 
 | Cambio | Dónde | Estado |
 | --- | --- | --- |
-| hreflang de artículos sin doble barra (`/blogs//…`) | PR #299 | Fusionado en `dev-ai`. **No está en la tienda**: falta `dev-ai` → `stage` → `main` |
+| hreflang de artículos sin doble barra (`/blogs//…`) | PR #299 | En la tienda; verificado el 16 dic en un artículo de .ca |
 | Pruebas `article-hreflang`, `location-page-seo` y `check:location-pages` | PR #299 | Fusionado en `dev-ai`; CI en verde |
 | H1, H2 y title de Whitehorse (incluye YK → YT) | Datos de la tienda (metaobjeto) | Publicado y verificado |
 | Traducción habilitada en el metaobjeto `location_page` | Datos de la tienda | Publicado |
@@ -27,8 +27,9 @@ Varias pruebas se hicieron sobre muestras; la evidencia indica cuándo.
 
 | ID | Prioridad | Problema | Acción |
 | --- | --- | --- | --- |
-| INT-01 | P0 | hreflang de artículos con doble barra (22/22 en .ca y 49/49 en .com, muestra) | Arreglo en `dev-ai`; promover, verificar en la tienda y marcar OK |
-| INT-02 | P1 | `?page=2` de colecciones tiene canónica propia, pero hreflang a la página 1 | Emitir hreflang con `?page=N` u omitirlo desde la página 2 |
+| US-01 | P0 | hreflang de las ciudades de EE. UU. (`/pages/location/`) apunta a `/pages/en-us/…`, que da 404 | Arreglo en `agent/ops-hreflang-us-locations` (OpenSpec `fix-hreflang-us-locations`) |
+| US-02 | P0 | Cada ciudad de EE. UU. tiene 4 URLs indexables en .com: las entradas `en-us-` y `es-us-` se sirven en `/` y en `/es` | Mismo arreglo: hreflang emparejado y `local-page-locale-guard` (noindex y redirección) |
+| INT-02 | P1 | `?page=2` de colecciones tiene canónica propia, pero hreflang a la página 1 (sigue el 16 dic) | Arreglo en `agent/ops-hreflang-us-locations`: hreflang con `?page=N` |
 | IDX-07 | P0 | 404 en URLs con tráfico (detalle abajo) | Crear redirecciones |
 | SCH-01 | P1 | Product sin `shippingDetails` ni `hasMerchantReturnPolicy` (producto fr-CA) | Añadir al schema o configurar en Merchant Center |
 
@@ -46,7 +47,7 @@ Cruce de las 100 URLs con más clics de cada dominio (Search Console, 16 meses).
 
 | ID | Prioridad | Prueba | Evidencia |
 | --- | --- | --- | --- |
-| INT-03 | P2 | Barra final en hreflang | hreflang usa `.ca/fr/`; la canónica es `.ca/fr` |
+| INT-03 | P1 | Barra final en hreflang | hreflang usa `.com/es/` y `.ca/fr/` (responden 200); las canónicas no llevan barra. Arreglo en `agent/ops-hreflang-us-locations` |
 | INT-04 | P0 | Geo-redirección y rastreo | La home .com llevó a .ca en el navegador; robots.txt y las 100 URLs de .com respondieron sin salir de .com. Desde IP de EE. UU., una ciudad en .ca da 200 sin `Accept-Language` y 302 a .com con ella |
 | INT-06 | P1 | Traducción de title, meta, H1, alt y schema | El title de `/fr/collections/womanizer` está en inglés |
 | IDX-05 | P1 | Filtros y ordenamiento | `?sort_by` canónica a la colección; filtros sin probar |
@@ -74,6 +75,7 @@ Cruce de las 100 URLs con más clics de cada dominio (Search Console, 16 meses).
 | ID | Prueba |
 | --- | --- |
 | IDX-01 | robots.txt de .ca y .com no bloquea productos, colecciones ni blogs |
+| INT-01 | hreflang de artículos sin doble barra (en la tienda desde el 16 dic) |
 | IDX-03 | Canónicas autorreferenciadas (muestra por plantilla) |
 | IDX-04 | `?page=2` indexable y con canónica propia |
 | IDX-06 | Búsqueda interna con `noindex,follow` |
