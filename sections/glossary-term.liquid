@@ -45,10 +45,10 @@
   {% endcapture %}
 
   {% capture center_html %}
-    <section class="flex flex-col md:flex-row items-start gap-12 mb-12">
-      <article class="w-full{% if term.image.value != blank %} md:w-2/3{% endif %}">
-        <h1 class="theme-headline-lg text-base-content mb-4">{{ term.term.value | escape }}</h1>
-        <a class="d-link" href="{{ pages.glossary.url | escape }}">{{ 'glossary_index.title' | t }}</a>
+    <section class="grid grid-cols-1 gap-6 items-start mb-8{% if term.image.value != blank %} xl:grid-cols-2{% endif %}">
+      <article class="min-w-0 w-full flex flex-col gap-4 text-left">
+        <a class="d-link self-start" href="{{ pages.glossary.url | escape }}">{{ 'glossary_index.title' | t }}</a>
+        {% render 'plt-section-header', title: term.term.value, as: 'h1' %}
 
         {% if term.definition != blank %}
           {% capture definition_html %}{{ term.definition | metafield_tag }}{% endcapture %}{% render 'plt-prose', body: definition_html %}
@@ -73,7 +73,7 @@
       </article>
 
       {% if term.image.value != blank %}
-        <div class="w-full md:w-1/3">
+        <div class="w-full min-w-0 self-start">
           <div class="d-card bg-base-200 theme-bordered theme-elevated overflow-hidden aspect-square">
             <figure class="m-0 h-full">
               {{ term.image.value | image_url: width: 800 | image_tag: loading: 'lazy', alt: term.term.value, class: 'w-full h-full object-cover' }}
@@ -85,7 +85,7 @@
 
     {%- comment -%} ── RELATED COLLECTIONS ── {%- endcomment -%}
     {% if term.related_collections.value != blank %}
-      <section class="border-t-[3px] border-base-content pt-8 mt-8">
+      <section class="border-t-[3px] border-base-content pt-6 mt-6 min-w-0">
         <h2 class="theme-headline-sm uppercase text-primary mb-6">
           {{ term.term.value }}
           {{ 'glossary.related_collections' | t }}
@@ -96,27 +96,31 @@
 
     {%- comment -%} ── RELATED PRODUCTS ── {%- endcomment -%}
     {% if term.related_products.value != blank %}
-      <section class="border-t-[3px] border-base-content pt-8 mt-8">
+      <section class="border-t-[3px] border-base-content pt-6 mt-6 min-w-0">
         <h2 class="theme-headline-sm uppercase text-primary mb-6">
           {{ term.term.value }}
           {{ 'glossary.related_products' | t }}
         </h2>
-        {% for product in term.related_products.value %}
-          {% render 'product-embed', product: product %}
-        {% endfor %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+          {% for product in term.related_products.value %}
+            {% render 'product-embed', product: product %}
+          {% endfor %}
+        </div>
       </section>
     {% endif %}
 
     {%- comment -%} ── RELATED ARTICLES ── {%- endcomment -%}
     {% if term.related_articles.value != blank %}
-      <section class="border-t-[3px] border-base-content pt-8 mt-8">
+      <section class="border-t-[3px] border-base-content pt-6 mt-6 min-w-0">
         <h2 class="theme-headline-sm uppercase text-primary mb-6">
           {{ term.term.value }}
           {{ 'glossary.related_articles' | t }}
         </h2>
-        {% for article in term.related_articles.value %}
-          {% render 'article-embed', article: article %}
-        {% endfor %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+          {% for article in term.related_articles.value %}
+            {% render 'article-embed', article: article %}
+          {% endfor %}
+        </div>
       </section>
     {% endif %}
 
