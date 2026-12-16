@@ -13,15 +13,31 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const releasePath = path.join(root, 'snippets', '_theme-sentry-release.liquid');
 
 const readCurrentRelease = () => fs.readFileSync(releasePath, 'utf8').trim();
-const readReleaseAt = (ref) =>
-  execFileSync('git', ['show', `${ref}:snippets/_theme-sentry-release.liquid`], {
+const releaseRepoPath = 'snippets/_theme-sentry-release.liquid';
+
+/** Release identifier at `ref`, or `null` when the file does not exist there yet. */
+const readReleaseAt = (ref) => {
+  try {
+    execFileSync('git', ['cat-file', '-e', `${ref}:${releaseRepoPath}`], {
+      cwd: root,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+  } catch {
+    return null;
+  }
+  return execFileSync('git', ['show', `${ref}:${releaseRepoPath}`], {
     cwd: root,
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
   }).trim();
+};
 
 export const releaseChanged = (baseRelease, headRelease) =>
   Boolean(baseRelease) && Boolean(headRelease) && baseRelease !== headRelease;
+
+/** The base branch has no release file yet, so this promotion introduces it. */
+export const releaseIntroduced = (baseRelease, headRelease) =>
+  baseRelease === null && Boolean(headRelease);
 
 function runSelfTest() {
   const fixtures = [
@@ -33,6 +49,17 @@ function runSelfTest() {
     const actual = releaseChanged(fixture.base, fixture.head);
     if (actual !== fixture.expected) {
       throw new Error(`self-test failed for ${JSON.stringify(fixture)}`);
+    }
+  }
+  const introduced = [
+    {base: null, head: '2026.12.15-1', expected: true},
+    {base: null, head: '', expected: false},
+    {base: '2026.12.15-1', head: '2026.12.15-1', expected: false},
+    {base: '', head: '2026.12.15-1', expected: false},
+  ];
+  for (const fixture of introduced) {
+    if (releaseIntroduced(fixture.base, fixture.head) !== fixture.expected) {
+      throw new Error(`self-test (introduced) failed for ${JSON.stringify(fixture)}`);
     }
   }
   console.log('check-sentry-release: self-test ok');
@@ -52,6 +79,10 @@ if (baseRef !== 'main') {
 const baseSha = process.env.BASE_SHA || process.env.GITHUB_BASE_SHA || `origin/${baseRef}`;
 const baseRelease = readReleaseAt(baseSha);
 const headRelease = readCurrentRelease();
+if (releaseIntroduced(baseRelease, headRelease)) {
+  console.log(`check-sentry-release: ${releaseRepoPath} is new on ${baseRef} -> ${headRelease}`);
+  process.exit(0);
+}
 if (!releaseChanged(baseRelease, headRelease)) {
   console.error(
     `check-sentry-release: ${releasePath} must change for a PR targeting main (current: ${headRelease || '(empty)'})`,
