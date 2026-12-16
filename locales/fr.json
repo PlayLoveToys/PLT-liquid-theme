@@ -8,6 +8,14 @@
  * ------------------------------------------------------------
  */
 {
+  "glossary_index": {
+    "title": "Glossaire",
+    "search": "Rechercher dans le glossaire",
+    "navigation": "Parcourir les sections du glossaire",
+    "count": "{{ count }} termes",
+    "empty": "Aucun terme disponible pour cette langue et ce pays.",
+    "no_results": "Aucun terme correspondant."
+  },
   "general": {
     "password_page": {
       "login_form_heading": "Accéder à la boutique à l'aide d'un mot de passe :",
