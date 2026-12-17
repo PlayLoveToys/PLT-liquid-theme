@@ -34,10 +34,11 @@
             "menu": "footer-collections"
           }
         },
-        "us_locations": {
-          "type": "us_locations",
+        "resources": {
+          "type": "resources",
           "settings": {
             "heading": "",
+            "show_glossary": true,
             "cities_en": [
               "en-us-new-york-new-york",
               "en-us-los-angeles-california",
@@ -73,7 +74,7 @@
         "brand_information_BAnPQg",
         "link_list",
         "link_list_nypeRK",
-        "us_locations"
+        "resources"
       ],
       "custom_css": [],
       "settings": {

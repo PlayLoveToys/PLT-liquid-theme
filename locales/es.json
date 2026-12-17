@@ -379,8 +379,10 @@
     },
     "footer": {
       "payment": "Formas de pago",
-      "us_locations": {
-        "heading": "Compra por ciudad en EE. UU."
+      "resources": {
+        "heading": "Recursos",
+        "glossary": "Glosario",
+        "us_cities": "Ciudades de EE. UU."
       }
     },
     "featured_blog": {

@@ -373,8 +373,10 @@
     },
     "footer": {
       "payment": "Payment methods",
-      "us_locations": {
-        "heading": "Shop by US city"
+      "resources": {
+        "heading": "Resources",
+        "glossary": "Glossary",
+        "us_cities": "US cities"
       }
     },
     "featured_blog": {

@@ -53,30 +53,36 @@
             {% endif %}
           >
             {%- for block in section.blocks -%}
-              {%- if block.type == 'us_locations' -%}
+              {%- if block.type == 'resources' -%}
                 {%- liquid
-                  # US city pages (metaobject local_page, /pages/location/<handle>) are indexable only
-                  # on playlovetoys.com, one entry per language: en-us-<city> under /, es-us-<city>
-                  # under /es (see _theme-hreflang and local-page-locale-guard). The block shows the
-                  # entries picked for the storefront language and only on that host, so it never
-                  # links to a noindexed or redirected entry. The theme editor always shows it.
-                  assign us_cities = blank
-                  assign us_prefix = 'en-us-'
+                  # Resources column: the glossary index (/pages/glossary, a Shopify page, so the
+                  # storefront locale prefix keeps each language on its own glossary) and the US
+                  # city pages (metaobject local_page, /pages/location/<handle>). City pages are
+                  # indexable only on playlovetoys.com, one entry per language: en-us-<city> under /,
+                  # es-us-<city> under /es (see _theme-hreflang and local-page-locale-guard). The
+                  # block shows the cities picked for the storefront language and only on that host,
+                  # so it never links to a noindexed or redirected entry. The theme editor always
+                  # shows them.
+                  assign res_root = routes.root_url
+                  if res_root == '/'
+                    assign res_root = ''
+                  endif
+                  assign res_cities = blank
+                  assign res_prefix = 'en-us-'
                   if request.locale.iso_code == 'es'
-                    assign us_prefix = 'es-us-'
-                    assign us_cities = block.settings.cities_es
+                    assign res_prefix = 'es-us-'
+                    assign res_cities = block.settings.cities_es
                   elsif request.locale.iso_code == 'en'
-                    assign us_cities = block.settings.cities_en
+                    assign res_cities = block.settings.cities_en
                   endif
                   if request.host != 'playlovetoys.com' and request.design_mode == false
-                    assign us_cities = blank
+                    assign res_cities = blank
                   endif
-                  assign us_root = routes.root_url
-                  if us_root == '/'
-                    assign us_root = ''
+                  if res_cities != blank and res_cities.count == 0
+                    assign res_cities = blank
                   endif
                 -%}
-                {%- if us_cities == blank or us_cities.count == 0 -%}
+                {%- if block.settings.show_glossary == false and res_cities == blank -%}
                   {%- continue -%}
                 {%- endif -%}
               {%- endif -%}
@@ -90,8 +96,8 @@
               >
                 {%- liquid
                   assign block_heading = block.settings.heading
-                  if block.type == 'us_locations' and block_heading == blank
-                    assign block_heading = 'sections.footer.us_locations.heading' | t
+                  if block.type == 'resources' and block_heading == blank
+                    assign block_heading = 'sections.footer.resources.heading' | t
                   endif
                 -%}
                 {%- if block_heading != blank -%}
@@ -135,7 +141,7 @@
                         {%- endfor -%}
                       </ul>
                     {%- endif -%}
-                  {%- when 'us_locations' -%}
+                  {%- when 'resources' -%}
                     <button
                       type="button"
                       class="footer-block__toggle d-btn d-btn-ghost d-btn-square md:hidden"
@@ -149,31 +155,56 @@
                       class="m-0 flex list-none flex-col gap-2 p-0 max-md:hidden"
                       id="footer-menu-{{ block.id }}"
                     >
-                      {%- for city in us_cities -%}
-                        {%- liquid
-                          assign city_handle = city.system.handle | downcase
-                          assign city_prefix = city_handle | slice: 0, 6
-                          if city_prefix != us_prefix
-                            continue
-                          endif
-                          assign city_name = city.city.value | default: city.titulo.value
-                          if city_name == blank
-                            continue
-                          endif
-                          assign city_url = us_root | append: '/pages/location/' | append: city_handle
-                        -%}
+                      {%- if block.settings.show_glossary -%}
                         <li>
                           <a
-                            href="{{ city_url }}"
+                            href="{{ res_root }}/pages/glossary"
                             class="d-link d-link-hover theme-body-lg inline-block py-1"
-                            {% if request.page_type == 'metaobject' and metaobject.system.handle == city.system.handle %}
+                            {% if request.page_type == 'page' and page.handle == 'glossary' %}
                               aria-current="page"
                             {% endif %}
                           >
-                            {{- city_name | escape -}}
+                            {{- 'sections.footer.resources.glossary' | t -}}
                           </a>
                         </li>
-                      {%- endfor -%}
+                      {%- endif -%}
+                      {%- if res_cities != blank -%}
+                        <li class="flex flex-col gap-2">
+                          <span class="theme-meta" id="footer-cities-{{ block.id }}">
+                            {{- 'sections.footer.resources.us_cities' | t -}}
+                          </span>
+                          <ul
+                            class="m-0 flex list-none flex-col gap-2 p-0"
+                            aria-labelledby="footer-cities-{{ block.id }}"
+                          >
+                            {%- for city in res_cities -%}
+                              {%- liquid
+                                assign city_handle = city.system.handle | downcase
+                                assign city_prefix = city_handle | slice: 0, 6
+                                if city_prefix != res_prefix
+                                  continue
+                                endif
+                                assign city_name = city.city.value | default: city.titulo.value
+                                if city_name == blank
+                                  continue
+                                endif
+                                assign city_url = res_root | append: '/pages/location/' | append: city_handle
+                              -%}
+                              <li>
+                                <a
+                                  href="{{ city_url }}"
+                                  class="d-link d-link-hover theme-body-lg inline-block py-1"
+                                  {% if request.page_type == 'metaobject' and metaobject.system.handle == city.system.handle %}
+                                    aria-current="page"
+                                  {% endif %}
+                                >
+                                  {{- city_name | escape -}}
+                                </a>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        </li>
+                      {%- endif -%}
                     </ul>
                   {%- when 'brand_information' -%}
                     <div class="flex flex-col gap-4">
@@ -421,19 +452,25 @@
       ]
     },
     {
-      "type": "us_locations",
-      "name": "US city links",
+      "type": "resources",
+      "name": "Resources (glossary and US cities)",
       "limit": 1,
       "settings": [
         {
           "type": "paragraph",
-          "content": "Links to the US city pages (local_page). They show only on playlovetoys.com: the English cities on / and the Spanish cities on /es."
+          "content": "Links to the glossary index (/pages/glossary) and to the US city pages (local_page). City links show only on playlovetoys.com: the English cities on / and the Spanish cities on /es."
         },
         {
           "type": "inline_richtext",
           "id": "heading",
           "label": "Heading",
           "info": "Leave blank to use the translated default heading."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_glossary",
+          "label": "Show glossary link",
+          "default": true
         },
         {
           "type": "metaobject_list",

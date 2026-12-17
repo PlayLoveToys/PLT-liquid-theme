@@ -379,8 +379,10 @@
     },
     "footer": {
       "payment": "Moyens de paiement",
-      "us_locations": {
-        "heading": "Achats par ville aux États-Unis"
+      "resources": {
+        "heading": "Ressources",
+        "glossary": "Glossaire",
+        "us_cities": "Villes des États-Unis"
       }
     },
     "featured_blog": {
