@@ -384,8 +384,8 @@
         "glossary": "Glosario"
       },
       "locations": {
-        "us": "Ubicaciones en EE. UU.",
-        "canada": "Ubicaciones en Canadá"
+        "us": "Área de servicio en EE. UU.",
+        "canada": "Área de servicio en Canadá"
       },
       "view_all": "Ver todo en {{ title }}"
     },

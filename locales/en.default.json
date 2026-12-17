@@ -378,8 +378,8 @@
         "glossary": "Glossary"
       },
       "locations": {
-        "us": "US locations",
-        "canada": "Canada locations"
+        "us": "US Service Area",
+        "canada": "Canada Service Area"
       },
       "view_all": "View all {{ title }}"
     },
