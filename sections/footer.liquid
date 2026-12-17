@@ -59,10 +59,6 @@
                   assign group_root = ''
                 endif
                 assign group_collapsible = false
-                assign group_links = blank
-                assign group_prefix = ''
-                assign group_base = ''
-                assign group_path = ''
 
                 case block.type
                   when 'link_list'
@@ -78,40 +74,25 @@
                     endif
                     assign group_collapsible = true
 
-                  when 'locations'
-                    # City pages are indexable only on their own store's host: US cities
-                    # (local_page, /pages/location/<handle>, en-us-* under /, es-us-* under /es)
-                    # on the US host, Canada cities (location_page, /pages/canada-location/<handle>,
-                    # translated under /fr) on the Canada host. On its own host (and in the theme
-                    # editor) the block links under the storefront locale prefix; elsewhere it
-                    # links the default-language pages on that host, so no link reaches a page
-                    # that _theme-hreflang or local-page-locale-guard noindexes or redirects.
-                    assign home_host = block.settings.home_host | strip | downcase
-                    assign on_home = false
-                    if request.design_mode or home_host == blank or request.host == home_host
-                      assign on_home = true
-                    endif
-                    assign group_base = 'https://' | append: home_host
-                    if block.settings.region == 'canada'
-                      assign group_links = block.settings.cities_ca
-                      assign group_path = '/pages/canada-location/'
-                      if on_home
-                        assign group_base = group_root
-                      endif
-                    else
-                      assign group_links = block.settings.cities_en
-                      assign group_prefix = 'en-us-'
-                      assign group_path = '/pages/location/'
-                      if on_home and request.locale.iso_code == 'es'
-                        assign group_links = block.settings.cities_es
-                        assign group_prefix = 'es-us-'
-                        assign group_base = group_root
-                      elsif on_home and request.locale.iso_code == 'en'
-                        assign group_base = group_root
-                      endif
-                    endif
-                    if group_links == blank or group_links.count == 0
+                  when 'service_area'
+                    # Country index pages of the service area: Canada and United States. Each page
+                    # is linked under the storefront locale prefix on its own store host (and in
+                    # the theme editor) and as the default-language page on that host from the
+                    # other store, so no link reaches a page indexed only on the other store.
+                    assign ca_host = block.settings.ca_host | strip | downcase
+                    assign ca_path = block.settings.ca_path | strip
+                    assign us_host = block.settings.us_host | strip | downcase
+                    assign us_path = block.settings.us_path | strip
+                    if ca_path == blank and us_path == blank
                       continue
+                    endif
+                    assign ca_url = 'https://' | append: ca_host | append: ca_path
+                    if request.design_mode or ca_host == blank or request.host == ca_host
+                      assign ca_url = group_root | append: ca_path
+                    endif
+                    assign us_url = 'https://' | append: us_host | append: us_path
+                    if request.design_mode or us_host == blank or request.host == us_host
+                      assign us_url = group_root | append: us_path
                     endif
                     assign group_collapsible = true
                 endcase
@@ -121,12 +102,8 @@
                   case block.type
                     when 'resources'
                       assign block_heading = 'sections.footer.resources.heading' | t
-                    when 'locations'
-                      if block.settings.region == 'canada'
-                        assign block_heading = 'sections.footer.locations.canada' | t
-                      else
-                        assign block_heading = 'sections.footer.locations.us' | t
-                      endif
+                    when 'service_area'
+                      assign block_heading = 'sections.footer.service_area.heading' | t
                   endcase
                 endif
                 assign block_icon = block.settings.icon | strip
@@ -201,38 +178,43 @@
                       {%- endfor -%}
                     </ul>
                     {%- endif -%}
-                  {%- when 'locations' -%}
+                  {%- when 'service_area' -%}
                     <ul
                       class="m-0 flex list-none flex-col gap-2 p-0 max-md:hidden"
                       id="footer-menu-{{ block.id }}"
                     >
-                      {%- for city in group_links -%}
-                        {%- liquid
-                          assign city_handle = city.system.handle | downcase
-                          if group_prefix != blank
-                            assign city_prefix = city_handle | slice: 0, 6
-                            if city_prefix != group_prefix
-                              continue
-                            endif
-                          endif
-                          assign city_name = city.city.value | default: city.titulo.value
-                          if city_name == blank
-                            continue
-                          endif
-                          assign city_url = group_base | append: group_path | append: city_handle
-                        -%}
+                      {%- if ca_path != blank -%}
                         <li>
                           <a
-                            href="{{ city_url }}"
-                            class="d-link d-link-hover theme-body-lg inline-block py-1"
-                            {% if request.page_type == 'metaobject' and metaobject.system.handle == city.system.handle %}
+                            href="{{ ca_url }}"
+                            class="d-link d-link-hover theme-body-lg inline-flex items-center gap-2 py-1"
+                            {% if request.page_type == 'page' and request.path contains ca_path %}
                               aria-current="page"
                             {% endif %}
                           >
-                            {{- city_name | escape -}}
+                            {%- if block.settings.ca_icon != blank -%}
+                              <span aria-hidden="true">{{ block.settings.ca_icon | escape }}</span>
+                            {%- endif -%}
+                            <span>{{ 'sections.footer.service_area.canada' | t }}</span>
                           </a>
                         </li>
-                      {%- endfor -%}
+                      {%- endif -%}
+                      {%- if us_path != blank -%}
+                        <li>
+                          <a
+                            href="{{ us_url }}"
+                            class="d-link d-link-hover theme-body-lg inline-flex items-center gap-2 py-1"
+                            {% if request.page_type == 'page' and request.path contains us_path %}
+                              aria-current="page"
+                            {% endif %}
+                          >
+                            {%- if block.settings.us_icon != blank -%}
+                              <span aria-hidden="true">{{ block.settings.us_icon | escape }}</span>
+                            {%- endif -%}
+                            <span>{{ 'sections.footer.service_area.us' | t }}</span>
+                          </a>
+                        </li>
+                      {%- endif -%}
                     </ul>
                   {%- when 'brand_information' -%}
                     <div class="flex flex-col gap-4">
@@ -528,35 +510,13 @@
       ]
     },
     {
-      "type": "locations",
+      "type": "service_area",
       "name": "Service area",
-      "limit": 2,
+      "limit": 1,
       "settings": [
         {
           "type": "paragraph",
-          "content": "Links to the city pages of one country. On its own store host they follow the storefront language; on the other store they link that host's default-language pages."
-        },
-        {
-          "type": "select",
-          "id": "region",
-          "label": "Country",
-          "options": [
-            {
-              "value": "us",
-              "label": "United States (local_page)"
-            },
-            {
-              "value": "canada",
-              "label": "Canada (location_page)"
-            }
-          ],
-          "default": "us"
-        },
-        {
-          "type": "text",
-          "id": "home_host",
-          "label": "Store host for these pages",
-          "info": "Host where these city pages are indexable, for example playlovetoys.com or playlovetoys.ca, without https://."
+          "content": "Links to the Canada and United States service area index pages. On its own store host each link follows the storefront language; from the other store it links that host's default-language page."
         },
         {
           "type": "inline_richtext",
@@ -571,34 +531,45 @@
         },
         {
           "type": "header",
-          "content": "United States"
-        },
-        {
-          "type": "metaobject_list",
-          "id": "cities_en",
-          "label": "English cities (en-us-…)",
-          "metaobject_type": "local_page",
-          "limit": 50,
-          "info": "Entries whose handle starts with en-us-. Others are skipped."
-        },
-        {
-          "type": "metaobject_list",
-          "id": "cities_es",
-          "label": "Spanish cities (es-us-…)",
-          "metaobject_type": "local_page",
-          "limit": 50,
-          "info": "Entries whose handle starts with es-us-. Shown under /es on the US host."
-        },
-        {
-          "type": "header",
           "content": "Canada"
         },
         {
-          "type": "metaobject_list",
-          "id": "cities_ca",
-          "label": "Canada cities",
-          "metaobject_type": "location_page",
-          "limit": 50
+          "type": "text",
+          "id": "ca_host",
+          "label": "Store host",
+          "info": "For example playlovetoys.ca, without https://."
+        },
+        {
+          "type": "text",
+          "id": "ca_path",
+          "label": "Index page path",
+          "info": "For example /pages/our-locations. Leave blank to hide the link."
+        },
+        {
+          "type": "text",
+          "id": "ca_icon",
+          "label": "Icon or emoji"
+        },
+        {
+          "type": "header",
+          "content": "United States"
+        },
+        {
+          "type": "text",
+          "id": "us_host",
+          "label": "Store host",
+          "info": "For example playlovetoys.com, without https://."
+        },
+        {
+          "type": "text",
+          "id": "us_path",
+          "label": "Index page path",
+          "info": "For example /pages/locations. Leave blank to hide the link."
+        },
+        {
+          "type": "text",
+          "id": "us_icon",
+          "label": "Icon or emoji"
         }
       ]
     },

@@ -377,9 +377,10 @@
         "heading": "Resources",
         "glossary": "Glossary"
       },
-      "locations": {
-        "us": "US Service Area",
-        "canada": "Canada Service Area"
+      "service_area": {
+        "heading": "Service Area",
+        "canada": "Canada",
+        "us": "United States"
       },
       "view_all": "View all {{ title }}"
     },

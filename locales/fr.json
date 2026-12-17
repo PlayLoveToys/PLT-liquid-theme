@@ -383,9 +383,10 @@
         "heading": "Ressources",
         "glossary": "Glossaire"
       },
-      "locations": {
-        "us": "Zone de service aux États-Unis",
-        "canada": "Zone de service au Canada"
+      "service_area": {
+        "heading": "Zone de service",
+        "canada": "Canada",
+        "us": "États-Unis"
       },
       "view_all": "Tout voir : {{ title }}"
     },
