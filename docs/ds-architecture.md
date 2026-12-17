@@ -55,6 +55,8 @@ Los selectores de fuente del editor de Shopify ya no tienen efecto en `layout/th
 
 ## Criterios para dar un componente por migrado
 
+El registro usa históricamente `migrated` sin exigir Preview; esta denominación contradice el criterio 5 siguiente y está pendiente de reconciliación. No tratar ese estado como aceptación ni cambiarlo automáticamente. La evidencia de Preview debe asociarse a la revisión y al alcance probado.
+
 1. Usa componentes, primitivas o tokens del DS.
 2. No redefine colores, fuentes, bordes ni sombras.
 3. No depende de CSS visual de Dawn.
