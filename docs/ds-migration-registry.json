@@ -925,6 +925,30 @@
       "note": "ops-us-location-template (2026-12-16): replaces the 14 legacy sections of the US city template (local_page). Fixed copy comes from locales local_page.*; hreflang, canonical and the language guard stay in the head snippets."
     },
     {
+      "id": "main-locations-index",
+      "source": "sections/main-locations-index.liquid",
+      "status": "migrated",
+      "work_package": "WP-08",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Breadcrumbs (d-breadcrumbs plt-breadcrumbs)",
+          "SectionHeader (snippets/plt-section-header.liquid), the only h1",
+          "ChipPills anatomy (plt-chip-pills, d-badge d-badge-outline) for the state jump links",
+          "LocationCard (snippets/plt-location-card.liquid) per city in plt-auto-grid"
+        ]
+      },
+      "legacy_dependencies": [],
+      "consumers": [
+        "templates/page.locations.json"
+      ],
+      "evidence": {
+        "functional_tests": "Template JSON parses (test:templates:ci) and section schema resolves (check:theme-schemas). Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "ops-us-locations-index (2026-12-17): template for the US service area index /pages/locations, which had no template and rendered the default page. Data from the page metafield custom.index_listings."
+    },
+    {
       "id": "contact-form",
       "source": "sections/contact-form.liquid",
       "status": "partial",

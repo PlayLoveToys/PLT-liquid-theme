@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "locations_index": {
+    "title": "Zones desservies aux États-Unis",
+    "intro": "Nous livrons discrètement partout aux États-Unis. Choisissez votre État et votre ville pour voir les détails de livraison.",
+    "states_nav": "États",
+    "empty": "Nos zones desservies aux États-Unis ne sont pas disponibles pour le moment."
+  },
   "local_page": {
     "categories": "Magasiner par catégorie",
     "best_sellers": "Meilleurs vendeurs à {{ city }}",

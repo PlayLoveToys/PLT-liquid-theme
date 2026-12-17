@@ -1,0 +1,72 @@
+{% doc %}
+  US service area index (/pages/locations, template page.locations).
+
+  Lists the US city pages (local_page metaobject) grouped by state, in the
+  storefront language. The data is the page metafield custom.index_listings
+  (JSON: locales.<en-US|es-US>.sections[].{key, items[].{city, state, path}}),
+  so the page loads no metaobject entries and stays within Liquid limits.
+
+  DS anatomy: Breadcrumbs, SectionHeader (the only h1) + RichText intro,
+  ChipPills anatomy for the state jump links, and one LocationCard per city in
+  plt-auto-grid, as on the Canada index (blocks/service-area-link-list.liquid).
+{% enddoc %}
+{%- liquid
+  assign listing_locale = 'en-US'
+  if request.locale.iso_code == 'es'
+    assign listing_locale = 'es-US'
+  endif
+  assign listings = page.metafields.custom.index_listings.value.locales[listing_locale]
+  assign states = listings.sections
+  assign root = routes.root_url
+  if root == '/'
+    assign root = ''
+  endif
+  assign index_title = 'locations_index.title' | t
+-%}
+
+<div class="plt-container plt-section-stack py-8">
+  <nav class="d-breadcrumbs plt-breadcrumbs" aria-label="{{ 'breadcrumbs.label' | t | escape }}">
+    <ol>
+      <li><a href="{{ routes.root_url }}">{{ 'breadcrumbs.home' | t | escape }}</a></li>
+      <li><span aria-current="page">{{ index_title | escape }}</span></li>
+    </ol>
+  </nav>
+
+  {%- assign intro = 'locations_index.intro' | t -%}
+  {% render 'plt-section-header', title: index_title, description: intro, as: 'h1' %}
+
+  {%- if states != blank and states.size > 0 -%}
+    <nav class="plt-chip-pills" aria-label="{{ 'locations_index.states_nav' | t | escape }}">
+      {%- for state in states -%}
+        <a class="d-badge theme-bordered d-badge-outline" href="#state-{{ state.key | handleize }}">{{ state.key | escape }}</a>
+      {%- endfor -%}
+    </nav>
+
+    {%- for state in states -%}
+      <section class="flex flex-col gap-4" id="state-{{ state.key | handleize }}" aria-labelledby="state-heading-{{ state.key | handleize }}">
+        <h2 class="theme-headline-sm theme-headline-underline" id="state-heading-{{ state.key | handleize }}">{{ state.key | escape }}</h2>
+        <ul class="plt-auto-grid list-none m-0 p-0">
+          {%- for item in state.items -%}
+            {%- if item.city != blank and item.path != blank -%}
+              <li class="m-0">
+                {%- assign city_url = root | append: item.path -%}
+                {% render 'plt-location-card', title: item.city, url: city_url, meta: item.state %}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </section>
+    {%- endfor -%}
+  {%- else -%}
+    <p role="status">{{ 'locations_index.empty' | t }}</p>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "US service area index",
+  "tag": "section",
+  "class": "section",
+  "settings": []
+}
+{% endschema %}
