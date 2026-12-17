@@ -39,6 +39,22 @@ El escáner enumera archivos, referencias literales Liquid a snippets/secciones/
 Esta entrega es el primer incremento de WO-001. No cambia Liquid/CSS del storefront, no actualiza el pin y no autoriza retirada de Dawn.
 
 
+## Revisión incremental sobre `dev-ai` @ `376fbbd`
+
+El escáner local, ejecutado sobre `376fbbdfcdf3da0b9f3c8fef1ff78fb0f21a4c0a`, enumera 464 archivos: assets 165, blocks 36, config 2, layout 2, sections 69, snippets 140, styles 3 y templates 47. Detecta 722 aristas, 136 entradas dinámicas/ambiguas y una referencia literal no resuelta: `snippets/section-appearance.liquid` renderiza condicionalmente `contrast-override`, ausente del checkout. No se ha demostrado su ejecución ni su impacto en tienda; comprobar consumidores y datos del editor antes de corregirla. Las entradas dinámicas comprenden 97 bloques, 20 theme/app blocks, 12 renders, dos `asset_url`, un `inline_asset_content` y cuatro imports externos/de paquete. Son candidatos heurísticos, no errores ni cobertura.
+
+### Dependencias que impiden una retirada global
+
+- `layout/theme.liquid` carga `theme.css`, importa `base.css` en `layer(legacy)` y carga `a-plt-custom-style.css` y `plt-carousel-compat.css` sin capa. Las reglas normales sin capa tienen prioridad sobre las capas; cambiar orden o capa altera la cascada. `layout/password.liquid` tiene carga distinta y debe probarse por separado.
+- `styles/global.css` construye `assets/theme.css` desde el DS y fuentes del tema; contiene compatibilidad de grid y slider. `build:css` convierte rem a px tras compilar, mientras `watch:css` no lo hace. No editar el bundle generado.
+- `base.css` aún aporta, entre otros, grids y utilidades Dawn, `.hidden` con `!important`, challenge y botones de pago Shopify. `a-plt-custom-style.css` afecta a `.shopify-block`, artículos, tarjetas y facetas; revisar sus selectores y consumidores, no solo sus cargadores.
+- `plt-carousel-compat.css` sigue afectando a `sections/collection-list.liquid` y `blocks/b-carousel.liquid` a través de `snippets/ds-carousel.liquid`. EX-3 sigue abierta; EX-4 impide subir la raíz sin revisar todos los CSS rem heredados.
+- `snippets/avada-defer-css.liquid` acepta nombres de asset variables y `snippets/icon-accordion.liquid` construye nombres de iconos. Los bloques de editor y apps, `content_for_header`, configuración y contenido almacenados en Shopify pueden aportar dependencias no visibles en el repositorio. Una ruta sin referencia literal no es prueba de eliminación segura.
+
+El DS fijado en `package.json` y `package-lock.json` es `00b5c04a9b173d457ea778d7756bc96bb3660a40`; `current_dependency` del registro conserva el dato histórico P6, no el pin actual. Debe reconciliarse junto con procedencia y evidencia, sin inventar un PR. El registro sigue incompleto; no se han actualizado estados ni consumidores de forma automática. Las carencias candidatas ya documentadas incluyen quick add bulk, controles y compatibilidad de escala raíz: verificar el contrato del pin actual y sus issues antes de afirmar que faltan upstream.
+
+**Siguiente secuencia dentro de WO-001/WP-01..11:** resolver o clasificar la referencia condicional; revisar JSON, schemas, estilos dinámicos, consumidores transitivos y datos reales de tienda por familia; contrastar carencias con el DS fijado; realizar incrementos por consumidor con tests, locales, accesibilidad y rendimiento; verificar en Shopify Preview asociado a revisión, mercados y viewports antes de retirar dependencias o cerrar WP-11. Esta revisión no es una auditoría semántica exhaustiva ni prueba visual.
+
 ## Evidencia CI — 2026-12-03
 
 PR #71 integrado en `c2eced49b868691720e122e8cf190d3f1f7fca58`. [CI del PR](https://github.com/PlayLoveToys/PLT-liquid-theme/actions/runs/47175632987): success; [CI post-merge](https://github.com/PlayLoveToys/PLT-liquid-theme/actions/runs/47176047003): success. Se descargó e inspeccionó el [artefacto del grafo](https://github.com/PlayLoveToys/PLT-liquid-theme/actions/runs/47175632987/artifacts/15761895000) (ID 15761895000).
