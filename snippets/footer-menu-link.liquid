@@ -1,6 +1,6 @@
 {% doc %}
   One footer menu link. A link with child links renders as a nested DS collapse
-  (d-collapse, native details) whose content lists the parent page first (when it
+  (.plt-faq > d-collapse d-collapse-arrow, native details, as the DS FAQ anatomy) whose content lists the parent page first (when it
   has a real URL) and then the children, so admin menus nested one level show as
   sub-groups. With show_thumbnails, collection links lead with the collection's
   featured image.
@@ -25,6 +25,7 @@
   <span>{{ link.title | escape }}</span>
 {%- endcapture -%}
 {%- if link.links.size > 0 -%}
+  <div class="plt-faq">
   <details class="d-collapse d-collapse-arrow">
     <summary class="d-collapse-title theme-body-lg flex items-center gap-3">
       {{- link_label -}}
@@ -54,6 +55,7 @@
       {%- endfor -%}
     </ul>
   </details>
+  </div>
 {%- else -%}
   <a
     href="{{ link.url }}"
