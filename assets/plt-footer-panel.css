@@ -1,0 +1,14 @@
+/*
+ * Footer glass panel (Service Area column, 2026-12-17): frosted glass on the DS
+ * gradient surface, on DS tokens (--plt-border-color is white at 35% there).
+ * Kept out of the Tailwind scan so assets/theme.css stays a pure DS build; move it
+ * into the design system once it ships a glass surface.
+ */
+.plt-footer .plt-footer__panel {
+  padding: 12px 16px;
+  border: var(--plt-border-width, 1px) solid var(--plt-border-color);
+  border-radius: var(--plt-radius-box);
+  background: rgb(255 255 255 / 0.1);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
