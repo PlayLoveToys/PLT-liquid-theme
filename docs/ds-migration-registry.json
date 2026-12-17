@@ -257,7 +257,7 @@
         "functional_tests": "pending",
         "preview_verified": false
       },
-      "note": "Rebuilt with d-footer/d-input/d-btn on plt-gradient-surface; section-footer.css removed; guarded in check:no-legacy (#110). The footer reuses MarketSelector with native Shopify localization forms. Harness footer-newsletter-input. R12: assets/component-list-payment.css deleted (no consumers); the payment icon list keeps its utilities and the harness asserts the retirement."
+      "note": "Rebuilt with d-footer/d-input/d-btn on plt-gradient-surface; section-footer.css removed; guarded in check:no-legacy (#110). The footer reuses MarketSelector with native Shopify localization forms. Harness footer-newsletter-input. R12: assets/component-list-payment.css deleted (no consumers); the payment icon list keeps its utilities and the harness asserts the retirement. Footer groups (2026-12-17): on mobile every menu-like column (link_list, resources, locations) is a full-width d-btn-ghost toggle with an optional icon/emoji setting and a +/− state, the desktop heading stays as is; menu links nested one level render as d-collapse sub-groups (snippets/footer-menu-link.liquid) and link_list can show collection images. New resources block (glossary index /pages/glossary under the storefront locale) and locations block (region us = local_page under /pages/location/, en-us-* on /, es-us-* on /es; region canada = location_page under /pages/canada-location/, /fr translated), each linking under the locale prefix on its own host and to the default-language pages on the other store host. Texts from locales (sections.footer.resources.*, locations.*, view_all). Shopify Preview pending (C01)."
     },
     {
       "id": "main-collection",
