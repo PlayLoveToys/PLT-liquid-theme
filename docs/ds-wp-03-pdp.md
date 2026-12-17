@@ -170,9 +170,11 @@ Harness `featured-product-price` renders the real info column of the section (bl
 
 Not verified: Shopify Preview; real Shop Pay installments; the section with a 3D model or several media (C12b covers the gallery); the no-media layout.
 
-## Status — 2026-12-06
+## Status — reviewed at `376fbbd`
 
-Done: 3.1, 3.2, 3.3a–d, 3.3e bridge (C10 + C11 combined listings and high-variant products), quantity frame, 3.4 gallery (C12a adapter, C12b models/XR, variant media and switch-over; stacked/columns and mobile hide/columns stay legacy pending U3), 3.5 title and price (C13a), collapsible tab (C13b), complementary products (C13c; lists longer than one page stay legacy pending U4), featured-product price and view-details link (C13d; its `title` block keeps five heading sizes on Dawn classes pending U1). Current DS pin is `920198b`. Blocks not assigned to a C13 card yet, on both sections: `text`, `sku`, `inventory` (DS Stock contract), `rating`, `share`, `popup`, `icon-with-text`; the PDP shell (grid, spacing, sticky info, no-media layout) is still Dawn. No PDP component is `verified`; a Preview mapped to the integrated revision is still required.
+Implementation includes 3.1, 3.2, 3.3a–e (C10/C11 variant bridge), the quantity frame, gallery adapter and media handling (C12a–c), title and price (C13a), disclosure (C13b), complementary products (C13c/C13e), and featured-product price and details link (C13d). C12c maps stacked/columns and mobile hide/columns to the DS gallery; C13e moves multi-page recommendations to the DS Carousel. The earlier C12b and C13c descriptions above record their historical intermediate state, not the current switch-over.
+
+The pin in `package.json` and `package-lock.json` at this revision is `00b5c04a9b173d457ea778d7756bc96bb3660a40`. Remaining PDP blocks, shell, merchant settings and legacy dependencies require consumer-by-consumer review against current code; earlier cycle notes are not a current exhaustive inventory. No PDP component is `verified`; Shopify Preview mapped to the integrated revision and real commerce/media interactions remain required.
 
 R11 (2026-12-07): `assets/component-show-more.css` deleted (no consumers). The "show more" button of the volume pricing list keeps `component-volume-pricing.css` and `show-more.js`; the `pdp-title-price` harness asserts the retirement.
 
