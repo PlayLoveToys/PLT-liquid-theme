@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "locations_index": {
+    "title": "Service areas in the United States",
+    "intro": "We ship discreetly across the United States. Pick your state and city to see delivery details and local favorites.",
+    "states_nav": "States",
+    "empty": "Our US service areas are not available right now."
+  },
   "local_page": {
     "categories": "Shop by category",
     "best_sellers": "Best sellers in {{ city }}",

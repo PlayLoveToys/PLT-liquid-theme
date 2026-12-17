@@ -4,6 +4,7 @@
   assign subfolder = ''
   assign handle_url = ''
   assign ca_index_only = false
+  assign us_index_only = false
   assign glossary_hreflang = false
   assign local_hreflang = false
   assign emit_hreflang = false
@@ -39,6 +40,14 @@
       assign emit_hreflang = true
       assign subfolder = 'pages/'
       assign handle_url = page.handle
+      # Service area indexes belong to one market: the Canada index (template
+      # page.our-locations) only on playlovetoys.ca, the US index (page.locations)
+      # only on playlovetoys.com.
+      if template.suffix == 'our-locations'
+        assign ca_index_only = true
+      elsif template.suffix == 'locations'
+        assign us_index_only = true
+      endif
 
     when 'metaobject'
       if metaobject.system.type == 'location_page'
@@ -168,6 +177,14 @@
     href="https://playlovetoys.ca/fr/{{- subfolder -}}{{- handle_url -}}"
   >
   {% if request.host != 'playlovetoys.ca' %}
+    <meta name="robots" content="noindex, follow">
+  {% endif %}
+
+{% elsif us_index_only %}
+  <link rel="alternate" hreflang="x-default" href="https://playlovetoys.com/{{- subfolder -}}{{- handle_url -}}">
+  <link rel="alternate" hreflang="en-US" href="https://playlovetoys.com/{{- subfolder -}}{{- handle_url -}}">
+  <link rel="alternate" hreflang="es-US" href="https://playlovetoys.com/es/{{- subfolder -}}{{- handle_url -}}">
+  {% if request.host != 'playlovetoys.com' %}
     <meta name="robots" content="noindex, follow">
   {% endif %}
 
