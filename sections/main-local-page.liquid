@@ -1,0 +1,341 @@
+{% comment %}
+  City landing page for the `local_page` metaobject (/pages/location/<handle>).
+
+  Each city has one entry per language (`en-us-<city>`, `es-us-<city>`), so every
+  text comes from the entry itself and the fixed copy comes from the locale files
+  (`local_page.*`). Hreflang, canonical and the language guard live in the head
+  snippets, not here.
+
+  DS anatomy: Breadcrumbs, Hero (snippets/ds-hero.liquid, the only h1),
+  SectionHeader + RichText (plt-prose) per content block, Collection Card grid
+  (collection-links), ProductGrid of ProductCard, TrustBar anatomy for the values,
+  bordered map embed, Faq (d-collapse) with FAQPage JSON-LD, and app blocks
+  (newsletter form) at the end.
+{% endcomment %}
+{%- liquid
+  assign loc = metaobject
+  assign city = loc.city.value | strip
+  assign state = loc.state.value | strip
+  assign country = loc.country.value | strip
+  assign country_code = 'US'
+  if country == 'Canada'
+    assign country_code = 'CA'
+  endif
+  assign place = city
+  if state != blank
+    assign place = city | append: ', ' | append: state
+  endif
+  assign faqs = loc.faqs.value
+  assign map_key = metaobjects.api_tokens['google-static-map-api'].token.value
+-%}
+
+<div class="plt-container plt-section-stack py-8">
+  <nav class="d-breadcrumbs plt-breadcrumbs" aria-label="{{ 'breadcrumbs.label' | t | escape }}">
+    <ol>
+      <li><a href="{{ routes.root_url }}">{{ 'breadcrumbs.home' | t | escape }}</a></li>
+      <li><span aria-current="page">{{ place | escape }}</span></li>
+    </ol>
+  </nav>
+</div>
+
+{% render 'ds-hero',
+  heading: loc.titulo.value,
+  heading_tag: 'h1',
+  body: loc.subtitulo.value,
+  image: section.settings.hero_image,
+  image_alt: loc.titulo.value,
+  image_fetchpriority: 'high'
+%}
+
+<div class="plt-container plt-section-stack py-12">
+  {%- if loc.intro.value != blank -%}
+    <section class="plt-measure-long">
+      {% capture intro_html %}{{ loc.intro | metafield_tag }}{% endcapture %}
+      {% render 'plt-prose', body: intro_html %}
+    </section>
+  {%- endif -%}
+
+  {%- if section.settings.categories.size > 0 -%}
+    <section class="flex flex-col gap-6">
+      {%- assign categories_heading = 'local_page.categories' | t -%}
+      {% render 'plt-section-header', title: categories_heading, as: 'h2' %}
+      {% render 'collection-links', collections: section.settings.categories %}
+    </section>
+  {%- endif -%}
+
+  {%- if loc.titulo_2.value != blank or loc.content_2.value != blank -%}
+    <section class="flex flex-col gap-6">
+      {%- if loc.titulo_2.value != blank -%}
+        {% render 'plt-section-header', title: loc.titulo_2.value, description: loc.subtitulo_h2.value, as: 'h2' %}
+      {%- endif -%}
+      {% capture content_2_html %}{{ loc.content_2 | metafield_tag }}{% endcapture %}
+      {% render 'plt-prose', body: content_2_html %}
+    </section>
+  {%- endif -%}
+
+  {%- assign best_sellers = section.settings.collection -%}
+  {%- if best_sellers != blank and best_sellers.products.size > 0 -%}
+    <section class="flex flex-col gap-6">
+      {%- assign best_sellers_heading = 'local_page.best_sellers' | t: city: city -%}
+      {% render 'plt-section-header', title: best_sellers_heading, as: 'h2' %}
+      <ul class="plt-product-grid list-none m-0 p-0" role="list">
+        {%- for product in best_sellers.products limit: section.settings.products_to_show -%}
+          <li>
+            {% render 'card-product',
+              card_product: product,
+              media_aspect_ratio: 'square',
+              lazy_load: true,
+              show_vendor: true,
+              section_id: section.id,
+              quick_add: 'none',
+              surface: 'base'
+            %}
+          </li>
+        {%- endfor -%}
+      </ul>
+      <p class="m-0">
+        <a class="d-btn d-btn-outline" href="{{ best_sellers.url }}">{{ 'local_page.view_all' | t }}</a>
+      </p>
+    </section>
+  {%- endif -%}
+
+  {%- if loc.titulo_3.value != blank or loc.content_3.value != blank -%}
+    <section class="flex flex-col gap-6">
+      {%- if loc.titulo_3.value != blank -%}
+        {% render 'plt-section-header', title: loc.titulo_3.value, description: loc.subtitulo_3.value, as: 'h2' %}
+      {%- endif -%}
+      {% capture content_3_html %}{{ loc.content_3 | metafield_tag }}{% endcapture %}
+      {% render 'plt-prose', body: content_3_html %}
+    </section>
+  {%- endif -%}
+
+  {%- liquid
+    assign brand_count = 0
+    for block in section.blocks
+      if block.type == 'brand' and block.settings.image != blank
+        assign brand_count = brand_count | plus: 1
+      endif
+    endfor
+  -%}
+  {%- if loc.brand_section_title.value != blank or loc.brand_section_content.value != blank or brand_count > 0 -%}
+    <section class="flex flex-col gap-6">
+      {%- if loc.brand_section_title.value != blank -%}
+        {% render 'plt-section-header', title: loc.brand_section_title.value, description: loc.brand_section_subtitle.value, as: 'h2' %}
+      {%- endif -%}
+      {%- if loc.brand_section_content.value != blank -%}
+        {% capture brand_html %}{{ loc.brand_section_content | metafield_tag }}{% endcapture %}
+        {% render 'plt-prose', body: brand_html %}
+      {%- endif -%}
+      {%- if brand_count > 0 -%}
+        <h3 class="theme-label-bold m-0">{{ 'local_page.brands' | t }}</h3>
+        <ul class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 list-none m-0 p-0" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'brand' and block.settings.image != blank -%}
+              {%- assign brand_alt = block.settings.collection.title | default: block.settings.image.alt -%}
+              <li class="d-card bg-base-100 theme-bordered aspect-square p-4" {{ block.shopify_attributes }}>
+                {%- capture brand_logo -%}
+                  {{ block.settings.image | image_url: width: 320 | image_tag: loading: 'lazy', alt: brand_alt, class: 'w-full h-full object-contain' }}
+                {%- endcapture -%}
+                {%- if block.settings.collection != blank -%}
+                  <a class="h-full w-full flex items-center justify-center" href="{{ block.settings.collection.url }}">{{ brand_logo }}</a>
+                {%- else -%}
+                  <div class="h-full w-full flex items-center justify-center">{{ brand_logo }}</div>
+                {%- endif -%}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </section>
+  {%- endif -%}
+
+  <section class="plt-trust-bar">
+    <h2 class="theme-headline-lg">{{ 'local_page.values_heading' | t }}</h2>
+    <ul class="plt-trust-bar__list">
+      <li class="plt-trust-bar__item theme-bordered theme-elevated">
+        <h3 class="theme-label-bold plt-trust-bar__label">{{ 'local_page.value_quality_label' | t }}</h3>
+        <p class="theme-meta">{{ 'local_page.value_quality_body' | t: city: city }}</p>
+      </li>
+      <li class="plt-trust-bar__item theme-bordered theme-elevated">
+        <h3 class="theme-label-bold plt-trust-bar__label">{{ 'local_page.value_privacy_label' | t }}</h3>
+        <p class="theme-meta">{{ 'local_page.value_privacy_body' | t: city: city }}</p>
+      </li>
+      <li class="plt-trust-bar__item theme-bordered theme-elevated">
+        <h3 class="theme-label-bold plt-trust-bar__label">{{ 'local_page.value_inclusive_label' | t }}</h3>
+        <p class="theme-meta">{{ 'local_page.value_inclusive_body' | t: city: city }}</p>
+      </li>
+    </ul>
+  </section>
+
+  {%- if loc.map_title.value != blank or loc.map_content.value != blank or section.settings.show_map -%}
+    <section class="flex flex-col gap-6">
+      {%- if loc.map_title.value != blank -%}
+        {% render 'plt-section-header', title: loc.map_title.value, as: 'h2' %}
+      {%- endif -%}
+      {%- if loc.map_content.value != blank -%}
+        {% capture map_html %}{{ loc.map_content | metafield_tag }}{% endcapture %}
+        {% render 'plt-prose', body: map_html %}
+      {%- endif -%}
+      {%- if section.settings.show_map and map_key != blank and city != blank -%}
+        <div class="theme-bordered theme-elevated overflow-hidden">
+          <iframe
+            class="w-full border-0"
+            src="https://www.google.com/maps/embed/v1/place?q={{ city | url_encode }}+{{ state | url_encode }}+{{ country | url_encode }}&zoom={{ section.settings.map_zoom }}&key={{ map_key }}"
+            title="{{ 'local_page.map_frame_title' | t: place: place | escape }}"
+            height="450"
+            loading="lazy"
+          ></iframe>
+        </div>
+      {%- endif -%}
+    </section>
+  {%- endif -%}
+
+  {%- if faqs != blank and faqs.size > 0 -%}
+    <section class="flex flex-col gap-6">
+      {%- assign faq_heading = 'local_page.faq_heading' | t -%}
+      {% render 'plt-section-header', title: faq_heading, as: 'h2' %}
+      <div class="plt-faq">
+        {%- for faq in faqs -%}
+          {%- if faq.question != blank and faq.answer != blank -%}
+            <details id="Faq-{{ section.id }}-{{ forloop.index }}" class="d-collapse d-collapse-arrow theme-bordered">
+              <summary class="d-collapse-title">
+                <h3 class="theme-label-bold m-0">{{ faq.question | escape }}</h3>
+              </summary>
+              <div class="d-collapse-content">
+                {%- capture answer_html %}<p>{{ faq.answer | escape }}</p>{% endcapture -%}
+                {% render 'plt-prose', body: answer_html %}
+              </div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </section>
+    {%- capture faq_entities -%}
+      {%- assign faq_started = false -%}
+      {%- for faq in faqs -%}
+        {%- if faq.question != blank and faq.answer != blank -%}
+          {%- if faq_started -%},{%- endif -%}
+          {"@type":"Question","name":{{ faq.question | json }},"acceptedAnswer":{"@type":"Answer","text":{{ faq.answer | json }}}}
+          {%- assign faq_started = true -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if faq_entities != blank -%}
+      <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{ faq_entities }}]}
+      </script>
+    {%- endif -%}
+  {%- elsif loc.after_page_content.value != blank -%}
+    <section>
+      {% capture after_html %}{{ loc.after_page_content | metafield_tag }}{% endcapture %}
+      {% render 'plt-prose', body: after_html %}
+    </section>
+  {%- endif -%}
+
+  {%- for block in section.blocks -%}
+    {%- if block.type == '@app' -%}
+      {% render block %}
+    {%- endif -%}
+  {%- endfor -%}
+</div>
+
+{%- if city != blank -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": {{ loc.titulo.value | default: place | json }},
+      "serviceType": "Online retail of adult wellness products",
+      "provider": {
+        "@type": "Organization",
+        "name": {{ shop.name | json }},
+        "url": {{ request.origin | json }}
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": {{ city | json }},
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": {{ city | json }},
+          "addressRegion": {{ state | json }},
+          "addressCountry": {{ country_code | json }}
+        }
+      },
+      "availableChannel": {
+        "@type": "ServiceChannel",
+        "serviceUrl": {{ request.origin | append: request.path | json }}
+      }
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Local page",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    },
+    {
+      "type": "collection_list",
+      "id": "categories",
+      "label": "Categories",
+      "limit": 8
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Best sellers collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 4,
+      "max": 12,
+      "step": 4,
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "show_map",
+      "label": "Show map",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "map_zoom",
+      "label": "Map zoom",
+      "min": 8,
+      "max": 16,
+      "step": 1,
+      "default": 12
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Brand collection"
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

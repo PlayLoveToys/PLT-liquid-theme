@@ -1,0 +1,51 @@
+{%- comment -%}
+  US city pages (local_page) are independent entries per language: "en-us-<city>" holds
+  English, "es-us-<city>" holds Spanish. Shopify serves every entry under both / and /es,
+  so on playlovetoys.com an entry served under the other language's prefix (for example
+  /es/pages/location/en-us-new-york-new-york) is kept out of the index and the visitor is
+  sent to the same city in the storefront language, or to the entry in its own language
+  when that city has no entry in the storefront language. Off playlovetoys.com,
+  _theme-hreflang already noindexes every entry.
+{%- endcomment -%}
+{%- if request.page_type == 'metaobject'
+  and metaobject.system.type == 'local_page'
+  and request.host == 'playlovetoys.com'
+-%}
+  {%- liquid
+    assign guard_handle = metaobject.system.handle | downcase
+    assign guard_prefix = guard_handle | slice: 0, 6
+    assign guard_slug = guard_handle | remove_first: guard_prefix
+    assign guard_store_locale = request.locale.iso_code | downcase
+    assign guard_entry_locale = ''
+    if guard_prefix == 'en-us-'
+      assign guard_entry_locale = 'en'
+    elsif guard_prefix == 'es-us-'
+      assign guard_entry_locale = 'es'
+    endif
+
+    assign guard_target = ''
+    if guard_entry_locale != blank and guard_entry_locale != guard_store_locale
+      if guard_store_locale == 'es'
+        assign guard_match = 'es-us-' | append: guard_slug
+        if metaobjects.local_page[guard_match] != blank
+          assign guard_target = '/es/pages/location/' | append: guard_match
+        else
+          assign guard_target = '/pages/location/' | append: guard_handle
+        endif
+      else
+        assign guard_match = 'en-us-' | append: guard_slug
+        if metaobjects.local_page[guard_match] != blank
+          assign guard_target = '/pages/location/' | append: guard_match
+        else
+          assign guard_target = '/es/pages/location/' | append: guard_handle
+        endif
+      endif
+    endif
+  -%}
+  {%- if guard_target != blank -%}
+    <meta name="robots" content="noindex, follow">
+    <script>
+      window.location.replace({{ guard_target | json }});
+    </script>
+  {%- endif -%}
+{%- endif -%}

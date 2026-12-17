@@ -1,3 +1,14 @@
+---
+id: plt-presentation-architecture
+type: architecture-design
+title: Arquitectura de presentación del tema PLT
+status: draft
+parent: plt-liquid-theme-goal
+tags:
+  - design-system
+  - presentation
+---
+
 # Arquitectura de presentación
 
 | Repositorio / sistema | Responsabilidad |
@@ -43,6 +54,8 @@ Los selectores de fuente del editor de Shopify ya no tienen efecto en `layout/th
 - **Fondo de las imágenes** (Alejandro, 2026-12-07): blanco por defecto en todo el tema. Toda media se pinta sobre el token `--plt-media-background` del DS (`#ffffff` por defecto; el tema `playlovetoys` no lo cambia), también en las partes que siguen en Dawn (`.media` y `.global-media-settings` de `assets/base.css`). Un componente nuevo no fija otro fondo para su media.
 
 ## Criterios para dar un componente por migrado
+
+El registro usa históricamente `migrated` sin exigir Preview; esta denominación contradice el criterio 5 siguiente y está pendiente de reconciliación. No tratar ese estado como aceptación ni cambiarlo automáticamente. La evidencia de Preview debe asociarse a la revisión y al alcance probado.
 
 1. Usa componentes, primitivas o tokens del DS.
 2. No redefine colores, fuentes, bordes ni sombras.

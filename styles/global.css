@@ -107,6 +107,11 @@
   color: var(--plt-color-primary);
 }
 
+/* Glossary cards use a light base surface; keep their labels on the readable body token. */
+.plt-glossary-card {
+  color: var(--color-base-content);
+}
+
 .collection-card-wrapper .d-card-actions a,
 .collection-card-wrapper .d-card-actions a:hover {
   color: var(--color-primary-content); /* 10:1 on primary */

@@ -6,7 +6,7 @@
             "type": "node-terminal",
             "request": "launch",
             "cwd": "${workspaceFolder}",
-            "command": "shopify theme dev --store aadigital-dev-00.myshopify.com --host 127.0.0.1 --port 9292",
+            "command": "shopify theme dev --store playlovetoys.myshopify.com --host 127.0.0.1 --port 9294",
             "env": {
                 "SHOPIFY_FLAG_ALLOW_LIVE": null,
                 "SHOPIFY_FLAG_ENVIRONMENT": null,

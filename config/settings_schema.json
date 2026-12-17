@@ -123,14 +123,15 @@
       {
         "type": "font_picker",
         "id": "plt_font_display",
-        "default": "fredoka_n6",
+        "default": "fjalla_one_n4",
         "label": "Display font (storefront headings)"
       },
       {
         "type": "font_picker",
-        "id": "plt_font_body",
-        "default": "roboto_condensed_n4",
-        "label": "Storefront body font"
+        "id": "plt_font_accent",
+        "default": "space_grotesk_n5",
+        "label": "Accent font (labels and prices)",
+        "info": "The body font, Atkinson Hyperlegible, is loaded from the theme files."
       },
       {
         "type": "range",

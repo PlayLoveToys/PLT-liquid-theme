@@ -1,3 +1,13 @@
+---
+id: plt-css-cascade-decision
+type: architecture-design
+title: Integración de la cascada Dawn y Tailwind
+status: draft
+parent: plt-presentation-architecture
+references:
+  - plt-presentation-architecture
+---
+
 # Colisiones Dawn (`@layer legacy`) vs utilidades Tailwind (`@layer utilities`)
 
 **Fecha:** 2026-11-18 (actualizado post-#49)  

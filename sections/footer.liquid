@@ -20,6 +20,7 @@
     }
   }
 {%- endstyle -%}
+{{ 'plt-footer-panel.css' | asset_url | stylesheet_tag }}
 
 <footer class="d-footer plt-footer plt-gradient-surface block section-{{ section.id }}-padding">
   <div class="plt-footer__inner">
@@ -53,6 +54,21 @@
             {% endif %}
           >
             {%- for block in section.blocks -%}
+              {%- liquid
+                # Menu-like columns read native Shopify navigation menus (link_list). Without a
+                # heading, the column takes the menu's title, which Translate & Adapt translates.
+                assign group_collapsible = false
+                assign block_heading = block.settings.heading
+                if block.type == 'link_list'
+                  if block.settings.menu == blank
+                    continue
+                  endif
+                  assign group_collapsible = true
+                  if block_heading == blank
+                    assign block_heading = block.settings.menu.title
+                  endif
+                endif
+              -%}
               <div
                 class="min-w-0{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                 {{ block.shopify_attributes }}
@@ -61,10 +77,24 @@
                   style="--animation-order: {{ forloop.index }};"
                 {% endif %}
               >
-                {%- if block.settings.heading != blank -%}
-                  <h2 class="theme-headline-sm plt-footer__column-title inline-richtext">
-                    {{- block.settings.heading -}}
+                {%- if block_heading != blank -%}
+                  <h2 class="theme-headline-sm plt-footer__column-title inline-richtext{% if group_collapsible %} max-md:hidden{% endif %}">
+                    {{- block_heading -}}
                   </h2>
+                {%- endif -%}
+
+                {%- if group_collapsible -%}
+                  <button
+                    type="button"
+                    class="footer-block__toggle d-btn d-btn-ghost w-full justify-between gap-3 min-h-11 px-0 md:hidden"
+                    aria-expanded="false"
+                    aria-controls="footer-menu-{{ block.id }}"
+                  >
+                    <span class="theme-headline-sm text-left">
+                      <span>{{ block_heading | strip_html | default: block.settings.menu.title | escape }}</span>
+                    </span>
+                    <span aria-hidden="true" data-footer-toggle-icon>+</span>
+                  </button>
                 {%- endif -%}
 
                 {%- case block.type -%}
@@ -75,33 +105,19 @@
                       {{ block.settings.subtext }}
                     </div>
                   {%- when 'link_list' -%}
-                    {%- if block.settings.menu != blank -%}
-                      <button
-                        type="button"
-                        class="footer-block__toggle d-btn d-btn-ghost d-btn-square md:hidden"
-                        aria-expanded="false"
-                        aria-controls="footer-menu-{{ block.id }}"
-                        aria-label="{{ block.settings.heading | strip_html | escape }}"
-                      >
-                        <span aria-hidden="true">+</span>
-                      </button>
-                      <ul
-                        class="m-0 flex list-none flex-col gap-2 p-0 max-md:hidden"
-                        id="footer-menu-{{ block.id }}"
-                      >
-                        {%- for link in block.settings.menu.links -%}
-                          <li>
-                            <a
-                              href="{{ link.url }}"
-                              class="d-link d-link-hover theme-body-lg inline-block py-1"
-                              {% if link.current %}aria-current="page"{% endif %}
-                            >
-                              {{ link.title | escape }}
-                            </a>
-                          </li>
-                        {%- endfor -%}
-                      </ul>
-                    {%- endif -%}
+                    <ul
+                      class="m-0 flex list-none flex-col gap-2 max-md:hidden{% if block.settings.panel %} plt-footer__panel{% else %} p-0{% endif %}"
+                      id="footer-menu-{{ block.id }}"
+                    >
+                      {%- for link in block.settings.menu.links -%}
+                        <li>
+                          {%- render 'footer-menu-link',
+                            link: link,
+                            show_thumbnails: block.settings.show_thumbnails
+                          -%}
+                        </li>
+                      {%- endfor -%}
+                    </ul>
                   {%- when 'brand_information' -%}
                     <div class="flex flex-col gap-4">
                       {%- if settings.brand_image != blank -%}
@@ -317,6 +333,8 @@
 
         this.setAttribute('aria-expanded', !isExpanded);
         menu.classList.toggle('max-md:hidden', isExpanded);
+        const icon = this.querySelector('[data-footer-toggle-icon]');
+        if (icon) icon.textContent = isExpanded ? '+' : '\u2212';
       });
     });
   });
@@ -343,7 +361,20 @@
           "type": "link_list",
           "id": "menu",
           "default": "footer",
-          "label": "t:sections.footer.blocks.link_list.settings.menu.label"
+          "label": "t:sections.footer.blocks.link_list.settings.menu.label",
+          "info": "Links nested one level under a parent show as a collapsible sub-group."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_thumbnails",
+          "label": "Show collection images",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "panel",
+          "label": "Show links in a glass panel",
+          "default": false
         }
       ]
     },
