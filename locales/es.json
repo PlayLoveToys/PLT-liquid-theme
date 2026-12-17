@@ -384,17 +384,7 @@
       "taxes_at_checkout_shipping_at_checkout_without_policy": "Impuestos, descuentos y envío calculados en la pantalla de pago."
     },
     "footer": {
-      "payment": "Formas de pago",
-      "resources": {
-        "heading": "Recursos",
-        "glossary": "Glosario"
-      },
-      "service_area": {
-        "heading": "Área de servicio",
-        "canada": "Canadá",
-        "us": "Estados Unidos"
-      },
-      "view_all": "Ver todo en {{ title }}"
+      "payment": "Formas de pago"
     },
     "featured_blog": {
       "view_all": "Ver todo",

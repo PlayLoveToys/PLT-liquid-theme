@@ -384,17 +384,7 @@
       "taxes_at_checkout_shipping_at_checkout_without_policy": "Taxes, réductions et frais d’expédition calculés à l’étape du paiement."
     },
     "footer": {
-      "payment": "Moyens de paiement",
-      "resources": {
-        "heading": "Ressources",
-        "glossary": "Glossaire"
-      },
-      "service_area": {
-        "heading": "Zone de service",
-        "canada": "Canada",
-        "us": "États-Unis"
-      },
-      "view_all": "Tout voir : {{ title }}"
+      "payment": "Moyens de paiement"
     },
     "featured_blog": {
       "view_all": "Tout afficher",

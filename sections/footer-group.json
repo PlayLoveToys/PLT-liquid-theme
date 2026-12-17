@@ -24,47 +24,21 @@
           "type": "link_list",
           "settings": {
             "heading": "Quick links",
-            "menu": "footer",
-            "icon": "ℹ️"
+            "menu": "footer"
           }
         },
         "link_list_nypeRK": {
           "type": "link_list",
           "settings": {
             "heading": "Main Collections",
-            "menu": "footer-collections",
-            "icon": "🛍️",
-            "show_thumbnails": true
-          }
-        },
-        "resources": {
-          "type": "resources",
-          "settings": {
-            "heading": "",
-            "icon": "📚",
-            "show_glossary": true
-          }
-        },
-        "service_area": {
-          "type": "service_area",
-          "settings": {
-            "heading": "",
-            "icon": "📍",
-            "ca_host": "playlovetoys.ca",
-            "ca_path": "/pages/our-locations",
-            "ca_icon": "🇨🇦",
-            "us_host": "playlovetoys.com",
-            "us_path": "/pages/locations",
-            "us_icon": "🇺🇸"
+            "menu": "footer-collections"
           }
         }
       },
       "block_order": [
         "brand_information_BAnPQg",
-        "link_list_nypeRK",
-        "resources",
-        "service_area",
-        "link_list"
+        "link_list",
+        "link_list_nypeRK"
       ],
       "custom_css": [],
       "settings": {
