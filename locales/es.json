@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "locations_index": {
+    "title": "Zonas de servicio en Estados Unidos",
+    "intro": "Enviamos con total discreción a todo Estados Unidos. Elige tu estado y tu ciudad para ver los detalles de entrega y los favoritos locales.",
+    "states_nav": "Estados",
+    "empty": "Nuestras zonas de servicio en EE. UU. no están disponibles en este momento."
+  },
   "local_page": {
     "categories": "Compra por categoría",
     "best_sellers": "Lo más vendido en {{ city }}",
