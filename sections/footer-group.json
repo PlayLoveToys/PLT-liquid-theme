@@ -25,7 +25,7 @@
           "settings": {
             "heading": "Quick links",
             "menu": "footer",
-            "icon": "ℹ️"
+            "group_icon": "link"
           }
         },
         "link_list_nypeRK": {
@@ -33,29 +33,28 @@
           "settings": {
             "heading": "Main Collections",
             "menu": "footer-collections",
-            "icon": "🛍️",
-            "show_thumbnails": true
+            "show_thumbnails": true,
+            "group_icon": "bag"
           }
         },
         "resources": {
-          "type": "resources",
+          "type": "link_list",
           "settings": {
             "heading": "",
-            "icon": "📚",
-            "show_glossary": true
+            "menu": "resources",
+            "group_icon": "book",
+            "show_thumbnails": false,
+            "panel": false
           }
         },
         "service_area": {
-          "type": "service_area",
+          "type": "link_list",
           "settings": {
             "heading": "",
-            "icon": "📍",
-            "ca_host": "playlovetoys.ca",
-            "ca_path": "/pages/our-locations",
-            "ca_icon": "🇨🇦",
-            "us_host": "playlovetoys.com",
-            "us_path": "/pages/locations",
-            "us_icon": "🇺🇸"
+            "menu": "service-area",
+            "group_icon": "map_pin",
+            "show_thumbnails": false,
+            "panel": true
           }
         }
       },

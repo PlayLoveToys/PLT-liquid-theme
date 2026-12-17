@@ -385,15 +385,6 @@
     },
     "footer": {
       "payment": "Formas de pago",
-      "resources": {
-        "heading": "Recursos",
-        "glossary": "Glosario"
-      },
-      "service_area": {
-        "heading": "Área de servicio",
-        "canada": "Canadá",
-        "us": "Estados Unidos"
-      },
       "view_all": "Ver todo en {{ title }}"
     },
     "featured_blog": {
