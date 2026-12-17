@@ -1,0 +1,20 @@
+{% doc %}
+  Grid of linked collections.
+
+  @param {collection[]} collections - Collections to display
+  @param {string} [heading] - Optional section heading
+  @param {string} [class] - Wrapper classes
+{% enddoc %}
+
+{% if collections.size > 0 %}
+  <div class="{{ class }}">
+    {% if heading != blank %}
+      <h2 class="theme-headline-sm mb-6">{{ heading }}</h2>
+    {% endif %}
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      {% for linked_collection in collections %}
+        {% assign cover = linked_collection.featured_image | image_url: width: 480 %}{% render 'plt-collection-card', title: linked_collection.title, url: linked_collection.url, image_url: cover %}
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}

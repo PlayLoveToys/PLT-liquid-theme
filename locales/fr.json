@@ -8,6 +8,41 @@
  * ------------------------------------------------------------
  */
 {
+  "local_page": {
+    "categories": "Magasiner par catégorie",
+    "best_sellers": "Meilleurs vendeurs à {{ city }}",
+    "view_all": "Tout voir",
+    "brands": "Nos marques",
+    "values_heading": "Nos valeurs",
+    "value_quality_label": "Produits sûrs et de qualité",
+    "value_quality_body": "Nous sélectionnons des jouets pour adultes et des produits de bien-être de qualité et sans danger pour le corps pour {{ city }}.",
+    "value_privacy_label": "Confidentialité et discrétion",
+    "value_privacy_body": "Chaque commande vers {{ city }} est livrée dans un emballage neutre, sans marque.",
+    "value_inclusive_label": "Inclusion et respect",
+    "value_inclusive_body": "Le plaisir pour tout le monde à {{ city }}, peu importe le genre, l’orientation ou la relation.",
+    "faq_heading": "Questions fréquentes",
+    "map_frame_title": "Carte de {{ place }}"
+  },
+  "glossary": {
+    "browse_nav_label": "Parcourir le glossaire",
+    "related_terms": "Termes associés",
+    "synonyms": "Synonymes",
+    "related_topics": "Sujets associés",
+    "external_references": "Références externes",
+    "related_collections": "Collections associées",
+    "related_products": "Produits associés",
+    "related_articles": "Articles associés",
+    "read_article": "Lire l’article",
+    "term_unavailable": "Ce terme n’est pas disponible dans votre langue et votre pays."
+  },
+  "glossary_index": {
+    "title": "Glossaire",
+    "search": "Rechercher dans le glossaire",
+    "navigation": "Parcourir les sections du glossaire",
+    "count": "{{ count }} termes",
+    "empty": "Aucun terme disponible pour cette langue et ce pays.",
+    "no_results": "Aucun terme correspondant."
+  },
   "general": {
     "password_page": {
       "login_form_heading": "Accéder à la boutique à l'aide d'un mot de passe :",
@@ -343,7 +378,16 @@
       "taxes_at_checkout_shipping_at_checkout_without_policy": "Taxes, réductions et frais d’expédition calculés à l’étape du paiement."
     },
     "footer": {
-      "payment": "Moyens de paiement"
+      "payment": "Moyens de paiement",
+      "resources": {
+        "heading": "Ressources",
+        "glossary": "Glossaire"
+      },
+      "locations": {
+        "us": "Emplacements aux États-Unis",
+        "canada": "Emplacements au Canada"
+      },
+      "view_all": "Tout voir : {{ title }}"
     },
     "featured_blog": {
       "view_all": "Tout afficher",

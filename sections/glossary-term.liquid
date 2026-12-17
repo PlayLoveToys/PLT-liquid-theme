@@ -1,0 +1,150 @@
+{% comment %}
+  Single glossary term detail from metaobject.
+  Layout: DocsShell three-column — left nav (term index), center (definition +
+  metadata), right sidebar (related terms, hidden entirely when empty).
+{% endcomment %}
+
+{% liquid
+  assign language = localization.language.iso_code | downcase | split: '-' | first
+  assign country = localization.country.iso_code | downcase
+  assign active_locale = language | append: '-' | append: country
+  assign term = metaobject
+  assign term_locale = term.locale.value | downcase | replace: '_', '-'
+  assign locale_matches = false
+  if term_locale == language or term_locale == active_locale
+    assign locale_matches = true
+  endif
+  unless locale_matches
+    for translation in metaobject.translations.value
+      assign translation_locale = translation.locale.value | downcase | replace: '_', '-'
+      if translation_locale == language or translation_locale == active_locale
+        assign term = translation
+        assign locale_matches = true
+        break
+      endif
+    endfor
+  endunless
+%}
+{% if locale_matches %}
+
+{% liquid
+  assign current_handle = term.system.handle
+  assign browse_nav_label = 'glossary.browse_nav_label' | t
+  assign related_terms_label = 'glossary.related_terms' | t
+%}
+
+
+
+<div class="plt-container plt-section-stack py-12">
+  {% capture left_nav_html %}
+    {% render 'docs-shell-glossary-nav', current_handle: current_handle %}
+  {% endcapture %}
+
+  {% capture right_html %}
+    {% render 'docs-shell-glossary-related', term: term %}
+  {% endcapture %}
+
+  {% capture center_html %}
+    <section class="grid grid-cols-1 gap-6 items-start mb-8{% if term.image.value != blank %} xl:grid-cols-2{% endif %}">
+      <article class="min-w-0 w-full flex flex-col gap-4 text-left">
+        <a class="d-link self-start" href="{{ pages.glossary.url | escape }}">{{ 'glossary_index.title' | t }}</a>
+        {% render 'plt-section-header', title: term.term.value, as: 'h1' %}
+
+        {% if term.definition != blank %}
+          {% capture definition_html %}{{ term.definition | metafield_tag }}{% endcapture %}{% render 'plt-prose', body: definition_html %}
+        {% endif %}
+
+        {% if term.same_as.value != blank %}
+          <section class="mb-6" aria-labelledby="glossary-references-heading">
+            <h2 id="glossary-references-heading" class="theme-label-bold text-xs text-base-content/60 uppercase mb-2">
+              {{ 'glossary.external_references' | t }}
+            </h2>
+            <ul class="flex flex-col gap-1 list-none p-0 m-0" role="list">
+              {% for url in term.same_as.value %}
+                {% if url != blank %}
+                  <li>
+                    <a href="{{ url }}" class="d-link d-link-hover theme-meta" rel="noopener" target="_blank">{{ url }}</a>
+                  </li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </section>
+        {% endif %}
+      </article>
+
+      {% if term.image.value != blank %}
+        <div class="w-full min-w-0 self-start">
+          <div class="d-card bg-base-200 theme-bordered theme-elevated overflow-hidden aspect-square">
+            <figure class="m-0 h-full">
+              {{ term.image.value | image_url: width: 800 | image_tag: loading: 'lazy', alt: term.term.value, class: 'w-full h-full object-cover' }}
+            </figure>
+          </div>
+        </div>
+      {% endif %}
+    </section>
+
+    {%- comment -%} ── RELATED COLLECTIONS ── {%- endcomment -%}
+    {% if term.related_collections.value != blank %}
+      <section class="border-t-[3px] border-base-content pt-6 mt-6 min-w-0">
+        <h2 class="theme-headline-sm uppercase text-primary mb-6">
+          {{ term.term.value }}
+          {{ 'glossary.related_collections' | t }}
+        </h2>
+        {% render 'collection-links', collections: term.related_collections.value %}
+      </section>
+    {% endif %}
+
+    {%- comment -%} ── RELATED PRODUCTS ── {%- endcomment -%}
+    {% if term.related_products.value != blank %}
+      <section class="border-t-[3px] border-base-content pt-6 mt-6 min-w-0">
+        <h2 class="theme-headline-sm uppercase text-primary mb-6">
+          {{ term.term.value }}
+          {{ 'glossary.related_products' | t }}
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+          {% for product in term.related_products.value %}
+            {% render 'product-embed', product: product %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {%- comment -%} ── RELATED ARTICLES ── {%- endcomment -%}
+    {% if term.related_articles.value != blank %}
+      <section class="border-t-[3px] border-base-content pt-6 mt-6 min-w-0">
+        <h2 class="theme-headline-sm uppercase text-primary mb-6">
+          {{ term.term.value }}
+          {{ 'glossary.related_articles' | t }}
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+          {% for article in term.related_articles.value %}
+            {% render 'article-embed', article: article %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+  {% endcapture %}
+
+  {% render 'docs-shell',
+    variant: 'glossary',
+    left_nav_html: left_nav_html,
+    left_nav_label: browse_nav_label,
+    center_html: center_html,
+    right_html: right_html,
+    right_label: related_terms_label
+  %}
+</div>
+
+{% else %}
+  <div class="plt-container plt-section-stack">
+    <p role="status">{{ 'glossary.term_unavailable' | t }}</p>
+    <a class="d-link" href="{{ pages.glossary.url | escape }}">{{ 'glossary_index.title' | t }}</a>
+  </div>
+{% endif %}
+{% schema %}
+{
+  "name": "Glossary term",
+  "settings": []
+}
+{% endschema %}

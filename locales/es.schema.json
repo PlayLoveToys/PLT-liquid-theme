@@ -9,6 +9,23 @@
  */
 {
   "settings_schema": {
+    "sentry": {
+      "name": "Monitoreo de errores con Sentry",
+      "settings": {
+        "enabled": {
+          "label": "Activar monitoreo de errores con Sentry",
+          "info": "Desactivado por defecto. Actívalo solo cuando estén listos el proyecto, la clave pública, la CSP y la decisión de consentimiento."
+        },
+        "public_key": {
+          "label": "Clave pública de Sentry",
+          "info": "La clave pública de la URL del Loader Script de Sentry, sin el DSN ni la URL."
+        },
+        "traces_sample_rate": {
+          "label": "Porcentaje de muestreo de rendimiento de Sentry",
+          "info": "Porcentaje de visitas que se muestrean para tracing. Mantén 0 para recopilar solo errores."
+        }
+      }
+    },
     "colors": {
       "name": "Colores",
       "settings": {

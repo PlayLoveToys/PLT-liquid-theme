@@ -24,21 +24,95 @@
           "type": "link_list",
           "settings": {
             "heading": "Quick links",
-            "menu": "footer"
+            "menu": "footer",
+            "icon": "ℹ️"
           }
         },
         "link_list_nypeRK": {
           "type": "link_list",
           "settings": {
             "heading": "Main Collections",
-            "menu": "footer-collections"
+            "menu": "footer-collections",
+            "icon": "🛍️",
+            "show_thumbnails": true
+          }
+        },
+        "resources": {
+          "type": "resources",
+          "settings": {
+            "heading": "",
+            "icon": "📚",
+            "show_glossary": true
+          }
+        },
+        "locations_us": {
+          "type": "locations",
+          "settings": {
+            "region": "us",
+            "home_host": "playlovetoys.com",
+            "heading": "",
+            "icon": "🇺🇸",
+            "cities_en": [
+              "en-us-new-york-new-york",
+              "en-us-los-angeles-california",
+              "en-us-chicago-illinois",
+              "en-us-houston-texas",
+              "en-us-miami-florida",
+              "en-us-dallas-texas",
+              "en-us-phoenix-arizona",
+              "en-us-atlanta-georgia",
+              "en-us-seattle-washington",
+              "en-us-las-vegas-nevada",
+              "en-us-austin-texas",
+              "en-us-san-antonio-texas"
+            ],
+            "cities_es": [
+              "es-us-new-york-new-york",
+              "es-us-los-angeles-california",
+              "es-us-chicago-illinois",
+              "es-us-houston-texas",
+              "es-us-miami-florida",
+              "es-us-dallas-texas",
+              "es-us-phoenix-arizona",
+              "es-us-atlanta-georgia",
+              "es-us-seattle-washington",
+              "es-us-las-vegas-nevada",
+              "es-us-austin-texas",
+              "es-us-san-antonio-texas"
+            ]
+          }
+        },
+        "locations_ca": {
+          "type": "locations",
+          "settings": {
+            "region": "canada",
+            "home_host": "playlovetoys.ca",
+            "heading": "",
+            "icon": "🇨🇦",
+            "cities_ca": [
+              "toronto",
+              "montreal",
+              "vancouver",
+              "calgary",
+              "edmonton",
+              "ottawa",
+              "winnipeg",
+              "mississauga",
+              "brampton",
+              "hamilton",
+              "halifax",
+              "victoria"
+            ]
           }
         }
       },
       "block_order": [
         "brand_information_BAnPQg",
-        "link_list",
-        "link_list_nypeRK"
+        "link_list_nypeRK",
+        "resources",
+        "locations_us",
+        "locations_ca",
+        "link_list"
       ],
       "custom_css": [],
       "settings": {

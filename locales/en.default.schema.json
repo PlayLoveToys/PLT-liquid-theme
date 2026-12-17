@@ -9,6 +9,23 @@
  */
 {
   "settings_schema": {
+    "sentry": {
+      "name": "Sentry error monitoring",
+      "settings": {
+        "enabled": {
+          "label": "Enable Sentry error monitoring",
+          "info": "Off by default. Enable only after the Sentry project, public key, CSP and consent decision are ready."
+        },
+        "public_key": {
+          "label": "Sentry public key",
+          "info": "The public key from the Sentry Loader Script URL, without the DSN or URL."
+        },
+        "traces_sample_rate": {
+          "label": "Sentry performance sample rate",
+          "info": "Percentage of visits sampled for tracing. Keep at 0 to collect errors only."
+        }
+      }
+    },
     "hreflang": {
       "name": "Hreflang (SEO)",
       "settings": {
