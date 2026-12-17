@@ -257,7 +257,7 @@
         "functional_tests": "pending",
         "preview_verified": false
       },
-      "note": "Rebuilt with d-footer/d-input/d-btn on plt-gradient-surface; section-footer.css removed; guarded in check:no-legacy (#110). The footer reuses MarketSelector with native Shopify localization forms. Harness footer-newsletter-input. R12: assets/component-list-payment.css deleted (no consumers); the payment icon list keeps its utilities and the harness asserts the retirement."
+      "note": "Rebuilt with d-footer/d-input/d-btn on plt-gradient-surface; section-footer.css removed; guarded in check:no-legacy (#110). The footer reuses MarketSelector with native Shopify localization forms. Harness footer-newsletter-input. R12: assets/component-list-payment.css deleted (no consumers); the payment icon list keeps its utilities and the harness asserts the retirement. Footer US cities (2026-12-17): new us_locations block lists the US city pages (local_page) picked in two metaobject_list settings, English entries on / and Spanish on /es, only on playlovetoys.com; same d-link list and mobile toggle as link_list, heading from locales (sections.footer.us_locations.heading). Shopify Preview pending (C01)."
     },
     {
       "id": "main-collection",

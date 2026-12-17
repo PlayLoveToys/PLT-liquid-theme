@@ -53,6 +53,33 @@
             {% endif %}
           >
             {%- for block in section.blocks -%}
+              {%- if block.type == 'us_locations' -%}
+                {%- liquid
+                  # US city pages (metaobject local_page, /pages/location/<handle>) are indexable only
+                  # on playlovetoys.com, one entry per language: en-us-<city> under /, es-us-<city>
+                  # under /es (see _theme-hreflang and local-page-locale-guard). The block shows the
+                  # entries picked for the storefront language and only on that host, so it never
+                  # links to a noindexed or redirected entry. The theme editor always shows it.
+                  assign us_cities = blank
+                  assign us_prefix = 'en-us-'
+                  if request.locale.iso_code == 'es'
+                    assign us_prefix = 'es-us-'
+                    assign us_cities = block.settings.cities_es
+                  elsif request.locale.iso_code == 'en'
+                    assign us_cities = block.settings.cities_en
+                  endif
+                  if request.host != 'playlovetoys.com' and request.design_mode == false
+                    assign us_cities = blank
+                  endif
+                  assign us_root = routes.root_url
+                  if us_root == '/'
+                    assign us_root = ''
+                  endif
+                -%}
+                {%- if us_cities == blank or us_cities.count == 0 -%}
+                  {%- continue -%}
+                {%- endif -%}
+              {%- endif -%}
               <div
                 class="min-w-0{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                 {{ block.shopify_attributes }}
@@ -61,9 +88,15 @@
                   style="--animation-order: {{ forloop.index }};"
                 {% endif %}
               >
-                {%- if block.settings.heading != blank -%}
+                {%- liquid
+                  assign block_heading = block.settings.heading
+                  if block.type == 'us_locations' and block_heading == blank
+                    assign block_heading = 'sections.footer.us_locations.heading' | t
+                  endif
+                -%}
+                {%- if block_heading != blank -%}
                   <h2 class="theme-headline-sm plt-footer__column-title inline-richtext">
-                    {{- block.settings.heading -}}
+                    {{- block_heading -}}
                   </h2>
                 {%- endif -%}
 
@@ -102,6 +135,46 @@
                         {%- endfor -%}
                       </ul>
                     {%- endif -%}
+                  {%- when 'us_locations' -%}
+                    <button
+                      type="button"
+                      class="footer-block__toggle d-btn d-btn-ghost d-btn-square md:hidden"
+                      aria-expanded="false"
+                      aria-controls="footer-menu-{{ block.id }}"
+                      aria-label="{{ block_heading | strip_html | escape }}"
+                    >
+                      <span aria-hidden="true">+</span>
+                    </button>
+                    <ul
+                      class="m-0 flex list-none flex-col gap-2 p-0 max-md:hidden"
+                      id="footer-menu-{{ block.id }}"
+                    >
+                      {%- for city in us_cities -%}
+                        {%- liquid
+                          assign city_handle = city.system.handle | downcase
+                          assign city_prefix = city_handle | slice: 0, 6
+                          if city_prefix != us_prefix
+                            continue
+                          endif
+                          assign city_name = city.city.value | default: city.titulo.value
+                          if city_name == blank
+                            continue
+                          endif
+                          assign city_url = us_root | append: '/pages/location/' | append: city_handle
+                        -%}
+                        <li>
+                          <a
+                            href="{{ city_url }}"
+                            class="d-link d-link-hover theme-body-lg inline-block py-1"
+                            {% if request.page_type == 'metaobject' and metaobject.system.handle == city.system.handle %}
+                              aria-current="page"
+                            {% endif %}
+                          >
+                            {{- city_name | escape -}}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
                   {%- when 'brand_information' -%}
                     <div class="flex flex-col gap-4">
                       {%- if settings.brand_image != blank -%}
@@ -344,6 +417,39 @@
           "id": "menu",
           "default": "footer",
           "label": "t:sections.footer.blocks.link_list.settings.menu.label"
+        }
+      ]
+    },
+    {
+      "type": "us_locations",
+      "name": "US city links",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Links to the US city pages (local_page). They show only on playlovetoys.com: the English cities on / and the Spanish cities on /es."
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "info": "Leave blank to use the translated default heading."
+        },
+        {
+          "type": "metaobject_list",
+          "id": "cities_en",
+          "label": "English cities (en-us-…)",
+          "metaobject_type": "local_page",
+          "limit": 50,
+          "info": "Pick entries whose handle starts with en-us-. Others are skipped."
+        },
+        {
+          "type": "metaobject_list",
+          "id": "cities_es",
+          "label": "Spanish cities (es-us-…)",
+          "metaobject_type": "local_page",
+          "limit": 50,
+          "info": "Pick entries whose handle starts with es-us-. Others are skipped."
         }
       ]
     },

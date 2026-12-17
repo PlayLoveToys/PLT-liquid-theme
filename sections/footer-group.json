@@ -33,12 +33,47 @@
             "heading": "Main Collections",
             "menu": "footer-collections"
           }
+        },
+        "us_locations": {
+          "type": "us_locations",
+          "settings": {
+            "heading": "",
+            "cities_en": [
+              "en-us-new-york-new-york",
+              "en-us-los-angeles-california",
+              "en-us-chicago-illinois",
+              "en-us-houston-texas",
+              "en-us-miami-florida",
+              "en-us-dallas-texas",
+              "en-us-phoenix-arizona",
+              "en-us-atlanta-georgia",
+              "en-us-seattle-washington",
+              "en-us-las-vegas-nevada",
+              "en-us-austin-texas",
+              "en-us-san-antonio-texas"
+            ],
+            "cities_es": [
+              "es-us-new-york-new-york",
+              "es-us-los-angeles-california",
+              "es-us-chicago-illinois",
+              "es-us-houston-texas",
+              "es-us-miami-florida",
+              "es-us-dallas-texas",
+              "es-us-phoenix-arizona",
+              "es-us-atlanta-georgia",
+              "es-us-seattle-washington",
+              "es-us-las-vegas-nevada",
+              "es-us-austin-texas",
+              "es-us-san-antonio-texas"
+            ]
+          }
         }
       },
       "block_order": [
         "brand_information_BAnPQg",
         "link_list",
-        "link_list_nypeRK"
+        "link_list_nypeRK",
+        "us_locations"
       ],
       "custom_css": [],
       "settings": {
