@@ -53,6 +53,61 @@
             {% endif %}
           >
             {%- for block in section.blocks -%}
+              {%- liquid
+                assign group_root = routes.root_url
+                if group_root == '/'
+                  assign group_root = ''
+                endif
+                assign group_collapsible = false
+
+                case block.type
+                  when 'link_list'
+                    if block.settings.menu != blank
+                      assign group_collapsible = true
+                    endif
+
+                  when 'resources'
+                    # Glossary index: /pages/glossary is a Shopify page, so the storefront locale
+                    # prefix keeps each language on its own glossary index.
+                    if block.settings.show_glossary == false and block.settings.menu == blank
+                      continue
+                    endif
+                    assign group_collapsible = true
+
+                  when 'service_area'
+                    # Country index pages of the service area: Canada and United States. Each page
+                    # is linked under the storefront locale prefix on its own store host (and in
+                    # the theme editor) and as the default-language page on that host from the
+                    # other store, so no link reaches a page indexed only on the other store.
+                    assign ca_host = block.settings.ca_host | strip | downcase
+                    assign ca_path = block.settings.ca_path | strip
+                    assign us_host = block.settings.us_host | strip | downcase
+                    assign us_path = block.settings.us_path | strip
+                    if ca_path == blank and us_path == blank
+                      continue
+                    endif
+                    assign ca_url = 'https://' | append: ca_host | append: ca_path
+                    if request.design_mode or ca_host == blank or request.host == ca_host
+                      assign ca_url = group_root | append: ca_path
+                    endif
+                    assign us_url = 'https://' | append: us_host | append: us_path
+                    if request.design_mode or us_host == blank or request.host == us_host
+                      assign us_url = group_root | append: us_path
+                    endif
+                    assign group_collapsible = true
+                endcase
+
+                assign block_heading = block.settings.heading
+                if block_heading == blank
+                  case block.type
+                    when 'resources'
+                      assign block_heading = 'sections.footer.resources.heading' | t
+                    when 'service_area'
+                      assign block_heading = 'sections.footer.service_area.heading' | t
+                  endcase
+                endif
+                assign block_icon = block.settings.icon | strip
+              -%}
               <div
                 class="min-w-0{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                 {{ block.shopify_attributes }}
@@ -61,10 +116,30 @@
                   style="--animation-order: {{ forloop.index }};"
                 {% endif %}
               >
-                {%- if block.settings.heading != blank -%}
-                  <h2 class="theme-headline-sm plt-footer__column-title inline-richtext">
-                    {{- block.settings.heading -}}
+                {%- if block_heading != blank -%}
+                  <h2 class="theme-headline-sm plt-footer__column-title inline-richtext{% if group_collapsible %} max-md:hidden{% endif %}">
+                    {%- if block_icon != blank -%}
+                      <span aria-hidden="true">{{ block_icon | escape }}</span>
+                    {% endif -%}
+                    {{- block_heading -}}
                   </h2>
+                {%- endif -%}
+
+                {%- if group_collapsible -%}
+                  <button
+                    type="button"
+                    class="footer-block__toggle d-btn d-btn-ghost w-full justify-between gap-3 min-h-11 px-0 md:hidden"
+                    aria-expanded="false"
+                    aria-controls="footer-menu-{{ block.id }}"
+                  >
+                    <span class="theme-headline-sm inline-flex items-center gap-2 text-left">
+                      {%- if block_icon != blank -%}
+                        <span aria-hidden="true">{{ block_icon | escape }}</span>
+                      {%- endif -%}
+                      <span>{{ block_heading | strip_html | default: block.settings.menu.title | escape }}</span>
+                    </span>
+                    <span aria-hidden="true" data-footer-toggle-icon>+</span>
+                  </button>
                 {%- endif -%}
 
                 {%- case block.type -%}
@@ -74,34 +149,73 @@
                     <div class="rte">
                       {{ block.settings.subtext }}
                     </div>
-                  {%- when 'link_list' -%}
-                    {%- if block.settings.menu != blank -%}
-                      <button
-                        type="button"
-                        class="footer-block__toggle d-btn d-btn-ghost d-btn-square md:hidden"
-                        aria-expanded="false"
-                        aria-controls="footer-menu-{{ block.id }}"
-                        aria-label="{{ block.settings.heading | strip_html | escape }}"
-                      >
-                        <span aria-hidden="true">+</span>
-                      </button>
-                      <ul
-                        class="m-0 flex list-none flex-col gap-2 p-0 max-md:hidden"
-                        id="footer-menu-{{ block.id }}"
-                      >
-                        {%- for link in block.settings.menu.links -%}
-                          <li>
-                            <a
-                              href="{{ link.url }}"
-                              class="d-link d-link-hover theme-body-lg inline-block py-1"
-                              {% if link.current %}aria-current="page"{% endif %}
-                            >
-                              {{ link.title | escape }}
-                            </a>
-                          </li>
-                        {%- endfor -%}
-                      </ul>
+                  {%- when 'link_list', 'resources' -%}
+                    {%- if group_collapsible -%}
+                    <ul
+                      class="m-0 flex list-none flex-col gap-2 p-0 max-md:hidden"
+                      id="footer-menu-{{ block.id }}"
+                    >
+                      {%- if block.type == 'resources' and block.settings.show_glossary -%}
+                        <li>
+                          <a
+                            href="{{ group_root }}/pages/glossary"
+                            class="d-link d-link-hover theme-body-lg inline-block py-1"
+                            {% if request.page_type == 'page' and page.handle == 'glossary' %}
+                              aria-current="page"
+                            {% endif %}
+                          >
+                            {{- 'sections.footer.resources.glossary' | t -}}
+                          </a>
+                        </li>
+                      {%- endif -%}
+                      {%- for link in block.settings.menu.links -%}
+                        <li>
+                          {%- render 'footer-menu-link',
+                            link: link,
+                            show_thumbnails: block.settings.show_thumbnails
+                          -%}
+                        </li>
+                      {%- endfor -%}
+                    </ul>
                     {%- endif -%}
+                  {%- when 'service_area' -%}
+                    <ul
+                      class="m-0 flex list-none flex-col gap-2 p-0 max-md:hidden"
+                      id="footer-menu-{{ block.id }}"
+                    >
+                      {%- if ca_path != blank -%}
+                        <li>
+                          <a
+                            href="{{ ca_url }}"
+                            class="d-link d-link-hover theme-body-lg inline-flex items-center gap-2 py-1"
+                            {% if request.page_type == 'page' and request.path contains ca_path %}
+                              aria-current="page"
+                            {% endif %}
+                          >
+                            {%- if block.settings.ca_icon != blank -%}
+                              <span aria-hidden="true">{{ block.settings.ca_icon | escape }}</span>
+                            {%- endif -%}
+                            <span>{{ 'sections.footer.service_area.canada' | t }}</span>
+                          </a>
+                        </li>
+                      {%- endif -%}
+                      {%- if us_path != blank -%}
+                        <li>
+                          <a
+                            href="{{ us_url }}"
+                            class="d-link d-link-hover theme-body-lg inline-flex items-center gap-2 py-1"
+                            {% if request.page_type == 'page' and request.path contains us_path %}
+                              aria-current="page"
+                            {% endif %}
+                          >
+                            {%- if block.settings.us_icon != blank -%}
+                              <span aria-hidden="true">{{ block.settings.us_icon | escape }}</span>
+                            {%- endif -%}
+                            <span>{{ 'sections.footer.service_area.us' | t }}</span>
+                          </a>
+                        </li>
+                      {%- endif -%}
+                    </ul>
                   {%- when 'brand_information' -%}
                     <div class="flex flex-col gap-4">
                       {%- if settings.brand_image != blank -%}
@@ -317,6 +431,8 @@
 
         this.setAttribute('aria-expanded', !isExpanded);
         menu.classList.toggle('max-md:hidden', isExpanded);
+        const icon = this.querySelector('[data-footer-toggle-icon]');
+        if (icon) icon.textContent = isExpanded ? '+' : '\u2212';
       });
     });
   });
@@ -343,7 +459,117 @@
           "type": "link_list",
           "id": "menu",
           "default": "footer",
-          "label": "t:sections.footer.blocks.link_list.settings.menu.label"
+          "label": "t:sections.footer.blocks.link_list.settings.menu.label",
+          "info": "Links nested one level under a parent show as a collapsible sub-group."
+        },
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon or emoji",
+          "info": "Shown before the heading, for example 🛍️."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_thumbnails",
+          "label": "Show collection images",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "resources",
+      "name": "Resources",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Glossary link (/pages/glossary in the storefront language) and an optional menu."
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "info": "Leave blank to use the translated default heading."
+        },
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon or emoji"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_glossary",
+          "label": "Show glossary link",
+          "default": true
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Extra links"
+        }
+      ]
+    },
+    {
+      "type": "service_area",
+      "name": "Service area",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Links to the Canada and United States service area index pages. On its own store host each link follows the storefront language; from the other store it links that host's default-language page."
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "info": "Leave blank to use the translated default heading."
+        },
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon or emoji"
+        },
+        {
+          "type": "header",
+          "content": "Canada"
+        },
+        {
+          "type": "text",
+          "id": "ca_host",
+          "label": "Store host",
+          "info": "For example playlovetoys.ca, without https://."
+        },
+        {
+          "type": "text",
+          "id": "ca_path",
+          "label": "Index page path",
+          "info": "For example /pages/our-locations. Leave blank to hide the link."
+        },
+        {
+          "type": "text",
+          "id": "ca_icon",
+          "label": "Icon or emoji"
+        },
+        {
+          "type": "header",
+          "content": "United States"
+        },
+        {
+          "type": "text",
+          "id": "us_host",
+          "label": "Store host",
+          "info": "For example playlovetoys.com, without https://."
+        },
+        {
+          "type": "text",
+          "id": "us_path",
+          "label": "Index page path",
+          "info": "For example /pages/locations. Leave blank to hide the link."
+        },
+        {
+          "type": "text",
+          "id": "us_icon",
+          "label": "Icon or emoji"
         }
       ]
     },

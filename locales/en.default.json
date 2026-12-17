@@ -372,7 +372,17 @@
       }
     },
     "footer": {
-      "payment": "Payment methods"
+      "payment": "Payment methods",
+      "resources": {
+        "heading": "Resources",
+        "glossary": "Glossary"
+      },
+      "service_area": {
+        "heading": "Service Area",
+        "canada": "Canada",
+        "us": "United States"
+      },
+      "view_all": "View all {{ title }}"
     },
     "featured_blog": {
       "view_all": "View all",
