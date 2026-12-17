@@ -381,9 +381,13 @@
       "payment": "Formas de pago",
       "resources": {
         "heading": "Recursos",
-        "glossary": "Glosario",
-        "us_cities": "Ciudades de EE. UU."
-      }
+        "glossary": "Glosario"
+      },
+      "locations": {
+        "us": "Ubicaciones en EE. UU.",
+        "canada": "Ubicaciones en Canadá"
+      },
+      "view_all": "Ver todo en {{ title }}"
     },
     "featured_blog": {
       "view_all": "Ver todo",
