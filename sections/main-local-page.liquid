@@ -1,4 +1,4 @@
-{% doc %}
+{% comment %}
   City landing page for the `local_page` metaobject (/pages/location/<handle>).
 
   Each city has one entry per language (`en-us-<city>`, `es-us-<city>`), so every
@@ -11,7 +11,7 @@
   (collection-links), ProductGrid of ProductCard, TrustBar anatomy for the values,
   bordered map embed, Faq (d-collapse) with FAQPage JSON-LD, and app blocks
   (newsletter form) at the end.
-{% enddoc %}
+{% endcomment %}
 {%- liquid
   assign loc = metaobject
   assign city = loc.city.value | strip

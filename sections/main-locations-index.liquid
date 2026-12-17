@@ -1,4 +1,4 @@
-{% doc %}
+{% comment %}
   US service area index (/pages/locations, template page.locations).
 
   Lists the US city pages (local_page metaobject) grouped by state, in the
@@ -9,7 +9,7 @@
   DS anatomy: Breadcrumbs, SectionHeader (the only h1) + RichText intro,
   ChipPills anatomy for the state jump links, and one LocationCard per city in
   plt-auto-grid, as on the Canada index (blocks/service-area-link-list.liquid).
-{% enddoc %}
+{% endcomment %}
 {%- liquid
   assign listing_locale = 'en-US'
   if request.locale.iso_code == 'es'
