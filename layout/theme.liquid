@@ -16,6 +16,7 @@
     <!-- hreflang -->
     {% render '_theme-hreflang' %}
     {% render 'glossary-locale-guard' %}
+    {% render 'local-page-locale-guard' %}
     {% render 'global_favicon_renderer' %}
 
     {%- comment -%} Load deferred scripts {%- endcomment -%}
@@ -28,30 +29,7 @@
       {% render 'storefront-web-components-loader' %}
     {%- endcomment -%}
 
-    {%- comment -%}
-      Fonts: Fredoka (display) and Roboto Condensed (body) are served from Shopify's CDN via font_picker settings
-      (settings.plt_font_display / settings.plt_font_body) instead of Google Fonts, so there is no render-blocking
-      third-party stylesheet. Only the faces actually used are declared; browsers download a face only when it is used.
-    {%- endcomment -%}
-    {%- liquid
-      assign plt_display_font = settings.plt_font_display
-      assign plt_body_font = settings.plt_font_body
-    -%}
-    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-    <link rel="preload" as="font" href="{{ plt_display_font | font_url }}" type="font/woff2" crossorigin>
-    <link rel="preload" as="font" href="{{ plt_body_font | font_url }}" type="font/woff2" crossorigin>
-    {% style %}
-      {{ plt_display_font | font_modify: 'weight', '400' | font_face: font_display: 'swap' }}
-      {{ plt_display_font | font_modify: 'weight', '500' | font_face: font_display: 'swap' }}
-      {{ plt_display_font | font_face: font_display: 'swap' }}
-      {{ plt_display_font | font_modify: 'weight', '700' | font_face: font_display: 'swap' }}
-      {{ plt_body_font | font_face: font_display: 'swap' }}
-      {{ plt_body_font | font_modify: 'weight', '500' | font_face: font_display: 'swap' }}
-      {{ plt_body_font | font_modify: 'weight', '600' | font_face: font_display: 'swap' }}
-      {{ plt_body_font | font_modify: 'weight', '700' | font_face: font_display: 'swap' }}
-      {{ plt_body_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
-      {{ plt_body_font | font_modify: 'weight', '700' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
-    {% endstyle %}
+    {% render '_theme-brand-fonts' %}
 
     {% style %}
       {%- assign scheme_classes = '' -%}

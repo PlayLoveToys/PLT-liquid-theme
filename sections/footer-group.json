@@ -31,14 +31,35 @@
           "type": "link_list",
           "settings": {
             "heading": "Main Collections",
-            "menu": "footer-collections"
+            "menu": "footer-collections",
+            "show_thumbnails": true
+          }
+        },
+        "resources": {
+          "type": "link_list",
+          "settings": {
+            "heading": "",
+            "menu": "resources",
+            "show_thumbnails": false,
+            "panel": false
+          }
+        },
+        "service_area": {
+          "type": "link_list",
+          "settings": {
+            "heading": "",
+            "menu": "service-area",
+            "show_thumbnails": false,
+            "panel": true
           }
         }
       },
       "block_order": [
         "brand_information_BAnPQg",
-        "link_list",
-        "link_list_nypeRK"
+        "link_list_nypeRK",
+        "resources",
+        "service_area",
+        "link_list"
       ],
       "custom_css": [],
       "settings": {

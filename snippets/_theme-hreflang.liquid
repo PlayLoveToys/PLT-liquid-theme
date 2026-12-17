@@ -6,6 +6,7 @@
   assign ca_index_only = false
   assign us_index_only = false
   assign glossary_hreflang = false
+  assign local_hreflang = false
   assign emit_hreflang = false
 
   case page_type
@@ -39,6 +40,14 @@
       assign emit_hreflang = true
       assign subfolder = 'pages/'
       assign handle_url = page.handle
+      # Service area indexes belong to one market: the Canada index (template
+      # page.our-locations) only on playlovetoys.ca, the US index (page.locations)
+      # only on playlovetoys.com.
+      if template.suffix == 'our-locations'
+        assign ca_index_only = true
+      elsif template.suffix == 'locations'
+        assign us_index_only = true
+      endif
 
     when 'metaobject'
       if metaobject.system.type == 'location_page'
@@ -53,9 +62,7 @@
         assign ca_index_only = true
       elsif metaobject.system.type == 'local_page'
         assign emit_hreflang = true
-        assign subfolder = 'pages/en-us/'
-        assign handle_url = metaobject.system.handle
-        assign us_index_only = true
+        assign local_hreflang = true
       elsif metaobject.system.type == 'glossary_term'
         assign emit_hreflang = true
         assign subfolder = 'pages/glossary/'
@@ -92,6 +99,67 @@
     {% endif %}
   {% endif %}
 
+{% elsif local_hreflang %}
+  {% comment %}
+    US city pages (local_page, URL /pages/location/<handle>). Each city has independent
+    entries per language: "en-us-<city>" (English) and "es-us-<city>" (Spanish), so the
+    alternates pair the two handles. Shopify serves every entry under both / and /es:
+    an entry served under the other language's prefix gets no alternates and is
+    noindexed and redirected by local-page-locale-guard. Off playlovetoys.com every
+    entry is noindex (US market only).
+  {% endcomment %}
+  {% liquid
+    assign local_handle = metaobject.system.handle | downcase
+    assign local_prefix = local_handle | slice: 0, 6
+    assign local_slug = local_handle | remove_first: local_prefix
+    assign store_locale = request.locale.iso_code | downcase
+    assign local_on_us_host = false
+    if request.host == 'playlovetoys.com'
+      assign local_on_us_host = true
+    endif
+
+    assign local_entry_locale = ''
+    if local_prefix == 'en-us-'
+      assign local_entry_locale = 'en'
+    elsif local_prefix == 'es-us-'
+      assign local_entry_locale = 'es'
+    endif
+
+    assign en_handle = 'en-us-' | append: local_slug
+    assign es_handle = 'es-us-' | append: local_slug
+    assign has_en = false
+    assign has_es = false
+    if local_entry_locale == 'en' or metaobjects.local_page[en_handle] != blank
+      assign has_en = true
+    endif
+    if local_entry_locale == 'es' or metaobjects.local_page[es_handle] != blank
+      assign has_es = true
+    endif
+    assign en_url = 'https://playlovetoys.com/pages/location/' | append: en_handle
+    assign es_url = 'https://playlovetoys.com/es/pages/location/' | append: es_handle
+
+    assign local_emit = true
+    if local_entry_locale == blank
+      assign local_emit = false
+    elsif local_on_us_host and local_entry_locale != store_locale
+      assign local_emit = false
+    endif
+  %}
+  {% if local_emit %}
+    {% if has_en %}
+      <link rel="alternate" hreflang="x-default" href="{{ en_url }}">
+      <link rel="alternate" hreflang="en-US" href="{{ en_url }}">
+    {% else %}
+      <link rel="alternate" hreflang="x-default" href="{{ es_url }}">
+    {% endif %}
+    {% if has_es %}
+      <link rel="alternate" hreflang="es-US" href="{{ es_url }}">
+    {% endif %}
+  {% endif %}
+  {% unless local_on_us_host %}
+    <meta name="robots" content="noindex, follow">
+  {% endunless %}
+
 {% elsif ca_index_only %}
   <link
     rel="alternate"
@@ -113,50 +181,42 @@
   {% endif %}
 
 {% elsif us_index_only %}
-  <link
-    rel="alternate"
-    hreflang="x-default"
-    href="https://playlovetoys.com/{{- subfolder -}}{{- handle_url -}}"
-  >
-  <link
-    rel="alternate"
-    hreflang="en-US"
-    href="https://playlovetoys.com/{{- subfolder -}}{{- handle_url -}}"
-  >
-  <link
-    rel="alternate"
-    hreflang="es-US"
-    href="https://playlovetoys.com/es/{{- subfolder -}}{{- handle_url -}}"
-  >
+  <link rel="alternate" hreflang="x-default" href="https://playlovetoys.com/{{- subfolder -}}{{- handle_url -}}">
+  <link rel="alternate" hreflang="en-US" href="https://playlovetoys.com/{{- subfolder -}}{{- handle_url -}}">
+  <link rel="alternate" hreflang="es-US" href="https://playlovetoys.com/es/{{- subfolder -}}{{- handle_url -}}">
   {% if request.host != 'playlovetoys.com' %}
     <meta name="robots" content="noindex, follow">
   {% endif %}
 
 {% else %}
-  <link
-    rel="alternate"
-    hreflang="x-default"
-    href="https://playlovetoys.com/{{- subfolder -}}{{- handle_url -}}"
-  >
-  <link
-    rel="alternate"
-    hreflang="en-US"
-    href="https://playlovetoys.com/{{- subfolder -}}{{- handle_url -}}"
-  >
-  <link
-    rel="alternate"
-    hreflang="es-US"
-    href="https://playlovetoys.com/es/{{- subfolder -}}{{- handle_url -}}"
-  >
-  <link
-    rel="alternate"
-    hreflang="en-CA"
-    href="https://playlovetoys.ca/{{- subfolder -}}{{- handle_url -}}"
-  >
-  <link
-    rel="alternate"
-    hreflang="fr-CA"
-    href="https://playlovetoys.ca/fr/{{- subfolder -}}{{- handle_url -}}"
-  >
+  {% comment %}
+    The home page has no path: the root keeps its slash ("https://playlovetoys.com/") and
+    the locale roots have none ("https://playlovetoys.com/es"), matching their canonicals.
+    Paginated listings (page 2+) have their own canonical "?page=N", so their alternates
+    carry the same page.
+  {% endcomment %}
+  {% liquid
+    assign alt_path = subfolder | append: handle_url
+    assign page_suffix = ''
+    if current_page and current_page > 1
+      assign page_suffix = '?page=' | append: current_page
+    endif
+    if alt_path == blank
+      assign us_en_url = 'https://playlovetoys.com/' | append: page_suffix
+      assign us_es_url = 'https://playlovetoys.com/es' | append: page_suffix
+      assign ca_en_url = 'https://playlovetoys.ca/' | append: page_suffix
+      assign ca_fr_url = 'https://playlovetoys.ca/fr' | append: page_suffix
+    else
+      assign us_en_url = 'https://playlovetoys.com/' | append: alt_path | append: page_suffix
+      assign us_es_url = 'https://playlovetoys.com/es/' | append: alt_path | append: page_suffix
+      assign ca_en_url = 'https://playlovetoys.ca/' | append: alt_path | append: page_suffix
+      assign ca_fr_url = 'https://playlovetoys.ca/fr/' | append: alt_path | append: page_suffix
+    endif
+  %}
+  <link rel="alternate" hreflang="x-default" href="{{ us_en_url }}">
+  <link rel="alternate" hreflang="en-US" href="{{ us_en_url }}">
+  <link rel="alternate" hreflang="es-US" href="{{ us_es_url }}">
+  <link rel="alternate" hreflang="en-CA" href="{{ ca_en_url }}">
+  <link rel="alternate" hreflang="fr-CA" href="{{ ca_fr_url }}">
 {% endif %}
 {% comment %}theme-check-enable RemoteAsset{% endcomment %}

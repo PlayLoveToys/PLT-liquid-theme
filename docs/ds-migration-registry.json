@@ -32,7 +32,6 @@
         "templates/404.json",
         "templates/index.json",
         "templates/list-collections.json",
-        "templates/metaobject/local_page.json",
         "templates/metaobject/location_page.json",
         "templates/metaobject/region.json"
       ],
@@ -258,7 +257,7 @@
         "functional_tests": "pending",
         "preview_verified": false
       },
-      "note": "Rebuilt with d-footer/d-input/d-btn on plt-gradient-surface; section-footer.css removed; guarded in check:no-legacy (#110). The footer reuses MarketSelector with native Shopify localization forms. Harness footer-newsletter-input. R12: assets/component-list-payment.css deleted (no consumers); the payment icon list keeps its utilities and the harness asserts the retirement."
+      "note": "Rebuilt with d-footer/d-input/d-btn on plt-gradient-surface; section-footer.css removed; guarded in check:no-legacy (#110). The footer reuses MarketSelector with native Shopify localization forms. Harness footer-newsletter-input. R12: assets/component-list-payment.css deleted (no consumers); the payment icon list keeps its utilities and the harness asserts the retirement. Footer groups (2026-12-17): every footer menu column is a native Shopify menu (link_list block: Main Collections, Resources = menu resources, Service Area = menu service-area, Quick links); a blank heading takes the menu title. On mobile each column is a full-width d-btn-ghost toggle (theme script, +/−); menu links nested one level render as DS FAQ-anatomy sub-groups (.plt-faq > d-collapse d-collapse-arrow, snippets/footer-menu-link.liquid). Headings carry no icons (owner decision: only the Canada and US flags, written in the service-area menu item titles). A column can show its links in a frosted glass panel (Service Area); the panel CSS lives in the section style block on DS tokens (--plt-border-color, --plt-radius-field/box) until it can move to styles/global.css. Open DS gaps (owner decision): the mobile toggle is theme JS, not a DS disclosure; column titles lack theme-headline-underline and links use d-link theme-body-lg instead of d-menu + theme-label-bold; the DS has no glass surface. Shopify Preview pending (C01)."
     },
     {
       "id": "main-collection",
@@ -312,7 +311,6 @@
         "templates/collection.sanity-content-collection.json",
         "templates/index.json",
         "templates/list-collections.json",
-        "templates/metaobject/local_page.json",
         "templates/metaobject/location_page.json",
         "templates/metaobject/region.json",
         "templates/page.json",
@@ -352,7 +350,6 @@
         "templates/index.json",
         "templates/list-collections.json",
         "templates/metaobject/glossary_term.json",
-        "templates/metaobject/local_page.json",
         "templates/metaobject/location_page.json",
         "templates/metaobject/region.json",
         "templates/metaobject/seo_collection.json",
@@ -890,7 +887,6 @@
       },
       "legacy_dependencies": [],
       "consumers": [
-        "templates/metaobject/local_page.json",
         "templates/metaobject/location_page.json",
         "templates/metaobject/region.json"
       ],
@@ -899,6 +895,58 @@
         "preview_verified": false
       },
       "note": "C62 (2026-12-06, PR #181). Covers blocks/location_map.liquid and blocks/service-area-link-list.liquid. location_map: SectionHeader anatomy, plt-prose, d-btn d-btn-primary CTA (only with label and link), Google Maps embed in a theme-bordered theme-elevated wrapper (url_encode query, zoom, key and height kept), JSON-LD Service areaServed unchanged; no inline <style>, ai-map-* classes or page-width. Schema trimmed to title, subtitle, text, button_text, button_link, show_map, map_height, map_zoom, City, Province, Country, GoogleMapsAPIKey, schema_area_served. service-area-link-list: title in SectionHeader, description in plt-prose, region as a linked h3 theme-headline-sm, one plt-location-card per location in plt-auto-grid; paginate 250 and both empty states kept; schema trimmed to title, description, region. Both blocks guarded in check-no-legacy. Finding (registry fix, 2026-12-06): unlike C41/C42/C43, these blocks are used by four templates (metaobject location_page, local_page, region and page.our-locations), whose JSON still stores values for the removed presentation settings (colors, sizes, radii, shadows, widths, columns, margins); they are no longer painted, and their cleanup or the Shopify behavior on push is not verified here. The empty-state texts stay hard-coded in English. Not verified: Shopify Preview (C01)."
+    },
+    {
+      "id": "main-local-page",
+      "source": "sections/main-local-page.liquid",
+      "status": "migrated",
+      "work_package": "WP-08",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Breadcrumbs (d-breadcrumbs plt-breadcrumbs)",
+          "Hero (snippets/ds-hero.liquid), the only h1 of the page",
+          "SectionHeader (snippets/plt-section-header.liquid) + RichText (snippets/plt-prose.liquid) for each content block of the metaobject",
+          "Collection Card grid (snippets/collection-links.liquid)",
+          "ProductGrid (plt-product-grid) of ProductCard (card-product)",
+          "TrustBar anatomy (plt-trust-bar, plt-trust-bar__list/__item) for the values",
+          "Faq (plt-faq, d-collapse d-collapse-arrow theme-bordered) from the faqs JSON field, with FAQPage JSON-LD",
+          "Layout primitives (plt-container, plt-section-stack, plt-measure-long) and theme-bordered theme-elevated for the map embed"
+        ]
+      },
+      "legacy_dependencies": [],
+      "consumers": [
+        "templates/metaobject/local_page.json"
+      ],
+      "evidence": {
+        "functional_tests": "Template JSON parses (test:templates:ci) and section schema resolves (check:theme-schemas). Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "ops-us-location-template (2026-12-16): replaces the 14 legacy sections of the US city template (local_page). Fixed copy comes from locales local_page.*; hreflang, canonical and the language guard stay in the head snippets."
+    },
+    {
+      "id": "main-locations-index",
+      "source": "sections/main-locations-index.liquid",
+      "status": "migrated",
+      "work_package": "WP-08",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "Breadcrumbs (d-breadcrumbs plt-breadcrumbs)",
+          "SectionHeader (snippets/plt-section-header.liquid), the only h1",
+          "ChipPills anatomy (plt-chip-pills, d-badge d-badge-outline) for the state jump links",
+          "LocationCard (snippets/plt-location-card.liquid) per city in plt-auto-grid"
+        ]
+      },
+      "legacy_dependencies": [],
+      "consumers": [
+        "templates/page.locations.json"
+      ],
+      "evidence": {
+        "functional_tests": "Template JSON parses (test:templates:ci) and section schema resolves (check:theme-schemas). Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "ops-us-locations-index (2026-12-17): template for the US service area index /pages/locations, which had no template and rendered the default page. Data from the page metafield custom.index_listings."
     },
     {
       "id": "contact-form",
@@ -1340,7 +1388,6 @@
         "templates/index.json",
         "templates/list-collections.json",
         "templates/metaobject/glossary_term.json",
-        "templates/metaobject/local_page.json",
         "templates/metaobject/location_page.json",
         "templates/metaobject/region.json",
         "templates/metaobject/seo_collection.json",

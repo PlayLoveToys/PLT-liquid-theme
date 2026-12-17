@@ -8,6 +8,27 @@
  * ------------------------------------------------------------
  */
 {
+  "locations_index": {
+    "title": "Zonas de servicio en Estados Unidos",
+    "intro": "Enviamos con total discreción a todo Estados Unidos. Elige tu estado y tu ciudad para ver los detalles de entrega y los favoritos locales.",
+    "states_nav": "Estados",
+    "empty": "Nuestras zonas de servicio en EE. UU. no están disponibles en este momento."
+  },
+  "local_page": {
+    "categories": "Compra por categoría",
+    "best_sellers": "Lo más vendido en {{ city }}",
+    "view_all": "Ver todo",
+    "brands": "Marcas que vendemos",
+    "values_heading": "Nuestros valores",
+    "value_quality_label": "Productos seguros y de calidad",
+    "value_quality_body": "Seleccionamos juguetes para adultos y productos de bienestar de calidad y seguros para el cuerpo para {{ city }}.",
+    "value_privacy_label": "Privacidad y discreción",
+    "value_privacy_body": "Cada pedido a {{ city }} llega en un empaque discreto y sin marcas.",
+    "value_inclusive_label": "Inclusión y respeto",
+    "value_inclusive_body": "Placer para todos en {{ city }}, sin importar tu género, orientación o relación.",
+    "faq_heading": "Preguntas frecuentes",
+    "map_frame_title": "Mapa de {{ place }}"
+  },
   "glossary": {
     "browse_nav_label": "Explorar glosario",
     "related_terms": "Términos relacionados",
@@ -363,7 +384,8 @@
       "taxes_at_checkout_shipping_at_checkout_without_policy": "Impuestos, descuentos y envío calculados en la pantalla de pago."
     },
     "footer": {
-      "payment": "Formas de pago"
+      "payment": "Formas de pago",
+      "view_all": "Ver todo en {{ title }}"
     },
     "featured_blog": {
       "view_all": "Ver todo",

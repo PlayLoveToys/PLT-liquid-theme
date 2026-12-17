@@ -429,254 +429,136 @@
     "multicolumn": {
       "type": "multicolumn",
       "blocks": {
-        "column1": {
-          "type": "column",
+        "brand_1": {
+          "type": "brand",
           "settings": {
-            "image_source": "shopify",
             "image": "shopify://shop_images/kiiroo.webp",
-            "cloudinary_src": "",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "shopify://collections/kiiroo-sex-toys-for-men-strokers"
+            "collection": "kiiroo-sex-toys-for-men-strokers"
           }
         },
-        "column2": {
-          "type": "column",
+        "brand_2": {
+          "type": "brand",
           "settings": {
-            "image_source": "shopify",
             "image": "shopify://shop_images/Womanizer_logo.png",
-            "cloudinary_src": "",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "shopify://collections/womanizer"
+            "collection": "womanizer"
           }
         },
-        "column_ERdMBw": {
-          "type": "column",
+        "brand_ERdMBw": {
+          "type": "brand",
           "settings": {
-            "image_source": "shopify",
             "image": "shopify://shop_images/dorcel.webp",
-            "cloudinary_src": "",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "shopify://collections/dorcel"
+            "collection": "dorcel"
           }
         },
-        "column4": {
-          "type": "column",
+        "brand_4": {
+          "type": "brand",
           "settings": {
-            "image_source": "shopify",
             "image": "shopify://shop_images/satisfyer_b3a89b80-25b3-4ec5-8a57-a3b1ca9b27e1.webp",
-            "cloudinary_src": "",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "shopify://collections/satisfyer"
+            "collection": "satisfyer"
           }
         },
-        "column5": {
-          "type": "column",
+        "brand_5": {
+          "type": "brand",
           "settings": {
-            "image_source": "shopify",
             "image": "shopify://shop_images/b-vibe-Photoroom_1.webp",
-            "cloudinary_src": "",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "shopify://collections/b-vibe"
+            "collection": "b-vibe"
           }
         },
-        "column6": {
-          "type": "column",
+        "brand_6": {
+          "type": "brand",
           "settings": {
-            "image_source": "shopify",
             "image": "shopify://shop_images/love-to-love.webp",
-            "cloudinary_src": "",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "shopify://collections/sex-toys-love-to-love-toys"
+            "collection": "sex-toys-love-to-love-toys"
           }
         },
-        "column_eWRKL9": {
-          "type": "column",
+        "brand_eWRKL9": {
+          "type": "brand",
           "settings": {
-            "image_source": "shopify",
             "image": "shopify://shop_images/tenga_logo_9b39df2f-48d0-4861-9228-aa7b025da25b.png",
-            "cloudinary_src": "",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "shopify://collections/tenga"
+            "collection": "tenga"
           }
         },
-        "column_EhwgVD": {
-          "type": "column",
+        "brand_EhwgVD": {
+          "type": "brand",
           "settings": {
-            "image_source": "shopify",
             "image": "shopify://shop_images/jo-lubricants.avif",
-            "cloudinary_src": "",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "shopify://collections/jo-lubricants"
+            "collection": "jo-lubricants"
           }
         },
-        "column_FGqXiG": {
-          "type": "column",
+        "brand_FGqXiG": {
+          "type": "brand",
           "settings": {
-            "image_source": "shopify",
             "image": "shopify://shop_images/je-joue_d4c59e83-0441-490c-8cc3-e4cdf3fb1d4b.webp",
-            "cloudinary_src": "",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "shopify://collections/je-joue-sex-toys-collection"
+            "collection": "je-joue-sex-toys-collection"
           }
         },
-        "column_j3HkVJ": {
-          "type": "column",
+        "brand_j3HkVJ": {
+          "type": "brand",
           "settings": {
-            "image_source": "shopify",
             "image": "shopify://shop_images/emojibator.avif",
-            "cloudinary_src": "",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "shopify://collections/emojibator"
+            "collection": "emojibator"
           }
         },
-        "column_XL4QcY": {
-          "type": "column",
+        "brand_XL4QcY": {
+          "type": "brand",
           "settings": {
-            "image_source": "shopify",
             "image": "shopify://shop_images/LELO_Logo.png",
-            "cloudinary_src": "",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "shopify://collections/shop-by-brand-lelo"
+            "collection": "shop-by-brand-lelo"
           }
         },
-        "column_zKrE7L": {
-          "type": "column",
+        "brand_zKrE7L": {
+          "type": "brand",
           "settings": {
-            "image_source": "shopify",
             "image": "shopify://shop_images/We-Vibe_logo_2018.png",
-            "cloudinary_src": "",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "shopify://collections/we-vibe"
+            "collection": "we-vibe"
+          }
+        },
+        "forms_inline_UedH4z": {
+          "type": "shopify://apps/forms/blocks/inline/8744a304-fcb1-4347-b211-bb6b4759a76a",
+          "settings": {
+            "form_id": "498644",
+            "text_color": "#202020",
+            "button_background_color": "#533278",
+            "button_label_color": "#ffffff",
+            "links_color": "#1878b9",
+            "errors_color": "#e02229",
+            "text_alignment": "center",
+            "form_alignment": "center",
+            "padding_top": 30,
+            "padding_bottom": 24,
+            "padding_right": 0,
+            "padding_left": 0
           }
         }
       },
       "block_order": [
-        "column1",
-        "column2",
-        "column_ERdMBw",
-        "column4",
-        "column5",
-        "column6",
-        "column_eWRKL9",
-        "column_EhwgVD",
-        "column_FGqXiG",
-        "column_j3HkVJ",
-        "column_XL4QcY",
-        "column_zKrE7L"
+        "brand_1",
+        "brand_2",
+        "brand_ERdMBw",
+        "brand_4",
+        "brand_5",
+        "brand_6",
+        "brand_eWRKL9",
+        "brand_EhwgVD",
+        "brand_FGqXiG",
+        "brand_j3HkVJ",
+        "brand_XL4QcY",
+        "brand_zKrE7L",
+        "forms_inline_UedH4z"
       ],
-      "custom_css": [
-        ".multicolumn-card__image-wrapper {margin-top: 10px; margin-bottom: 10px;}"
-      ],
-      "name": "Brands",
       "settings": {
-        "title": "Adult Toys Luxury Brands",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 4,
-        "column_alignment": "center",
-        "background_style": "none",
-        "color_scheme": "scheme-3",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 24,
-        "padding_bottom": 24
-      }
-    },
-    "multicolumn2": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_Rhy9JY": {
-          "type": "column",
-          "settings": {
-            "image_source": "shopify",
-            "image": "shopify://shop_images/editor_choice_50dp_533278_FILL0_wght400_GRAD0_opsz48.svg",
-            "cloudinary_src": "",
-            "title": "<strong>Quality and Safe Products</strong>",
-            "text": "<p>At <em>PlayLoveToys</em>, we're passionate about enhancing connection and pleasure for everyone in <em>{{ metaobject.city.value }}</em>. We meticulously curate a premium selection of high-quality <em>adult toys</em> and wellness products for <em>{{ metaobject.city.value }}</em> residents, designed to elevate your intimate experiences and support your journey towards greater sexual well-being and joy</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_mfb8rc": {
-          "type": "column",
-          "settings": {
-            "image_source": "shopify",
-            "image": "shopify://shop_images/verified_user_50dp_533278_FILL0_wght400_GRAD0_opsz48.svg",
-            "cloudinary_src": "",
-            "title": "Privacy & Discretion",
-            "text": "<p>Your privacy is paramount at <em>PlayLoveToys</em>. All orders shipped to <em>{{ metaobject.city.value }}</em> and throughout the rest of Canada arrive in plain, unmarked packaging. We are committed to ensuring your purchases are delivered discreetly and securely right to your doorstep in <em>{{ metaobject.city.value }}</em>, safeguarding your personal choices.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_EicGVg": {
-          "type": "column",
-          "settings": {
-            "image_source": "shopify",
-            "image": "shopify://shop_images/diversity_1_50dp_533278_FILL0_wght400_GRAD0_opsz48_1.svg",
-            "cloudinary_src": "",
-            "title": "<strong>Inclusivity & Respect</strong>",
-            "text": "<p>We believe in pleasure for all, regardless of gender, orientation, or relationship status. We strive to create a welcoming and inclusive environment for all <em>{{ metaobject.city.value }}</em> customers to explore and enjoy our products.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_Rhy9JY",
-        "column_mfb8rc",
-        "column_EicGVg"
-      ],
-      "name": "Our Values",
-      "settings": {
-        "title": "<strong>Our Values</strong>",
-        "heading_size": "h1",
-        "image_width": "third",
-        "image_ratio": "adapt",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 3,
-        "column_alignment": "center",
-        "background_style": "primary",
-        "color_scheme": "scheme-3",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 44,
-        "padding_bottom": 48
-      }
-    },
-    "featured_collection2": {
-      "type": "featured-collection",
-      "name": "New Arrivals",
-      "settings": {
-        "collection": "sex-toys-new-arrival",
+        "hero_image": "shopify://shop_images/93726E.jpg",
+        "categories": [
+          "sex-toys-for-women",
+          "sex-toys-for-men",
+          "sex-toys-for-couples",
+          "wand-vibrators",
+          "clitoral-stimulators",
+          "dildos-dongs",
+          "male-masturbators-strokers",
+          "lubricant"
+        ],
+        "collection": "best-sex-toys",
         "products_to_show": 8,
         "title": "Sex Shop Collection",
         "heading_size": "h1",
@@ -873,19 +755,6 @@
     }
   },
   "order": [
-    "aa_hero_toggle_content_c6mGgg",
-    "a_matrix_Vbi9rg",
-    "aa_hero_toggle_content_TzYbzV",
-    "a_matrix_xkqBcC",
-    "a_logo_motto_U6abnF",
-    "b_section_9mwwmG",
-    "collection_list",
-    "custom_section_k34G9m",
-    "featured_collection1",
-    "multicolumn",
-    "multicolumn2",
-    "featured_collection2",
-    "custom_section_yjkyqn",
-    "custom_section_KmFRFa"
+    "main"
   ]
 }

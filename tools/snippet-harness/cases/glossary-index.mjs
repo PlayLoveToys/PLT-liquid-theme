@@ -10,6 +10,7 @@ export default async function build({engine}) {
     const [language,country]=locale.split('-');
     html=await render(language,country.toUpperCase(),'/'+locale);
     assert.ok(html.includes('Term '+locale));
+    assert.ok(html.includes('class="d-card d-card-body theme-bordered bg-base-100 d-link d-link-hover plt-glossary-card"'));
     assert.ok(html.includes('href="/'+locale+'/pages/glossary/'+locale+'"'));
     for(const other of Object.keys(entries).map(x=>x.slice(9)).filter(x=>x!==locale)) assert.ok(!html.includes('Term '+other));
   }
