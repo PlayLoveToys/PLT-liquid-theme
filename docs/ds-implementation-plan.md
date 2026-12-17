@@ -208,7 +208,7 @@ Pendientes de implementar (no existen todavía): check:ds-authority, check:ds-co
 | WO-003 | Sincronizar adapters y bundle | WP-02 | Hecho |
 | WO-004 | Gates y regresión del bump | WP-02 | Hecho en CI; Preview pendiente |
 | WO-005 | Cerrar excepciones visuales | WP-01 | Abierto |
-| WO-006 | Migrar PDP | WP-03 | En curso (3.3e siguiente) |
+| WO-006 | Migrar PDP | WP-03 | En curso: 3.3e implementado (C10/C11); revisar por consumidor los bloques, el shell y sus dependencias heredadas. Validación funcional y Preview real de la revisión integrada en cuatro locales pendientes |
 | WO-007 | Preview mapeado a revisión: PDP, header/footer, article card | WP-03/04/08 | Siguiente (ciclo C01) |
 | WO-008 | Recalcular inventario y completar fichas (header, breadcrumb, masonry, comentarios) | WP-01 | Siguiente (ciclo C00) |
 
