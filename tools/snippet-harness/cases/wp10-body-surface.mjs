@@ -67,8 +67,8 @@ const settings = () => {
         toString: () => id,
       },
     })),
-    plt_font_display: {family: 'Fredoka'},
-    plt_font_body: {family: 'Roboto Condensed'},
+    plt_font_display: {family: 'Fjalla One'},
+    plt_font_accent: {family: 'Space Grotesk'},
     type_body_font: {family: 'Inter', system: false},
     type_header_font: {family: 'Roboto Condensed', system: false},
   };

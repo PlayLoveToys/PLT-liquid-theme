@@ -135,8 +135,8 @@ async function renderPages(engine) {
         toString: () => id,
       },
     })),
-    plt_font_display: {family: 'Fredoka'},
-    plt_font_body: {family: 'Roboto Condensed'},
+    plt_font_display: {family: 'Fjalla One'},
+    plt_font_accent: {family: 'Space Grotesk'},
     type_body_font: {family: 'Inter', system: false},
     type_header_font: {family: 'Roboto Condensed', system: false},
     social_instagram_link: 'https://instagram.example/plt',
@@ -298,8 +298,8 @@ export async function verify({root}) {
           else assert.equal(painted.backgroundImage, 'none', `${label}: ${sel} no background image`);
         }
 
-        assert.match((await styleOf(page, heading)).fontFamily, /Fredoka/, `${label}: DS display font`);
-        assert.match((await styleOf(page, 'body')).fontFamily, /Roboto Condensed/, `${label}: DS body font`);
+        assert.match((await styleOf(page, heading)).fontFamily, /Fjalla One/, `${label}: DS display font`);
+        assert.match((await styleOf(page, 'body')).fontFamily, /Atkinson Hyperlegible/, `${label}: DS body font`);
 
         // Legibility. A gradient has no single ground; its ink equals the surface probe above.
         const readable = async (sel, min = 4.5, ground = null) => {
