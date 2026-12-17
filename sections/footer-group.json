@@ -24,8 +24,7 @@
           "type": "link_list",
           "settings": {
             "heading": "Quick links",
-            "menu": "footer",
-            "group_icon": "link"
+            "menu": "footer"
           }
         },
         "link_list_nypeRK": {
@@ -33,8 +32,7 @@
           "settings": {
             "heading": "Main Collections",
             "menu": "footer-collections",
-            "show_thumbnails": true,
-            "group_icon": "bag"
+            "show_thumbnails": true
           }
         },
         "resources": {
@@ -42,7 +40,6 @@
           "settings": {
             "heading": "",
             "menu": "resources",
-            "group_icon": "book",
             "show_thumbnails": false,
             "panel": false
           }
@@ -52,7 +49,6 @@
           "settings": {
             "heading": "",
             "menu": "service-area",
-            "group_icon": "map_pin",
             "show_thumbnails": false,
             "panel": true
           }

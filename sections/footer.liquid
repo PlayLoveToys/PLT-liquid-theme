@@ -12,20 +12,7 @@
     }
   {%- endif -%}
 
-  /* Footer group icons and the Service Area panel (Option A, 2026-12-17). DS tokens on
-     the gradient surface: --plt-border-color is white at 35% there. */
-  .plt-footer .plt-footer__group-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-    width: 36px;
-    height: 36px;
-    border: var(--plt-border-width, 1px) solid var(--plt-border-color);
-    border-radius: var(--plt-radius-field);
-    background: rgb(255 255 255 / 0.12);
-    color: var(--color-base-content);
-  }
+  /* Service Area panel (2026-12-17): frosted glass on the gradient surface, DS tokens. */
   .plt-footer .plt-footer__panel {
     padding: 12px 16px;
     border: var(--plt-border-width, 1px) solid var(--plt-border-color);
@@ -90,7 +77,6 @@
                     assign block_heading = block.settings.menu.title
                   endif
                 endif
-                assign block_icon = block.settings.group_icon
               -%}
               <div
                 class="min-w-0{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
@@ -101,9 +87,8 @@
                 {% endif %}
               >
                 {%- if block_heading != blank -%}
-                  <h2 class="theme-headline-sm plt-footer__column-title inline-richtext flex items-center gap-3{% if group_collapsible %} max-md:hidden{% endif %}">
-                    {%- render 'footer-group-icon', icon: block_icon -%}
-                    <span>{{- block_heading -}}</span>
+                  <h2 class="theme-headline-sm plt-footer__column-title inline-richtext{% if group_collapsible %} max-md:hidden{% endif %}">
+                    {{- block_heading -}}
                   </h2>
                 {%- endif -%}
 
@@ -114,8 +99,7 @@
                     aria-expanded="false"
                     aria-controls="footer-menu-{{ block.id }}"
                   >
-                    <span class="theme-headline-sm inline-flex items-center gap-3 text-left">
-                      {%- render 'footer-group-icon', icon: block_icon -%}
+                    <span class="theme-headline-sm text-left">
                       <span>{{ block_heading | strip_html | default: block.settings.menu.title | escape }}</span>
                     </span>
                     <span aria-hidden="true" data-footer-toggle-icon>+</span>
@@ -388,19 +372,6 @@
           "default": "footer",
           "label": "t:sections.footer.blocks.link_list.settings.menu.label",
           "info": "Links nested one level under a parent show as a collapsible sub-group."
-        },
-        {
-          "type": "select",
-          "id": "group_icon",
-          "label": "Heading icon",
-          "options": [
-            { "value": "none", "label": "None" },
-            { "value": "bag", "label": "Bag" },
-            { "value": "book", "label": "Book" },
-            { "value": "map_pin", "label": "Map pin" },
-            { "value": "link", "label": "Link" }
-          ],
-          "default": "none"
         },
         {
           "type": "checkbox",
