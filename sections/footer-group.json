@@ -20,19 +20,13 @@
             "show_social": true
           }
         },
-        "link_list": {
-          "type": "link_list",
-          "settings": {
-            "heading": "Quick links",
-            "menu": "footer"
-          }
-        },
         "link_list_nypeRK": {
           "type": "link_list",
           "settings": {
             "heading": "Main Collections",
             "menu": "footer-collections",
-            "show_thumbnails": true
+            "show_thumbnails": true,
+            "panel": true
           }
         },
         "resources": {
@@ -51,6 +45,15 @@
             "menu": "service-area",
             "show_thumbnails": false,
             "panel": true
+          }
+        },
+        "link_list": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Quick links",
+            "menu": "footer",
+            "show_thumbnails": false,
+            "panel": false
           }
         }
       },
