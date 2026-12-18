@@ -45,7 +45,6 @@ for (const name of cases) {
   } catch (error) {
     failed += 1;
     const detail = error.stderr?.trim() || error.message;
-    console.error(`::error title=harness ${name}::${name}: ${String(detail).split('\n').slice(0, 8).join(' | ')}`);
     console.error(`harness: ${name} FAILED\n${detail}`);
   }
 }
