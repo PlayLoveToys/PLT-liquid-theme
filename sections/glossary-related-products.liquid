@@ -19,7 +19,7 @@
     }
   {%- endstyle -%}
 
-  <div class="color-{{ section.settings.color_scheme }} gradient" {% render '_plt-surface', scheme_id: section.settings.color_scheme %}>
+  <div {% render '_plt-surface', scheme_id: section.settings.color_scheme %}>
     <div class="page-width section-{{ section.id }}-padding">
       {%- if section.settings.title != blank -%}
         <h2 class="title inline-richtext h1">{{ section.settings.title }}</h2>
