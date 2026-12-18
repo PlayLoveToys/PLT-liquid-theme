@@ -3,7 +3,7 @@
 // position and alignment use DS layout primitives (plt-container, plt-measure-long) plus Tailwind utilities, without
 // section-rich-text.css. C80c: the heading block uses the DS five-size headline scale (U1), and color_scheme maps to a
 // DS section surface (_plt-surface). Partial migration: the caption keeps its Dawn text_style classes (no DS variant)
-// and the color-* class stays for Shopify gradients until C80k (EX-1).
+// C80kb retires the color-*/gradient classes (EX-1).
 //
 // Renders the real section (schema stripped) four times: full width, centered, with every block type (caption, rich
 // heading with an entity, text with a link, a list and a long URL, two buttons primary + outline); boxed (not full
@@ -188,7 +188,7 @@ export default async ({engine}) => {
     assert.match(
       flat,
       new RegExp(
-        `<div class="isolate${settings.full_width ? '' : ' plt-container'}"> <div class="color-${settings.color_scheme} gradient section-${id}-padding"\\s+data-plt-surface="${SURFACES[settings.color_scheme]}"[^>]*>\\s*>?\\s*<div class="plt-container flex flex-col ${position}"> <div class="flex w-full plt-measure-long flex-col gap-8 ${align} wrap-anywhere">`,
+        `<div class="isolate${settings.full_width ? '' : ' plt-container'}"> <div class="section-${id}-padding"\\s+data-plt-surface="${SURFACES[settings.color_scheme]}"[^>]*>\\s*>?\\s*<div class="plt-container flex flex-col ${position}"> <div class="flex w-full plt-measure-long flex-col gap-8 ${align} wrap-anywhere">`,
       ),
       `${id}: DS layout and surface`,
     );
@@ -273,7 +273,7 @@ export async function verify({root}) {
             const r = el.getBoundingClientRect();
             return {left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height};
           };
-          const surface = host.querySelector('.gradient');
+          const surface = host.querySelector('[data-plt-surface]');  // C80kb: no .gradient wrapper class
           const container = surface.querySelector(':scope > .plt-container');
           const column = container.firstElementChild;
           const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize);

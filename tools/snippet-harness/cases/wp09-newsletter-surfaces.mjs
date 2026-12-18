@@ -1,15 +1,15 @@
 // WP-09 (C80ga): sections/newsletter.liquid, sections/aa-newsletter.liquid and
 // sections/aa-email-signup.liquid map color_scheme to a DS section surface (data-plt-surface via
-// snippets/_plt-surface.liquid) on the color-* wrapper. The newsletter card is a light card, so it
+// snippets/_plt-surface.liquid). The newsletter card is a light card, so it
 // takes data-plt-surface="base" inside the section surface ("Section surfaces" in components.md).
-// The color-* classes stay for Shopify gradients until C80k (EX-1); schemas and assets/theme.css
+// C80kb retires the color-*/gradient wrapper classes (EX-1); schemas and assets/theme.css
 // are unchanged. The password page sections are covered by wp09-password-surfaces (C80gb).
 //
 // Renders the three real sections (schema stripped) with the scheme values of
 // config/settings_data.json. Static checks: schemas keep color_scheme, the approved mapping on every
 // wrapper and the customer form contract. Browser checks at 375 and 1440 px with the Shopify scheme
 // rules of layout/theme.liquid placed before theme.css: the DS surface wins over the scheme colours,
-// a Shopify gradient stays as background-image, the card keeps the page palette, text, fields,
+// C80kb paints no Shopify gradient on the wrapper, the card keeps the page palette, text, fields,
 // messages and the submit icon stay legible, no horizontal overflow.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -151,7 +151,7 @@ export default async ({engine}) => {
     for (const [scheme, surface] of SURFACES) {
       assert.match(
         await render(name, 'probe', scheme, 'default'),
-        new RegExp(`color-${scheme}[^>]*" data-plt-surface="${surface}"`),
+        new RegExp(`data-plt-surface="${surface}"`),  // C80kb: no color-* class on the wrapper
         `${name} color_scheme "${scheme}" -> ${surface}`,
       );
     }
@@ -251,11 +251,10 @@ export async function verify({root}) {
         const expected = probe[surfaceOf[scheme]];
         const painted = await style(wrapper);
 
-        // The DS surface wins over the scheme colours; a Shopify gradient stays on top of it.
+        // The DS surface wins over the scheme colours; C80kb paints no Shopify gradient.
         assert.equal(painted.color, expected.color, `${label}: surface ink`);
         assert.equal(painted.backgroundColor, expected.backgroundColor, `${label}: surface ground`);
-        if (scheme === GRADIENT) assert.match(painted.backgroundImage, /^linear-gradient/, `${label}: Shopify gradient kept`);
-        else assert.equal(painted.backgroundImage, 'none', `${label}: no background image`);
+        assert.equal(painted.backgroundImage, 'none', `${label}: no background image (C80kb)`);
 
         const heading = `#case-${id} h2`;
         const message = state === 'default' ? null : `#case-${id} [id^=Newsletter-${state === 'error' ? 'error' : 'success'}]`;
@@ -272,8 +271,8 @@ export async function verify({root}) {
           continue;
         }
 
-        // aa-*: text sits on the surface. A gradient has no single ground, so its ink is checked above.
-        if (scheme !== GRADIENT) {
+        // aa-*: text sits on the surface; its ink is checked above for every scheme.
+        {
           for (const sel of [heading, `#case-${id} .newsletter__subheading p`, message]) {
             if (sel) assert.ok((await contrast(sel)) >= 4.5, `${label}: legible ${sel}`);
           }
