@@ -1,0 +1,48 @@
+/**
+ * _theme-hreflang on products published in one market only. product.metafields.plt.markets
+ * lists the markets ("CA", "US"); alternates must not point to a domain where the product
+ * is not published (it returns 404 there). A blank or unknown value keeps both markets.
+ */
+import assert from 'node:assert/strict';
+
+export default async function build({engine}) {
+  const render = async (markets, host = 'playlovetoys.ca') => {
+    const metafields = markets === undefined ? {} : {plt: {markets: {value: markets}}};
+    const html = await engine.parseAndRender("{% render '_theme-hreflang', request: request, product: product %}", {
+      request: {page_type: 'product', host},
+      product: {handle: 'kiiroo-lumen', metafields},
+    });
+    return Object.fromEntries(
+      [...html.matchAll(/hreflang="([^"]*)"\s+href="([^"]*)"/g)].map((match) => [match[1], match[2]]),
+    );
+  };
+  const path = 'products/kiiroo-lumen';
+  const both = {
+    'x-default': `https://playlovetoys.com/${path}`,
+    'en-US': `https://playlovetoys.com/${path}`,
+    'es-US': `https://playlovetoys.com/es/${path}`,
+    'en-CA': `https://playlovetoys.ca/${path}`,
+    'fr-CA': `https://playlovetoys.ca/fr/${path}`,
+  };
+  const caOnly = {
+    'x-default': `https://playlovetoys.ca/${path}`,
+    'en-CA': `https://playlovetoys.ca/${path}`,
+    'fr-CA': `https://playlovetoys.ca/fr/${path}`,
+  };
+  const usOnly = {
+    'x-default': `https://playlovetoys.com/${path}`,
+    'en-US': `https://playlovetoys.com/${path}`,
+    'es-US': `https://playlovetoys.com/es/${path}`,
+  };
+
+  assert.deepEqual(await render(undefined), both);
+  assert.deepEqual(await render([]), both);
+  assert.deepEqual(await render(['MX']), both);
+  assert.deepEqual(await render(['CA', 'US']), both);
+  assert.deepEqual(await render(['CA']), caOnly);
+  assert.deepEqual(await render(['ca']), caOnly);
+  assert.deepEqual(await render(['US'], 'playlovetoys.com'), usOnly);
+  assert.deepEqual(await render('US'), usOnly);
+
+  return '<section class="case"><h3>Product market hreflang</h3><p>Head tags only; see assertions.</p></section>';
+}

@@ -8,6 +8,8 @@
   assign glossary_hreflang = false
   assign local_hreflang = false
   assign emit_hreflang = false
+  assign alt_skip_us = false
+  assign alt_skip_ca = false
 
   case page_type
     when 'index'
@@ -19,6 +21,19 @@
       assign emit_hreflang = true
       assign subfolder = 'products/'
       assign handle_url = product.handle
+      # A product can be published in one market only. Liquid cannot see the other
+      # market, so product.metafields.plt.markets (list of "CA" / "US") says where it
+      # is published. Alternates then point only to those domains, so Google gets no
+      # link to a 404. A blank or unknown value keeps both markets.
+      assign product_markets = product.metafields.plt.markets.value | join: ',' | upcase | remove: ' ' | split: ','
+      if product_markets contains 'US' or product_markets contains 'CA'
+        unless product_markets contains 'US'
+          assign alt_skip_us = true
+        endunless
+        unless product_markets contains 'CA'
+          assign alt_skip_ca = true
+        endunless
+      endif
 
     when 'collection'
       assign emit_hreflang = true
@@ -213,10 +228,16 @@
       assign ca_fr_url = 'https://playlovetoys.ca/fr/' | append: alt_path | append: page_suffix
     endif
   %}
-  <link rel="alternate" hreflang="x-default" href="{{ us_en_url }}">
-  <link rel="alternate" hreflang="en-US" href="{{ us_en_url }}">
-  <link rel="alternate" hreflang="es-US" href="{{ us_es_url }}">
-  <link rel="alternate" hreflang="en-CA" href="{{ ca_en_url }}">
-  <link rel="alternate" hreflang="fr-CA" href="{{ ca_fr_url }}">
+  {% if alt_skip_us %}
+    <link rel="alternate" hreflang="x-default" href="{{ ca_en_url }}">
+  {% else %}
+    <link rel="alternate" hreflang="x-default" href="{{ us_en_url }}">
+    <link rel="alternate" hreflang="en-US" href="{{ us_en_url }}">
+    <link rel="alternate" hreflang="es-US" href="{{ us_es_url }}">
+  {% endif %}
+  {% unless alt_skip_ca %}
+    <link rel="alternate" hreflang="en-CA" href="{{ ca_en_url }}">
+    <link rel="alternate" hreflang="fr-CA" href="{{ ca_fr_url }}">
+  {% endunless %}
 {% endif %}
 {% comment %}theme-check-enable RemoteAsset{% endcomment %}
