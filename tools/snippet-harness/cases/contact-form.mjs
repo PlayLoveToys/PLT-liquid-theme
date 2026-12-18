@@ -2,7 +2,7 @@
 // submit, d-alert success / error messages and a d-link to the invalid field, inside the DS narrow container; no
 // section-contact-form.css and no Dawn field / form__message / contact__ / svg-wrapper / visually-hidden markup.
 // C80b: color_scheme maps to a DS surface (_plt-surface), heading_size to the DS headline scale (U1), and the messages
-// sit on a nested base surface. Partial: the color-* class stays for Shopify gradients until C80k (EX-1).
+// sit on a nested base surface. C80kb: the Shopify color-*/gradient classes are retired (EX-1).
 //
 // Renders the real section (schema stripped): default with a heading, a logged-in customer with prefilled values
 // and no heading, a posted success and an email error. Static checks: schema unchanged; the Shopify contact form
@@ -189,11 +189,9 @@ export default async ({engine}) => {
   const renderWith = (settings) =>
     engine.parseAndRender(bare, {section: {id: 'probe', settings: {heading: 'Contact us', ...settings}}, form: {'posted_successfully?': false, errors: null}});
   for (const [scheme, surface] of [['scheme-1', 'muted'], ['scheme-2', 'base'], ['', 'base'], ['scheme-4', 'inverse']]) {
-    assert.match(
-      await renderWith({color_scheme: scheme}),
-      new RegExp(`<div class="color-${scheme} gradient"\\s+data-plt-surface="${surface}"`),
-      `color_scheme "${scheme}" → ${surface}`,
-    );
+    const html = await renderWith({color_scheme: scheme});
+    // C80kb: the wrapper carries no class attribute at all, only the DS surface.
+    assert.match(html, new RegExp(`<div\\s+data-plt-surface="${surface}"`), `color_scheme "${scheme}" → ${surface}`);
   }
   for (const [size, cls] of Object.entries(HEADLINES)) {
     assert.match(await renderWith({heading_size: size}), new RegExp(`<h2 class="${cls} m-0">\\s*Contact us`), `heading_size ${size} → ${cls}`);
@@ -301,7 +299,7 @@ export async function verify({root}) {
       assert.deepEqual(await style('#case-default label[for="ContactForm-name"]', ['color', 'fontWeight']), await style('#probe-label', ['color', 'fontWeight']), `${width}: DS label`);
       assert.deepEqual(await style('#case-errors #ContactForm-email-error', ['color']), await style('#probe-error', ['color']), `${width}: field error colour`);
 
-      // C80b: the DS surface wins over the Shopify scheme colours; a Shopify gradient stays on top of its surface.
+      // C80b/C80kb: the DS surface wins over the Shopify scheme colours; the wrapper paints no Shopify gradient.
       const ground = ['backgroundColor', 'backgroundImage', 'color'];
       const surface = (id) => `#case-${id} > div[data-plt-surface]`;
       const inverse = await style('#probe-inverse', ground);
@@ -309,8 +307,8 @@ export async function verify({root}) {
       assert.deepEqual(await style(surface('inverse'), ground), inverse, `${width}: scheme-4 on inverse`);
       assert.notEqual(inverse.backgroundColor, inverse.color, 'inverse ink differs from its ground');
       const gradient = await style(surface('gradient'), ground);
-      assert.match(gradient.backgroundImage, /^linear-gradient/, `${width}: Shopify gradient kept`);
-      assert.equal(gradient.color, inverse.color, `${width}: gradient text uses the inverse ink`);
+      assert.equal(gradient.backgroundImage, 'none', `${width}: C80kb, no Shopify gradient on the wrapper`);
+      assert.deepEqual(gradient, inverse, `${width}: gradient scheme renders exactly the inverse surface`);
       assert.equal((await style('#case-inverse .plt-container > h2', ['color'])).color, inverse.color, `${width}: heading ink on inverse`);
       const base = await style('#probe-base', ['backgroundColor', 'color']);
       for (const sel of ['#case-inverse .rounded-box', '#case-gradient .rounded-box']) {
