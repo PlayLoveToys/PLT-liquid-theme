@@ -43,8 +43,8 @@
           "settings": {
             "heading": "",
             "menu": "service-area",
-            "show_thumbnails": false,
-            "panel": true
+            "show_thumbnails": true,
+            "panel": false
           }
         },
         "link_list": {
