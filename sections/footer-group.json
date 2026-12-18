@@ -33,16 +33,7 @@
           "type": "link_list",
           "settings": {
             "heading": "",
-            "menu": "resources",
-            "show_thumbnails": true,
-            "panel": false
-          }
-        },
-        "service_area": {
-          "type": "link_list",
-          "settings": {
-            "heading": "",
-            "menu": "service-area",
+            "menu": "community-resources",
             "show_thumbnails": true,
             "panel": false
           }
@@ -61,7 +52,6 @@
         "brand_information_BAnPQg",
         "link_list_nypeRK",
         "resources",
-        "service_area",
         "link_list"
       ],
       "custom_css": [],
