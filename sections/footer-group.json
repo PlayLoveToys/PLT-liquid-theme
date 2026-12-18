@@ -25,7 +25,7 @@
           "settings": {
             "heading": "Main Collections",
             "menu": "footer-collections",
-            "show_thumbnails": false,
+            "show_thumbnails": true,
             "panel": false
           }
         },
@@ -34,7 +34,7 @@
           "settings": {
             "heading": "",
             "menu": "community-resources",
-            "show_thumbnails": false,
+            "show_thumbnails": true,
             "panel": false
           }
         },

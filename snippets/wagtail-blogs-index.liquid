@@ -1,0 +1,141 @@
+{% doc %}
+  Editorial blog index (/pages/blogs).
+  Renders all active Wagtail blogs and their articles from the page metafield
+  `custom.index_listings`, filtered by active language and country
+  (falling back to the other market in the same language when the current
+  market has no listings; never crossing languages).
+
+  @param {string} section_id - Section ID for unique DOM anchors
+{% enddoc %}
+{%- liquid
+  assign language = localization.language.iso_code | downcase | split: '-' | first
+  assign country = localization.country.iso_code | upcase
+  assign locale_key = language | append: '-' | append: country
+  assign all_listings = page.metafields.custom.index_listings.value
+  assign index = all_listings.locales[locale_key]
+  assign resolved_locale = locale_key
+
+  # Same-language, other-market fallback when the current market has no blogs.
+  # Never falls back across languages.
+  unless all_listings.version == 1 and index != blank and index.count > 0 and index.sections.size > 0
+    assign fallback_country = ''
+    if country == 'CA'
+      assign fallback_country = 'US'
+    elsif country == 'US'
+      assign fallback_country = 'CA'
+    endif
+    if fallback_country != blank
+      assign fallback_key = language | append: '-' | append: fallback_country
+      assign fallback_index = all_listings.locales[fallback_key]
+      if all_listings.version == 1 and fallback_index != blank and fallback_index.count > 0 and fallback_index.sections.size > 0
+        assign index = fallback_index
+        assign resolved_locale = fallback_key
+      endif
+    endif
+  endunless
+
+  assign root = routes.root_url
+  if root == '/'
+    assign root = ''
+  endif
+  assign heading = 'blogs_index.title' | t
+-%}
+
+<div
+  data-wagtail-index
+  data-min-chars="1"
+  data-no-results="{{ 'blogs_index.no_results' | t | escape }}"
+  data-blogs-locale="{{ locale_key | escape }}"
+  data-blogs-resolved-locale="{{ resolved_locale | escape }}"
+  class="plt-container plt-section-stack"
+>
+  {% render 'plt-section-header', title: heading, as: 'h1' %}
+
+  {%- if all_listings.version == 1 and index != blank and index.count > 0 and index.sections.size > 0 -%}
+    <p
+      class="theme-meta"
+      data-wagtail-index-count
+      data-count-label="{{ 'blogs_index.count' | t: count: '__COUNT__' | escape }}"
+      aria-live="polite"
+    >
+      {{ 'blogs_index.count' | t: count: index.count }}
+    </p>
+
+    <label class="flex flex-col gap-2 theme-label-bold">
+      {{ 'blogs_index.search' | t }}
+      <input
+        class="d-input w-full"
+        type="search"
+        aria-controls="blogs-list-{{ section_id | escape }}"
+      >
+    </label>
+
+    <nav aria-label="{{ 'blogs_index.navigation' | t | escape }}" class="plt-chip-pills">
+      {%- for group in index.sections -%}
+        {%- if group.items.size > 0 -%}
+          <a
+            class="d-badge theme-bordered d-badge-outline"
+            href="#blog-{{ section_id | escape }}-{{ forloop.index }}"
+          >
+            {{ group.label | default: group.key | escape }}
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+
+    <p data-wagtail-no-results hidden aria-live="polite"></p>
+
+    <div id="blogs-list-{{ section_id | escape }}" data-wagtail-index-list>
+      {%- for group in index.sections -%}
+        {%- if group.items.size > 0 -%}
+          {%- assign blog_url = root | append: '/blogs/' | append: group.key -%}
+          <section
+            id="blog-{{ section_id | escape }}-{{ forloop.index }}"
+            data-wagtail-section
+            class="mb-8 flex flex-col gap-4"
+            aria-labelledby="blog-heading-{{ section_id | escape }}-{{ forloop.index }}"
+          >
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h2
+                id="blog-heading-{{ section_id | escape }}-{{ forloop.index }}"
+                class="theme-headline-sm theme-headline-underline"
+              >
+                {{ group.label | default: group.key | escape }}
+              </h2>
+              <a class="d-link theme-meta" href="{{ blog_url | escape }}">
+                {{ 'blogs_index.view_blog' | t }}
+              </a>
+            </div>
+
+            <ul role="list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 list-none m-0 p-0">
+              {%- for item in group.items -%}
+                {%- if item.title != blank -%}
+                  {%- assign article_path = item.path | default: '' -%}
+                  {%- if article_path == blank and item.handle != blank -%}
+                    {%- assign article_path = '/blogs/' | append: group.key | append: '/' | append: item.handle -%}
+                  {%- endif -%}
+                  {%- assign article_url = root | append: article_path -%}
+                  <li class="m-0" data-item-title="{{ item.title | escape }}">
+                    <a
+                      class="d-card d-card-body theme-bordered bg-base-100 d-link d-link-hover h-full justify-between gap-2"
+                      href="{{ article_url | escape }}"
+                    >
+                      <span>{{ item.title | escape }}</span>
+                      {%- if item.published_at != blank -%}
+                        <time class="theme-meta" datetime="{{ item.published_at | escape }}">
+                          {{ item.published_at | date: format: 'abbreviated_date' }}
+                        </time>
+                      {%- endif -%}
+                    </a>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </section>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <p class="theme-body-lg" role="status">{{ 'blogs_index.empty' | t }}</p>
+  {%- endif -%}
+</div>

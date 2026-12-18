@@ -8,13 +8,39 @@
   assign index = entry.index.value
   assign entry_locale = entry.locale.value | downcase
   assign payload_locale = index.locale | downcase
+  assign index_locale = locale
+  # Same language, other market: glossary terms are written per language, not per
+  # country, so an empty market index (e.g. glossary-en-ca) shows the same-language
+  # index of the other market (glossary-en-us). Never falls back across languages.
+  unless entry_locale == locale and payload_locale == locale and index.version == 1 and index.count > 0
+    assign fallback_country = ''
+    if country == 'ca'
+      assign fallback_country = 'us'
+    elsif country == 'us'
+      assign fallback_country = 'ca'
+    endif
+    if fallback_country != blank
+      assign fallback_locale = language | append: '-' | append: fallback_country
+      assign fallback_handle = 'glossary-' | append: fallback_locale
+      assign fallback_entry = shop.metaobjects.root_page[fallback_handle]
+      assign fallback_index = fallback_entry.index.value
+      assign fallback_entry_locale = fallback_entry.locale.value | downcase
+      assign fallback_payload_locale = fallback_index.locale | downcase
+      if fallback_entry_locale == fallback_locale and fallback_payload_locale == fallback_locale and fallback_index.version == 1 and fallback_index.count > 0
+        assign index_locale = fallback_locale
+        assign index = fallback_index
+        assign entry_locale = fallback_entry_locale
+        assign payload_locale = fallback_payload_locale
+      endif
+    endif
+  endunless
   assign prefix = routes.root_url
   assign prefix_size = prefix.size
 %}
 <div data-wagtail-index data-min-chars="1" data-no-results="{{ 'glossary_index.no_results' | t | escape }}" data-glossary-locale="{{ locale | escape }}" class="plt-container plt-section-stack">
   {% assign heading = 'glossary_index.title' | t %}
   {% render 'plt-section-header', title: heading, as: 'h1' %}
-  {% if entry_locale == locale and payload_locale == locale and index.version == 1 and index.count > 0 %}
+  {% if entry_locale == index_locale and payload_locale == index_locale and index.version == 1 and index.count > 0 %}
     <p class="theme-meta" data-wagtail-index-count data-count-label="{{ 'glossary_index.count' | t: count: '__COUNT__' | escape }}" aria-live="polite">{{ 'glossary_index.count' | t: count: index.count }}</p>
     <label class="flex flex-col gap-2 theme-label-bold">
       {{ 'glossary_index.search' | t }}
