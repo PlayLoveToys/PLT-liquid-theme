@@ -149,6 +149,7 @@
     </section>
   {%- endif -%}
 
+  {%- if section.settings.show_values -%}
   <section class="plt-trust-bar">
     <h2 class="theme-headline-lg">{{ 'local_page.values_heading' | t }}</h2>
     <ul class="plt-trust-bar__list">
@@ -166,6 +167,7 @@
       </li>
     </ul>
   </section>
+  {%- endif -%}
 
   {%- if loc.map_title.value != blank or loc.map_content.value != blank or section.settings.show_map -%}
     <section class="flex flex-col gap-6">
@@ -299,6 +301,13 @@
       "max": 12,
       "step": 4,
       "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "show_values",
+      "label": "Show values",
+      "info": "Turn off when the template shows its own values section.",
+      "default": true
     },
     {
       "type": "checkbox",

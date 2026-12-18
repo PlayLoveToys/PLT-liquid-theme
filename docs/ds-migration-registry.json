@@ -32,6 +32,7 @@
         "templates/404.json",
         "templates/index.json",
         "templates/list-collections.json",
+        "templates/metaobject/local_page.json",
         "templates/metaobject/location_page.json",
         "templates/metaobject/region.json"
       ],
@@ -311,6 +312,7 @@
         "templates/collection.sanity-content-collection.json",
         "templates/index.json",
         "templates/list-collections.json",
+        "templates/metaobject/local_page.json",
         "templates/metaobject/location_page.json",
         "templates/metaobject/region.json",
         "templates/page.json",
@@ -350,6 +352,7 @@
         "templates/index.json",
         "templates/list-collections.json",
         "templates/metaobject/glossary_term.json",
+        "templates/metaobject/local_page.json",
         "templates/metaobject/location_page.json",
         "templates/metaobject/region.json",
         "templates/metaobject/seo_collection.json",
