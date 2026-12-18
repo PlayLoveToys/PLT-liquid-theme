@@ -89,8 +89,8 @@ export default async ({engine}) => {
     const tag = wrapperTag(await render(scheme));
     assert.match(tag, new RegExp(`class=\"page-width section section--[\\w-]+\"\\s+data-plt-surface=\"${surface}\"`), `color_scheme "${scheme}" -> ${surface}`);
     assert.doesNotMatch(tag, /color-/, `"${scheme}": no color-* class (C80kb)`);
-    assert.equal(tag.match(/\\sstyle=\"/g).length, 1, `"${scheme}": one style attribute`);
-    assert.doesNotMatch(tag, /background-image: var\\(--gradient-background\\)/, `"${scheme}": no gradient in style (C80kb)`);
+    assert.equal(tag.match(/\sstyle="/g).length, 1, `"${scheme}": one style attribute`);
+    assert.doesNotMatch(tag, /background-image: var\(--gradient-background\)/, `"${scheme}": no gradient in style (C80kb)`);
   }
 
   // Shopify returns a color_scheme object whose string form is the id.

@@ -290,9 +290,10 @@ export async function verify({root}) {
         for (const [sel, scheme] of [[header, v.header], [footer, v.footer], ...(boxed && !overPhoto ? [[box, v.banner]] : [])]) {
           const painted = await styleOf(page, sel);
           const expected = await styleOf(page, `#probe-${SURFACES[scheme]}`);
-          // Dawn (section-image-banner.css) clears a scheme-1 box under the photo on small screens.
-          const cleared = sel === box && scheme === 'scheme-1' && width < 750;
-          assert.equal(painted.backgroundColor, cleared ? 'rgba(0, 0, 0, 0)' : expected.backgroundColor, `${label}: ${sel} ground`);
+          // C80kb: the box carries no color-* class, so the Dawn rule that cleared a scheme-1 box
+          // on small screens (section-image-banner.css) no longer matches; the DS surface ground wins
+          // at every viewport. Over-photo copy stays white via the .banner__box rule.
+          assert.equal(painted.backgroundColor, expected.backgroundColor, `${label}: ${sel} ground`);
           assert.equal(painted.color, expected.color, `${label}: ${sel} ink`);
           assert.equal(painted.backgroundImage, 'none', `${label}: ${sel} no background image (C80kb)`);
         }
