@@ -66,50 +66,14 @@
   {%- endif -%}
 
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
-  <div class="page-width">
-    <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
-      <div class="grid__item product__media-wrapper">
-        {%- liquid
-          case section.settings.media_size
-            when 'large'
-              assign gallery_vw = 65
-            when 'small'
-              assign gallery_vw = 45
-            else
-              assign gallery_vw = 55
-          endcase
-          assign gallery_columns = 1
-          if section.settings.gallery_layout == 'columns'
-            assign gallery_columns = 2
-          endif
-          assign gallery_mobile_columns = 1
-          if section.settings.mobile_thumbnails == 'columns'
-            assign gallery_mobile_columns = 2
-          endif
-          assign gallery_sizes = '(min-width: 990px) calc((' | append: gallery_vw | append: 'vw - 10rem) / ' | append: gallery_columns | append: '), (min-width: 750px) calc((100vw - 11.5rem) / ' | append: gallery_columns | append: '), calc((100vw - 4rem) / ' | append: gallery_mobile_columns | append: ')'
-          assign gallery_id = 'ProductGallery-' | append: section.id
-        -%}
-        {% render 'product-gallery',
-          product: product,
-          variant_images: variant_images,
-          hide_variants: section.settings.hide_variants,
-          image_zoom: section.settings.image_zoom,
-          loop: section.settings.enable_video_looping,
-          sizes: gallery_sizes,
-          gallery_id: gallery_id,
-          layout: section.settings.gallery_layout,
-          mobile_layout: section.settings.mobile_thumbnails
-        %}
-      </div>
-      <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-        <section
-          id="ProductInfo-{{ section.id }}"
-          class="product__info-container{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
-        >
-          {%- assign product_form_id = 'product-form-' | append: section.id -%}
-
-          {%- for block in section.blocks -%}
-            {%- case block.type -%}
+  {%- assign product_form_id = 'product-form-' | append: section.id -%}
+  {%- assign hero_blocks_html = '' -%}
+  {%- assign description_blocks_html = '' -%}
+  {%- assign extra_blocks_html = '' -%}
+  {%- assign seen_buy_buttons = false -%}
+  {%- for block in section.blocks -%}
+    {%- capture block_html -%}
+      {%- case block.type -%}
               {%- when '@app' -%}
                 {% render block %}
               {%- when 'text' -%}
@@ -510,8 +474,65 @@
                 </product-recommendations>
               {%- when 'icon-with-text' -%}
                 {% render 'icon-with-text', block: block %}
-            {%- endcase -%}
-          {%- endfor -%}
+      {%- endcase -%}
+    {%- endcapture -%}
+    {%- liquid
+      if block.type == 'description'
+        assign description_blocks_html = description_blocks_html | append: block_html
+      elsif block.type == 'share' or block.type == 'collapsible_tab' or block.type == 'complementary' or block.type == 'popup' or block.type == 'icon-with-text'
+        assign extra_blocks_html = extra_blocks_html | append: block_html
+      elsif block.type == '@app' and seen_buy_buttons
+        assign extra_blocks_html = extra_blocks_html | append: block_html
+      else
+        assign hero_blocks_html = hero_blocks_html | append: block_html
+        if block.type == 'buy_buttons'
+          assign seen_buy_buttons = true
+        endif
+      endif
+    -%}
+  {%- endfor -%}
+
+  <div class="page-width">
+    <div class="product product-hero product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
+      <div class="grid__item product__media-wrapper">
+        {%- liquid
+          case section.settings.media_size
+            when 'large'
+              assign gallery_vw = 65
+            when 'small'
+              assign gallery_vw = 45
+            else
+              assign gallery_vw = 55
+          endcase
+          assign gallery_columns = 1
+          if section.settings.gallery_layout == 'columns'
+            assign gallery_columns = 2
+          endif
+          assign gallery_mobile_columns = 1
+          if section.settings.mobile_thumbnails == 'columns'
+            assign gallery_mobile_columns = 2
+          endif
+          assign gallery_sizes = '(min-width: 990px) calc((' | append: gallery_vw | append: 'vw - 10rem) / ' | append: gallery_columns | append: '), (min-width: 750px) calc((100vw - 11.5rem) / ' | append: gallery_columns | append: '), calc((100vw - 4rem) / ' | append: gallery_mobile_columns | append: ')'
+          assign gallery_id = 'ProductGallery-' | append: section.id
+        -%}
+        {% render 'product-gallery',
+          product: product,
+          variant_images: variant_images,
+          hide_variants: section.settings.hide_variants,
+          image_zoom: section.settings.image_zoom,
+          loop: section.settings.enable_video_looping,
+          sizes: gallery_sizes,
+          gallery_id: gallery_id,
+          layout: section.settings.gallery_layout,
+          mobile_layout: section.settings.mobile_thumbnails
+        %}
+      </div>
+      <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        <section
+          id="ProductInfo-{{ section.id }}"
+          class="product__info-container{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
+        >
+          {{ hero_blocks_html }}
           <a href="{{ product.url }}" class="link product__view-details animate-arrow">
             {{ 'products.product.view_full_details' | t }}
             {{- 'icon-arrow.svg' | inline_asset_content -}}
@@ -519,6 +540,18 @@
         </section>
       </div>
     </div>
+
+    {%- if description_blocks_html != blank -%}
+      <div class="product__description-row mt-8">
+        {{ description_blocks_html }}
+      </div>
+    {%- endif -%}
+
+    {%- if extra_blocks_html != blank -%}
+      <div class="product__extra-row mt-8 flex flex-col gap-6">
+        {{ extra_blocks_html }}
+      </div>
+    {%- endif -%}
 
     {% assign popups = section.blocks | where: 'type', 'popup' %}
     {%- for block in popups -%}
