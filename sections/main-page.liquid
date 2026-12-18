@@ -20,6 +20,11 @@
 {% if page.handle == 'glossary' %}
   {% render 'wagtail-glossary-index', section_id: section.id %}
   <script src="{{ 'wagtail-root-index.js' | asset_url }}" defer></script>
+{% elsif page.handle == 'blogs' %}
+  <div class="section-{{ section.id }}-padding">
+    {% render 'wagtail-blogs-index', section_id: section.id %}
+  </div>
+  <script src="{{ 'wagtail-root-index.js' | asset_url }}" defer></script>
 {% else %}
 <div class="plt-container plt-container--narrow plt-section-stack section-{{ section.id }}-padding">
   {%- render 'plt-section-header', title: page.title, as: 'h1' -%}

@@ -49,6 +49,15 @@
     "empty": "No glossary terms are available for this language and country.",
     "no_results": "No matching terms."
   },
+  "blogs_index": {
+    "title": "Blogs",
+    "search": "Search articles",
+    "navigation": "Browse blogs",
+    "count": "{{ count }} articles",
+    "view_blog": "View blog",
+    "empty": "No blogs or articles are available for this language and country.",
+    "no_results": "No matching articles."
+  },
   "general": {
     "password_page": {
       "login_form_heading": "Enter store using password:",

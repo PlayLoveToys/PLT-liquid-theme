@@ -17,8 +17,34 @@
   assign index = entry.index.value
   assign entry_locale = entry.locale.value | downcase
   assign payload_locale = index.locale | downcase
+  assign index_locale = locale
+  # Same language, other market: glossary terms are written per language, not per
+  # country, so an empty market index (e.g. glossary-en-ca) shows the same-language
+  # index of the other market (glossary-en-us). Never falls back across languages.
+  unless entry_locale == locale and payload_locale == locale and index.version == 1 and index.count > 0
+    assign fallback_country = ''
+    if country == 'ca'
+      assign fallback_country = 'us'
+    elsif country == 'us'
+      assign fallback_country = 'ca'
+    endif
+    if fallback_country != blank
+      assign fallback_locale = language | append: '-' | append: fallback_country
+      assign fallback_handle = 'glossary-' | append: fallback_locale
+      assign fallback_entry = shop.metaobjects.root_page[fallback_handle]
+      assign fallback_index = fallback_entry.index.value
+      assign fallback_entry_locale = fallback_entry.locale.value | downcase
+      assign fallback_payload_locale = fallback_index.locale | downcase
+      if fallback_entry_locale == fallback_locale and fallback_payload_locale == fallback_locale and fallback_index.version == 1 and fallback_index.count > 0
+        assign index_locale = fallback_locale
+        assign index = fallback_index
+        assign entry_locale = fallback_entry_locale
+        assign payload_locale = fallback_payload_locale
+      endif
+    endif
+  endunless
   assign has_index = false
-  if entry_locale == locale and payload_locale == locale and index.version == 1 and index.count > 0
+  if entry_locale == index_locale and payload_locale == index_locale and index.version == 1 and index.count > 0
     assign has_index = true
   endif
 %}
