@@ -24,7 +24,9 @@
       # A product can be published in one market only. Liquid cannot see the other
       # market, so product.metafields.plt.markets (list of "CA" / "US") says where it
       # is published. Alternates then point only to those domains, so Google gets no
-      # link to a 404. A blank or unknown value keeps both markets.
+      # link to a 404. With no usable value, the only market known to have the product
+      # is the one serving this page (it rendered, so it is published here): emit only
+      # that market. An unknown host (theme preview) keeps both.
       assign product_markets = product.metafields.plt.markets.value | join: ',' | upcase | remove: ' ' | split: ','
       if product_markets contains 'US' or product_markets contains 'CA'
         unless product_markets contains 'US'
@@ -33,6 +35,10 @@
         unless product_markets contains 'CA'
           assign alt_skip_ca = true
         endunless
+      elsif request.host == 'playlovetoys.ca'
+        assign alt_skip_us = true
+      elsif request.host == 'playlovetoys.com'
+        assign alt_skip_ca = true
       endif
 
     when 'collection'

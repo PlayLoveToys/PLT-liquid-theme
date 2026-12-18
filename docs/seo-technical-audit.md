@@ -31,7 +31,7 @@ Varias pruebas se hicieron sobre muestras; la evidencia indica cuándo.
 | US-02 | P0 | Cada ciudad de EE. UU. tiene 4 URLs indexables en .com: las entradas `en-us-` y `es-us-` se sirven en `/` y en `/es` | Mismo arreglo: hreflang emparejado y `local-page-locale-guard` (noindex y redirección) |
 | INT-02 | P1 | `?page=2` de colecciones tiene canónica propia, pero hreflang a la página 1 (sigue el 16 dic) | Arreglo en `agent/ops-hreflang-us-locations`: hreflang con `?page=N` |
 | IDX-07 | P0 | 404 en URLs con tráfico (detalle abajo) | Crear redirecciones |
-| IDX-08 | P0 | Productos publicados en un solo mercado: el hreflang enlaza al otro dominio, donde dan 404 (muestra del 17 dic: 25 de .ca y 20 de .com, todos con alternates en 404; unos 1,800 productos activos están en un solo mercado) | `agent/ops-hreflang-product-markets`: el hreflang de producto lee `product.metafields.plt.markets` (`CA`, `US`). Falta llenar ese metafield en Shopify; sin valor se mantienen los dos mercados |
+| IDX-08 | P0 | Productos publicados en un solo mercado: el hreflang enlazaba al otro dominio, donde dan 404 (muestra del 17 dic: 25 de .ca y 20 de .com, todos con alternates en 404; unos 1,800 productos activos están en un solo mercado) | `_theme-hreflang` lee `product.metafields.plt.markets` (`CA`, `US`), PR #354. Sin valor solo emite el mercado del dominio que sirve la página (`agent/ops-hreflang-product-current-market`). Pendiente: sincronizar los mercados desde el backend para recuperar el enlace cruzado de los productos que están en los dos |
 | SCH-01 | P1 | Product sin `shippingDetails` ni `hasMerchantReturnPolicy` (producto fr-CA) | Añadir al schema o configurar en Merchant Center |
 
 ### URLs rotas (IDX-07)
