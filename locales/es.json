@@ -49,6 +49,15 @@
     "empty": "No hay términos disponibles para este idioma y país.",
     "no_results": "No se encontraron términos."
   },
+  "blogs_index": {
+    "title": "Blogs",
+    "search": "Buscar artículos",
+    "navigation": "Explorar blogs",
+    "count": "{{ count }} artículos",
+    "view_blog": "Ver blog",
+    "empty": "No hay blogs ni artículos disponibles para este idioma y país.",
+    "no_results": "No se encontraron artículos."
+  },
   "general": {
     "password_page": {
       "login_form_heading": "Entrar a la tienda usando contraseña:",
