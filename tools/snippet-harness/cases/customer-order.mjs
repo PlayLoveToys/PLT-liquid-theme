@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 
 const CASE = 'customer-order';
 
@@ -292,6 +293,8 @@ export default async ({engine}) => {
 };
 
 export async function verify({root}) {
+  // R31: the Dawn customer sheet is retired — the file is gone and nothing references it.
+  assertRetiredAsset(root, 'customer.css');
   const {chromium} = await import('playwright');
   const browser = await chromium.launch({headless: true});
   try {
