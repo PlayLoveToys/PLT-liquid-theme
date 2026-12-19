@@ -4,7 +4,7 @@
   form__message / contact__ markup. The Shopify contact form (id ContactForm), field names, ids, autocomplete,
   pattern, customer prefill and the aria-invalid / aria-describedby wiring are unchanged. C80b: color_scheme maps to a
   DS surface (_plt-surface), messages sit on a nested base surface, and heading_size uses the DS headline scale (U1).
-  Partial: the color-* class stays for Shopify gradients until C80k. The padding settings stay as section glue.
+  C80kb retires the Shopify color-*/gradient classes. The padding settings stay as section glue.
 {%- endcomment -%}
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -34,7 +34,7 @@
       assign heading_class = 'theme-headline-lg'
   endcase
 -%}
-<div class="color-{{ section.settings.color_scheme }} gradient" {% render '_plt-surface', scheme_id: section.settings.color_scheme %}>
+<div {% render '_plt-surface', scheme_id: section.settings.color_scheme %}>
   <div class="plt-container plt-container--narrow plt-section-stack section-{{ section.id }}-padding">
     {%- if section.settings.heading != blank -%}
       <h2 class="{{ heading_class }} m-0">

@@ -178,11 +178,9 @@ export default async ({engine}) => {
     for (const [name, renderSection] of Object.entries(render)) {
       const id = `${name}-${surface}`;
       const html = await renderSection(id, scheme);
-      assert.match(
-        html,
-        new RegExp(`color-${scheme}[^"]*gradient[^"]*"\\s+data-plt-surface="${surface}"`),
-        `${id}: section surface`,
-      );
+      // C80kb: the section wrapper carries the DS surface and no color-*/gradient class.
+      assert.match(html, new RegExp(`data-plt-surface="${surface}"`), `${id}: section surface`);
+      assert.doesNotMatch(html, new RegExp(`color-${scheme}`), `${id}: no color-* class (C80kb)`);
       if (name !== 'banner') {
         const cards = html.match(/<article\b[^>]*>/g) ?? [];
         assert.equal(cards.length, PRODUCTS.length, `${id}: cards`);
