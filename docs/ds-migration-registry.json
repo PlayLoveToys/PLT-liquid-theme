@@ -1158,6 +1158,33 @@
       "note": "C71 (2026-12-07): address book on DS form controls in the DS narrow container; schema unchanged; the padding {% style %} stays as section glue; assets/customer.js unchanged. customer.css, the Dawn floating labels (placeholder + label after the input), the select wrapper with icon-caret.svg and the field / select / svg-wrapper classes are gone; labels sit above the fields and the forms stack in one column (Dawn put first and last name side by side from 750 px). The customer.css rule that hides a form while its toggle is aria-expanded=\"false\" is kept with the Tailwind peer-not-aria-expanded:hidden variant (the hidden utility cannot be used: Dawn base.css .hidden is display: none !important), so the toggle buttons are the peer and precede their form as siblings; each saved address is a d-card theme-bordered whose body wraps (address full width, Edit / Delete inline, form full width) and sets text-base (d-card-body is .875rem, ~8.75 px under the Dawn root scale). Shopify's set_as_default_checkbox markup cannot take a class, so it stays a native checkbox tinted with accent-primary. The province containers keep the inline style=\"display: none\" that CountryProvinceSelector toggles. Dawn showed no form errors on this page and neither does this one. Guarded in check-no-legacy. Not verified: Shopify Preview (C01), Shopify's real CountryProvinceSelector (stubbed with the same show / hide contract), real orders and addresses, and the Shopify set_as_default_checkbox markup."
     },
     {
+      "id": "main-order",
+      "source": "sections/main-order.liquid",
+      "status": "migrated",
+      "work_package": "WP-09",
+      "design_system": {
+        "theme": "playlovetoys",
+        "components": [
+          "SectionHeader anatomy (plt-section-header, h1 theme-headline-lg plt-section-header__title; h2 theme-headline-sm for the order title and the address blocks)",
+          "Table (daisyUI d-table with border-collapse and text-sm, inside overflow-x-auto; no DS Table contract in components.md)",
+          "d-link links (return to account, line item, shipment tracking, /uploads/ property)",
+          "layout primitives (plt-container plt-section-stack, two-column addresses with lg:flex-row) and Tailwind utilities"
+        ]
+      },
+      "legacy_dependencies": [
+        "assets/component-price.css for .regular-price / .unit-price (snippets/unit-price.liquid); the search template also still loads it for the Dawn predictive search",
+        "assets/icon-discount.svg inline in the discount rows (utility sizing instead of svg-wrapper)"
+      ],
+      "consumers": [
+        "templates/customers/order.json"
+      ],
+      "evidence": {
+        "functional_tests": "customer-order harness (C73): renders the real section with fixtures for a full order (sale prices, unit price, line and cart discounts, fulfillment with tracking, properties incl. _-prefixed skip and /uploads/ link, duties) and a cancelled order with refund; Dawn base.css in the legacy layer, the Dawn root scale and the EX-4 floors; component-price.css loaded unlayered as the section loads it. Static: schema unchanged (padding_top / padding_bottom only); customer.css gone, component-price.css kept; table ids (ColumnProduct/Sku/Price/Quantity/Total, Row<line_item.key>, RowSubtotal/RowDiscount/RowShipping/RowTax/RowDuties/RowTotalRefund/RowTotal), headers, roles, data-label and the sr-only caption kept; d-link on line-item / tracking / upload links; no svg-wrapper or visually-hidden classes. Browser at 375 and 1440 px: DS table, headline and link styles equal DS probes, border-collapse on the table, th/td/link text >= 14 px, the table scrolls inside its overflow-x-auto wrapper on phones, addresses stacked at 375 px and side by side at 1440 px, no horizontal page overflow, no page errors. Shopify Preview pending (C01)",
+        "preview_verified": false
+      },
+      "note": "C73 (2026-12-19): order page on DS primitives in the DS page container; schema unchanged; the padding {% style %} stays as section glue. customer.css (754 lines) is no longer loaded anywhere: the next R-n deletes it via inventory:ds (no literal reference, zero consumers) + RETIRED_ASSET_FILENAMES. component-price.css stays for .regular-price / .unit-price. The discount icon keeps the legacy svg-wrapper class (base.css .svg-wrapper>svg sizes it) plus size-4; the harness measures the rendered svg fills its box. Visible change on phones: the details table scrolls horizontally inside its overflow-x-auto wrapper instead of Dawn's stacked label/value cards (data-label kept) — same decision as C71 in main-account. Guarded in check-no-legacy. Not verified: Shopify Preview (C01), real orders exercising every tfoot row combination."
+    },
+    {
       "id": "product-description",
       "source": "snippets/product-description.liquid",
       "status": "partial",
