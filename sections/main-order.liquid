@@ -1,5 +1,13 @@
+{%- comment -%}
+  WP-09 (C73): customer order page on DS primitives. SectionHeader anatomy (h1 theme-headline-lg), return link as a
+  d-link, order title as h2 theme-headline-sm, the details table as a daisyUI d-table (border-collapse, text-sm)
+  inside an overflow-x-auto wrapper, product / tracking links as d-link, addresses in a two-column flex on desktop;
+  no Dawn customer sheet or hidden-text utility markup; the discount icon keeps svg-wrapper (base.css sizes the svg) plus
+  size-4. component-price.css stays loaded for .regular-price /
+  .unit-price (the unit-price snippet). Shopify contracts kept: table ids (Column*/Row*), headers, roles, data-label,
+  line-item and tracking URLs, format_address output, schema unchanged; the padding {% style %} stays as section glue.
+{%- endcomment -%}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
-{{ 'customer.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -15,34 +23,34 @@
   }
 {%- endstyle -%}
 
-<div class="customer order section-{{ section.id }}-padding">
-  <div>
-    <h1 class="customer__title">{{ 'customer.account.title' | t }}</h1>
-    <a href="{{ routes.account_url }}">{{ 'customer.account.return' | t }}</a>
-  </div>
+<div class="plt-container plt-section-stack section-{{ section.id }}-padding">
+  <header class="plt-section-header">
+    <h1 class="theme-headline-lg plt-section-header__title">{{ 'customer.account.title' | t }}</h1>
+  </header>
+  <a href="{{ routes.account_url }}" class="d-link text-sm self-start">{{ 'customer.account.return' | t }}</a>
 
-  <div>
-    <div>
-      <h2>{{ 'customer.order.title' | t: name: order.name }}</h2>
-      {%- assign order_date = order.created_at | time_tag: format: 'date_at_time' -%}
-      <p>{{ 'customer.order.date_html' | t: date: order_date }}</p>
-      {%- if order.cancelled -%}
-        {%- assign cancelled_at = order.cancelled_at | time_tag: format: 'date_at_time' -%}
-        <p>{{ 'customer.order.cancelled_html' | t: date: cancelled_at }}</p>
-        <p>{{ 'customer.order.cancelled_reason' | t: reason: order.cancel_reason_label }}</p>
-      {%- endif -%}
+  <div class="flex flex-col gap-4">
+    <h2 class="theme-headline-sm m-0">{{ 'customer.order.title' | t: name: order.name }}</h2>
+    {%- assign order_date = order.created_at | time_tag: format: 'date_at_time' -%}
+    <p class="text-base m-0">{{ 'customer.order.date_html' | t: date: order_date }}</p>
+    {%- if order.cancelled -%}
+      {%- assign cancelled_at = order.cancelled_at | time_tag: format: 'date_at_time' -%}
+      <p class="text-base m-0">{{ 'customer.order.cancelled_html' | t: date: cancelled_at }}</p>
+      <p class="text-base m-0">{{ 'customer.order.cancelled_reason' | t: reason: order.cancel_reason_label }}</p>
+    {%- endif -%}
 
-      <table role="table" class="order-details">
-        <caption class="visually-hidden">
+    <div class="overflow-x-auto">
+      <table role="table" class="d-table border-collapse text-sm">
+        <caption class="sr-only">
           {{ 'customer.order.title' | t: name: order.name }}
         </caption>
         <thead role="rowgroup">
           <tr role="row">
-            <th id="ColumnProduct" scope="col" role="columnheader">{{ 'customer.order.product' | t }}</th>
-            <th id="ColumnSku" scope="col" role="columnheader">{{ 'customer.order.sku' | t }}</th>
-            <th id="ColumnPrice" scope="col" role="columnheader">{{ 'customer.order.price' | t }}</th>
-            <th id="ColumnQuantity" scope="col" role="columnheader">{{ 'customer.order.quantity' | t }}</th>
-            <th id="ColumnTotal" scope="col" role="columnheader">{{ 'customer.order.total' | t }}</th>
+            <th id="ColumnProduct" scope="col" role="columnheader" class="text-start">{{ 'customer.order.product' | t }}</th>
+            <th id="ColumnSku" scope="col" role="columnheader" class="text-start">{{ 'customer.order.sku' | t }}</th>
+            <th id="ColumnPrice" scope="col" role="columnheader" class="text-end">{{ 'customer.order.price' | t }}</th>
+            <th id="ColumnQuantity" scope="col" role="columnheader" class="text-end">{{ 'customer.order.quantity' | t }}</th>
+            <th id="ColumnTotal" scope="col" role="columnheader" class="text-end">{{ 'customer.order.total' | t }}</th>
           </tr>
         </thead>
         <tbody role="rowgroup">
@@ -57,13 +65,13 @@
               >
                 <div>
                   {%- if line_item.url != blank -%}
-                    <a href="{{ line_item.url }}">{{ line_item.title | escape }}</a>
+                    <a href="{{ line_item.url }}" class="d-link">{{ line_item.title | escape }}</a>
                   {%- else -%}
-                    <p>{{ line_item.title | escape }}</p>
+                    <p class="m-0">{{ line_item.title | escape }}</p>
                   {%- endif -%}
                   {%- assign property_size = line_item.properties | size -%}
                   {%- unless line_item.selling_plan_allocation == null and property_size == 0 -%}
-                    <div class="properties">
+                    <div class="mt-1 flex flex-wrap gap-x-2 text-sm">
                       {%- unless line_item.product.has_only_default_variant -%}
                         <span>
                           {{ line_item.variant.title | escape }}
@@ -81,7 +89,7 @@
                             <span>{{ property.first }}:</span>
                             <span>
                               {%- if property.last contains '/uploads/' -%}
-                                <a href="{{ property.last }}">{{ property.last | split: '/' | last }}</a>
+                                <a href="{{ property.last }}" class="d-link">{{ property.last | split: '/' | last }}</a>
                               {%- else -%}
                                 {{ property.last }}
                               {%- endif -%}
@@ -93,10 +101,10 @@
                   {%- endunless -%}
 
                   {%- if line_item.line_level_discount_allocations != blank -%}
-                    <ul role="list" aria-label="{{ 'customer.order.discount' | t }}">
+                    <ul role="list" aria-label="{{ 'customer.order.discount' | t }}" class="mt-1 flex flex-col gap-1 text-sm">
                       {%- for discount_allocation in line_item.line_level_discount_allocations -%}
                         <li>
-                          <span class="svg-wrapper">
+                          <span class="svg-wrapper size-4 align-middle me-1" aria-hidden="true">
                             {{- 'icon-discount.svg' | inline_asset_content -}}
                           </span>
                           {{- discount_allocation.discount_application.title | escape }} (-
@@ -108,12 +116,12 @@
                   {%- endif -%}
 
                   {%- if line_item.fulfillment -%}
-                    <div class="fulfillment">
+                    <div class="mt-1 flex flex-col gap-1 text-sm">
                       {%- assign created_at = line_item.fulfillment.created_at | time_tag: format: 'date' -%}
                       <span>{{ 'customer.order.fulfilled_at_html' | t: date: created_at }}</span>
 
                       {%- if line_item.fulfillment.tracking_url -%}
-                        <a href="{{ line_item.fulfillment.tracking_url }}">
+                        <a href="{{ line_item.fulfillment.tracking_url }}" class="d-link self-start">
                           {{ 'customer.order.track_shipment' | t }}
                         </a>
                       {%- endif -%}
@@ -137,36 +145,37 @@
               <td
                 headers="Row{{ line_item.key }} ColumnPrice"
                 role="cell"
+                class="text-end whitespace-nowrap"
                 data-label="{{ 'customer.order.price' | t }}"
               >
                 {%- if line_item.original_price != line_item.final_price or line_item.unit_price_measurement -%}
                   <dl>
                     {%- if line_item.original_price != line_item.final_price -%}
                       <dt>
-                        <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+                        <span class="sr-only">{{ 'products.product.price.regular_price' | t }}</span>
                       </dt>
-                      <dd class="regular-price">
+                      <dd class="regular-price m-0">
                         <s>{{ line_item.original_price | money }}</s>
                       </dd>
                       <dt>
-                        <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+                        <span class="sr-only">{{ 'products.product.price.sale_price' | t }}</span>
                       </dt>
-                      <dd>
+                      <dd class="m-0">
                         <span>{{ line_item.final_price | money }}</span>
                       </dd>
                     {%- else -%}
                       <dt>
-                        <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+                        <span class="sr-only">{{ 'products.product.price.regular_price' | t }}</span>
                       </dt>
-                      <dd>
+                      <dd class="m-0">
                         {{ line_item.original_price | money }}
                       </dd>
                     {%- endif -%}
                     {%- if line_item.unit_price_measurement -%}
                       <dt>
-                        <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
+                        <span class="sr-only">{{ 'products.product.price.unit_price' | t }}</span>
                       </dt>
-                      <dd class="unit-price">
+                      <dd class="unit-price m-0">
                         {% render 'unit-price',
                           price: line_item.unit_price,
                           measurement: line_item.unit_price_measurement,
@@ -182,6 +191,7 @@
               <td
                 headers="Row{{ line_item.key }} ColumnQuantity"
                 role="cell"
+                class="text-end"
                 data-label="{{ 'customer.order.quantity' | t }}"
               >
                 {{ line_item.quantity }}
@@ -189,20 +199,21 @@
               <td
                 headers="Row{{ line_item.key }} ColumnTotal"
                 role="cell"
+                class="text-end whitespace-nowrap"
                 data-label="{{ 'customer.order.total' | t }}"
               >
                 {%- if line_item.original_line_price != line_item.final_line_price -%}
                   <dl>
                     <dt>
-                      <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+                      <span class="sr-only">{{ 'products.product.price.regular_price' | t }}</span>
                     </dt>
-                    <dd class="regular-price">
+                    <dd class="regular-price m-0">
                       <s>{{ line_item.original_line_price | money }}</s>
                     </dd>
                     <dt>
-                      <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+                      <span class="sr-only">{{ 'products.product.price.sale_price' | t }}</span>
                     </dt>
-                    <dd>
+                    <dd class="m-0">
                       <span>{{ line_item.final_line_price | money }}</span>
                     </dd>
                   </dl>
@@ -218,7 +229,7 @@
             <td id="RowSubtotal" role="rowheader" scope="row" colspan="4">
               {{ 'customer.order.subtotal' | t }}
             </td>
-            <td headers="RowSubtotal" role="cell" data-label="{{ 'customer.order.subtotal' | t }}">
+            <td headers="RowSubtotal" role="cell" class="text-end whitespace-nowrap" data-label="{{ 'customer.order.subtotal' | t }}">
               {{ order.line_items_subtotal_price | money }}
             </td>
           </tr>
@@ -227,18 +238,18 @@
               {%- for discount_application in order.cart_level_discount_applications -%}
                 <td id="RowDiscount" role="rowheader" scope="row" colspan="4">
                   {{ 'customer.order.discount' | t }}
-                  <span class="cart-discount">
-                    <span class="svg-wrapper">
+                  <span>
+                    <span class="svg-wrapper size-4 align-middle me-1" aria-hidden="true">
                       {{- 'icon-discount.svg' | inline_asset_content -}}
                     </span>
                     {{- discount_application.title | escape -}}
                   </span>
                 </td>
-                <td headers="RowDiscount" role="cell" data-label="{{ 'customer.order.discount' | t }}">
+                <td headers="RowDiscount" role="cell" class="text-end whitespace-nowrap" data-label="{{ 'customer.order.discount' | t }}">
                   <div>
                     <span>-{{ discount_application.total_allocated_amount | money }}</span>
-                    <span class="cart-discount">
-                      <span class="svg-wrapper">
+                    <span>
+                      <span class="svg-wrapper size-4 align-middle me-1" aria-hidden="true">
                         {{- 'icon-discount.svg' | inline_asset_content -}}
                       </span>
                       {{- discount_application.title | escape -}}
@@ -256,6 +267,7 @@
               <td
                 headers="RowShipping"
                 role="cell"
+                class="text-end whitespace-nowrap"
                 data-label="{{ 'customer.order.shipping' | t }} ({{ shipping_method.title | escape }})"
               >
                 {{ shipping_method.price | money }}
@@ -271,6 +283,7 @@
               <td
                 headers="RowTax"
                 role="cell"
+                class="text-end whitespace-nowrap"
                 data-label="{{ 'customer.order.tax' | t }} ({{ tax_line.title | escape }} {{ tax_line.rate | times: 100 }}%)"
               >
                 {{ tax_line.price | money }}
@@ -280,7 +293,7 @@
           {%- if order.total_duties -%}
             <tr role="row">
               <td id="RowDuties" role="rowheader" scope="row" colspan="4">{{ 'customer.order.total_duties' | t }}</td>
-              <td headers="RowDuties" role="cell" data-label="{{ 'customer.order.total_duties' | t }}">
+              <td headers="RowDuties" role="cell" class="text-end whitespace-nowrap" data-label="{{ 'customer.order.total_duties' | t }}">
                 {{ order.total_duties | money }}
               </td>
             </tr>
@@ -294,6 +307,7 @@
                 headers="RowTotalRefund"
                 role="cell"
                 colspan="2"
+                class="text-end whitespace-nowrap"
                 data-label="{{ 'customer.order.total_refunded' | t }}"
               >
                 -{{ order.total_refunded_amount | money_with_currency }}
@@ -302,28 +316,33 @@
           {%- endif -%}
           <tr role="row">
             <td id="RowTotal" role="rowheader" scope="row" colspan="3">{{ 'customer.order.total' | t }}</td>
-            <td headers="RowTotal" role="cell" colspan="2" data-label="{{ 'customer.order.total' | t }}">
+            <td headers="RowTotal" role="cell" colspan="2" class="text-end whitespace-nowrap" data-label="{{ 'customer.order.total' | t }}">
               {{ order.total_net_amount | money_with_currency }}
             </td>
           </tr>
         </tfoot>
       </table>
     </div>
-    <div>
-      <div>
-        <h2>{{ 'customer.order.billing_address' | t }}</h2>
-        <p>
-          <strong>{{ 'customer.order.payment_status' | t }}:</strong>
-          {{ order.financial_status_label }}
-        </p>
+  </div>
+
+  <div class="flex flex-col gap-8 lg:flex-row">
+    <div class="flex flex-col gap-2 min-w-0 lg:w-1/2">
+      <h2 class="theme-headline-sm m-0">{{ 'customer.order.billing_address' | t }}</h2>
+      <p class="text-base m-0">
+        <strong>{{ 'customer.order.payment_status' | t }}:</strong>
+        {{ order.financial_status_label }}
+      </p>
+      <div class="text-base">
         {{ order.billing_address | format_address }}
       </div>
-      <div>
-        <h2>{{ 'customer.order.shipping_address' | t }}</h2>
-        <p>
-          <strong>{{ 'customer.order.fulfillment_status' | t }}:</strong>
-          {{ order.fulfillment_status_label }}
-        </p>
+    </div>
+    <div class="flex flex-col gap-2 min-w-0 lg:w-1/2">
+      <h2 class="theme-headline-sm m-0">{{ 'customer.order.shipping_address' | t }}</h2>
+      <p class="text-base m-0">
+        <strong>{{ 'customer.order.fulfillment_status' | t }}:</strong>
+        {{ order.fulfillment_status_label }}
+      </p>
+      <div class="text-base">
         {{ order.shipping_address | format_address }}
       </div>
     </div>

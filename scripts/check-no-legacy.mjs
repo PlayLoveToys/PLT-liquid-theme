@@ -250,6 +250,12 @@ const GUARDED_FILES = {
       /'customer\.css'|<style\b|icon-(?:account|caret)\.svg|placeholder=|class="[^"]*(?<![\w:-])(?:customer|account|addresses|order-history|customer__title|field[\w-]*|select|select__[\w-]+|form__[\w-]+|svg-wrapper|visually-hidden|hidden|button|button--[\w-]+|link|underlined-link|page-width|h[0-6])(?=[\s"])/,
     ]),
   ),
+  // C73: order page on DS primitives (SectionHeader anatomy, d-link, daisyUI d-table inside overflow-x-auto, two-column
+  // addresses on desktop) in the DS page container; no customer.css, visually-hidden markup or Dawn order BEM classes.
+  // The discount icon keeps svg-wrapper (base.css sizes the svg to its box) + size-4. component-price.css stays for
+  // .regular-price / .unit-price (unit-price snippet). The padding {% style %} stays.
+  'sections/main-order.liquid':
+    /'customer\.css'|<style\b|class="[^"]*(?<![\w:-])(?:customer|order-details|properties|fulfillment|cart-discount|visually-hidden|page-width|h[0-6])(?=[\s"])/,
   // C72: contact form on DS form controls (d-label + d-input / d-textarea, d-btn, d-alert, d-link) in the DS narrow
   // container; no Dawn contact sheet, status icons, floating labels (placeholder-as-label), Dawn field / form message /
   // contact__ classes, Dawn heading classes (C80b: DS headline scale) or scroll animations. The section stays partial:

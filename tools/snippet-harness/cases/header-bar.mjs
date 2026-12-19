@@ -167,7 +167,9 @@ function verifyHeaderSheets(root) {
     /if settings\.predictive_search_enabled and template\.name == 'search' -%\}\s*<link[^>]*'component-price\.css'[^>]*>\s*\{%- endif -%\}\s*\{% sections 'header-group' %\}/;
   assert.match(layout, priceOnSearch, 'search template: price sheet for the Dawn predictive search, before the header');
   assert.equal(layout.match(/'component-price\.css'/g).length, 1, 'the layout loads the price sheet only there');
-  assert.match(source('sections/main-order.liquid'), /'component-price\.css'[^\n]*\n[^\n]*'customer\.css'/, 'order page: .unit-price sheet');
+  // C73: the order page keeps the price sheet for .unit-price but no longer loads customer.css.
+  assert.match(source('sections/main-order.liquid'), /'component-price\.css'/, 'order page keeps the .unit-price sheet');
+  assert.doesNotMatch(source('sections/main-order.liquid'), /'customer\.css'/, 'order page: customer.css gone (C73)');
 
   // Every section that renders a snippet with Dawn price classes still loads their sheet.
   for (const file of ['featured-collection', 'main-collection', 'main-collection-sanity', 'quick-order-list']) {
