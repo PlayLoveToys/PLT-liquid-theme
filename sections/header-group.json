@@ -6,8 +6,7 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */
-{
+ */{
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
@@ -20,8 +19,6 @@
         "menu_type_desktop": "mega",
         "sticky_header_type": "reduce-logo-size",
         "show_line_separator": false,
-        "color_scheme": "scheme-4",
-        "menu_color_scheme": "scheme-017ef066-9f36-43bb-9764-26433e015017",
         "enable_country_selector": true,
         "enable_language_selector": true,
         "enable_customer_avatar": false,

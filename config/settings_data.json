@@ -6,8 +6,7 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */
-{
+ */{
   "current": {
     "logo": "shopify://shop_images/PlayLoveToys-Logo.svg",
     "logo_width": 130,
@@ -48,7 +47,6 @@
     "card_style": "card",
     "card_image_padding": 4,
     "card_text_alignment": "left",
-    "card_color_scheme": "scheme-3",
     "card_border_thickness": 2,
     "card_border_opacity": 25,
     "card_corner_radius": 8,
@@ -59,7 +57,6 @@
     "collection_card_style": "card",
     "collection_card_image_padding": 0,
     "collection_card_text_alignment": "left",
-    "collection_card_color_scheme": "scheme-1e7e173b-b749-44af-a53f-9042e23e8bdb",
     "collection_card_border_thickness": 2,
     "collection_card_border_opacity": 25,
     "collection_card_corner_radius": 8,
@@ -70,7 +67,6 @@
     "blog_card_style": "standard",
     "blog_card_image_padding": 0,
     "blog_card_text_alignment": "left",
-    "blog_card_color_scheme": "scheme-3",
     "blog_card_border_thickness": 1,
     "blog_card_border_opacity": 10,
     "blog_card_corner_radius": 6,
@@ -107,8 +103,6 @@
     "drawer_shadow_blur": 5,
     "badge_position": "bottom right",
     "badge_corner_radius": 40,
-    "sale_badge_color_scheme": "scheme-ad2f8c43-2813-482e-bb3a-201fafbcf40d",
-    "sold_out_badge_color_scheme": "scheme-95e7720f-18c1-4aad-ba85-bed2b4548b6f",
     "brand_headline": "Connect With Us",
     "brand_description": "<p></p>",
     "brand_image": "shopify://shop_images/playlovetoys_icon-Photoroom_3.png",
@@ -131,7 +125,6 @@
     "show_vendor": false,
     "show_cart_note": false,
     "cart_drawer_collection": "lubricant",
-    "cart_color_scheme": "scheme-1",
     "storefront_public_access_token": "3e26b62b29d0391ee6599156c04e33fb",
     "sections": {
       "main-password-header": {
@@ -515,7 +508,6 @@
       "card_style": "card",
       "card_image_padding": 12,
       "card_text_alignment": "left",
-      "card_color_scheme": "scheme-2",
       "card_border_thickness": 0,
       "card_border_opacity": 10,
       "card_corner_radius": 8,
@@ -526,7 +518,6 @@
       "collection_card_style": "card",
       "collection_card_image_padding": 0,
       "collection_card_text_alignment": "left",
-      "collection_card_color_scheme": "scheme-2",
       "collection_card_border_thickness": 0,
       "collection_card_border_opacity": 10,
       "collection_card_corner_radius": 8,
@@ -537,7 +528,6 @@
       "blog_card_style": "standard",
       "blog_card_image_padding": 0,
       "blog_card_text_alignment": "left",
-      "blog_card_color_scheme": "scheme-2",
       "blog_card_border_thickness": 0,
       "blog_card_border_opacity": 10,
       "blog_card_corner_radius": 8,
@@ -574,8 +564,6 @@
       "drawer_shadow_blur": 5,
       "badge_position": "bottom left",
       "badge_corner_radius": 40,
-      "sale_badge_color_scheme": "scheme-5",
-      "sold_out_badge_color_scheme": "scheme-3",
       "brand_headline": "",
       "brand_description": "<p></p>",
       "brand_image_width": "100",
@@ -597,7 +585,6 @@
       "show_vendor": false,
       "show_cart_note": false,
       "cart_drawer_collection": "",
-      "cart_color_scheme": "scheme-1",
       "sections": {
         "main-password-header": {
           "type": "main-password-header",

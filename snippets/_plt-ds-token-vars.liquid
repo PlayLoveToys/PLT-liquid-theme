@@ -1,43 +1,23 @@
 {%- comment -%}
   Variables CSS --plt-* del design system (@playlovetoys/platform, tema playlovetoys).
-  Invocado desde layout/theme.liquid. Tabla de mapeo: docs/fase1-settings-token-map.md
-  Parámetros:
-    scope — 'color_scheme' | 'global'
-    scheme — objeto de esquema (solo color_scheme)
+  Invocado desde layout/theme.liquid con scope 'global'. C80kc (2026-12-19) retiró el scope
+  'color_scheme' junto con los bucles de esquema de los layouts (EX-1 cerrada).
+  Tabla de mapeo: docs/fase1-settings-token-map.md
 {%- endcomment -%}
-{%- if scope == 'color_scheme' and scheme != blank -%}
-  {%- comment -%}
-    Brand and semantic colours belong to the design-system theme. Only surface and text
-    colours follow the Shopify scheme, so dark sections (header, footer) stay legible
-    until the design system offers a dark surface variant.
-  {%- endcomment -%}
-  {%- liquid
-    assign plt_bg = scheme.settings.background
-    assign plt_base_200 = plt_bg | color_lighten: 4
-    assign plt_base_300 = plt_bg | color_darken: 6
-  -%}
-  --plt-color-base-100: {{ plt_bg }};
-  --plt-color-base-200: {{ plt_base_200 }};
-  --plt-color-base-300: {{ plt_base_300 }};
-  --plt-color-base-content: {{ scheme.settings.text }};
-  --plt-color-neutral: {{ scheme.settings.text }};
-  --plt-color-neutral-content: {{ scheme.settings.background }};
-{%- elsif scope == 'global' -%}
-  {%- liquid
-    assign plt_btn_border = settings.buttons_border_thickness
-    if settings.buttons_border_opacity == 0
-      assign plt_btn_border = 0
-    endif
-    assign plt_shadow_vis = false
-    if settings.buttons_shadow_opacity > 0
-      assign plt_shadow_vis = true
-    endif
-  -%}
-  --plt-page-width: {{ settings.page_width | divided_by: 10.0 }}rem;
-  {%- comment -%} Fonts, radii, borders and shadows come from the design-system theme. {%- endcomment -%}
-  --plt-merchant-buttons-border-px: {{ plt_btn_border }}px;
-  --plt-merchant-buttons-radius-px: {{ settings.buttons_radius }}px;
-  {%- if plt_shadow_vis -%}
-  --plt-merchant-buttons-shadow-y: {{ settings.buttons_shadow_vertical_offset }}px;
-  {%- endif -%}
+{%- liquid
+  assign plt_btn_border = settings.buttons_border_thickness
+  if settings.buttons_border_opacity == 0
+    assign plt_btn_border = 0
+  endif
+  assign plt_shadow_vis = false
+  if settings.buttons_shadow_opacity > 0
+    assign plt_shadow_vis = true
+  endif
+-%}
+--plt-page-width: {{ settings.page_width | divided_by: 10.0 }}rem;
+{%- comment -%} Fonts, radii, borders and shadows come from the design-system theme. {%- endcomment -%}
+--plt-merchant-buttons-border-px: {{ plt_btn_border }}px;
+--plt-merchant-buttons-radius-px: {{ settings.buttons_radius }}px;
+{%- if plt_shadow_vis -%}
+--plt-merchant-buttons-shadow-y: {{ settings.buttons_shadow_vertical_offset }}px;
 {%- endif -%}

@@ -6,8 +6,7 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */
-{
+ */{
   "name": "t:sections.footer.name",
   "type": "footer",
   "sections": {
@@ -56,7 +55,6 @@
       ],
       "custom_css": [],
       "settings": {
-        "color_scheme": "scheme-4",
         "gradient_start": "#000000",
         "gradient_end": "#333333",
         "newsletter_enable": true,
