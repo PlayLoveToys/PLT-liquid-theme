@@ -1,8 +1,7 @@
 // WP-09 (C80gb): layout/password.liquid loads the design system (theme.css over Dawn in @layer legacy,
 // DS token variables, DS fonts) and sections/email-signup-banner.liquid, main-password-header.liquid
 // and main-password-footer.liquid map color_scheme to a DS section surface (data-plt-surface via
-// snippets/_plt-surface.liquid). The color-* classes stay for the Dawn CSS and the Shopify gradients
-// until C80k (EX-1).
+// snippets/_plt-surface.liquid). C80kb retires the color-*/gradient wrapper classes (EX-1).
 //
 // Renders the real layout with the three real sections (schema stripped) and the scheme values of
 // config/settings_data.json into whole pages, so the stylesheet order under test is the layout's.
@@ -196,10 +195,11 @@ export default async ({engine}) => {
 
   // Approved C80a mapping on the three sections; a blank scheme falls back to base.
   for (const [scheme, surface] of Object.entries(SURFACES)) {
-    const page = await pages.template.render({header: scheme, footer: scheme, banner: scheme});
-    for (const wrapper of [`<div class="color-${scheme} gradient"`, `<div class="password__footer color-${scheme} gradient"`, `color-${scheme} gradient content-container--full-width-mobile"`]) {
-      assert.ok(page.includes(`${wrapper} data-plt-surface="${surface}"`), `"${scheme}" -> ${surface} on ${wrapper}`);
-    }
+    const page = (await pages.template.render({header: scheme, footer: scheme, banner: scheme})).replace(/\s+/g, ' ');
+    assert.ok(page.includes(`<div data-plt-surface="${surface}"`), `"${scheme}" -> ${surface} on the header`);
+    assert.ok(page.includes(`<div class="password__footer" data-plt-surface="${surface}"`), `"${scheme}" -> ${surface} on the footer`);
+    assert.ok(page.includes(`content-container--full-width-mobile" data-plt-surface="${surface}"`), `"${scheme}" -> ${surface} on the banner`);
+    if (scheme) assert.doesNotMatch(page, new RegExp('class="[^"]*color-' + scheme), `"${scheme}": no color-* class on a wrapper (C80kb; the layout's own .color-* scheme CSS stays)`);
   }
   assert.doesNotMatch(pages.nobox.html, /content-container--full-width-mobile"[^>]*data-plt-surface/, 'no surface without a text box');
 
@@ -286,16 +286,16 @@ export async function verify({root}) {
         const boxed = v.box !== false;
         const overPhoto = v.below === false && width < 750;
 
-        // The DS surface wins over the scheme colours; a Shopify gradient stays on top of it.
+        // The DS surface wins over the scheme colours; C80kb paints no Shopify gradient.
         for (const [sel, scheme] of [[header, v.header], [footer, v.footer], ...(boxed && !overPhoto ? [[box, v.banner]] : [])]) {
           const painted = await styleOf(page, sel);
           const expected = await styleOf(page, `#probe-${SURFACES[scheme]}`);
-          // Dawn (section-image-banner.css) clears a scheme-1 box under the photo on small screens.
-          const cleared = sel === box && scheme === 'scheme-1' && width < 750;
-          assert.equal(painted.backgroundColor, cleared ? 'rgba(0, 0, 0, 0)' : expected.backgroundColor, `${label}: ${sel} ground`);
+          // C80kb: the box carries no color-* class, so the Dawn rule that cleared a scheme-1 box
+          // on small screens (section-image-banner.css) no longer matches; the DS surface ground wins
+          // at every viewport. Over-photo copy stays white via the .banner__box rule.
+          assert.equal(painted.backgroundColor, expected.backgroundColor, `${label}: ${sel} ground`);
           assert.equal(painted.color, expected.color, `${label}: ${sel} ink`);
-          if (scheme === GRADIENT) assert.match(painted.backgroundImage, /^linear-gradient/, `${label}: ${sel} gradient kept`);
-          else assert.equal(painted.backgroundImage, 'none', `${label}: ${sel} no background image`);
+          assert.equal(painted.backgroundImage, 'none', `${label}: ${sel} no background image (C80kb)`);
         }
 
         assert.match((await styleOf(page, heading)).fontFamily, /Fjalla One/, `${label}: DS display font`);

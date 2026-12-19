@@ -1,15 +1,14 @@
 // WP-06 (C80i): snippets/section.liquid, the wrapper of the `_blocks` and `custom_section`
 // sections, maps color_scheme to a DS section surface (data-plt-surface via
-// snippets/_plt-surface.liquid). The wrapper already has a style attribute, so the snippet is
-// asked for the attribute only and the Shopify gradient goes into that same style. The color-*
-// class stays until C80k (EX-1); schemas and assets/theme.css are unchanged.
+// snippets/_plt-surface.liquid). C80kb retires the color-* class and the inline Shopify
+// gradient from the wrapper style (EX-1); schemas and assets/theme.css are unchanged.
 //
 // Renders the real snippet with every mapped scheme, a blank value and an object-like value
 // (Shopify returns a color_scheme object, not a string). Static checks: one style attribute,
 // section height kept, both sections still render the snippet and default to scheme-1.
 // Browser checks at 375 and 1440 px with the Shopify scheme rules of layout/theme.liquid placed
-// before theme.css: the DS surface wins over the scheme colours, a Shopify gradient stays as
-// background-image with the inverse ink, no horizontal overflow.
+// before theme.css: the DS surface wins over the scheme colours, C80kb paints no Shopify
+// gradient, no horizontal overflow.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -88,15 +87,16 @@ export default async ({engine}) => {
   // C80i: the approved C80a mapping on the wrapper; a blank value falls back to base.
   for (const [scheme, surface] of SURFACES) {
     const tag = wrapperTag(await render(scheme));
-    assert.match(tag, new RegExp(`color-${scheme}"\\s+data-plt-surface="${surface}"`), `color_scheme "${scheme}" -> ${surface}`);
+    assert.match(tag, new RegExp(`class=\"page-width section section--[\\w-]+\"\\s+data-plt-surface=\"${surface}\"`), `color_scheme "${scheme}" -> ${surface}`);
+    assert.doesNotMatch(tag, /color-/, `"${scheme}": no color-* class (C80kb)`);
     assert.equal(tag.match(/\sstyle="/g).length, 1, `"${scheme}": one style attribute`);
-    assert.match(tag, /style="\s*background-image: var\(--gradient-background\);/, `"${scheme}": gradient in style`);
+    assert.doesNotMatch(tag, /background-image: var\(--gradient-background\)/, `"${scheme}": no gradient in style (C80kb)`);
   }
 
   // Shopify returns a color_scheme object whose string form is the id.
   assert.match(
     wrapperTag(await render({toString: () => 'scheme-4'})),
-    /color-scheme-4"\s+data-plt-surface="inverse"/,
+    /data-plt-surface=\"inverse\"/,
     'color_scheme object maps by its id',
   );
 
@@ -161,10 +161,10 @@ export async function verify({root}) {
       // The merchant content takes the surface ink.
       assert.equal((await style(`#case-inverse .probe-text`, ['color'])).color, inverse.color, `${width}: content ink`);
 
-      // A Shopify gradient stays as background-image on top of its surface, with the inverse ink.
+      // C80kb: no Shopify gradient is painted; the gradient scheme renders exactly the inverse surface.
       const gradient = await style(wrapper('gradient'));
-      assert.match(gradient.backgroundImage, /^linear-gradient/, `${width}: Shopify gradient kept`);
-      assert.equal(gradient.color, inverse.color, `${width}: gradient text uses the inverse ink`);
+      assert.equal(gradient.backgroundImage, 'none', `${width}: C80kb, no Shopify gradient on the wrapper`);
+      assert.deepEqual(gradient, inverse, `${width}: gradient scheme renders the inverse surface`);
 
       assert(
         await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2),
