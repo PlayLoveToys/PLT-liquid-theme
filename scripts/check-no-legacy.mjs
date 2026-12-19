@@ -137,9 +137,12 @@ const GUARDED_FILES = {
   'sections/main-article.liquid': /field__(?:input|label)|class="button\b/,
   'snippets/buy-buttons.liquid': /button--(?:primary|secondary|full-width)|class="product-form__error-message-wrapper"/,
   'snippets/product-description.liquid': /(?:section|component)-[\w-]+\.css|class="[^"]*\brte\b/,
+  // C80kc: EX-1 closed, no per-scheme surface/text branch.
   'snippets/_plt-ds-token-vars.liquid':
-    /--plt-(?:color-(?:primary|secondary|accent|info|success|warning|error)|font-|radius-|border-|shadow-)/,
-  'layout/theme.liquid': /settings\.type_(?:body|header)_font/,
+    /--plt-(?:color-(?:primary|secondary|accent|info|success|warning|error)|font-|radius-|border-|shadow-)|scope == 'color_scheme'/,
+  // C80kc: no .color-<scheme> loop over settings.color_schemes.
+  'layout/theme.liquid': /settings\.type_(?:body|header)_font|\.color-\{\{|settings\.color_schemes|scope: 'color_scheme'/,
+  'layout/password.liquid': /\.color-\{\{|settings\.color_schemes|scope: 'color_scheme'/,
   'snippets/article-card.liquid': /class="[^"]*(?<![\w-])(?:card(?:__|--|-wrapper\b|\s|")|article-card__)|component-article-card\.css/,
   // C32: complementary quick add on the DS Quick View bridge, never Dawn quick-add.css / quick-add.js again.
   // C13e: every page of complementary products on product-detail-complementary, never the Dawn slideshow markup.

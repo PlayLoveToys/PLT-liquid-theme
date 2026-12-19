@@ -190,7 +190,11 @@ export default async ({engine}) => {
   assert.ok(at.every((i, n) => i > -1 && (n === 0 || i > at[n - 1])), `layout sheet order: ${at}`);
   assert.doesNotMatch(html, /<link rel="stylesheet" href="[^"]*(?:base|section-password)\.css/, 'Dawn sheets load only in the legacy layer');
   assert.match(html, /--plt-page-width:/, 'global DS token variables');
-  assert.match(html, /\.color-scheme-4 \{[^}]*--plt-color-base-content:/, 'DS token variables per color scheme');
+  // C80kc: EX-1 closed. No .color-<scheme> loop and no per-scheme DS tokens; the body and the
+  // sections take surface and text from the DS surfaces only.
+  assert.doesNotMatch(html, /\.color-scheme-[\w-]+\s*[,{]/, 'C80kc: no per-scheme .color-* rules');
+  assert.doesNotMatch(html, /--plt-color-base-content:\s*#000000/, 'C80kc: scheme-1 ink no longer overrides the DS token');
+  assert.match(html, /body \{\s*color: rgba\(var\(--color-foreground\), 0\.75\);/, 'C80kc: body keeps the C80ka --color-* fallback');
   assert.match(html, /--font-body-family: var\(--plt-font-body\)/, 'Dawn markup reads the DS body font');
 
   // Approved C80a mapping on the three sections; a blank scheme falls back to base.

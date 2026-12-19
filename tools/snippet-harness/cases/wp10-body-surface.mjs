@@ -146,10 +146,9 @@ export default async ({engine}) => {
     ]) {
       assert.ok(rootBlock.slice(0, 1600).includes(declaration), `${id}: ${declaration}`);
     }
-    assert.ok(
-      html.lastIndexOf('--color-background:') > html.indexOf('.color-'),
-      `${id}: the :root override comes after the scheme loop`,
-    );
+    // C80kc: the per-scheme loop is gone, so the :root block is the only source of --color-*.
+    assert.doesNotMatch(html, /\.color-scheme-[\w-]+\s*[,{]/, `${id}: no .color-<scheme> rules (C80kc)`);
+    assert.equal(html.split('--color-background:').length - 1, 1, `${id}: --color-background declared once, in :root`);
 
     // Sheet order: DS theme.css before Dawn base.css in @layer legacy.
     const themeAt = html.indexOf('assets/theme.css');

@@ -215,7 +215,6 @@
         "show_secondary_image": false,
         "image_ratio": "square",
         "columns_desktop": 6,
-        "color_scheme": "scheme-1",
         "show_view_all": true,
         "columns_mobile": "1",
         "swipe_on_mobile": true,

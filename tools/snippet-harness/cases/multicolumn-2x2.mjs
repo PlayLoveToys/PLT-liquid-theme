@@ -35,9 +35,10 @@ export default async ({engine}) => {
   const option = (id) => schema.settings.find((s) => s.id === id).options.map((o) => o.value);
   assert.deepEqual(
     schema.settings.filter((s) => s.id).map((s) => s.id),
-    ['title', 'heading_tag', 'heading_size', 'image_width', 'image_ratio', 'button_label', 'button_link', 'columns_desktop', 'column_alignment', 'background_style', 'color_scheme', 'columns_mobile', 'swipe_on_mobile', 'padding_top', 'padding_bottom'],
-    'section setting ids',
+    ['title', 'heading_tag', 'heading_size', 'image_width', 'image_ratio', 'button_label', 'button_link', 'columns_desktop', 'column_alignment', 'background_style', 'columns_mobile', 'swipe_on_mobile', 'padding_top', 'padding_bottom'],
+    'section setting ids (C80kc: color_scheme removed)',
   );
+  assert.ok(!schema.settings.some((s) => s.id === 'color_scheme'), 'C80kc: no color_scheme setting');
   assert.deepEqual(
     schema.blocks[0].settings.map((s) => s.id),
     ['image_source', 'image', 'cloudinary_src', 'title', 'text', 'link_label', 'link'],

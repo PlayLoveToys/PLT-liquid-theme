@@ -1,6 +1,6 @@
 {%- comment -%}
   WP-06 (C44b): multicolumn-2x2 on the same DS primitives as multicolumn (snippets/ds-multicolumn.liquid), with its own
-  heading_tag. color_scheme has never been applied by this section and stays that way: no new use of exception EX-1.
+  heading_tag. C80kc (2026-12-19): the color_scheme setting, never applied by this section, is removed from the schema.
 {%- endcomment -%}
 {%- render 'ds-multicolumn', section: section, heading_tag: section.settings.heading_tag -%}
 
@@ -178,12 +178,6 @@
       ],
       "default": "primary",
       "label": "t:sections.multicolumn.settings.background_style.label"
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "t:sections.all.colors.label",
-      "default": "scheme-1"
     },
     {
       "type": "header",

@@ -165,23 +165,13 @@ const pltDsTokenStyle = async () => {
     type_header_font: harnessFont(raw.type_header_font, 'Roboto Condensed'),
     type_body_font: harnessFont(raw.type_body_font, 'Inter'),
   };
-  const color_schemes = Object.entries(raw.color_schemes ?? {}).map(([id, entry]) => ({
-    id,
-    settings: entry.settings ?? entry,
-  }));
-  if (color_schemes.length === 0) return '';
-  const first = color_schemes[0];
-  const tokenTpl = `{% for scheme in color_schemes -%}
-{% if forloop.first %}:root,{% endif %}
-.color-{{ scheme.id }} {
-{% render '_plt-ds-token-vars', scope: 'color_scheme', scheme: scheme %}
-}
-{% endfor -%}
-:root {
+  // C80kc (2026-12-19): layout/theme.liquid no longer prints a .color-<scheme> loop, so the
+  // harness only mirrors the global token scope.
+  const tokenTpl = `:root {
 {% render '_plt-ds-token-vars', scope: 'global' %}
 }
 `;
-  const css = await engine.parseAndRender(tokenTpl, {color_schemes, settings, scheme: first});
+  const css = await engine.parseAndRender(tokenTpl, {settings});
   return `<style data-source="plt-ds-tokens">${css}</style>`;
 };
 
