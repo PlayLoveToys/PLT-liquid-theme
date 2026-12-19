@@ -190,7 +190,8 @@ export default async ({engine}) => {
   assert.ok(at.every((i, n) => i > -1 && (n === 0 || i > at[n - 1])), `layout sheet order: ${at}`);
   assert.doesNotMatch(html, /<link rel="stylesheet" href="[^"]*(?:base|section-password)\.css/, 'Dawn sheets load only in the legacy layer');
   assert.match(html, /--plt-page-width:/, 'global DS token variables');
-  assert.match(html, /\.color-scheme-4 \{[^}]*--plt-color-base-content:/, 'DS token variables per color scheme');
+  // C80kc (EX-1 closed): the layout has no per-scheme .color-* rules anymore; DS tokens are global in :root.
+  assert.doesNotMatch(html, /\.color-scheme-\d/, 'no per-scheme .color-* rules in the layout (C80kc)');
   assert.match(html, /--font-body-family: var\(--plt-font-body\)/, 'Dawn markup reads the DS body font');
 
   // Approved C80a mapping on the three sections; a blank scheme falls back to base.
@@ -199,7 +200,7 @@ export default async ({engine}) => {
     assert.ok(page.includes(`<div data-plt-surface="${surface}"`), `"${scheme}" -> ${surface} on the header`);
     assert.ok(page.includes(`<div class="password__footer" data-plt-surface="${surface}"`), `"${scheme}" -> ${surface} on the footer`);
     assert.ok(page.includes(`content-container--full-width-mobile" data-plt-surface="${surface}"`), `"${scheme}" -> ${surface} on the banner`);
-    if (scheme) assert.doesNotMatch(page, new RegExp('class="[^"]*color-' + scheme), `"${scheme}": no color-* class on a wrapper (C80kb; the layout's own .color-* scheme CSS stays)`);
+    if (scheme) assert.doesNotMatch(page, new RegExp('class="[^"]*color-' + scheme), `"${scheme}": no color-* class on a wrapper (C80kb; C80kc removed the layout's scheme rules too)`);
   }
   assert.doesNotMatch(pages.nobox.html, /content-container--full-width-mobile"[^>]*data-plt-surface/, 'no surface without a text box');
 

@@ -6,8 +6,7 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */
-{
+ */{
   "sections": {
     "custom_section_7wjqxz": {
       "type": "custom_section",
@@ -236,7 +235,6 @@
         "show_secondary_image": false,
         "image_ratio": "square",
         "columns_desktop": 5,
-        "color_scheme": "",
         "show_view_all": false,
         "columns_mobile": "1",
         "swipe_on_mobile": true,
@@ -285,7 +283,6 @@
         "show_secondary_image": false,
         "image_ratio": "square",
         "columns_desktop": 4,
-        "color_scheme": "",
         "show_view_all": false,
         "columns_mobile": "1",
         "swipe_on_mobile": true,
@@ -528,7 +525,6 @@
         "show_secondary_image": false,
         "image_ratio": "square",
         "columns_desktop": 6,
-        "color_scheme": "",
         "show_view_all": false,
         "columns_mobile": "2",
         "swipe_on_mobile": false,
