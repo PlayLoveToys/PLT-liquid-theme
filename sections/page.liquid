@@ -39,7 +39,7 @@
     {%- if section.settings.page.content != blank -%}
       {%- render 'plt-prose', body: section.settings.page.content -%}
     {%- else -%}
-      <div class="flex justify-center">{{ 'page' | placeholder_svg_tag: 'h-auto w-full max-w-2xl' }}</div>
+      <div class="flex justify-center">{{ 'page' | placeholder_svg_tag: 'h-auto w-full max-w-3xl' }}</div>
     {%- endif -%}
   </div>
 </div>
