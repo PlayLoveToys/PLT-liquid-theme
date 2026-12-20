@@ -98,6 +98,19 @@ const RETIRED_ASSET_FILENAMES = [
   'component-newsletter.css',
   'newsletter-section.css',
   'section-email-signup-banner.css',
+  // R33: search orphans of C34, zero consumers (filename + main selectors grepped; search-form.js was the last
+  // loader in _global-scripts-defer.liquid; the DS bundle styles its own predictive-search classes via theme.css).
+  'component-search.css',
+  'main-search.js',
+  'search-form.js',
+  'predictive-search.js',
+  'component-predictive-search.css',
+];
+
+/** Retired non-asset files (sections); the `plt-` lookbehind keeps plt-predictive-search.* references valid. */
+const RETIRED_FILES = [
+  // R33: Dawn predictive-search section, not rendered since C34.
+  'sections/predictive-search.liquid',
 ];
 
 const SKIP_DIR_NAMES = new Set([
@@ -377,6 +390,21 @@ function collectViolations() {
         file: `assets/${name}`,
         detail: 'asset file must stay deleted',
       });
+    }
+  }
+
+  for (const name of RETIRED_FILES) {
+    if (fs.existsSync(path.join(root, name))) {
+      violations.push({kind: 'retired-file', file: name, detail: 'file must stay deleted'});
+    }
+    const re = new RegExp(`(?<!plt-)${name.replaceAll('.', '\\.').replaceAll('/', '\\/')}`);
+    for (const dir of THEME_SCAN_DIRS) {
+      for (const abs of walkFiles(path.join(root, dir))) {
+        if (!/\.(?:liquid|json|js|css)$/.test(abs)) continue;
+        if (re.test(fs.readFileSync(abs, 'utf8'))) {
+          violations.push({kind: 'retired-file-ref', file: rel(abs), detail: `must not reference ${name}`});
+        }
+      }
     }
   }
 
