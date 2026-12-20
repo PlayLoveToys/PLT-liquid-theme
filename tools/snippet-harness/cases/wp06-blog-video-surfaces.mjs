@@ -111,10 +111,21 @@ export default async ({engine}) => {
 
   const fbLiquid = toHtmlStyle(stripSchema(read('sections/featured-blog.liquid')));
   const vidLiquid = toHtmlStyle(stripSchema(read('sections/video.liquid')));
+  const vidSource = read('sections/video.liquid');
 
   // Schemas unchanged: saved editor settings keep working.
   assert.ok(schemaOf(read('sections/featured-blog.liquid')).settings.some((x) => x.id === 'color_scheme'), 'featured-blog schema keeps color_scheme');
   assert.ok(schemaOf(read('sections/video.liquid')).settings.some((x) => x.id === 'color_scheme'), 'video schema keeps color_scheme');
+
+  // C63: video inline on the base.css media box; only component-deferred-media.css is loaded (the PDP still
+  // needs it); no video-section sheet/classes, page-width, gradient, scroll animations or heading-size classes.
+  assert.ok(vidSource.includes(`{{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}`), 'video keeps component-deferred-media.css');
+  for (const legacy of ['video-section', 'page-width', 'gradient', 'scroll-trigger', 'animate--', 'title-wrapper', 'inline-richtext']) {
+    assert.ok(!vidSource.includes(legacy), `video.liquid must not contain "${legacy}"`);
+  }
+  assert.match(vidSource, /class="isolate\{% unless section\.settings\.full_width %\} plt-container\{% endunless %\}/, 'DS container wrapper');
+  assert.match(vidSource, /assign heading_class = 'theme-headline-lg'/, 'heading_size maps to the DS headline scale');
+  assert.match(vidSource, /class="deferred-media media ratio global-media-settings/, 'media box from base.css (.media/.ratio)');
 
   const renderBlog = (id, colorScheme) =>
     engine.parseAndRender(fbLiquid, {
@@ -142,7 +153,7 @@ export default async ({engine}) => {
           heading: '',
           video: null,
           video_url: null,
-          cover_image: null,
+          cover_image: {src: 'cover.jpg', aspect_ratio: 1.7778},
           description: '',
           full_width: false,
           color_scheme: colorScheme,
@@ -160,11 +171,16 @@ export default async ({engine}) => {
       new RegExp(`class="blog[^"]*"\\s+data-plt-surface="${surface}"`),  // C80kb: no color-*/gradient class
       `featured-blog color_scheme "${scheme}" -> ${surface}`,
     );
+    const vidHtml = await renderVideo('probe', scheme);
     assert.match(
-      await renderVideo('probe', scheme),
+      vidHtml,
       new RegExp(`<div\\s+data-plt-surface="${surface}"`),  // C80kb: no color-*/gradient class
       `video color_scheme "${scheme}" -> ${surface}`,
     );
+    // C63: the deferred-media keeps the media box classes and the inline ratio from the cover image.
+    assert.match(vidHtml, /<deferred-media\s+class="deferred-media media ratio global-media-settings"/, 'C63: media box classes');
+    assert.match(vidHtml, /style="--ratio-percent: [\d.]+%;"/, 'C63: inline --ratio-percent from the cover image');
+    assert.match(vidHtml, /class="media deferred-media__poster media--landscape"/, 'C63: poster button classes');
   }
 
   const out = [];
@@ -228,6 +244,19 @@ export async function verify({root}) {
       for (const id of Object.keys(RENDERS)) {
         const cls = await page.evaluate((sel) => document.querySelector(sel).className, wrapper(id));
         assert.doesNotMatch(cls, /color-|gradient/, `${width} ${id}: no color-*/gradient class (C80kb)`);
+      }
+
+      // C63: the .ratio box works without video-section.css — deferred-media height ≈ width / aspect ratio.
+      for (const id of ['vid_muted', 'vid_inverse']) {
+        const media = page.locator(`#case-${id} deferred-media`);
+        const styleAttr = await media.getAttribute('style');
+        const pct = Number(styleAttr.match(/--ratio-percent:\s*([\d.]+)%/)[1]);
+        const box = await media.boundingBox();
+        assert.ok(box && pct > 0, `${width} ${id}: deferred-media with inline --ratio-percent`);
+        assert.ok(
+          Math.abs(box.height - (box.width * pct) / 100) <= 4,
+          `${width} ${id}: .ratio box height ${box.height.toFixed(1)} ≈ width ${box.width.toFixed(1)} × ${pct}%`,
+        );
       }
 
       assert(
