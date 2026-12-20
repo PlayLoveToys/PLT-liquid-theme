@@ -335,13 +335,12 @@
           "Product Grid (plt-product-grid without a slider, column cap from columns_mobile / columns_desktop at 990px; 2 on mobile for the editor placeholder)",
           "Product Card (card-product)",
           "Button (d-btn d-btn-primary / d-btn-outline) for view all",
-          "Carousel (pending U1: mobile-only carousel; the sliders stay on Dawn)",
+          "Carousel (ds-carousel with plt-carousel--grid-lg since C33a, 2026-12-20: carousel below 64rem, grid of columns_desktop from 64rem)",
           "Section surface (data-plt-surface via _plt-surface, C80e)"
         ]
       },
       "legacy_dependencies": [
-        "component-slider.css + Dawn SliderComponent (global.js) for swipe_on_mobile / enable_desktop_slider, with the Dawn grid / slider classes on the list (until U1)",
-        "slider-component wrapper with Dawn page-width / slider-mobile-gutter paddings in both modes; template-collection.css (collection__title, view all, full-width paddings)",
+        "template-collection.css (collection__title, view all, full-width paddings)",
         "component-card.css + component-price.css + quick-add.css + quick-add-bulk.js / quantity-popover.js / price-per-item.js / quick-order-list.js only with quick_add 'bulk' (Dawn quick order list modal and volume pricing popover)",
         "title and description: Dawn title-wrapper / heading_size classes (h2/h1/h0/hxl/hxxl, U1) and rte; view_all_style 'link' on Dawn link underlined-link",
         "mask-blobs.css / mask-arch.svg for image_shape (card-product renders no shape since C30, so the setting has no visible effect)"
@@ -684,7 +683,7 @@
       },
       "legacy_dependencies": [
         "section-featured-blog.css",
-        "color-* class for Shopify gradients (exception EX-1, by C80kb)"
+        "color-* class for Shopify gradients (exception EX-1, closed by C80kb)"
       ],
       "consumers": [
         "templates/collection.json",
@@ -696,10 +695,10 @@
         "templates/product.promocional-product.json"
       ],
       "evidence": {
-        "functional_tests": "wp06-blog-video-surfaces harness (C80f): renders the real section (schema stripped) with scheme-1, scheme-2, blank, scheme-4 and a Shopify gradient scheme; surface mapping on the wrapper (scheme-1 to muted, scheme-2 / blank to base, scheme-4 / gradient to inverse). At 375 and 1440 px the DS surface wins over the scheme colours, no gradient is painted and no color-* class is kept (C80kb), no horizontal overflow. Shopify Preview pending (C01)",
+        "functional_tests": "featured-blog-slider harness (C33a, 2026-12-20): real section (schema stripped) with articles and the onboarding placeholder; no slider-component, no component-slider.css; DS Carousel plt-carousel--grid-lg with Slide- ids and nav; at 375 px the track scrolls on one row, at 1440 px a 3-column grid; no overflow. wp06-blog-video-surfaces harness (C80f): surface mapping on the wrapper (scheme-1 to muted, scheme-2 / blank to base, scheme-4 / gradient to inverse). At 375 and 1440 px the DS surface wins over the scheme colours, no gradient is painted and no color-* class is kept (C80kb), no horizontal overflow. Shopify Preview pending (C01)",
         "preview_verified": false
       },
-      "note": "C80f (2026-12-10): color_scheme maps to a DS surface through _plt-surface on the section wrapper; the color-* / gradient classes stay retired by C80kb (EX-1 closes with C80kc). Shopify Preview pending (C01)."
+      "note": "C33a (2026-12-20): the blog post slider is the DS Carousel (ds-carousel with plt-carousel--grid-lg, columns_desktop from 64rem) instead of Dawn SliderComponent / component-slider.css. C80f (2026-12-10): color_scheme maps to a DS surface through _plt-surface on the section wrapper; the color-* / gradient classes stay retired by C80kb (EX-1 closes with C80kc). Shopify Preview pending (C01)."
     },
     {
       "id": "main-cart-items",

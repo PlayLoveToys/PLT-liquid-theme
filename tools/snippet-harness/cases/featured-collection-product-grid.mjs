@@ -1,16 +1,18 @@
-// WP-05 (C31b): sections/featured-collection.liquid without a slider on the DS ProductGrid.
+// WP-05 (C31b + C33a): sections/featured-collection.liquid without a slider on the DS ProductGrid; with a slider
+// (swipe_on_mobile / enable_desktop_slider) on the DS Carousel plt-carousel--grid-lg (C33a, 2026-12-20).
 //
-// Renders the real featured-collection section (schema stripped) five times: the 404 / list-collections
+// Renders the real featured-collection section (schema stripped) six times: the 404 / list-collections
 // configuration (5 desktop / 1 mobile, 10 of 12 products, view all); the defaults (4 desktop / 2 mobile) with a
 // sale price and a long title; the editor placeholder (no collection, 3 desktop columns); a mobile + desktop
-// slider (index / cart / page); and the bulk quick add (markup only). The Dawn sheets the section keeps
-// (component-slider.css, template-collection.css) and component-price.css (another section of the page may load it) are
+// slider (index / cart / page, DS Carousel); and the bulk quick add (markup only). The Dawn sheets the section keeps
+// (template-collection.css) and component-price.css (another section of the page may load it) are
 // added unlayered, base.css sits in the legacy layer as in layout/theme.liquid. Checks, at 375, 768 and 1440 px:
 // the section loads the Dawn card and price sheets only for the bulk quick add; without a slider the products
 // are a `plt-product-grid` list without Dawn grid hooks, the column cap follows the settings at the Dawn
 // breakpoint (mobile count below 990 px, desktop count from 990 px; 2 on mobile for the placeholder), the cards
-// of a row share the row height and the sale price stays visible; the slider keeps the Dawn SliderComponent
-// markup (Slider-/Slide- ids, buttons, counter) on one row; nothing overflows the viewport.
+// of a row share the row height and the sale price stays visible; the slider is the DS Carousel
+// (plt-carousel--grid-lg, data-plt-carousel) with one scrolling track below 64rem and a grid from 64rem; nothing
+// overflows the viewport.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -136,7 +138,7 @@ const SECTIONS = {
 };
 const SLIDER = [
   'fc-slider',
-  'Mobile + desktop slider (Dawn SliderComponent until U1)',
+  'Mobile + desktop slider (DS Carousel plt-carousel--grid-lg since C33a)',
   {products_to_show: 8, columns_desktop: 4, columns_mobile: '1', swipe_on_mobile: true, enable_desktop_slider: true},
   collection(8),
 ];
@@ -156,7 +158,7 @@ const DAWN_ROOT = `<style data-harness="dawn-root-type">
 </style>`;
 
 // Kept by the section, plus component-price.css, which another section of the page may load.
-const DAWN_SHEETS = ['component-slider.css', 'template-collection.css', 'component-price.css'];
+const DAWN_SHEETS = ['template-collection.css', 'component-price.css'];
 const DAWN_GRID_HOOKS = /class="[^"]*(?<![\w-])(?:grid|product-grid|grid__item|grid--[\w-]+|slider|slider__slide)(?=[\s"])/;
 const DAWN_CARD_SHEETS = /component-(?:card|price)\.css/;
 
@@ -210,7 +212,7 @@ export default async ({engine}) => {
   for (const [id, [, settings, sectionCollection, caps, cells]] of Object.entries(SECTIONS)) {
     const out = await render(id, settings, sectionCollection);
     assert.doesNotMatch(out, DAWN_CARD_SHEETS, `${id}: Dawn card/price sheet loaded`);
-    assert.match(out, /<ul\s+id="Slider-[\w-]+"\s+data-id="[\w-]+"\s+class="plt-product-grid list-none m-0 p-0"/, `${id}: no ProductGrid`);
+    assert.match(out, /<ul\s+id="Slider-[\w-]+"\s+class="plt-product-grid list-none m-0 p-0"/, `${id}: no ProductGrid`);
     assert.doesNotMatch(out, DAWN_GRID_HOOKS, `${id}: Dawn grid or slider hook`);
     assert.doesNotMatch(out, /slider-buttons/, `${id}: slider buttons without a slider`);
     assert.match(
@@ -224,14 +226,17 @@ export default async ({engine}) => {
   assert.match(html['fc-404'], /href="\/collections\/best-sellers"[^>]*d-btn d-btn-primary/, 'fc-404: view all');
   assert.doesNotMatch(html['fc-defaults'], /collection__view-all/, 'fc-defaults: view all without more products');
 
-  // Slider: Dawn markup untouched (U1), but without the Dawn card and price sheets.
+  // Slider: DS Carousel (C33a), without the Dawn card and price sheets.
   const [sliderId, sliderTitle, sliderSettings, sliderCollection] = SLIDER;
   html[sliderId] = await render(sliderId, sliderSettings, sliderCollection);
   assert.doesNotMatch(html[sliderId], DAWN_CARD_SHEETS, 'slider: Dawn card/price sheet loaded');
-  assert.match(html[sliderId], /class="grid product-grid [^"]*slider slider--desktop slider--tablet grid--peek"/);
-  assert.equal((html[sliderId].match(/class="grid__item slider__slide"/g) ?? []).length, 8, 'slider: slides');
-  assert.match(html[sliderId], /<slider-component[\s\S]*name="previous"[\s\S]*slider-counter--total">8<[\s\S]*name="next"/);
-  assert.doesNotMatch(html[sliderId], /class="plt-product-grid/, 'slider: ProductGrid inside the Dawn slider');
+  assert.doesNotMatch(html[sliderId], /<slider-component|slider-buttons|slider-counter/, 'slider: no Dawn SliderComponent');
+  assert.doesNotMatch(html[sliderId], /component-slider\.css/, 'slider: no component-slider.css');
+  assert.match(html[sliderId], /<section\s+class="plt-carousel plt-carousel--grid-lg"\s+style="--plt-carousel-columns: 4;"\s+data-plt-carousel\s*>/, 'slider: DS grid-lg carousel');
+  assert.equal((html[sliderId].match(/<li id="Slide-fc-slider-\d+" class="[^"]*">/g) ?? []).length, 8, 'slider: 8 slides');
+  assert.match(html[sliderId], /data-plt-carousel-prev/, 'slider: prev button');
+  assert.match(html[sliderId], /data-plt-carousel-next/, 'slider: next button');
+  assert.doesNotMatch(html[sliderId], /class="plt-product-grid/, 'slider: ProductGrid inside the carousel');
 
   // Bulk quick add keeps the Dawn card and price sheets (volume pricing popover and modal price, C32).
   const bulk = await render('fc-bulk', {quick_add: 'bulk'}, collection(4));
@@ -333,21 +338,34 @@ export async function verify({root}) {
         if (id === 'fc-placeholder') assert.equal(result.columns, width < 990 ? 2 : 3, `${at} ${id}: columns`);
       }
 
-      // The slider keeps its Dawn behaviour: one scrolling row.
+      // The slider is a DS Carousel (C33a): below 64rem a scrolling track, from 64rem a grid.
       const slider = await tab.evaluate(() => {
-        const ul = document.querySelector('#shopify-section-fc-slider ul.slider');
-        const tops = [...ul.querySelectorAll('.slider__slide')].map((li) => Math.round(li.getBoundingClientRect().top));
+        const host = document.getElementById('shopify-section-fc-slider');
+        const carousel = host.querySelector('.plt-carousel--grid-lg');
+        const track = host.querySelector('[data-plt-carousel-track]');
+        const nav = host.querySelector('[data-plt-carousel-nav]');
+        const slides = [...track.children];
+        const tops = slides.map((li) => Math.round(li.getBoundingClientRect().top));
+        const cols = new Set(slides.map((li) => Math.round(li.getBoundingClientRect().left))).size;
         return {
-          display: getComputedStyle(ul).display,
-          wrap: getComputedStyle(ul).flexWrap,
+          carousel: !!carousel,
+          trackDisplay: getComputedStyle(track).display,
           rows: new Set(tops).size,
-          scrolls: ul.scrollWidth > ul.clientWidth,
+          cols,
+          scrolls: track.scrollWidth > track.clientWidth + 1,
+          navVisible: nav && getComputedStyle(nav).display !== 'none',
+          overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
         };
       });
-      assert.equal(slider.display, 'flex', `${at} slider: display`);
-      assert.equal(slider.wrap, 'nowrap', `${at} slider: wraps`);
-      assert.equal(slider.rows, 1, `${at} slider: rows`);
-      assert.ok(slider.scrolls, `${at} slider: does not scroll`);
+      assert.ok(slider.carousel, `${at} slider: no plt-carousel--grid-lg`);
+      if (width < 1024) {
+        assert.ok(slider.navVisible, `${at} slider: nav hidden below 64rem`);
+        assert.equal(slider.rows, 1, `${at} slider: carousel wraps rows`);
+        assert.ok(slider.scrolls, `${at} slider: track does not scroll below 64rem`);
+      } else {
+        assert.ok(slider.cols > 1, `${at} slider: grid-lg not in grid mode from 64rem (cols=${slider.cols})`);
+      }
+      assert.equal(slider.overflow, false, `${at} slider: horizontal overflow`);
 
       const pageOverflow = await tab.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
       assert.equal(pageOverflow, false, `${at}: horizontal page overflow`);
