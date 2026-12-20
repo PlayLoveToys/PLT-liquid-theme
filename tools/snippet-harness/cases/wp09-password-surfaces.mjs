@@ -283,7 +283,7 @@ export async function verify({root}) {
         const footer = '.password__footer';
         const box = '.email-signup-banner__box';
         const heading = '.email-signup-banner__heading';
-        const paragraph = '.newsletter__subheading p';
+        const paragraph = '.email-signup-banner__box .rte';
         const boxed = v.box !== false;
         const overPhoto = v.below === false && width < 750;
 
@@ -325,13 +325,13 @@ export async function verify({root}) {
         } else if (v.banner !== GRADIENT) {
           await readable(heading);
           await readable(paragraph);
-          if (v.state === 'error') await readable('.newsletter-form__message');
-          if (v.state === 'success') await readable('.newsletter-form__message--success');
+          if (v.state === 'error') await readable('[id^="Newsletter-error"]');
+          if (v.state === 'success') await readable('[id^="Newsletter-success"]');
         }
         // The signup field and the password dialog keep the Dawn scheme colours. Two pairs were already
         // below 4.5:1 before this cycle: the accent scheme (white on pink, 3.58) and the gradient scheme
         // (white on its light solid background, 1.1; not measured).
-        if (!overPhoto && v.banner !== GRADIENT) await readable('.email-signup-banner .field__input');
+        if (!overPhoto && v.banner !== GRADIENT) await readable('.email-signup-banner .d-input');
 
         assert.ok(
           await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1),
@@ -345,10 +345,10 @@ export async function verify({root}) {
           await page.keyboard.press('Enter');
         }
         await page.waitForSelector('.password-modal[open] .password-form', {state: 'visible'});
-        for (const sel of ['.password-modal__content-heading', '#Password', '.password-button', '.password-modal .password__footer-text']) {
-          if (v.header !== GRADIENT) await readable(sel, v.header === ACCENT || sel === '.password-button' ? 3 : 4.5);
+        for (const sel of ['.password-modal__content-heading', '#Password', '.password-form .d-btn', '.password-modal .password__footer-text']) {
+          if (v.header !== GRADIENT) await readable(sel, v.header === ACCENT || sel === '.password-form .d-btn' ? 3 : 4.5);
         }
-        if (v.wrongPassword) await readable('#PasswordLoginForm-password-error .form__message');
+        if (v.wrongPassword) await readable('#PasswordLoginForm-password-error');
         await page.focus('#Password');
         await page.keyboard.press('Escape');
         await page.waitForSelector('.password-modal:not([open])', {state: 'attached'});

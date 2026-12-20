@@ -4,6 +4,8 @@
 // takes data-plt-surface="base" inside the section surface ("Section surfaces" in components.md).
 // C80kb retires the color-*/gradient wrapper classes (EX-1); schemas and assets/theme.css
 // are unchanged. The password page sections are covered by wp09-password-surfaces (C80gb).
+// C74: aa-newsletter and aa-email-signup now render the same DS Newsletter card as newsletter.liquid
+// (plt-newsletter/d-card) with the form on d-input / d-btn; the Dawn newsletter sheets are retired.
 //
 // Renders the three real sections (schema stripped) with the scheme values of
 // config/settings_data.json. Static checks: schemas keep color_scheme, the approved mapping on every
@@ -260,31 +262,13 @@ export async function verify({root}) {
         const message = state === 'default' ? null : `#case-${id} [id^=Newsletter-${state === 'error' ? 'error' : 'success'}]`;
         const input = `#case-${id} input[type=email]`;
 
-        if (name === 'newsletter') {
-          // Light card on the page palette whatever the section surface is.
-          const card = await style(`#case-${id} .plt-newsletter__card`);
-          assert.equal(card.backgroundColor, probe.base.backgroundColor, `${label}: card ground`);
-          assert.equal(card.color, probe.base.color, `${label}: card ink`);
-          for (const sel of [heading, `#case-${id} .theme-body-lg p`, input, `#case-${id} #Subscribe`, message]) {
-            if (sel) assert.ok((await contrast(sel)) >= 4.5, `${label}: legible ${sel}`);
-          }
-          continue;
-        }
-
-        // aa-*: text sits on the surface; its ink is checked above for every scheme.
-        {
-          for (const sel of [heading, `#case-${id} .newsletter__subheading p`, message]) {
-            if (sel) assert.ok((await contrast(sel)) >= 4.5, `${label}: legible ${sel}`);
-          }
-        }
-        if (name === 'aa-email-signup') {
-          // d-input paints a light field: typed text is legible on every scheme, and the submit icon
-          // (drawn over the field) takes the solid surface ground. On base/muted that icon is still
-          // white on white, as before this cycle.
-          assert.ok((await contrast(input)) >= 4.5, `${label}: legible field`);
-          if (['inverse', 'accent', 'info'].includes(surfaceOf[scheme])) {
-            assert.ok((await contrast(`#case-${id} #Subscribe`, input)) >= 3, `${label}: submit icon over the field`);
-          }
+        // C74: all three sections render the DS Newsletter card — light card on the page palette
+        // whatever the section surface is; heading, text, field, submit and messages legible.
+        const card = await style(`#case-${id} .plt-newsletter__card`);
+        assert.equal(card.backgroundColor, probe.base.backgroundColor, `${label}: card ground`);
+        assert.equal(card.color, probe.base.color, `${label}: card ink`);
+        for (const sel of [heading, `#case-${id} .theme-body-lg p`, input, `#case-${id} #Subscribe`, message]) {
+          if (sel) assert.ok((await contrast(sel)) >= 4.5, `${label}: legible ${sel}`);
         }
       }
 
