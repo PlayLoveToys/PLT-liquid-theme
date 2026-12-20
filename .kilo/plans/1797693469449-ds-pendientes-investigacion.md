@@ -1,4 +1,4 @@
-# Plan: pendientes de migración al PLT Design System (rev. 11, 2026-12-20 — C33a/b/c hechos; C34, C74, C80kc merged; EX-1 y EX-3 cerradas)
+# Plan: pendientes de migración al PLT Design System (rev. 15, 2026-12-20 — C63 #390, R33 #392, R34 #393, Fase 6 #394 hechos; queda WP-10 cola base.css, bloqueada en DS#24)
 
 **Contrato vigente:** `docs/ds-implementation-plan.md`, `docs/ds-agent-cycles-plan.md`, `docs/ds-migration-registry.json`, `docs/ds-architecture.md`. `docs/ds-port-plan.md` es histórico.
 **Convención de IDs:** decena = WP (C3x=WP-05, C6x=WP-08, C7x=WP-09, R-n=WP-10). Registrar cada ID nuevo en §5 **antes** de crear la rama.
@@ -18,7 +18,11 @@
 | C33a (sliders featured-collection/blog a ds-carousel) | ✅ merged | PR #383, merge `a79d479` |
 | C33b (grid main-collection a plt-product-grid) | ✅ merged | PR #384, merge `6a3988b` |
 | C33c (main-list-collections a plt-auto-grid) | ✅ merged | PR #385, merge `ae64c17` |
-| C63, R33 huérfanos C34, WP-10 cola, Fase 6 tooling | ⛓ registrados en §5 del cycles-plan, pendientes | ver §1 |
+| C63 (main-article resto, page, video, _collection-seo-faqs a DS) | ✅ merged | PR #390 |
+| R33 (huérfanos de búsqueda de C34 retirados) | ✅ merged | PR #392 |
+| R34 (hojas huérfanas de C63 retiradas) | ✅ merged | PR #393 |
+| Fase 6 (check:ds-authority, check:ds-coverage, test:visual-regression en CI) | ✅ merged | PR #394 |
+| WP-10 cola base.css | ⛓ registrado en §5 del cycles-plan, pendiente; ⛔ preflight bloqueado en DS#24 (upstream, merge humano) | ver §1 |
 | Quick add `bulk` | ⛔ bloqueado upstream DS#22 | — |
 | Preview C01 / V-n | ⛔ bloqueado infra (allowlist proxy `*.shopifypreview.com`, H1) | al desbloquear, WO-007 debe incluir el **cambio visible de C80kc**: texto del body al 100 % (antes 75 %) — nada lo ha visto en Preview |
 | 4 decisiones de tokens + U13 | ⛔ decisión de Alejandro | `docs/fase1-settings-token-map.md:71-76` |
@@ -27,10 +31,7 @@
 
 | # | Ciclo | Rama | Alcance | Aceptación |
 |---|---|---|---|---|
-| 1 | C63 (WP-08; dividir C63a/b… si supera E3) | `agent/C63-article-page-video` | Resto `main-article` (incl. `form__message`), `_collection-seo-faqs`, `sections/page.liquid` (`section-main-page.css`), `video.liquid`. **No** retirar `component-deferred-media.css` (también la cargan `main-product` y `featured-product`) | fichas |
-| 2 | R33 huérfanos de C34 | `agent/R33-search-legacy` | Retirar `component-search.css`, `main-search.js`, `search-form.js`, `predictive-search.js`, `component-predictive-search.css`, `sections/predictive-search.liquid` (huérfanos tras C34) | `git grep` limpio de consumidores; gates verdes |
-| 3 | WP-10 cola | R-n seriados | Retirar `base.css` de `@layer legacy`, preflight (necesita DS#24), raíz al 100 % (cierra EX-4) | cero CSS Dawn activo |
-| 4 | Fase 6 | `agent/ops-visual-regression` | Crear `test:visual-regression` + `check:ds-authority` + `check:ds-coverage` y publicarlos en `.github/workflows/ci.yml` | jobs CI verdes |
+| 1 | WP-10 cola | R-n seriados | Retirar `base.css` de `@layer legacy` (inventario previo de reglas vivas: `.media`, `.ratio`, `.global-media-settings`, `.deferred-media*`, …; moverlas a `styles/global.css` unlayered como R32), preflight (necesita DS#24, bloqueado upstream), raíz al 100 % (cierra EX-4; toca `layout/theme.liquid` y los `DAWN_ROOT` del harness) | cero CSS Dawn activo; ⛔ preflight bloqueado en DS#24 |
 
 **Regla anti-R-n prematuro (3ª vez que el nombre del archivo engaña):** antes de retirar cualquier hoja, ejecutar `git grep` del **nombre de la hoja** *y* de sus **selectores principales** en todo el tema; un archivo `*-compat.css` puede ser paridad viva de un componente DS (`plt-carousel-compat.css` rompe 5 superficies si se borra a ciegas).
 

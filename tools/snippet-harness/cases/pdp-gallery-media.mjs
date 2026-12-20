@@ -92,12 +92,18 @@ const GRID_CASES = {
 };
 
 export default async ({engine}) => {
-  // R13: the Dawn video modal sheet is retired; sections/video.liquid plays inline with its own sheets.
+  // R13: the Dawn video modal sheet is retired. C63: sections/video.liquid plays inline on the base.css media box
+  // (deferred-media media ratio + inline --ratio-percent) and loads only component-deferred-media.css, which the
+  // PDP sections still need; video-section.css became an orphan (retired by a later R-n).
   assertRetiredAsset(process.cwd(), 'component-modal-video.css');
+  // R34: the C63 orphan sheets are retired too (video-section.css among them).
+  for (const asset of ['video-section.css', 'section-main-page.css', 'section-blog-post.css']) assertRetiredAsset(process.cwd(), asset);
   const videoSection = fs.readFileSync(path.join(process.cwd(), 'sections', 'video.liquid'), 'utf8');
-  for (const sheet of ['video-section.css', 'component-deferred-media.css']) {
-    assert.ok(videoSection.includes(`{{ '${sheet}' | asset_url | stylesheet_tag }}`), `sections/video.liquid must load ${sheet}`);
-  }
+  assert.ok(
+    videoSection.includes(`{{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}`),
+    'sections/video.liquid must load component-deferred-media.css',
+  );
+  assert.ok(!videoSection.includes('video-section.css'), 'sections/video.liquid must not load video-section.css');
 
   engine.registerFilter('image_url', (img, ...args) => {
     const {width} = named(args);

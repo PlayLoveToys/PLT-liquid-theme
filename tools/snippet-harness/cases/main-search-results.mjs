@@ -14,6 +14,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 
 const CASE = 'main-search-results';
 const SUGGEST_URL = 'https://harness.test/search/suggest';
@@ -169,6 +170,24 @@ export default async ({engine}) => {
   const source = fs.readFileSync(path.join(root, 'sections/main-search.liquid'), 'utf8');
   assert.doesNotMatch(source, /component-(?:card|price|search)\.css/, 'main-search must not load the Dawn card/price/search sheets');
   assert.doesNotMatch(source, /main-search\.js|<(?:main|predictive)-search/, 'main-search must not use the Dawn search elements');
+
+  // R33: the C34 orphans stay retired — five Dawn search assets plus the predictive-search section (the `plt-`
+  // lookbehind keeps plt-predictive-search.* references valid).
+  for (const asset of ['component-search.css', 'main-search.js', 'search-form.js', 'predictive-search.js', 'component-predictive-search.css']) {
+    assertRetiredAsset(root, asset);
+  }
+  const retiredSection = 'predictive-search.liquid';
+  assert.equal(fs.existsSync(path.join(root, 'sections', retiredSection)), false, `sections/${retiredSection} must stay deleted`);
+  const retiredSectionRef = new RegExp(`(?<!plt-)${retiredSection.replaceAll('.', '\\.')}`);
+  for (const dir of ['assets', 'blocks', 'config', 'layout', 'sections', 'snippets', 'templates']) {
+    for (const entry of fs.readdirSync(path.join(root, dir), {recursive: true, withFileTypes: true})) {
+      if (!entry.isFile() || !/\.(?:liquid|json|js|css)$/.test(entry.name)) continue;
+      const file = path.join(entry.parentPath ?? entry.path, entry.name);
+      assert.ok(!retiredSectionRef.test(fs.readFileSync(file, 'utf8')), `${path.relative(root, file)} still references ${retiredSection}`);
+    }
+  }
+  const deferSnippet = fs.readFileSync(path.join(root, 'snippets', '_global-scripts-defer.liquid'), 'utf8');
+  assert.ok(!deferSnippet.includes('search-form.js'), '_global-scripts-defer must not load search-form.js');
   assert.match(source, /<ul class="plt-product-grid[^"]*" role="list">/);
   assert.match(source, /render 'card-product'/);
   const liquid = source
