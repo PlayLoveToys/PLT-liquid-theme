@@ -53,5 +53,30 @@ export default async function build({engine}) {
   assert.equal(unlinkable.trim(), '', 'no linkable item must render nothing, heading included');
   assert.equal((await render([])).trim(), '');
 
+  // The live DocsShell sidebar must resolve the same editorial JSON contract.
+  const sidebarSource = fs.readFileSync(path.join(process.cwd(), 'snippets', 'docs-shell-glossary-related.liquid'), 'utf8');
+  const renderSidebar = (related, rootUrl = '/', extra = {}) =>
+    engine.parseAndRender(sidebarSource, {
+      term: {related_links: {value: related}, ...extra},
+      routes: {root_url: rootUrl},
+    });
+  assert.deepEqual(hrefs(await renderSidebar(links)), hrefs(html));
+  assert.deepEqual(hrefs(await renderSidebar(links.slice(0, 4), '/fr-ca')), hrefs(localized));
+  assert.deepEqual(hrefs(await renderSidebar([
+    {type: 'product', handle: 'placeholder-recovery', url: '#', label: 'Recover'},
+    {link: {value: {system: {url: '/pages/glossary/native'}, term: {value: 'Native'}}}},
+  ])), ['/products/placeholder-recovery', '/pages/glossary/native']);
+  assert.equal((await renderSidebar([
+    {type: 'article', handle: 'no-blog', label: 'Invalid'},
+    {type: 'metaobject', handle: 'no-url-handle', label: 'Invalid'},
+    {url: '#', label: 'Placeholder'},
+    {label: 'Unresolved'},
+  ])).trim(), '', 'no linkable topic must render no sidebar');
+  const nativeOnly = await renderSidebar([{label: 'Unresolved'}], '/', {
+    related_glossary_terms: {value: [{system: {url: '/pages/glossary/term'}, term: {value: 'Term'}}]},
+  });
+  assert.deepEqual(hrefs(nativeOnly), ['/pages/glossary/term']);
+  assert.ok(!nativeOnly.includes('Unresolved'));
+
   return `<section class="case"><h3>Glossary related links</h3>${html}</section>`;
 }
