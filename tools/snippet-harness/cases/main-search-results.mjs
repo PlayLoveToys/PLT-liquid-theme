@@ -1,12 +1,12 @@
 // WP-05 (C31a): sections/main-search.liquid results on the DS ProductGrid.
+// WP-05 (C34): and its search form on <plt-predictive-search> (same element and bridge as the header, C21): no Dawn
+// search sheet/script or search-form / predictive-search elements; `options[prefix]=last` still reaches the GET.
 //
 // Renders the real main-search section (schema stripped) three times: default columns (4 desktop / 2 mobile)
 // with products, an article and a page; 6 desktop / 1 mobile without filters or sorting; and a search
 // without results. The Dawn sheets
-// the search page still loads are added unlayered: the ones the section keeps (template-collection.css,
-// component-search.css, component-facets.css) and component-price.css, which the layout loads on the search template
-// with predictive search (C22da). Checks, at 375, 768 and 1440 px: the section no longer loads the Dawn card and price
-// sheets; the results are a `plt-product-grid` list without Dawn grid hooks; the column cap follows the
+// the search page still loads are added unlayered (template-collection.css, component-facets.css). Checks, at
+// 375, 768 and 1440 px: the section no longer loads the Dawn card, price and search sheets; the results are a `plt-product-grid` list without Dawn grid hooks; the column cap follows the
 // section settings at the Dawn breakpoint (mobile count below 990 px, desktop count from 990 px); the cards
 // of a row share the row height (no component-card.css); the sale price stays visible; article and page
 // results are DS editorial cards in the same grid; nothing overflows the viewport.
@@ -16,6 +16,7 @@ import path from 'node:path';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 
 const CASE = 'main-search-results';
+const SUGGEST_URL = 'https://harness.test/search/suggest';
 const money = (cents) => `$${(Number(cents || 0) / 100).toFixed(2)}`;
 
 const photo = (fill, label) =>
@@ -113,8 +114,8 @@ const DAWN_ROOT = `<style data-harness="dawn-root-type">
   @media screen and (min-width: 1408px) { html { font-size: calc(var(--font-body-scale) * var(--font-scale-fullhd) * 62.5%); } }
 </style>`;
 
-// Kept by the section, plus the layout's component-price.css (search template, predictive search).
-const DAWN_SHEETS = ['template-collection.css', 'component-search.css', 'component-facets.css', 'component-price.css'];
+// Dawn sheets the section keeps (the search form and the card price no longer need one).
+const DAWN_SHEETS = ['template-collection.css', 'component-facets.css'];
 const DAWN_GRID_HOOKS = /class="[^"]*(?<![\w-])(?:grid|product-grid|grid__item|grid--[\w-]+)(?=[\s"])/;
 
 const baseSettings = {
@@ -166,7 +167,8 @@ export default async ({engine}) => {
 
   const root = process.cwd();
   const source = fs.readFileSync(path.join(root, 'sections/main-search.liquid'), 'utf8');
-  assert.doesNotMatch(source, /component-(?:card|price)\.css/, 'main-search must not load the Dawn card/price sheets');
+  assert.doesNotMatch(source, /component-(?:card|price|search)\.css/, 'main-search must not load the Dawn card/price/search sheets');
+  assert.doesNotMatch(source, /main-search\.js|<(?:main|predictive)-search/, 'main-search must not use the Dawn search elements');
   assert.match(source, /<ul class="plt-product-grid[^"]*" role="list">/);
   assert.match(source, /render 'card-product'/);
   const liquid = source
@@ -174,11 +176,11 @@ export default async ({engine}) => {
     .replace(/\{%-?\s*style\s*-?%\}/g, '<style>')
     .replace(/\{%-?\s*endstyle\s*-?%\}/g, '</style>');
 
-  const render = (id, sectionSettings, search) =>
+  const render = (id, sectionSettings, search, predictive = true) =>
     engine.parseAndRender(liquid, {
       section: {id, settings: {...baseSettings, ...sectionSettings}},
-      settings: {predictive_search_enabled: true, animations_reveal_on_scroll: true, currency_code_enabled: false},
-      routes: {search_url: '/search'},
+      settings: {predictive_search_enabled: predictive, animations_reveal_on_scroll: true, currency_code_enabled: false},
+      routes: {search_url: '/search', predictive_search_url: SUGGEST_URL},
       search,
     });
 
@@ -197,11 +199,29 @@ export default async ({engine}) => {
     defaults: await render('search-defaults', SECTIONS.defaults, withResults(RESULTS)),
     wide: await render('search-wide', SECTIONS.wide, withResults(RESULTS)),
     empty: await render('search-empty', SECTIONS.defaults, {...withResults([]), terms: 'zzz'}),
+    // Predictive search off: the same element without the bridge hooks; terms are escaped into the field.
+    off: await render('search-off', SECTIONS.defaults, {...withResults(RESULTS), terms: 'lace & "silk"'}, false),
   };
   for (const [id, out] of Object.entries(html)) {
     assert.doesNotMatch(out, DAWN_GRID_HOOKS, `${id}: Dawn grid hook in the results`);
-    assert.doesNotMatch(out, /component-(?:card|price)\.css/, `${id}: Dawn card/price sheet loaded`);
+    assert.doesNotMatch(out, /component-(?:card|price|search)\.css/, `${id}: Dawn card/price/search sheet loaded`);
+    // C34: the form is the DS element (Search Field inside), with none of the Dawn search markup.
+    assert.doesNotMatch(out, /<(?:main|predictive)-search|<search-form|name="options\[prefix\]"/, `${id}: Dawn search element`);
+    assert.doesNotMatch(
+      out,
+      /class="[^"]*(?<![\w-])(?:field|field__[\w-]+|search|search__[\w-]+|reset__button|predictive-search[\w-]*|loading-spinner)(?=[\s"])/,
+      `${id}: Dawn search class`,
+    );
+    assert.match(out, /<plt-predictive-search\s+id="Search-In-Template"\s+action="\/search"\s+name="q"/, `${id}: element`);
+    assert.match(out, /<form data-plt-fallback class="plt-search-field"[^>]*role="search">/, `${id}: fallback Search Field`);
+    assert.match(out, /<div\s+class="template-search__search"\s+data-search-prefix="last"/, `${id}: prefix hook`);
   }
+  for (const id of ['defaults', 'wide', 'empty']) {
+    assert.match(html[id], /data-plt-predictive-search-bridge\s+data-search-url="https:\/\/harness\.test\/search\/suggest"\s+data-section-id="plt-predictive-search-results"/, `${id}: bridge hooks`);
+  }
+  assert.doesNotMatch(html.off, /data-plt-predictive-search-bridge|data-search-url/, 'off: bridge hooks');
+  assert.match(html.defaults, /<input class="d-input" type="search" name="q" value="toy"[^>]*aria-label="Search"/);
+  assert.match(html.off, /value="lace &amp; &(?:quot|#34);silk&(?:quot|#34);"/, 'off: terms escaped');
   assert.match(html.defaults, /--plt-product-grid-columns: 2;[\s\S]*min-width: 990px[\s\S]*--plt-product-grid-columns: 4;/);
   assert.match(html.wide, /--plt-product-grid-columns: 1;[\s\S]*min-width: 990px[\s\S]*--plt-product-grid-columns: 6;/);
   assert.match(html.wide, /8 results found for “toy”/);
@@ -218,7 +238,16 @@ export default async ({engine}) => {
   return `${DAWN_ROOT}${dawn}
     ${section('search-defaults', 'Default columns (4 desktop / 2 mobile), products + article + page', html.defaults)}
     ${section('search-wide', '6 desktop / 1 mobile, no filtering or sorting', html.wide)}
-    ${section('search-empty', 'No results', html.empty)}`;
+    ${section('search-empty', 'No results', html.empty)}
+    ${section('search-off', 'Predictive search off', html.off)}
+<script>
+  window.__harnessRequests = [];
+  window.fetch = async (url) => {
+    window.__harnessRequests.push(String(url));
+    return new Response('', {status: 200, headers: {'Content-Type': 'text/html'}});
+  };
+</script>
+<script>${fs.readFileSync(path.join(root, 'assets/plt-predictive-search-bridge.js'), 'utf8')}</script>`;
 };
 
 export async function verify({root}) {
@@ -236,7 +265,7 @@ export async function verify({root}) {
         tab.evaluate((sectionId) => {
           const host = document.getElementById(`shopify-section-${sectionId}`);
           const grid = host.querySelector('ul.plt-product-grid');
-          const status = host.querySelector('p[role="status"]')?.textContent.trim();
+          const status = host.querySelector('.template-search__header > p[role="status"]')?.textContent.trim();
           if (!grid) return {grid: false, status};
           const cells = [...grid.children];
           if (cells.length === 0) return {grid: true, cells: 0, status};
@@ -274,6 +303,21 @@ export async function verify({root}) {
             overflow: gridBox.right > document.documentElement.clientWidth + 1,
           };
         }, id);
+
+      // C34: the form is the upgraded DS element, visible inside the viewport, and a submit keeps options[prefix]=last.
+      await tab.waitForFunction(() => customElements.get('plt-predictive-search') && document.querySelector('#Search-In-Template input[role=combobox]'));
+      await tab.evaluate(() => {
+        window.__submitted = [];
+        window.addEventListener('submit', (event) => {
+          window.__submitted.push([...new FormData(event.target).entries()]);
+          event.preventDefault();
+        });
+      });
+      const field = await tab.locator('#shopify-section-search-defaults #Search-In-Template input[role=combobox]').boundingBox();
+      assert.ok(field && field.width > 150 && field.x >= 0 && field.x + field.width <= width, `${width}px: search field box ${JSON.stringify(field)}`);
+      await tab.fill('#shopify-section-search-defaults #Search-In-Template input[role=combobox]', 'toy');
+      await tab.click('#shopify-section-search-defaults #Search-In-Template form.plt-predictive-search button[type=submit]');
+      assert.deepEqual(await tab.evaluate(() => window.__submitted), [[['q', 'toy'], ['options[prefix]', 'last']]], `${width}px: submitted form`);
 
       const defaults = await read('search-defaults');
       const wide = await read('search-wide');

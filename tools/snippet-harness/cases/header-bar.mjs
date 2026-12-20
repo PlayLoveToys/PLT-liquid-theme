@@ -163,10 +163,8 @@ function verifyHeaderSheets(root) {
   assert.doesNotMatch(header, /component-(?:list-menu|price)\.css|\.list-menu/, 'header.liquid: no Dawn menu or price CSS');
 
   const layout = source('layout/theme.liquid');
-  const priceOnSearch =
-    /if settings\.predictive_search_enabled and template\.name == 'search' -%\}\s*<link[^>]*'component-price\.css'[^>]*>\s*\{%- endif -%\}\s*\{% sections 'header-group' %\}/;
-  assert.match(layout, priceOnSearch, 'search template: price sheet for the Dawn predictive search, before the header');
-  assert.equal(layout.match(/'component-price\.css'/g).length, 1, 'the layout loads the price sheet only there');
+  // C34: the search template no longer renders the Dawn predictive search, so the layout loads no price sheet.
+  assert.doesNotMatch(layout, /component-price\.css/, 'the layout loads no price sheet (C34)');
   // C73: the order page keeps the price sheet for .unit-price but no longer loads customer.css.
   assert.match(source('sections/main-order.liquid'), /'component-price\.css'/, 'order page keeps the .unit-price sheet');
   assert.doesNotMatch(source('sections/main-order.liquid'), /'customer\.css'/, 'order page: customer.css gone (C73)');
