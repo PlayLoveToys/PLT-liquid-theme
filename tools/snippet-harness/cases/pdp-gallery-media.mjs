@@ -96,6 +96,8 @@ export default async ({engine}) => {
   // (deferred-media media ratio + inline --ratio-percent) and loads only component-deferred-media.css, which the
   // PDP sections still need; video-section.css became an orphan (retired by a later R-n).
   assertRetiredAsset(process.cwd(), 'component-modal-video.css');
+  // R34: the C63 orphan sheets are retired too (video-section.css among them).
+  for (const asset of ['video-section.css', 'section-main-page.css', 'section-blog-post.css']) assertRetiredAsset(process.cwd(), asset);
   const videoSection = fs.readFileSync(path.join(process.cwd(), 'sections', 'video.liquid'), 'utf8');
   assert.ok(
     videoSection.includes(`{{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}`),

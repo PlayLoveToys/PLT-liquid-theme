@@ -40,7 +40,7 @@ const RETIRED_ASSET_FILENAMES = [
   'component-show-more.css',
   // R12: Dawn payment icon list sheet, without consumers (the footer lists payment icons with utilities since #110).
   'component-list-payment.css',
-  // R13: Dawn video modal sheet, without consumers (sections/video.liquid plays inline with video-section.css and component-deferred-media.css).
+  // R13: Dawn video modal sheet, without consumers (sections/video.liquid plays inline; R34 retired its video-section.css).
   'component-modal-video.css',
   // R14: image grid section sheet, without consumers (no section, block or template uses its image-grid classes).
   'section-image-grid.css',
@@ -105,6 +105,11 @@ const RETIRED_ASSET_FILENAMES = [
   'search-form.js',
   'predictive-search.js',
   'component-predictive-search.css',
+  // R34: sheets orphaned by C63 (main-article/page/video moved to the DS); zero consumers of the filename and of
+  // their main selectors (video-section__*, page-title/page-placeholder/main-page-title, article-template__*).
+  'video-section.css',
+  'section-main-page.css',
+  'section-blog-post.css',
 ];
 
 /** Retired non-asset files (sections); the `plt-` lookbehind keeps plt-predictive-search.* references valid. */

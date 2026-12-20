@@ -1,4 +1,4 @@
-# Plan: pendientes de migración al PLT Design System (rev. 13, 2026-12-20 — C63 (PR #390) y R33 (PR #392) hechos; siguiente WP-10 cola)
+# Plan: pendientes de migración al PLT Design System (rev. 14, 2026-12-20 — C63 (PR #390), R33 (PR #392), R34 (PR #393) hechos; siguiente WP-10 cola base.css, bloqueada en DS#24)
 
 **Contrato vigente:** `docs/ds-implementation-plan.md`, `docs/ds-agent-cycles-plan.md`, `docs/ds-migration-registry.json`, `docs/ds-architecture.md`. `docs/ds-port-plan.md` es histórico.
 **Convención de IDs:** decena = WP (C3x=WP-05, C6x=WP-08, C7x=WP-09, R-n=WP-10). Registrar cada ID nuevo en §5 **antes** de crear la rama.
@@ -20,7 +20,8 @@
 | C33c (main-list-collections a plt-auto-grid) | ✅ merged | PR #385, merge `ae64c17` |
 | C63 (main-article resto, page, video, _collection-seo-faqs a DS) | ✅ merged | PR #390 |
 | R33 (huérfanos de búsqueda de C34 retirados) | ✅ merged | PR #392 |
-| WP-10 cola, Fase 6 tooling | ⛓ registrados en §5 del cycles-plan, pendientes | ver §1 |
+| R34 (hojas huérfanas de C63 retiradas) | ✅ merged | PR #393 |
+| WP-10 cola base.css, Fase 6 tooling | ⛓ registrados en §5 del cycles-plan, pendientes | ver §1 |
 | Quick add `bulk` | ⛔ bloqueado upstream DS#22 | — |
 | Preview C01 / V-n | ⛔ bloqueado infra (allowlist proxy `*.shopifypreview.com`, H1) | al desbloquear, WO-007 debe incluir el **cambio visible de C80kc**: texto del body al 100 % (antes 75 %) — nada lo ha visto en Preview |
 | 4 decisiones de tokens + U13 | ⛔ decisión de Alejandro | `docs/fase1-settings-token-map.md:71-76` |
@@ -29,9 +30,8 @@
 
 | # | Ciclo | Rama | Alcance | Aceptación |
 |---|---|---|---|---|
-| 1 | R-n huérfanos de C63 | `agent/R34-...` (registrar ID en §5 antes) | Retirar `video-section.css`, `section-main-page.css`, `section-blog-post.css` (huérfanas tras C63; **no** `component-deferred-media.css`: la cargan `main-product` y `featured-product`) | `git grep` limpio de consumidores; gates verdes |
-| 2 | WP-10 cola | R-n seriados | Retirar `base.css` de `@layer legacy`, preflight (necesita DS#24), raíz al 100 % (cierra EX-4) | cero CSS Dawn activo |
-| 3 | Fase 6 | `agent/ops-visual-regression` | Crear `test:visual-regression` + `check:ds-authority` + `check:ds-coverage` y publicarlos en `.github/workflows/ci.yml` | jobs CI verdes |
+| 1 | WP-10 cola | R-n seriados | Retirar `base.css` de `@layer legacy` (inventario previo de reglas vivas: `.media`, `.ratio`, `.global-media-settings`, `.deferred-media*`, …; moverlas a `styles/global.css` unlayered como R32), preflight (necesita DS#24, bloqueado upstream), raíz al 100 % (cierra EX-4; toca `layout/theme.liquid` y los `DAWN_ROOT` del harness) | cero CSS Dawn activo; ⛔ preflight bloqueado en DS#24 |
+| 2 | Fase 6 | `agent/ops-visual-regression` | Crear `test:visual-regression` + `check:ds-authority` + `check:ds-coverage` y publicarlos en `.github/workflows/ci.yml` | jobs CI verdes |
 
 **Regla anti-R-n prematuro (3ª vez que el nombre del archivo engaña):** antes de retirar cualquier hoja, ejecutar `git grep` del **nombre de la hoja** *y* de sus **selectores principales** en todo el tema; un archivo `*-compat.css` puede ser paridad viva de un componente DS (`plt-carousel-compat.css` rompe 5 superficies si se borra a ciegas).
 
