@@ -1,6 +1,4 @@
-{{ 'section-blog-post.css' | asset_url | stylesheet_tag }}
-
-<article class="page-width mx-auto max-w-5xl overflow-x-clip">
+<article class="plt-container max-w-5xl overflow-x-clip">
   <div class="mb-6 max-w-full">
     {%- if article.image -%}
       <figure class="w-full max-w-full">
@@ -16,18 +14,16 @@
       </figure>
     {% endif %}
     <div class="my-6 text-center">
-      <h1 class="h1 max-md:text-xl md:text-4xl">{{ article.title | escape }}</h1>
+      <h1 class="theme-headline-2xl m-0">{{ article.title | escape }}</h1>
     </div>
     {%- if section.settings.show_date -%}
       <div class="mb-4">
-        <div class="rte text-left md:text-right">
+        <div class="theme-meta text-left md:text-right">
           {{ article.published_at | date: '%B %d, %Y' }}
         </div>
       </div>
     {%- endif -%}
-    <div class="rte">
-      {{ article.content }}
-    </div>
+    {%- render 'plt-prose', body: article.content -%}
     <div class="mt-6 flex justify-start md:justify-end">
       <a href="{{ blog.url }}" class="d-btn d-btn-link d-btn-outline gap-2">
         <span class="inline-flex">
@@ -38,44 +34,41 @@
         </span>
       </a>
     </div>
-    <div class="alert alert-warning mt-8">
-      <p class="font-semibold max-md:text-lg md:text-xl">Disclaimer:</p>
-      <p>
+    <div class="d-alert d-alert-warning d-alert-soft mt-8" role="note">
+      <p class="theme-label-bold m-0">Disclaimer:</p>
+      <p class="m-0">
         This article is for informational purposes only and does not constitute medical or psychological advice. Always
         consult with a qualified professional for personal health concerns. Learn more by reading our full
-        <a href="/pages/website-disclaimer" target="_blank" rel="noopener noreferrer">Website Disclaimer</a>.
+        <a href="/pages/website-disclaimer" target="_blank" rel="noopener noreferrer" class="d-link">Website Disclaimer</a>.
       </p>
     </div>
 
     {%- if blog.comments_enabled? -%}
-      <div class="article-template__comment-wrapper background-secondary">
-        <div
-          id="comments"
-          class="page-width page-width--narrow px-6{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-        >
+      <div class="rounded-box mt-8 p-6" data-plt-surface="muted">
+        <div id="comments">
           {%- if article.comments_count > 0 -%}
             {%- assign anchor_id = '#Comments-' | append: article.id -%}
 
-            <h2 id="Comments-{{ article.id }}" tabindex="-1">
+            <h2 id="Comments-{{ article.id }}" tabindex="-1" class="theme-headline-lg m-0">
               {{ 'blogs.article.comments' | t: count: article.comments_count }}
             </h2>
             {% paginate article.comments by 5 %}
-              <div class="article-template__comments">
+              <div class="mt-6 flex flex-col gap-4">
                 {%- if comment.status == 'pending' and comment.content -%}
-                  <article id="{{ comment.id }}" class="article-template__comments-comment">
+                  <article id="{{ comment.id }}" class="rounded-box border border-base-300 p-4">
                     {{ comment.content }}
-                    <footer class="right">
-                      <span class="circle-divider caption-with-letter-spacing">{{ comment.author }}</span>
+                    <footer class="mt-2 flex justify-end gap-2">
+                      <span class="theme-meta">{{ comment.author }}</span>
                     </footer>
                   </article>
                 {%- endif -%}
 
                 {%- for comment in article.comments -%}
-                  <article id="{{ comment.id }}" class="article-template__comments-comment">
+                  <article id="{{ comment.id }}" class="rounded-box border border-base-300 p-4">
                     {{ comment.content }}
-                    <footer class="right">
-                      <span class="circle-divider caption-with-letter-spacing">{{ comment.author }}</span
-                      ><span class="caption-with-letter-spacing">
+                    <footer class="mt-2 flex justify-end gap-2">
+                      <span class="theme-meta">{{ comment.author }}</span
+                      ><span class="theme-meta">
                         {{- comment.created_at | time_tag: format: 'date' -}}
                       </span>
                     </footer>
@@ -92,51 +85,43 @@
                 assign post_message = 'blogs.article.success_moderated'
               endif
             -%}
-            <h2>{{ 'blogs.article.comment_form_title' | t }}</h2>
+            <h2 class="theme-headline-lg m-0 mt-8">{{ 'blogs.article.comment_form_title' | t }}</h2>
             {%- if form.errors -%}
-              <div class="form__message" role="alert">
-                <h3 class="form-status caption-large text-body" tabindex="-1" autofocus>
-                  <span class="svg-wrapper">
-                    {{- 'icon-error.svg' | inline_asset_content -}}
-                  </span>
-                  {{ 'templates.contact.form.error_heading' | t }}
-                </h3>
+              <div class="d-alert d-alert-error d-alert-soft" role="alert">
+                <div>
+                  <h3 class="text-sm font-bold m-0" tabindex="-1" autofocus>
+                    {{ 'templates.contact.form.error_heading' | t }}
+                  </h3>
+                  <ul class="list-disc pl-5 m-0 mt-2">
+                    {%- for field in form.errors -%}
+                      <li>
+                        <a href="#CommentForm-{{ field }}" class="d-link">
+                          {%- if form.errors.translated_fields[field] contains 'author' -%}
+                            {{ 'blogs.article.name' | t }}
+                          {%- elsif form.errors.translated_fields[field] contains 'body' -%}
+                            {{ 'blogs.article.message' | t }}
+                          {%- else -%}
+                            {{ form.errors.translated_fields[field] }}
+                          {%- endif -%}
+                          {{ form.errors.messages[field] }}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
               </div>
-              <ul class="form-status-list caption-large">
-                {%- for field in form.errors -%}
-                  <li>
-                    <a href="#CommentForm-{{ field }}" class="link">
-                      {%- if form.errors.translated_fields[field] contains 'author' -%}
-                        {{ 'blogs.article.name' | t }}
-                      {%- elsif form.errors.translated_fields[field] contains 'body' -%}
-                        {{ 'blogs.article.message' | t }}
-                      {%- else -%}
-                        {{ form.errors.translated_fields[field] }}
-                      {%- endif -%}
-                      {{ form.errors.messages[field] }}
-                    </a>
-                  </li>
-                {%- endfor -%}
-              </ul>
             {%- elsif form.posted_successfully? -%}
-              <div class="form-status-list form__message" role="status">
-                <h3 class="form-status" tabindex="-1" autofocus>
-                  <span class="svg-wrapper">
-                    {{- 'icon-success.svg' | inline_asset_content -}}
-                  </span>
+              <div class="d-alert d-alert-success d-alert-soft" role="status">
+                <h3 class="text-sm font-bold m-0" tabindex="-1" autofocus>
                   {{ post_message | t }}
                 </h3>
               </div>
             {%- endif -%}
 
-            <div
-              {% if blog.moderated? == false %}
-                class="article-template__comments-fields"
-              {% endif %}
-            >
-              <div class="mb-4 grid gap-4 md:grid-cols-2">
-                <div>
-                  <label class="d-label mb-1" for="CommentForm-author">
+            <div class="mt-4 flex flex-col gap-4">
+              <div class="grid gap-4 md:grid-cols-2">
+                <div class="flex flex-col gap-1">
+                  <label class="d-label" for="CommentForm-author">
                     {{- 'blogs.article.name' | t }}
                     <span aria-hidden="true">*</span></label
                   >
@@ -144,7 +129,7 @@
                     type="text"
                     name="comment[author]"
                     id="CommentForm-author"
-                    class="d-input w-full"
+                    class="d-input box-border w-full text-base"
                     autocomplete="name"
                     value="{{ form.author }}"
                     aria-required="true"
@@ -155,19 +140,15 @@
                     {% endif %}
                   >
                   {%- if form.errors contains 'author' -%}
-                    <small id="CommentForm-author-error">
-                      <span class="form__message">
-                        <span class="svg-wrapper">
-                          {{- 'icon-error.svg' | inline_asset_content -}}
-                        </span>
-                        {{- 'blogs.article.name' | t }}
-                        {{ form.errors.messages.author }}.</span
-                      >
-                    </small>
+                    <p id="CommentForm-author-error" class="text-error text-sm m-0">
+                      <span class="sr-only">{{ 'accessibility.error' | t }} </span>
+                      {{- 'blogs.article.name' | t }}
+                      {{ form.errors.messages.author }}.
+                    </p>
                   {%- endif -%}
                 </div>
-                <div>
-                  <label class="d-label mb-1" for="CommentForm-email">
+                <div class="flex flex-col gap-1">
+                  <label class="d-label" for="CommentForm-email">
                     {{- 'blogs.article.email' | t }}
                     <span aria-hidden="true">*</span></label
                   >
@@ -176,7 +157,7 @@
                     name="comment[email]"
                     id="CommentForm-email"
                     autocomplete="email"
-                    class="d-input w-full"
+                    class="d-input box-border w-full text-base"
                     value="{{ form.email }}"
                     autocorrect="off"
                     autocapitalize="off"
@@ -188,20 +169,16 @@
                     {% endif %}
                   >
                   {%- if form.errors contains 'email' -%}
-                    <small id="CommentForm-email-error">
-                      <span class="form__message">
-                        <span class="svg-wrapper">
-                          {{- 'icon-error.svg' | inline_asset_content -}}
-                        </span>
-                        {{- 'blogs.article.email' | t }}
-                        {{ form.errors.messages.email }}.</span
-                      >
-                    </small>
+                    <p id="CommentForm-email-error" class="text-error text-sm m-0">
+                      <span class="sr-only">{{ 'accessibility.error' | t }} </span>
+                      {{- 'blogs.article.email' | t }}
+                      {{ form.errors.messages.email }}.
+                    </p>
                   {%- endif -%}
                 </div>
               </div>
-              <div>
-                <label class="d-label mb-1" for="CommentForm-body">
+              <div class="flex flex-col gap-1">
+                <label class="d-label" for="CommentForm-body">
                   {{- 'blogs.article.message' | t }}
                   <span aria-hidden="true">*</span></label
                 >
@@ -209,7 +186,7 @@
                   rows="5"
                   name="comment[body]"
                   id="CommentForm-body"
-                  class="d-textarea w-full"
+                  class="d-textarea box-border w-full text-base"
                   aria-required="true"
                   required
                   {% if form.errors contains 'body' %}
@@ -219,21 +196,17 @@
                 >{{ form.body }}</textarea>
               </div>
               {%- if form.errors contains 'body' -%}
-                <small id="CommentForm-body-error">
-                  <span class="form__message">
-                    <span class="svg-wrapper">
-                      {{- 'icon-error.svg' | inline_asset_content -}}
-                    </span>
-                    {{- 'blogs.article.message' | t }}
-                    {{ form.errors.messages.body }}.</span
-                  >
-                </small>
+                <p id="CommentForm-body-error" class="text-error text-sm m-0">
+                  <span class="sr-only">{{ 'accessibility.error' | t }} </span>
+                  {{- 'blogs.article.message' | t }}
+                  {{ form.errors.messages.body }}.
+                </p>
               {%- endif -%}
             </div>
             {%- if blog.moderated? -%}
-              <p class="article-template__comment-warning caption">{{ 'blogs.article.moderated' | t }}</p>
+              <p class="theme-meta m-0 mt-4">{{ 'blogs.article.moderated' | t }}</p>
             {%- endif -%}
-            <input type="submit" class="d-btn d-btn-primary theme-label-bold mt-4" value="{{ 'blogs.article.post' | t }}">
+            <input type="submit" class="d-btn d-btn-primary theme-label-bold mt-4 self-start" value="{{ 'blogs.article.post' | t }}">
           {% endform %}
         </div>
       </div>
@@ -245,7 +218,7 @@
 {
   "name": "t:sections.main-article.name",
   "tag": "section",
-  "class": "section page-width",
+  "class": "section",
   "settings": [
     {
       "type": "checkbox",

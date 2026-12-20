@@ -40,7 +40,7 @@ const RETIRED_ASSET_FILENAMES = [
   'component-show-more.css',
   // R12: Dawn payment icon list sheet, without consumers (the footer lists payment icons with utilities since #110).
   'component-list-payment.css',
-  // R13: Dawn video modal sheet, without consumers (sections/video.liquid plays inline with video-section.css and component-deferred-media.css).
+  // R13: Dawn video modal sheet, without consumers (sections/video.liquid plays inline; R34 retired its video-section.css).
   'component-modal-video.css',
   // R14: image grid section sheet, without consumers (no section, block or template uses its image-grid classes).
   'section-image-grid.css',
@@ -98,6 +98,24 @@ const RETIRED_ASSET_FILENAMES = [
   'component-newsletter.css',
   'newsletter-section.css',
   'section-email-signup-banner.css',
+  // R33: search orphans of C34, zero consumers (filename + main selectors grepped; search-form.js was the last
+  // loader in _global-scripts-defer.liquid; the DS bundle styles its own predictive-search classes via theme.css).
+  'component-search.css',
+  'main-search.js',
+  'search-form.js',
+  'predictive-search.js',
+  'component-predictive-search.css',
+  // R34: sheets orphaned by C63 (main-article/page/video moved to the DS); zero consumers of the filename and of
+  // their main selectors (video-section__*, page-title/page-placeholder/main-page-title, article-template__*).
+  'video-section.css',
+  'section-main-page.css',
+  'section-blog-post.css',
+];
+
+/** Retired non-asset files (sections); the `plt-` lookbehind keeps plt-predictive-search.* references valid. */
+const RETIRED_FILES = [
+  // R33: Dawn predictive-search section, not rendered since C34.
+  'sections/predictive-search.liquid',
 ];
 
 const SKIP_DIR_NAMES = new Set([
@@ -143,7 +161,26 @@ const GUARDED_FILES = {
   'sections/multicolumn.liquid': DAWN_IN_MULTICOLUMN,
   'sections/multicolumn-2x2.liquid': DAWN_IN_MULTICOLUMN,
   'snippets/ds-multicolumn.liquid': DAWN_IN_MULTICOLUMN,
-  'sections/main-article.liquid': /field__(?:input|label)|class="button\b/,
+  // C63: main-article on the DS (plt-container, theme-headline-*, plt-prose, d-alert, d-label + d-input /
+  // d-textarea, d-btn, d-link) with the comment-form contracts (ids, aria, pagination, anchors) unchanged; no Dawn
+  // blog-post sheet, article-template__ / form__message / form-status / svg-wrapper / status icons, Dawn heading,
+  // page-width, rte, scroll animations or alert/button/field classes. The padding {% style %} of sibling sections stays.
+  'sections/main-article.liquid':
+    /(?:section|component)-[\w-]+\.css|article-template__|form__(?:message|status)|form-status|svg-wrapper|icon-(?:error|success)\.svg|circle-divider|caption-with-letter-spacing|background-secondary|class="alert|field__(?:input|label)|class="button\b|class="[^"]*(?<![\w-])(?:page-width[\w-]*|rte|scroll-trigger|animate--[\w-]+|h[0-6])(?=[\s"])/,
+  // C63: page on the DS narrow container + headline scale + plt-prose (mirror of main-page C60a); the padding
+  // {% style %} stays. No Dawn page sheet, page-width, rte, page-title / page-placeholder, scroll animations or
+  // heading-size classes.
+  'sections/page.liquid':
+    /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:page-width[\w-]*|h[0-6]|rte|page-title|scroll-trigger|animate--[\w-]+)(?=[\s"])|page-placeholder|placeholder\b/,
+  // C63: video inline on the base.css media box (deferred-media media ratio global-media-settings + inline
+  // --ratio-percent) with component-deferred-media.css kept (shared with the PDP); video-section.css dropped. No
+  // video-section classes/sheet, title-wrapper, inline-richtext, page-width, gradient, scroll animations or
+  // heading-size classes.
+  'sections/video.liquid':
+    /video-section|title-wrapper|inline-richtext|class="[^"]*(?<![\w-])(?:page-width|gradient|scroll-trigger|animate--[\w-]+|h[0-6])(?=[\s"])/,
+  // C63: collection SEO FAQs on the DS Faq anatomy (plt-faq + d-collapse, plt-prose answers); no rte or Dawn
+  // heading-size classes.
+  'snippets/_collection-seo-faqs.liquid': /class="[^"]*\brte\b|class="[^"]*(?<![\w-])h[0-6](?=[\s"])/,
   'snippets/buy-buttons.liquid': /button--(?:primary|secondary|full-width)|class="product-form__error-message-wrapper"/,
   'snippets/product-description.liquid': /(?:section|component)-[\w-]+\.css|class="[^"]*\brte\b/,
   // C80kc: EX-1 closed, no per-scheme surface/text branch.
@@ -290,6 +327,12 @@ const GUARDED_FILES = {
   // C74: gift card recipient fields and the share URL field on d-input / d-textarea / d-label; no Dawn field classes.
   'snippets/gift-card-recipient-form.liquid': /field__|form__label|form__message|class="[^"]*(?<![\w-])field(?=[\s"])/,
   'snippets/share-button.liquid': /field__|class="[^"]*(?<![\w-])field(?=[\s"])/,
+  // ops-us-location-template / ops-us-locations-index: US local page and locations index on DS primitives; no Dawn
+  // sheet, page-width, rte, scroll animations or heading-size classes.
+  'sections/main-local-page.liquid':
+    /(?:section|component)-[\w-]+\.css|class="[^"]*(?<![\w-])(?:page-width[\w-]*|rte|scroll-trigger|animate--[\w-]+|h[0-6])(?=[\s"])/,
+  'sections/main-locations-index.liquid':
+    /(?:section|component)-[\w-]+\.css|class="[^"]*(?<![\w-])(?:page-width[\w-]*|rte|scroll-trigger|animate--[\w-]+|h[0-6])(?=[\s"])/,
 };
 
 /** Attribute-style directives only (avoids `[x-cloak]` rules in inline CSS). */
@@ -358,6 +401,21 @@ function collectViolations() {
         file: `assets/${name}`,
         detail: 'asset file must stay deleted',
       });
+    }
+  }
+
+  for (const name of RETIRED_FILES) {
+    if (fs.existsSync(path.join(root, name))) {
+      violations.push({kind: 'retired-file', file: name, detail: 'file must stay deleted'});
+    }
+    const re = new RegExp(`(?<!plt-)${name.replaceAll('.', '\\.').replaceAll('/', '\\/')}`);
+    for (const dir of THEME_SCAN_DIRS) {
+      for (const abs of walkFiles(path.join(root, dir))) {
+        if (!/\.(?:liquid|json|js|css)$/.test(abs)) continue;
+        if (re.test(fs.readFileSync(abs, 'utf8'))) {
+          violations.push({kind: 'retired-file-ref', file: rel(abs), detail: `must not reference ${name}`});
+        }
+      }
     }
   }
 

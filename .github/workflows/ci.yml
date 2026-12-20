@@ -106,3 +106,56 @@ jobs:
       - name: snippet harness
         run: npm run test:harness
 
+  ds-quality:
+    # Fase 6: DS authority + migration coverage ratchets (offline; no Preview needed).
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: check:ds-authority
+        run: npm run check:ds-authority
+
+      - name: check:ds-coverage
+        run: npm run check:ds-coverage
+
+  visual-regression:
+    # Fase 6: renders every snippet-harness case with the real theme CSS and captures it in Chromium at
+    # 375/1440 px; fails on page errors. Preview (C01) stays blocked, so no visual PASS is declared.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright
+        run: npx playwright install chromium
+
+      - name: test:visual-regression
+        run: npm run test:visual-regression
+
+      - name: Upload harness captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-regression-captures
+          path: tools/snippet-harness/.out/visual-regression/
+          if-no-files-found: warn
+

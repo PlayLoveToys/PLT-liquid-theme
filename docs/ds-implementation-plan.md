@@ -198,7 +198,7 @@ Cada elemento debe tener ruta/ID, consumidores, contrato DS, dependencias hereda
 
 Mantener check:plt, check:theme-css, check:theme-schemas, check:tailwind-arbitrary, check:no-legacy, test:templates, test:templates:ci, check:theme-check, test:harness y check:branch-flow. No flexibilizar baselines para hacer pasar un PR.
 
-Pendientes de implementar (no existen todavía): check:ds-authority, check:ds-coverage y test:visual-regression. Un harness verde no sustituye la evidencia de Preview.
+Implementados en Fase 6 (PR #394, rama `agent/ops-visual-regression`, jobs `ds-quality` y `visual-regression` en CI): check:ds-authority (el DS es la única fuente de las clases core: global.css importa el tema DS, theme.css lleva los marcadores y ningún CSS del tema fuera del bundle define clases core), check:ds-coverage (toda ficha `migrated` del registro tiene su source en GUARDED_FILES de check-no-legacy) y test:visual-regression (las 107 páginas del harness renderizadas con el CSS real del tema y capturadas en Chromium a 375/1440 px; falla ante page errors). Un harness verde no sustituye la evidencia de Preview: test:visual-regression no declara PASS visual mientras Preview (C01) siga bloqueado.
 
 ## Órdenes de trabajo
 

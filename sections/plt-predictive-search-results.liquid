@@ -5,7 +5,7 @@
     {{ routes.predictive_search_url }}?q=<terms>&section_id=plt-predictive-search-results
   Liquid keeps the Shopify-specific parts: translated group labels, money format (currency code setting),
   vendor/price settings, image URLs and the search URL with options[prefix]=last.
-  Groups follow the Dawn section (sections/predictive-search.liquid, no longer rendered since C34):
+  Groups follow the Dawn predictive-search section (retired in R33, no longer rendered since C34):
   suggestions (queries + collections), products, pages (pages + articles).
   `labels` carries the live-region text for this response; `{query}` is filled by the element.
 {% endcomment %}

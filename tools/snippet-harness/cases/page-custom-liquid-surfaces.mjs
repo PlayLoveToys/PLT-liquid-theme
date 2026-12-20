@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 
 const CASE = 'page-custom-liquid-surfaces';
 
@@ -86,6 +87,18 @@ export default async ({engine}) => {
 
   const pageSource = read('sections/page.liquid');
   const clSource = read('sections/custom-liquid.liquid');
+
+  // C63: no Dawn page sheet and no page-width / rte / page-title classes; DS narrow stack + headline + plt-prose.
+  // R34: the sheet is retired, not just unloaded.
+  assertRetiredAsset(process.cwd(), 'section-main-page.css');
+  assert.ok(!pageSource.includes('section-main-page.css'), 'page.liquid loads no Dawn sheet');
+  assert.ok(
+    !/class="[^"]*(?<![\w-])(?:page-width[\w-]*|rte|page-title)(?=[\s"])/.test(pageSource),
+    'page.liquid: no page-width / rte / page-title class',
+  );
+  assert.match(pageSource, /plt-container plt-container--narrow plt-section-stack/, 'DS narrow stack container (C63)');
+  assert.match(pageSource, /render 'plt-prose', body: section\.settings\.page\.content/, 'content in plt-prose (C63)');
+  assert.match(pageSource, /assign heading_class = 'theme-headline-lg'/, 'heading_size maps to the DS headline scale (C63)');
 
   // Schemas unchanged: saved editor settings keep working.
   assert.deepEqual(
