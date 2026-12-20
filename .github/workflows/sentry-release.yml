@@ -1,0 +1,69 @@
+name: Sentry release
+
+# Every change that reaches main (the published theme, synced by the Shopify
+# GitHub integration) gets its own Sentry release identifier, written by this
+# workflow so nobody has to bump it by hand. The theme has no build step, so the
+# identifier lives in snippets/_theme-sentry-release.liquid and is committed
+# back to main; the Shopify integration then syncs that commit to the theme.
+#
+# Format: YYYY.MM.DD-<short sha of the commit that triggered the run>
+# (date in America/Toronto), e.g. 2026.12.20-b250668.
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - snippets/_theme-sentry-release.liquid
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sentry-release
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    # Theme editor saves come back as "Update from Shopify" commits by
+    # shopify[bot]; they change settings/content, not code, so no new release.
+    if: >-
+      github.actor != 'shopify[bot]' &&
+      !startsWith(github.event.head_commit.message || '', 'Update from Shopify')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Write release identifier
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          release="$(TZ=America/Toronto date +%Y.%m.%d)-${SHA::7}"
+          printf '%s' "$release" > snippets/_theme-sentry-release.liquid
+          echo "RELEASE=$release" >> "$GITHUB_ENV"
+          echo "Sentry release: $release"
+
+      - name: Commit and push to main
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add snippets/_theme-sentry-release.liquid
+          if git diff --cached --quiet; then
+            echo 'Release unchanged; nothing to commit.'
+            exit 0
+          fi
+          git commit -m "chore(sentry): release ${RELEASE} [skip ci]"
+          # main can move under us (e.g. a Shopify editor save); rebase and retry.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep $((attempt * 5))
+            git pull --rebase origin main
+          done
+          echo 'Could not push the release commit to main.' >&2
+          exit 1
