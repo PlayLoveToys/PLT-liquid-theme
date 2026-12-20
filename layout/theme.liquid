@@ -85,7 +85,9 @@
         --media-shadow-blur-radius: {{ settings.media_shadow_blur }}px;
         --media-shadow-visible: {% if settings.media_shadow_opacity > 0 %}1{% else %}0{% endif %};
 
-        --page-width: {{ settings.page_width | divided_by: 10 }}rem;
+        /* Legacy Dawn wrappers include their inline padding in the max width;
+           keep their content edges aligned to the shared DS page canvas. */
+        --page-width: calc(var(--plt-page-width) + 2 * var(--plt-page-margin));
         --page-width-margin: {% if settings.page_width == '1600' %}2{% else %}0{% endif %}rem;
 
         --product-card-image-padding: {{ settings.card_image_padding | divided_by: 10.0 }}rem;
