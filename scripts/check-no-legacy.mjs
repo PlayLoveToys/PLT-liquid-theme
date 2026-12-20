@@ -143,7 +143,26 @@ const GUARDED_FILES = {
   'sections/multicolumn.liquid': DAWN_IN_MULTICOLUMN,
   'sections/multicolumn-2x2.liquid': DAWN_IN_MULTICOLUMN,
   'snippets/ds-multicolumn.liquid': DAWN_IN_MULTICOLUMN,
-  'sections/main-article.liquid': /field__(?:input|label)|class="button\b/,
+  // C63: main-article on the DS (plt-container, theme-headline-*, plt-prose, d-alert, d-label + d-input /
+  // d-textarea, d-btn, d-link) with the comment-form contracts (ids, aria, pagination, anchors) unchanged; no Dawn
+  // blog-post sheet, article-template__ / form__message / form-status / svg-wrapper / status icons, Dawn heading,
+  // page-width, rte, scroll animations or alert/button/field classes. The padding {% style %} of sibling sections stays.
+  'sections/main-article.liquid':
+    /(?:section|component)-[\w-]+\.css|article-template__|form__(?:message|status)|form-status|svg-wrapper|icon-(?:error|success)\.svg|circle-divider|caption-with-letter-spacing|background-secondary|class="alert|field__(?:input|label)|class="button\b|class="[^"]*(?<![\w-])(?:page-width[\w-]*|rte|scroll-trigger|animate--[\w-]+|h[0-6])(?=[\s"])/,
+  // C63: page on the DS narrow container + headline scale + plt-prose (mirror of main-page C60a); the padding
+  // {% style %} stays. No Dawn page sheet, page-width, rte, page-title / page-placeholder, scroll animations or
+  // heading-size classes.
+  'sections/page.liquid':
+    /(?:section|component)-[\w-]+\.css|<style\b|class="[^"]*(?<![\w-])(?:page-width[\w-]*|h[0-6]|rte|page-title|scroll-trigger|animate--[\w-]+)(?=[\s"])|page-placeholder|placeholder\b/,
+  // C63: video inline on the base.css media box (deferred-media media ratio global-media-settings + inline
+  // --ratio-percent) with component-deferred-media.css kept (shared with the PDP); video-section.css dropped. No
+  // video-section classes/sheet, title-wrapper, inline-richtext, page-width, gradient, scroll animations or
+  // heading-size classes.
+  'sections/video.liquid':
+    /video-section|title-wrapper|inline-richtext|class="[^"]*(?<![\w-])(?:page-width|gradient|scroll-trigger|animate--[\w-]+|h[0-6])(?=[\s"])/,
+  // C63: collection SEO FAQs on the DS Faq anatomy (plt-faq + d-collapse, plt-prose answers); no rte or Dawn
+  // heading-size classes.
+  'snippets/_collection-seo-faqs.liquid': /class="[^"]*\brte\b|class="[^"]*(?<![\w-])h[0-6](?=[\s"])/,
   'snippets/buy-buttons.liquid': /button--(?:primary|secondary|full-width)|class="product-form__error-message-wrapper"/,
   'snippets/product-description.liquid': /(?:section|component)-[\w-]+\.css|class="[^"]*\brte\b/,
   // C80kc: EX-1 closed, no per-scheme surface/text branch.
