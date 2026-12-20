@@ -206,6 +206,8 @@ const CAROUSEL_HARNESS_CASES = new Set([
   'multicolumn-carousel',
   'multicolumn-2x2',
   'pdp-complementary',
+  'featured-collection-product-grid',
+  'featured-blog-slider',
 ]);
 // R32: plt-carousel-compat.css is retired; its rules live in theme.css (inlined below).
 const carouselExtras = CAROUSEL_HARNESS_CASES.has(name)

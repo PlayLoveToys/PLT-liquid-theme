@@ -6,8 +6,9 @@
   sheets; only the bulk quick add still needs them (volume pricing popover and modal price).
   C32: the `standard` quick add is the DS Quick View (plt-quick-view + plt-quick-view-bridge.js) and the DS
   ATC button, without the Dawn quick add sheet and script; `bulk` keeps the Dawn quick add sheet and scripts.
-  The mobile and desktop sliders stay on Dawn SliderComponent / component-slider.css until the DS has a carousel
-  that can be limited to small screens (U1), and the wrapper keeps the Dawn page-width paddings for both modes.
+  C33a (2026-12-20): mobile and desktop sliders on the DS Carousel (`snippets/ds-carousel.liquid` with
+  `plt-carousel--grid-lg`: carousel below 64rem, grid of `columns_desktop` columns from 64rem) instead of Dawn
+  SliderComponent / component-slider.css.
   C80e: color_scheme maps to a DS section surface (_plt-surface) and the product cards sit on their own `base`
   surface, except with the `bulk` quick add, whose Dawn controls take their ink from the Shopify scheme.
 {%- endcomment -%}
@@ -16,7 +17,6 @@
   {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {%- endif -%}
 
-{{ 'component-slider.css' | asset_url | stylesheet_tag }}
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
 
 {% if section.settings.image_shape == 'blob' %}
@@ -108,6 +108,48 @@
   if section.settings.quick_add == 'bulk'
     assign card_surface = nil
   endif
+
+  assign skip_card_product_styles = false
+
+  assign prev_label = 'general.slider.previous_slide' | t
+  assign next_label = 'general.slider.next_slide' | t
+  capture prev_icon
+    echo '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>'
+  endcapture
+  capture next_icon
+    echo '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>'
+  endcapture
+
+  capture slides
+    if section.settings.collection.products.size > 0
+      assign lazy_load = false
+      paginate section.settings.collection.products by section.settings.products_to_show
+        for product in section.settings.collection.products limit: section.settings.products_to_show
+          if lazy_load == false and forloop.index > max_columns_to_show
+            assign lazy_load = true
+          endif
+          echo '<li id="Slide-' | append: section.id | append: '-' | append: forloop.index | append: '" class="min-w-0 shrink-0 w-4\/5 md:w-2\/5 lg:w-auto">'
+          render 'card-product', card_product: product, media_aspect_ratio: section.settings.image_ratio, image_shape: section.settings.image_shape, lazy_load: lazy_load, show_secondary_image: section.settings.show_secondary_image, show_vendor: section.settings.show_vendor, show_rating: section.settings.show_rating, skip_styles: skip_card_product_styles, section_id: section.id, quick_add: section.settings.quick_add, image_size_desktop: image_size_desktop, image_size_tablet: image_size_tablet, image_size_mobile: image_size_mobile, surface: card_surface
+          echo '</li>'
+          assign skip_card_product_styles = true
+        endfor
+      endpaginate
+    else
+      for i in (1..section.settings.columns_desktop)
+        assign ridx = forloop.rindex
+        case ridx
+          when 5
+            assign ridx = 1
+          when 6
+            assign ridx = 2
+        endcase
+        assign placeholder_image = 'product-apparel-' | append: ridx
+        echo '<li class="min-w-0 shrink-0 w-4\/5 md:w-2\/5 lg:w-auto">'
+        render 'card-product', show_vendor: section.settings.show_vendor, media_aspect_ratio: section.settings.image_ratio, image_shape: section.settings.image_shape, lazy_load: false, placeholder_image: placeholder_image, image_size_desktop: image_size_desktop, image_size_tablet: image_size_tablet, image_size_mobile: image_size_mobile, surface: card_surface
+        echo '</li>'
+      endfor
+    endif
+  endcapture
 -%}
 
 <div
@@ -119,7 +161,7 @@
     id="collection-{{ section.id }}"
     data-id="{{ section.id }}"
   >
-    <div class="collection__title title-wrapper title-wrapper--no-top-margin page-width{% if show_mobile_slider %} title-wrapper--self-padded-tablet-down{% endif %}{% if show_desktop_slider %} collection__title--desktop-slider{% endif %}">
+    <div class="collection__title title-wrapper title-wrapper--no-top-margin page-width{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
       {%- if section.settings.title != blank -%}
         <h2 class="title inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
           {{ section.settings.title }}
@@ -139,126 +181,27 @@
       {%- endif -%}
     </div>
 
-    <slider-component class="slider-mobile-gutter{% if section.settings.full_width %} slider-component-full-width{% endif %}{% if show_mobile_slider == false %} page-width{% endif %}{% if show_desktop_slider == false and section.settings.full_width == false %} page-width-desktop{% endif %}{% if show_desktop_slider %} slider-component-desktop{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    {%- if show_slider -%}
+      {%- render 'ds-carousel',
+        slides: slides,
+        interval_ms: 0,
+        class: 'plt-carousel--grid-lg',
+        columns: columns_desktop_int,
+        prev_label: prev_label,
+        next_label: next_label,
+        prev_icon: prev_icon,
+        next_icon: next_icon
+      -%}
+    {%- else -%}
       <ul
         id="Slider-{{ section.id }}"
-        data-id="{{ section.id }}"
-        {% if show_slider %}
-          class="grid product-grid contains-card contains-card--product{% if settings.card_style == 'standard' %} contains-card--standard{% endif %} grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down slider{% if show_desktop_slider %} slider--desktop{% endif %}{% if show_mobile_slider %} slider--tablet grid--peek{% endif %}"
-        {% else %}
-          class="plt-product-grid list-none m-0 p-0"
-        {% endif %}
+        class="plt-product-grid list-none m-0 p-0"
         role="list"
         aria-label="{{ 'general.slider.name' | t }}"
       >
-        {% assign skip_card_product_styles = false %}
-
-        {%- if section.settings.collection.products.size > 0 -%}
-          {% assign lazy_load = false %}
-          {% paginate section.settings.collection.products by section.settings.products_to_show %}
-            {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
-              {% if lazy_load == false and forloop.index > max_columns_to_show %}
-                {% assign lazy_load = true %}
-              {% endif %}
-              <li
-                id="Slide-{{ section.id }}-{{ forloop.index }}"
-                {% if show_slider %}
-                  class="grid__item slider__slide{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-                {% elsif settings.animations_reveal_on_scroll %}
-                  class="scroll-trigger animate--slide-in"
-                {% endif %}
-                {% if settings.animations_reveal_on_scroll %}
-                  data-cascade
-                  style="--animation-order: {{ forloop.index }};"
-                {% endif %}
-              >
-                {% render 'card-product',
-                  card_product: product,
-                  media_aspect_ratio: section.settings.image_ratio,
-                  image_shape: section.settings.image_shape,
-                  lazy_load: lazy_load,
-                  show_secondary_image: section.settings.show_secondary_image,
-                  show_vendor: section.settings.show_vendor,
-                  show_rating: section.settings.show_rating,
-                  skip_styles: skip_card_product_styles,
-                  section_id: section.id,
-                  quick_add: section.settings.quick_add,
-                  image_size_desktop: image_size_desktop,
-                  image_size_tablet: image_size_tablet,
-                  image_size_mobile: image_size_mobile,
-                  surface: card_surface
-                %}
-              </li>
-              {%- assign skip_card_product_styles = true -%}
-            {%- endfor -%}
-          {% endpaginate %}
-        {%- else -%}
-          {%- for i in (1..section.settings.columns_desktop) -%}
-            <li
-              {% if settings.animations_reveal_on_scroll %}
-                class="scroll-trigger animate--slide-in"
-                data-cascade
-                style="--animation-order: {{ forloop.index }};"
-              {% endif %}
-            >
-              {% liquid
-                assign ridx = forloop.rindex
-                case ridx
-                  when 5
-                    assign ridx = 1
-                  when 6
-                    assign ridx = 2
-                endcase
-              %}
-              {%- assign placeholder_image = 'product-apparel-' | append: ridx -%}
-              {% render 'card-product',
-                show_vendor: section.settings.show_vendor,
-                media_aspect_ratio: section.settings.image_ratio,
-                image_shape: section.settings.image_shape,
-                lazy_load: false,
-                placeholder_image: placeholder_image,
-                image_size_desktop: image_size_desktop,
-                image_size_tablet: image_size_tablet,
-                image_size_mobile: image_size_mobile,
-                surface: card_surface
-              %}
-            </li>
-          {%- endfor -%}
-        {%- endif -%}
+        {{ slides }}
       </ul>
-      {%- if show_mobile_slider or show_desktop_slider -%}
-        <div class="slider-buttons">
-          <button
-            type="button"
-            class="slider-button slider-button--prev"
-            name="previous"
-            aria-label="{{ 'general.slider.previous_slide' | t }}"
-            aria-controls="Slider-{{ section.id }}"
-          >
-            <span class="svg-wrapper">
-              {{- 'icon-caret.svg' | inline_asset_content -}}
-            </span>
-          </button>
-          <div class="slider-counter caption">
-            <span class="slider-counter--current">1</span>
-            <span aria-hidden="true"> / </span>
-            <span class="visually-hidden">{{ 'general.slider.of' | t }}</span>
-            <span class="slider-counter--total">{{ products_to_display }}</span>
-          </div>
-          <button
-            type="button"
-            class="slider-button slider-button--next"
-            name="next"
-            aria-label="{{ 'general.slider.next_slide' | t }}"
-            aria-controls="Slider-{{ section.id }}"
-          >
-            <span class="svg-wrapper">
-              {{- 'icon-caret.svg' | inline_asset_content -}}
-            </span>
-          </button>
-        </div>
-      {%- endif -%}
-    </slider-component>
+    {%- endif -%}
 
     {%- if section.settings.show_view_all and more_in_collection -%}
       <div class="center collection__view-all{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
