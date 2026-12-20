@@ -91,6 +91,8 @@ const RETIRED_ASSET_FILENAMES = [
   // C22c: the Dawn header drawer sheet and its compat sheet (EX-2); the drawer is the DS Navbar modal drawer.
   'component-menu-drawer.css',
   'plt-header-nav-compat.css',
+  // R32: overlay-nav parity sheet of the DS Carousel; rules moved to styles/global.css (EX-3 closed).
+  'plt-carousel-compat.css',
 ];
 
 const SKIP_DIR_NAMES = new Set([
