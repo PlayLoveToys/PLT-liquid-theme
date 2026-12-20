@@ -168,9 +168,10 @@ const GUARDED_FILES = {
     /render\s+'price'|component-(?:rating|price)\.css|class="[^"]*(?<![\w-])(?:price(?:--|__|-item)[\w-]*|price|rating(?:-star|-text)?|unit-price)(?=[\s"])/,
   'snippets/product-card-price.liquid':
     /class="[^"]*(?<![\w-])(?:price(?:--|__|-item)[\w-]*|price|unit-price|caption(?:-large)?|rte|volume-pricing-note)(?=[\s"])|(?:section|component)-[\w-]+\.css/,
-  // C31a: search results on the DS ProductGrid, no Dawn card/price sheets (section stays partial: form, facets, empty states).
+  // C31a: search results on the DS ProductGrid, no Dawn card/price sheets. C34: search form on <plt-predictive-search>,
+  // no Dawn search sheet/script or search-form / predictive-search elements (section stays partial: facets, empty states).
   'sections/main-search.liquid':
-    /component-(?:card|price)\.css|class="[^"]*(?<![\w-])(?:grid|product-grid|grid__item|grid--[\w-]+)(?=[\s"])/,
+    /component-(?:card|price|search)\.css|main-search\.js|<(?:main|predictive)-search|class="[^"]*(?<![\w-])(?:grid|product-grid|grid__item|grid--[\w-]+|field|field__[\w-]+|search|search__[\w-]+|reset__button|predictive-search[\w-]*)(?=[\s"])/,
   // C31b: without a slider, products on the DS ProductGrid; Dawn card/price sheets only for the bulk quick add
   // (indented under its condition). Section stays partial: sliders on Dawn SliderComponent until U1.
   'sections/featured-collection.liquid':

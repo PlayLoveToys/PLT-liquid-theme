@@ -436,25 +436,23 @@
           "Editorial Card (article-card / plt-article-card for articles and pages)",
           "Sort Select (plt-sort-select)",
           "Pagination (plt-pagination)",
-          "Search Field (pending)",
+          "Search Field inside the Predictive Search (plt-predictive-search, same element and bridge as the header, C34)",
           "Filter Bar (pending, facets snippet)"
         ]
       },
       "legacy_dependencies": [
-        "component-search.css (search form field, reset and submit buttons)",
         "component-facets.css (facets snippet)",
         "template-collection.css (loading overlay, empty-with-filters title)",
-        "Dawn predictive search on the search template (component-predictive-search.css / predictive-search.js from layout/theme.liquid; its results render snippets/price.liquid, styled by component-price.css that the header loads under the same setting)",
         "mask-blobs.css / mask-arch.svg for image_shape (card-product renders no shape since C30, so the setting has no visible effect)"
       ],
       "consumers": [
         "templates/search.json"
       ],
       "evidence": {
-        "functional_tests": "main-search-results harness (C31a): real section at 375/768/1440 px with the Dawn root font scale and the Dawn sheets the search page still loads (template-collection, search, facets, header price sheet) unlayered: results (6 products incl. a sale price and a long title, an article, a page) in a plt-product-grid list without Dawn grid hooks; column cap 2/4 and 1/6 following the settings at 990 px (2 columns on phones and tablets, 4 on desktop for the defaults); every card fills its cell (equal row heights without component-card.css); sale price visible; articles and pages as DS editorial cards in the same grid; result count without filtering/sorting; no-results status with an empty list; no horizontal overflow. Shopify Preview pending",
+        "functional_tests": "main-search-results harness (C31a): real section at 375/768/1440 px with the Dawn root font scale and the Dawn sheets the search page still loads (template-collection, search, facets, header price sheet) unlayered: results (6 products incl. a sale price and a long title, an article, a page) in a plt-product-grid list without Dawn grid hooks; column cap 2/4 and 1/6 following the settings at 990 px (2 columns on phones and tablets, 4 on desktop for the defaults); every card fills its cell (equal row heights without component-card.css); sale price visible; articles and pages as DS editorial cards in the same grid; result count without filtering/sorting; no-results status with an empty list; no horizontal overflow. Shopify Preview pending. C34: the form is plt-predictive-search with the bridge hooks (and without them when predictive search is off), no Dawn search element, class, sheet or script, fallback Search Field with the escaped terms, upgraded combobox visible inside the viewport at 375/768/1440 px and a submit keeps options[prefix]=last (bridge loaded as in the layout); the layout loads no predictive-search or price sheet or script on the search template (header-bar, predictive-search cases)",
         "preview_verified": false
       },
-      "note": "C31a (2026-12-06): results list on the DS ProductGrid instead of the Dawn grid classes (grid--N-col-tablet-down / -desktop; the caps keep the Dawn 990px breakpoint and the DS grid still steps down when cards would be narrower than the DS card minimum); component-card.css and component-price.css no longer loaded by the section (card-product wrapper gets h-full for the row height the Dawn card sheet gave). Partial guard in check-no-legacy. Stays partial: search form (Search Field, with the header predictive search in C21), facets on the Filter Bar, empty states (EmptyState) and the Dawn predictive search on the search template."
+      "note": "C31a (2026-12-06): results list on the DS ProductGrid instead of the Dawn grid classes (grid--N-col-tablet-down / -desktop; the caps keep the Dawn 990px breakpoint and the DS grid still steps down when cards would be narrower than the DS card minimum); component-card.css and component-price.css no longer loaded by the section (card-product wrapper gets h-full for the row height the Dawn card sheet gave). Partial guard in check-no-legacy. Stays partial: search form (Search Field, with the header predictive search in C21), facets on the Filter Bar, empty states (EmptyState) and the Dawn predictive search on the search template. C34 (2026-12-20): search form on <plt-predictive-search> (DS PredictiveSearch with its Search Field), the header element and bridge (data-plt-predictive-search-bridge, options[prefix]=last on submit); section no longer loads component-search.css or main-search.js, and layout/theme.liquid no longer loads component-predictive-search.css, predictive-search.js or component-price.css on the search template. Dropped with the Dawn form: the reset button (the DS field has none; type=search keeps the native clear control), the small-screen scrollIntoView on focus and the input sync with other search inputs (main-search.js). Orphan files left for an R-n cycle: assets/component-search.css, assets/main-search.js, assets/search-form.js (still loaded by snippets/_global-scripts-defer.liquid), assets/predictive-search.js, assets/component-predictive-search.css, sections/predictive-search.liquid. Stays partial: facets (Filter Bar), empty states (EmptyState), heading size. Preview pending (C01)."
     },
     {
       "id": "product-card",
