@@ -1,7 +1,4 @@
 {{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
-{{ 'component-newsletter.css' | asset_url | stylesheet_tag }}
-{{ 'newsletter-section.css' | asset_url | stylesheet_tag }}
-{{ 'section-email-signup-banner.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
   #Banner-{{ section.id }}::after {
@@ -27,10 +24,11 @@
 {%- endstyle -%}
 
 {%- liquid
-  # Copy over the photo on small screens: the Dawn sheet clears the box there, so the text stays white.
+  # Copy over the photo on small screens: the box goes transparent there (the retired
+  # banner sheet did it) so the text stays white.
   assign over_photo = ''
   if section.settings.show_background_image and section.settings.show_text_below == false
-    assign over_photo = ' max-md:text-white!'
+    assign over_photo = ' max-md:bg-transparent! max-md:text-white!'
   endif
 -%}
 
@@ -61,86 +59,97 @@
           height="{{ section.settings.image.width | divided_by: section.settings.image.aspect_ratio }}"
         >
       {%- else -%}
-        {{- 'email-signup-banner-background.svg' | inline_asset_content -}}
-        {{- 'email-signup-banner-background-mobile.svg' | inline_asset_content -}}
+        <div class="hidden h-full w-full min-[750px]:block [&>svg]:h-full [&>svg]:w-full">
+          {{- 'email-signup-banner-background.svg' | inline_asset_content -}}
+        </div>
+        <div class="h-full w-full min-[750px]:hidden [&>svg]:h-full [&>svg]:w-full">
+          {{- 'email-signup-banner-background-mobile.svg' | inline_asset_content -}}
+        </div>
       {%- endif -%}
     </div>
   {%- endif -%}
   <div class="banner__content banner__content--{{ section.settings.desktop_content_position }} page-width">
-    <div class="email-signup-banner__box banner__box newsletter newsletter__wrapper isolate{% if section.settings.show_background_image == false %} email-signup-banner__box--no-image{% endif %} content-container content-container--full-width-mobile{{ over_photo }}"{% if section.settings.show_text_box %} {% render '_plt-surface', scheme_id: section.settings.color_scheme %}{% endif %}>
+    <div class="email-signup-banner__box banner__box isolate{% if section.settings.show_background_image == false %} email-signup-banner__box--no-image{% endif %} content-container content-container--full-width-mobile{{ over_photo }}"{% if section.settings.show_text_box %} {% render '_plt-surface', scheme_id: section.settings.color_scheme %}{% endif %}>
       {%- for block in section.blocks -%}
         {%- case block.type -%}
           {%- when 'heading' -%}
-            <h2 class="email-signup-banner__heading {{ block.settings.heading_size }}{% if over_photo != blank %} max-md:text-inherit!{% endif %}" {{ block.shopify_attributes }}>
+            {%- liquid
+              case block.settings.heading_size
+                when 'h2'
+                  assign heading_class = 'theme-headline-sm'
+                when 'h0'
+                  assign heading_class = 'theme-headline-xl'
+                when 'hxl'
+                  assign heading_class = 'theme-headline-2xl'
+                when 'hxxl'
+                  assign heading_class = 'theme-headline-3xl'
+                else
+                  assign heading_class = 'theme-headline-lg'
+              endcase
+            -%}
+            <h2 class="email-signup-banner__heading {{ heading_class }}{% if over_photo != blank %} max-md:text-inherit!{% endif %}" {{ block.shopify_attributes }}>
               {{ block.settings.heading | escape }}
             </h2>
           {%- when 'paragraph' -%}
-            <div class="newsletter__subheading rte {{ block.settings.text_style }}" {{ block.shopify_attributes }}>
+            <div class="rte mt-8{% if block.settings.text_style == 'subtitle' %} text-xl{% else %} theme-body-lg{% endif %}" {{ block.shopify_attributes }}>
               {{ block.settings.text }}
             </div>
           {%- when 'email_form' -%}
             <div {{ block.shopify_attributes }}>
-              {% form 'customer', class: 'newsletter-form' %}
+              {% form 'customer', class: 'plt-newsletter__form mx-auto w-full max-w-[36rem]' %}
                 <input type="hidden" name="contact[tags]" value="newsletter">
-                <div class="newsletter-form__field-wrapper">
-                  <div class="field">
-                    <input
-                      id="NewsletterForm--{{ section.id }}"
-                      type="email"
-                      name="contact[email]"
-                      class="field__input"
-                      value="{{ form.email }}"
-                      aria-required="true"
-                      autocorrect="off"
-                      autocapitalize="off"
-                      autocomplete="email"
-                      {% if form.errors %}
-                        autofocus
-                        aria-invalid="true"
-                        aria-describedby="Newsletter-error--{{ section.id }}"
-                      {% elsif form.posted_successfully? %}
-                        aria-describedby="Newsletter-success--{{ section.id }}"
-                      {% endif %}
-                      placeholder="{{ 'newsletter.label' | t }}"
-                      required
-                    >
-                    <label class="field__label" for="NewsletterForm--{{ section.id }}">
-                      {{ 'newsletter.label' | t }}
-                    </label>
-                    <button
-                      type="submit"
-                      class="newsletter-form__button field__button"
-                      name="commit"
-                      id="Subscribe"
-                      aria-label="{{ 'newsletter.button_label' | t }}"
-                    >
-                      <span class="svg-wrapper">
-                        {{- 'icon-arrow.svg' | inline_asset_content -}}
-                      </span>
-                    </button>
-                  </div>
-                  {%- if form.errors -%}
-                    <small class="newsletter-form__message form__message" id="Newsletter-error--{{ section.id }}">
-                      <span class="svg-wrapper">
-                        {{- 'icon-error.svg' | inline_asset_content -}}
-                      </span>
+                <label class="sr-only" for="NewsletterForm--{{ section.id }}">{{ 'newsletter.label' | t }}</label>
+                <input
+                  id="NewsletterForm--{{ section.id }}"
+                  type="email"
+                  name="contact[email]"
+                  class="d-input box-border w-full text-base"
+                  value="{{ form.email }}"
+                  aria-required="true"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  autocomplete="email"
+                  {% if form.errors %}
+                    autofocus
+                    aria-invalid="true"
+                    aria-describedby="Newsletter-error--{{ section.id }}"
+                  {% elsif form.posted_successfully? %}
+                    aria-describedby="Newsletter-success--{{ section.id }}"
+                  {% endif %}
+                  placeholder="{{ 'newsletter.label' | t }}"
+                  required
+                >
+                <button
+                  type="submit"
+                  class="d-btn d-btn-primary theme-label-bold"
+                  name="commit"
+                  id="Subscribe"
+                  aria-label="{{ 'newsletter.button_label' | t }}"
+                >
+                  <span class="inline-flex w-4">
+                    {{- 'icon-arrow.svg' | inline_asset_content -}}
+                  </span>
+                </button>
+                {%- if form.errors -%}
+                  <div class="rounded-box" data-plt-surface="base">
+                    <p class="d-alert d-alert-error m-0 text-sm" id="Newsletter-error--{{ section.id }}">
+                      <span class="sr-only">{{ 'accessibility.error' | t }} </span>
                       {{- form.errors.translated_fields.email | capitalize }}
                       {{ form.errors.messages.email -}}
-                    </small>
-                  {%- endif -%}
-                </div>
+                    </p>
+                  </div>
+                {%- endif -%}
                 {%- if form.posted_successfully? -%}
-                  <h3
-                    class="newsletter-form__message newsletter-form__message--success form__message"
-                    id="Newsletter-success--{{ section.id }}"
-                    tabindex="-1"
-                    autofocus
-                  >
-                    <span class="svg-wrapper">
-                      {{- 'icon-success.svg' | inline_asset_content -}}
-                    </span>
-                    {{- 'newsletter.success' | t }}
-                  </h3>
+                  <div class="rounded-box" data-plt-surface="base">
+                    <h3
+                      class="d-alert d-alert-success m-0 text-sm"
+                      id="Newsletter-success--{{ section.id }}"
+                      tabindex="-1"
+                      autofocus
+                    >
+                      {{- 'newsletter.success' | t }}
+                    </h3>
+                  </div>
                 {%- endif -%}
               {% endform %}
             </div>
