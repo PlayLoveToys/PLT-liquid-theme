@@ -170,7 +170,6 @@
       "settings": {
         "after_page_content": "",
         "as_html": true,
-        "content_width": 650,
         "content_padding": 20
       }
     },
@@ -180,7 +179,6 @@
       "settings": {
         "after_page_content": "{{ collection.metafields.custom.afterpage_richtext | metafield_tag }}",
         "as_html": true,
-        "content_width": 1600,
         "content_padding": 20
       }
     },

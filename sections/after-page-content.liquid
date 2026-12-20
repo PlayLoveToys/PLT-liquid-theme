@@ -1,5 +1,5 @@
 {% if collection.metafields.custom.collection_description %}
-<div class="page-width" style="margin: 0 auto; padding: {{ section.settings.content_padding }}px;">
+<div class="plt-container" style="padding-block: {{ section.settings.content_padding }}px;">
   <style>
     .responsive-figure {
       max-width: 100%;
@@ -38,23 +38,13 @@
     },
     {
       "type": "range",
-      "id": "content_width",
-      "label": "Content Width (px)",
-      "min": 300,
-      "max": 1200,
-      "step": 50,
-      "default": 800,
-      "info": "Set the maximum width of the content container."
-    },
-    {
-      "type": "range",
       "id": "content_padding",
-      "label": "Content Padding (px)",
+      "label": "Vertical padding (px)",
       "min": 0,
       "max": 100,
       "step": 5,
       "default": 20,
-      "info": "Set the padding around the content."
+      "info": "Set the vertical padding. Horizontal gutters follow the Design System."
     }
   ],
   "presets": [
