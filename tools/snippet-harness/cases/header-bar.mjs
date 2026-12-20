@@ -66,7 +66,6 @@ const scope = (menuType, {settings = {}, cart = 3, logo = false, index = false} 
       menu,
       menu_type_desktop: menuType,
       sticky_header_type: 'none',
-      color_scheme: 'scheme-4',
       enable_country_selector: true,
       enable_language_selector: true,
       margin_bottom: 0,
@@ -106,8 +105,7 @@ const productionRoot = `<style data-harness="production-root">
   *, *::before, *::after { box-sizing: inherit; }
   html { box-sizing: border-box; font-size: max(62.5%, calc(1.1 * 0.8 * 62.5%)); }
   body { margin: 0; font-size: max(16px, 1.5rem); letter-spacing: 0.06rem; }
-  /* The dark scheme the header group uses, with the DS tokens layout/theme.liquid declares for it: none may reach the header. */
-  .color-scheme-4 { --color-foreground: 255,255,255; --color-background: 28,34,40; --plt-color-base-100: #1c2228; --plt-color-base-200: #252b31; --plt-color-base-content: #ffffff; --plt-color-neutral: #ffffff; --plt-color-neutral-content: #1c2228; }
+  /* C80kc: layout/theme.liquid no longer declares .color-<scheme> tokens, and the header group no longer saves color_scheme. */
   @media screen and (min-width: 769px) { html { font-size: calc(1.1 * 62.5%); } }
   @media screen and (min-width: 1024px) { html { font-size: calc(1.1 * 1.1 * 62.5%); } }
   @media screen and (min-width: 1216px) { html { font-size: calc(1.1 * 1.2 * 62.5%); } }
@@ -117,6 +115,12 @@ const productionRoot = `<style data-harness="production-root">
 const sheet = (file) => `<style data-source="${file}">${read(`assets/${file}`)}</style>`;
 
 export default async ({engine}) => {
+  // C80kc (decision 2): header schema and header group carry no Shopify color scheme.
+  const headerSchema = JSON.parse(read('sections/header.liquid').split('{% schema %}')[1].replace('{% endschema %}', ''));
+  for (const id of ['color_scheme', 'menu_color_scheme']) {
+    assert.ok(!headerSchema.settings.some((s) => s.id === id), `C80kc: header schema has no ${id}`);
+    assert.doesNotMatch(read('sections/header-group.json'), new RegExp(`"${id}"`), `C80kc: header-group.json saves no ${id}`);
+  }
   engine.registerFilter('inline_asset_content', (file) => read(path.join('assets', file)).trim());
   engine.registerFilter('stylesheet_tag', () => '');
   const logoSrc = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="260" height="65"/>');
