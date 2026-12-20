@@ -86,9 +86,18 @@ const RETIRED_ASSET_FILENAMES = [
   'icon-zoom.svg',
   // R30: Dawn list menu sheet, without consumers since C22da (the header menus are DS d-menu and plt-megamenu).
   'component-list-menu.css',
+  // R31: Dawn customer pages sheet, without consumers since C73 (main-order was the last loader).
+  'customer.css',
   // C22c: the Dawn header drawer sheet and its compat sheet (EX-2); the drawer is the DS Navbar modal drawer.
   'component-menu-drawer.css',
   'plt-header-nav-compat.css',
+  // R32: overlay-nav parity sheet of the DS Carousel; rules moved to styles/global.css (EX-3 closed).
+  'plt-carousel-compat.css',
+  // C74: Dawn newsletter sheets; aa-newsletter / aa-email-signup / email-signup-banner are on the DS Newsletter
+  // anatomy and no file loads these sheets anymore.
+  'component-newsletter.css',
+  'newsletter-section.css',
+  'section-email-signup-banner.css',
 ];
 
 const SKIP_DIR_NAMES = new Set([
@@ -137,9 +146,12 @@ const GUARDED_FILES = {
   'sections/main-article.liquid': /field__(?:input|label)|class="button\b/,
   'snippets/buy-buttons.liquid': /button--(?:primary|secondary|full-width)|class="product-form__error-message-wrapper"/,
   'snippets/product-description.liquid': /(?:section|component)-[\w-]+\.css|class="[^"]*\brte\b/,
+  // C80kc: EX-1 closed, no per-scheme surface/text branch.
   'snippets/_plt-ds-token-vars.liquid':
-    /--plt-(?:color-(?:primary|secondary|accent|info|success|warning|error)|font-|radius-|border-|shadow-)/,
-  'layout/theme.liquid': /settings\.type_(?:body|header)_font/,
+    /--plt-(?:color-(?:primary|secondary|accent|info|success|warning|error)|font-|radius-|border-|shadow-)|scope == 'color_scheme'/,
+  // C80kc: no .color-<scheme> loop over settings.color_schemes.
+  'layout/theme.liquid': /settings\.type_(?:body|header)_font|\.color-\{\{|settings\.color_schemes|scope: 'color_scheme'/,
+  'layout/password.liquid': /\.color-\{\{|settings\.color_schemes|scope: 'color_scheme'/,
   'snippets/article-card.liquid': /class="[^"]*(?<![\w-])(?:card(?:__|--|-wrapper\b|\s|")|article-card__)|component-article-card\.css/,
   // C32: complementary quick add on the DS Quick View bridge, never Dawn quick-add.css / quick-add.js again.
   // C13e: every page of complementary products on product-detail-complementary, never the Dawn slideshow markup.
@@ -159,9 +171,10 @@ const GUARDED_FILES = {
     /render\s+'price'|component-(?:rating|price)\.css|class="[^"]*(?<![\w-])(?:price(?:--|__|-item)[\w-]*|price|rating(?:-star|-text)?|unit-price)(?=[\s"])/,
   'snippets/product-card-price.liquid':
     /class="[^"]*(?<![\w-])(?:price(?:--|__|-item)[\w-]*|price|unit-price|caption(?:-large)?|rte|volume-pricing-note)(?=[\s"])|(?:section|component)-[\w-]+\.css/,
-  // C31a: search results on the DS ProductGrid, no Dawn card/price sheets (section stays partial: form, facets, empty states).
+  // C31a: search results on the DS ProductGrid, no Dawn card/price sheets. C34: search form on <plt-predictive-search>,
+  // no Dawn search sheet/script or search-form / predictive-search elements (section stays partial: facets, empty states).
   'sections/main-search.liquid':
-    /component-(?:card|price)\.css|class="[^"]*(?<![\w-])(?:grid|product-grid|grid__item|grid--[\w-]+)(?=[\s"])/,
+    /component-(?:card|price|search)\.css|main-search\.js|<(?:main|predictive)-search|class="[^"]*(?<![\w-])(?:grid|product-grid|grid__item|grid--[\w-]+|field|field__[\w-]+|search|search__[\w-]+|reset__button|predictive-search[\w-]*)(?=[\s"])/,
   // C31b: without a slider, products on the DS ProductGrid; Dawn card/price sheets only for the bulk quick add
   // (indented under its condition). Section stays partial: sliders on Dawn SliderComponent until U1.
   'sections/featured-collection.liquid':
@@ -250,12 +263,33 @@ const GUARDED_FILES = {
       /'customer\.css'|<style\b|icon-(?:account|caret)\.svg|placeholder=|class="[^"]*(?<![\w:-])(?:customer|account|addresses|order-history|customer__title|field[\w-]*|select|select__[\w-]+|form__[\w-]+|svg-wrapper|visually-hidden|hidden|button|button--[\w-]+|link|underlined-link|page-width|h[0-6])(?=[\s"])/,
     ]),
   ),
+  // C73: order page on DS primitives (SectionHeader anatomy, d-link, daisyUI d-table inside overflow-x-auto, two-column
+  // addresses on desktop) in the DS page container; no customer.css, visually-hidden markup or Dawn order BEM classes.
+  // The discount icon keeps svg-wrapper (base.css sizes the svg to its box) + size-4. component-price.css stays for
+  // .regular-price / .unit-price (unit-price snippet). The padding {% style %} stays.
+  'sections/main-order.liquid':
+    /'customer\.css'|<style\b|class="[^"]*(?<![\w:-])(?:customer|order-details|properties|fulfillment|cart-discount|visually-hidden|page-width|h[0-6])(?=[\s"])/,
   // C72: contact form on DS form controls (d-label + d-input / d-textarea, d-btn, d-alert, d-link) in the DS narrow
   // container; no Dawn contact sheet, status icons, floating labels (placeholder-as-label), Dawn field / form message /
   // contact__ classes, Dawn heading classes (C80b: DS headline scale) or scroll animations. The section stays partial:
   // color-* class for Shopify gradients until C80k (EX-1). The padding {% style %} stays.
   'sections/contact-form.liquid':
     /section-contact-form\.css|<style\b|icon-(?:error|success)\.svg|placeholder=|class="[^"]*(?<![\w:-])(?:contact|contact__[\w-]+|field[\w-]*|form__[\w-]+|form-status[\w-]*|text-area|svg-wrapper|visually-hidden|button|button--[\w-]+|link|title|title-wrapper[\w-]*|inline-richtext|caption-large|page-width[\w-]*|scroll-trigger|animate--[\w-]+)(?=[\s"])/,
+  // C74: newsletter sections on the DS Newsletter anatomy (plt-newsletter/d-card) with d-input / d-btn fields and
+  // DS messages; never the retired newsletter sheets or Dawn field / form__message / newsletter-* markup again.
+  'sections/newsletter.liquid': /component-newsletter\.css|newsletter-section\.css|field__|form__message|newsletter-form|(?<![\w-])newsletter__(?=[\w-])/,
+  'sections/aa-newsletter.liquid': /component-newsletter\.css|newsletter-section\.css|field__|form__message|newsletter-form|(?<![\w-])newsletter__(?=[\w-])/,
+  'sections/aa-email-signup.liquid': /component-newsletter\.css|newsletter-section\.css|field__|form__message|newsletter-form|(?<![\w-])newsletter__(?=[\w-])/,
+  // C74: email-signup-banner keeps the Dawn banner shell (section-image-banner.css) but the signup form, heading
+  // and text are DS; never the retired newsletter sheets or Dawn field / newsletter markup again.
+  'sections/email-signup-banner.liquid':
+    /component-newsletter\.css|newsletter-section\.css|section-email-signup-banner\.css|field__|form__message|newsletter-form|(?<![\w-])newsletter__(?=[\w-])/,
+  // C74: password storefront field on d-label + d-input + d-btn; no Dawn field / form__message / button classes.
+  'sections/main-password-header.liquid':
+    /field__|form__message|visually-hidden|password-field|class="[^"]*(?<![\w-])(?:field|button|button--[\w-]+)(?=[\s"])/,
+  // C74: gift card recipient fields and the share URL field on d-input / d-textarea / d-label; no Dawn field classes.
+  'snippets/gift-card-recipient-form.liquid': /field__|form__label|form__message|class="[^"]*(?<![\w-])field(?=[\s"])/,
+  'snippets/share-button.liquid': /field__|class="[^"]*(?<![\w-])field(?=[\s"])/,
 };
 
 /** Attribute-style directives only (avoids `[x-cloak]` rules in inline CSS). */

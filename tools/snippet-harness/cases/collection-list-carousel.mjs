@@ -1,6 +1,7 @@
 /** Real collection-list slide markup (card-collection + ds-carousel @ 1280px). */
 import {pathToFileURL} from 'node:url';
 import {harnessOutPath, verifyCarouselSlides} from '../lib/verify-carousel-slides.mjs';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 
 const SECTION_ID = 'harness-collection-list';
 
@@ -57,6 +58,7 @@ export default async ({engine}) => {
 };
 
 export async function verify({root}) {
+  assertRetiredAsset(root, 'plt-carousel-compat.css');
   const htmlPath = harnessOutPath(root, 'collection-list-carousel');
   await verifyCarouselSlides(htmlPath, {
     track: '.plt-carousel__track.b-carousel',

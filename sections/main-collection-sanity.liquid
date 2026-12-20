@@ -10,6 +10,17 @@
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'component-facets.css' | asset_url | stylesheet_tag }}
 
+{%- style -%}
+  #shopify-section-{{ section.id }} .plt-product-grid {
+    --plt-product-grid-columns: 2;
+  }
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .plt-product-grid {
+      --plt-product-grid-columns: 4;
+    }
+  }
+{%- endstyle -%}
+
 {% capture sanity_locale %}{% render '_filter-locale' %}{% endcapture %}
 {% assign sanity_locale = sanity_locale | strip %}
 
@@ -79,7 +90,7 @@
           <div class="collection page-width" id="product-grid" data-id="{{ section.id }}">
             <div class="loading-overlay gradient" style="display: none;"></div>
             <ul
-              class="grid product-grid contains-card contains-card--product{% if settings.card_style == 'standard' %} contains-card--standard{% endif %} grid--2-col-tablet-down grid--4-col-desktop"
+              class="plt-product-grid list-none m-0 p-0"
               role="list"
             >
               {%- assign skip_card_product_styles = false -%}
@@ -95,7 +106,7 @@
                       assign row_cards_mobile = false
                     endif
                   -%}
-                  <li class="grid__item{% if row_cards_mobile %} max-sm:w-full max-sm:max-w-full{% endif %}">
+                  <li{% if row_cards_mobile %} class="max-sm:w-full max-sm:max-w-full"{% endif %}>
                     {% render 'card-product',
                       card_product: product,
                       show_vendor: true,
@@ -174,7 +185,7 @@
 
 {% if after_page_content != blank %}
   <section class="py-8">
-    <div class="page-width w-full max-w-screen-2xl mx-auto">
+    <div class="plt-container">
       <div class="theme-body prose max-w-none">
         {% render '_sanity-portable-text', items: after_page_content, key_prefix: 'body', locale: sanity_locale %}
       </div>

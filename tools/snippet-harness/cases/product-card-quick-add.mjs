@@ -84,7 +84,7 @@ const soldOut = {
 
 // The product page the bridge fetches: Dawn product-info of main-product (section `template--main`).
 const PRODUCT_PAGE = `<!doctype html><html><head><title>Multi-variant toy</title></head><body><main>
-<product-info id="MainProduct-template--main" class="section-template--main-padding gradient color-scheme-1"
+<product-info id="MainProduct-template--main" class="section-template--main-padding"
   data-section="template--main" data-product-id="2002" data-update-url="true" data-url="/products/multi">
   <div class="product grid grid--1-col grid--2-col-tablet">
     <div class="product__media-wrapper"><ul id="Slider-Gallery-template--main"><li id="Slide-template--main-1">photo</li></ul></div>
@@ -219,14 +219,15 @@ export default async ({engine}) => {
   assert.match(bulk, /component-volume-pricing\.css[\s\S]*quick-order-list\.css[\s\S]*quantity-popover\.css/);
   assert.doesNotMatch(bulk, /plt-quick-view/);
   // C80h: the bulk modal panel takes the DS surface of the section's color scheme (no gradient image: Dawn
-  // paints it a solid colour). Without a scheme there is no surface, as there is no color class.
+  // paints it a solid colour). C80kb: no color-* class anywhere. Without a scheme there is no surface.
   assert.doesNotMatch(bulk, /data-plt-surface/, 'bulk modal without a scheme');
   const themed = await engine.parseAndRender(
     `{% render 'card-product', card_product: multiVariant, quick_add: 'bulk', section_id: section.id %}`,
     data,
     {globals: {section: {id: SECTION, settings: {color_scheme: 'scheme-4'}}}},
   );
-  assert.match(themed, /class="quick-add-modal color-scheme-4"/);
+  assert.match(themed, /class="quick-add-modal"/);
+  assert.doesNotMatch(themed, /color-scheme-4/, 'C80kb: no color-* class on the modal');
   assert.match(
     themed,
     /class="quick-add-modal__content-info quick-add-modal__content-info--bulk"\s+data-plt-surface="inverse"\s*>/,

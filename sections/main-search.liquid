@@ -1,12 +1,13 @@
 {%- comment -%}
   WP-05, cycle C31a: the results are a DS ProductGrid (`plt-product-grid`) of ProductCard (`card-product`) and
   EditorialCard (`article-card` / `plt-article-card`) cells, so the section no longer loads the Dawn card and
-  price sheets (the card price is the product-card-price adapter since C30). The search form, the Dawn predictive
-  search (it renders snippets/price.liquid; the header loads the Dawn price sheet under the same setting), the
-  facets and the empty states stay Dawn.
+  price sheets (the card price is the product-card-price adapter since C30).
+  WP-05, cycle C34: the search form is <plt-predictive-search> (snippets/plt-predictive-search.liquid, DS
+  SearchField inside the DS PredictiveSearch), the same element and bridge as the header (C21): no Dawn
+  search-form / predictive-search elements, scripts or sheets on the search template. The facets and the empty
+  states stay Dawn.
 {%- endcomment -%}
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
-{{ 'component-search.css' | asset_url | stylesheet_tag }}
 
 {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
   {{ 'component-facets.css' | asset_url | stylesheet_tag }}
@@ -16,20 +17,14 @@
   {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
 {%- endif -%}
 
-<script src="{{ 'main-search.js' | asset_url }}" defer="defer"></script>
-
 <style>
   .template-search__header {
     margin-bottom: 3rem;
   }
 
   .template-search__search {
-    margin: 0 auto 3.5rem;
+    margin: 3rem auto 3.5rem;
     max-width: 74.1rem;
-  }
-
-  .template-search__search .search {
-    margin-top: 3rem;
   }
 
   .template-search--empty {
@@ -40,10 +35,6 @@
     .template-search__header {
       margin-bottom: 5rem;
     }
-  }
-
-  .search__button .icon {
-    height: 1.8rem;
   }
 </style>
 
@@ -92,64 +83,20 @@
           {{- 'general.search.search' | t -}}
         {%- endif -%}
       </h1>
-      <div class="template-search__search">
-        {%- if settings.predictive_search_enabled -%}
-          <predictive-search data-loading-text="{{ 'accessibility.loading' | t }}">
-        {%- endif -%}
-        <main-search>
-          <form action="{{ routes.search_url }}" method="get" role="search" class="search">
-            <div class="field">
-              <input
-                class="search__input field__input"
-                id="Search-In-Template"
-                type="search"
-                name="q"
-                value="{{ search.terms | escape }}"
-                placeholder="{{ 'general.search.search' | t }}"
-                {%- if settings.predictive_search_enabled -%}
-                  role="combobox"
-                  aria-expanded="false"
-                  aria-owns="predictive-search-results"
-                  aria-controls="predictive-search-results"
-                  aria-haspopup="listbox"
-                  aria-autocomplete="list"
-                  autocorrect="off"
-                  autocomplete="off"
-                  autocapitalize="off"
-                  spellcheck="false"
-                {%- endif -%}
-              >
-              <label class="field__label" for="Search-In-Template">{{ 'general.search.search' | t }}</label>
-              <input name="options[prefix]" type="hidden" value="last">
-
-              {%- if settings.predictive_search_enabled -%}
-                <div class="predictive-search predictive-search--search-template" tabindex="-1" data-predictive-search>
-                  {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
-                </div>
-
-                <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
-              {%- endif -%}
-
-              <button
-                type="reset"
-                class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}"
-                aria-label="{{ 'general.search.reset' | t }}"
-              >
-                <span class="svg-wrapper">
-                  {{- 'icon-reset.svg' | inline_asset_content -}}
-                </span>
-              </button>
-              <button type="submit" class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
-                <span class="svg-wrapper">
-                  {{- 'icon-search.svg' | inline_asset_content -}}
-                </span>
-              </button>
-            </div>
-          </form>
-        </main-search>
-        {%- if settings.predictive_search_enabled -%}
-          </predictive-search>
-        {%- endif -%}
+      <div
+        class="template-search__search"
+        data-search-prefix="last"
+        {% if settings.predictive_search_enabled %}
+          data-plt-predictive-search-bridge
+          data-search-url="{{ routes.predictive_search_url }}"
+          data-section-id="plt-predictive-search-results"
+        {% endif %}
+      >
+        {%- liquid
+          assign search_label = 'general.search.search' | t
+          assign loading_label = 'accessibility.loading' | t
+          render 'plt-predictive-search', id: 'Search-In-Template', action: routes.search_url, value: search.terms, placeholder: search_label, input_label: search_label, submit_label: search_label, loading_label: loading_label, script_url: 'none'
+        -%}
       </div>
       {%- if search.performed -%}
         {%- unless section.settings.enable_filtering or section.settings.enable_sorting -%}
