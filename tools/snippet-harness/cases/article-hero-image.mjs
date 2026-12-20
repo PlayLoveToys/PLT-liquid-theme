@@ -8,8 +8,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 
 export default async function build() {
+  // R34: the C63 orphan sheets stay retired.
+  assertRetiredAsset(process.cwd(), 'section-blog-post.css');
   const articleSource = fs.readFileSync(path.join(process.cwd(), 'sections', 'main-article.liquid'), 'utf8');
   assert.ok(!/(?:section|component)-[\w-]+\.css/.test(articleSource), 'main-article.liquid loads no Dawn sheet');
   assert.match(articleSource, /<article class="plt-container max-w-5xl overflow-x-clip">/, 'DS article container');
