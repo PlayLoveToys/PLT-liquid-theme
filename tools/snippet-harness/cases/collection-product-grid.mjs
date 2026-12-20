@@ -88,9 +88,11 @@ export default async ({engine}) => {
   for (const file of ['sections/main-collection.liquid', 'sections/main-collection-sanity.liquid']) {
     const source = fs.readFileSync(path.join(process.cwd(), file), 'utf8');
     if (!/row_mobile: row_cards_mobile/.test(source)) throw new Error(`${file}: card-product without row_mobile`);
-    if (!/<li class="grid__item\{% if row_cards_mobile %\} max-sm:w-full max-sm:max-w-full\{% endif %\}">/.test(source)) {
+    if (!/<li\{% if row_cards_mobile %\} class="max-sm:w-full max-sm:max-w-full"\{% endif %\}>/.test(source)) {
       throw new Error(`${file}: grid cell without the mobile full-width cap`);
     }
+    if (!/class="plt-product-grid list-none m-0 p-0"/.test(source)) throw new Error(`${file}: no plt-product-grid`);
+    if (/grid--\d+-col/.test(source)) throw new Error(`${file}: Dawn grid--N-col classes remain`);
     if (!/"id": "row_cards_mobile"[\s\S]*?"default": true/.test(source)) throw new Error(`${file}: row_cards_mobile setting`);
   }
 
@@ -152,14 +154,19 @@ export default async ({engine}) => {
   return `
     <style data-harness-preview>${stackPreviewCss}</style>
     <style data-source="template-collection.css">${templateCollectionCss}</style>
+    <style>
+      .case:first-of-type .plt-product-grid { --plt-product-grid-columns: 2; }
+      @media (min-width: 990px) { .case:first-of-type .plt-product-grid { --plt-product-grid-columns: 4; } }
+      @media (min-width: 1200px) { .case:first-of-type .plt-product-grid { --plt-product-grid-columns: 5; } }
+    </style>
     <section class="case">
       <h3>Collection product grid (2/4 + 5 widescreen; free ship, type, % OFF)</h3>
       <div class="collection" style="max-width:72rem;margin:0 auto">
         <ul
-          class="grid product-grid contains-card contains-card--product grid--2-col-tablet-down grid--4-col-desktop grid--5-col-widescreen"
+          class="plt-product-grid list-none m-0 p-0"
           role="list"
         >
-          ${cards.map((html) => `<li class="grid__item">${html}</li>`).join('\n')}
+          ${cards.map((html) => `<li>${html}</li>`).join('\n')}
         </ul>
       </div>
     </section>
@@ -167,10 +174,10 @@ export default async ({engine}) => {
       <h3>Collection grid with horizontal cards on mobile (row_cards_mobile)</h3>
       <div class="collection collection--rows" style="max-width:72rem;margin:0 auto">
         <ul
-          class="grid product-grid contains-card contains-card--product grid--2-col-tablet-down grid--4-col-desktop grid--5-col-widescreen"
+          class="plt-product-grid list-none m-0 p-0"
           role="list"
         >
-          ${rowCards.map((html) => `<li class="grid__item max-sm:w-full max-sm:max-w-full">${html}</li>`).join('\n')}
+          ${rowCards.map((html) => `<li class="max-sm:w-full max-sm:max-w-full">${html}</li>`).join('\n')}
         </ul>
       </div>
     </section>`;
@@ -188,7 +195,7 @@ export async function verify({root}) {
       const page = await browser.newPage({viewport});
       await page.goto(pathToFileURL(htmlPath).href, {waitUntil: 'load'});
       const rows = await page.evaluate(() => {
-        const ul = document.querySelector('.collection--rows ul.grid');
+        const ul = document.querySelector('.collection--rows ul.plt-product-grid');
         const ulBox = ul.getBoundingClientRect();
         const cards = [...ul.querySelectorAll('.plt-product-card--row')].map((card) => {
           const box = card.getBoundingClientRect();
@@ -232,19 +239,18 @@ export async function verify({root}) {
       }
 
       const result = await page.evaluate(() => {
-        const ul = document.querySelector('.collection ul.grid');
+        const ul = document.querySelector('.collection:not(.collection--rows) ul.plt-product-grid');
         const display = getComputedStyle(ul).display;
         const ulWidth = ul.getBoundingClientRect().width;
-        const items = [...ul.querySelectorAll('.grid__item')].map((el) => {
+        const items = [...ul.querySelectorAll('li')].map((el) => {
           const r = el.getBoundingClientRect();
           return {top: r.top, left: r.left, width: r.width, height: r.height};
         });
-        const flexWrap = getComputedStyle(ul).flexWrap;
-        return {display, flexWrap, items, ulWidth};
+        return {display, items, ulWidth};
       });
 
-      if (result.display !== 'flex') {
-        throw new Error(`[${label}] collection grid display=${result.display}, expected flex`);
+      if (result.display !== 'grid') {
+        throw new Error(`[${label}] collection grid display=${result.display}, expected grid`);
       }
 
       const perRow = itemsPerRowEstimate(result.items);

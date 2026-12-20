@@ -3,6 +3,22 @@
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'component-facets.css' | asset_url | stylesheet_tag }}
 
+{%- style -%}
+  #shopify-section-{{ section.id }} .plt-product-grid {
+    --plt-product-grid-columns: 2;
+  }
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .plt-product-grid {
+      --plt-product-grid-columns: 4;
+    }
+  }
+  @media screen and (min-width: 1200px) {
+    #shopify-section-{{ section.id }} .plt-product-grid {
+      --plt-product-grid-columns: 5;
+    }
+  }
+{%- endstyle -%}
+
 {%- paginate collection.products by 20 -%}
   {%- liquid
     # Horizontal cards on phones (DS plt-product-card--row). Unset (sections saved before the setting) = on.
@@ -67,7 +83,7 @@
         <div class="collection page-width" id="product-grid" data-id="{{ section.id }}">
           <div class="loading-overlay gradient" style="display: none;"></div>
           <ul
-            class="grid product-grid contains-card contains-card--product{% if settings.card_style == 'standard' %} contains-card--standard{% endif %} grid--2-col-tablet-down grid--4-col-desktop grid--5-col-widescreen"
+            class="plt-product-grid list-none m-0 p-0"
             role="list"
           >
             {%- assign skip_card_product_styles = false -%}
@@ -77,7 +93,7 @@
                 {%- if forloop.index > 2 -%}
                   {%- assign lazy_load = true -%}
                 {%- endif -%}
-                <li class="grid__item{% if row_cards_mobile %} max-sm:w-full max-sm:max-w-full{% endif %}">
+                <li{% if row_cards_mobile %} class="max-sm:w-full max-sm:max-w-full"{% endif %}>
                   {%- comment -%}
                     Colección: flags de paridad con legacy sanity solo aquí. Precios vía snippet
                     price.liquid (money vs money_with_currency según settings.currency_code_enabled).
