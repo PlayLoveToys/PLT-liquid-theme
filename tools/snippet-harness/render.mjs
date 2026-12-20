@@ -207,11 +207,9 @@ const CAROUSEL_HARNESS_CASES = new Set([
   'multicolumn-2x2',
   'pdp-complementary',
 ]);
+// R32: plt-carousel-compat.css is retired; its rules live in theme.css (inlined below).
 const carouselExtras = CAROUSEL_HARNESS_CASES.has(name)
-  ? [
-      `<style data-source="plt-carousel-compat.css">${readAsset('plt-carousel-compat.css')}</style>`,
-      `<script defer>${readAsset('plt-carousel.js')}</script>`,
-    ].join('\n')
+  ? `<script defer>${readAsset('plt-carousel.js')}</script>`
   : '';
 const PLT_CUSTOM_STYLE_CASES = new Set([
   'article-card-legacy-bulma',
