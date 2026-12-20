@@ -1,7 +1,7 @@
 {%- comment -%}
   WP-09 (C70): customer login + password recovery on DS form controls. SectionHeader anatomy (h1
   theme-headline-lg), d-label + d-input fields, d-btn actions, d-alert messages and d-link links inside the DS
-  narrow container; no customer.css or Dawn field / form__message / svg-wrapper markup. Shopify contracts kept:
+  narrow container; no Dawn customer sheet or Dawn field / form__message / svg-wrapper markup. Shopify contracts kept:
   form types, field names and ids (RecoverEmail, CustomerEmail, CustomerPassword), autocomplete, aria-invalid /
   aria-describedby, autofocus on errors, the #recover / #login targets, the Shop login button and guest login.
   The padding settings stay as section glue (the DS leaves section spacing to the theme).
@@ -28,7 +28,7 @@
   {%- comment -%}
     #recover stays hidden until it is the URL target (/account/login#recover, the "forgot password" link or
     Shopify's redirect after a recover post); then the login panel that follows it is hidden. Same :target
-    toggle as Dawn's customer.css, with the Tailwind not-target: / peer-target: variants (not the hidden utility:
+    toggle as Dawn's Dawn customer sheet, with the Tailwind not-target: / peer-target: variants (not the hidden utility:
     Dawn base.css sets .hidden to display: none !important in the legacy layer, which wins over any layer).
   {%- endcomment -%}
   <div id="recover" tabindex="-1" class="peer flex flex-col gap-6 not-target:hidden scroll-mt-40">

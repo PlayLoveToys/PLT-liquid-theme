@@ -6,8 +6,7 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */
-{
+ */{
   "sections": {
     "custom_section_t9kLYa": {
       "type": "custom_section",
@@ -60,7 +59,6 @@
     "cart-items": {
       "type": "main-cart-items",
       "settings": {
-        "color_scheme": "scheme-2",
         "padding_top": 36,
         "padding_bottom": 36
       }
@@ -82,7 +80,6 @@
         "buttons"
       ],
       "settings": {
-        "color_scheme": "scheme-2",
         "padding_top": 40,
         "padding_bottom": 40
       }

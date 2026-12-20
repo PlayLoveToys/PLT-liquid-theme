@@ -1,14 +1,13 @@
 // WP-08 (C80d): sections/page.liquid and sections/custom-liquid.liquid map color_scheme to a DS
-// section surface (data-plt-surface via snippets/_plt-surface.liquid) on the color-* wrapper. The
-// color-* / gradient classes stay for Shopify gradients until C80k (EX-1); schemas and
-// assets/theme.css are unchanged.
+// section surface (data-plt-surface via snippets/_plt-surface.liquid). C80kb retires the
+// color-* / gradient wrapper classes (EX-1); schemas and assets/theme.css are unchanged.
 //
 // Renders both real sections (schema stripped) with scheme-1, scheme-2, blank, scheme-4 and a
 // Shopify gradient scheme. Static checks: schema unchanged; surface mapping (scheme-1 → muted,
 // scheme-2 / blank → base, scheme-4 and the gradient scheme → inverse) on both wrappers; the
 // padding {% style %} stays. Browser checks at 375 and 1440 px with the Shopify scheme rules of
 // layout/theme.liquid placed before theme.css, as in the storefront: the DS surface wins over the
-// scheme colours, a Shopify gradient stays as background-image with the inverse ink, and there is
+// scheme colours, C80kb paints no Shopify gradient on the wrapper, and there is
 // no horizontal overflow.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -127,7 +126,7 @@ export default async ({engine}) => {
     for (const render of [renderPage, renderCl]) {
       assert.match(
         await render('probe', scheme),
-        new RegExp(`<div class="color-${scheme} gradient"\\s+data-plt-surface="${surface}"`),
+        new RegExp(`<div\\s+data-plt-surface="${surface}"`),  // C80kb: no color-*/gradient class
         `color_scheme "${scheme}" → ${surface}`,
       );
     }
@@ -184,15 +183,15 @@ export async function verify({root}) {
       assert.deepEqual(await style(wrapper('cl_inverse'), ground), inverse, `${width}: custom-liquid scheme-4 on inverse`);
       assert.notEqual(inverse.backgroundColor, inverse.color, 'inverse ink differs from its ground');
 
-      // A Shopify gradient stays as background-image on top of its surface, with the inverse ink.
+      // C80kb: no Shopify gradient is painted; the gradient scheme renders exactly the inverse surface.
       const gradient = await style(wrapper('page_gradient'), ground);
-      assert.match(gradient.backgroundImage, /^linear-gradient/, `${width}: Shopify gradient kept`);
-      assert.equal(gradient.color, inverse.color, `${width}: gradient text uses the inverse ink`);
+      assert.equal(gradient.backgroundImage, 'none', `${width}: C80kb, no Shopify gradient on the wrapper`);
+      assert.deepEqual(gradient, inverse, `${width}: gradient scheme renders the inverse surface`);
 
-      // The wrapper still carries the color-* class (Shopify gradients until C80k).
+      // C80kb: the wrappers carry no color-*/gradient class.
       for (const id of Object.keys(RENDERS)) {
         const cls = await page.evaluate((sel) => document.querySelector(sel).className, wrapper(id));
-        assert.match(cls, /^color-/, `${width} ${id}: color-* class kept until C80k`);
+        assert.doesNotMatch(cls, /^color-|gradient/, `${width} ${id}: no color-*/gradient class (C80kb)`);
       }
 
       assert(

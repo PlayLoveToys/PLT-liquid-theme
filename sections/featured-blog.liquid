@@ -1,4 +1,8 @@
-{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+{%- comment -%}
+  C33a (2026-12-20): the blog post slider is the DS Carousel (`snippets/ds-carousel.liquid` with
+  `plt-carousel--grid-lg`: carousel below 64rem, grid of `columns_desktop` columns from 64rem) instead of Dawn
+  SliderComponent / component-slider.css.
+{%- endcomment -%}
 {{ 'section-featured-blog.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
@@ -21,8 +25,37 @@
     assign posts_exceed_limit = true
     assign posts_displayed = section.settings.post_limit
   endif
+
+  assign prev_label = 'general.slider.previous_slide' | t
+  assign next_label = 'general.slider.next_slide' | t
+  capture prev_icon
+    echo '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>'
+  endcapture
+  capture next_icon
+    echo '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>'
+  endcapture
+
+  capture slides
+    if section.settings.blog != blank and section.settings.blog.articles_count > 0
+      for art in section.settings.blog.articles limit: section.settings.post_limit
+        echo '<li id="Slide-' | append: section.id | append: '-' | append: forloop.index | append: '" class="min-w-0 shrink-0 w-4\/5 md:w-2\/5 lg:w-auto">'
+        render 'article-card', article: art, show_image: section.settings.show_image, show_date: section.settings.show_date, show_author: section.settings.show_author, show_excerpt: true
+        echo '</li>'
+      endfor
+    else
+      for i in (1..section.settings.post_limit)
+        echo '<li id="Slide-' | append: section.id | append: '-' | append: forloop.index | append: '" class="min-w-0 shrink-0 w-4\/5 md:w-2\/5 lg:w-auto">'
+        echo '<div class="article-card-wrapper h-full">'
+        assign onboarding_title = 'sections.featured_blog.onboarding_title' | t
+        assign onboarding_content = 'sections.featured_blog.onboarding_content' | t
+        assign onboarding_action = 'general.read_more' | t
+        render 'plt-article-card', title: onboarding_title, url: '#', excerpt: onboarding_content, action_label: onboarding_action
+        echo '</div></li>'
+      endfor
+    endif
+  endcapture
 -%}
-<div class="blog color-{{ section.settings.color_scheme }} gradient{% if section.settings.heading == blank %} no-heading{% endif %}" {% render '_plt-surface', scheme_id: section.settings.color_scheme %}>
+<div class="blog{% if section.settings.heading == blank %} no-heading{% endif %}" {% render '_plt-surface', scheme_id: section.settings.color_scheme %}>
   <div class="page-width-desktop isolate{% if posts_displayed < 3 %} page-width-tablet{% endif %} section-{{ section.id }}-padding">
     {%- unless section.settings.heading == blank -%}
       <div class="title-wrapper-with-link{% if posts_displayed > 2 %} title-wrapper--self-padded-tablet-down{% else %} title-wrapper--self-padded-mobile{% endif %} title-wrapper--no-top-margin">
@@ -50,89 +83,16 @@
       </div>
     {%- endunless -%}
 
-    <slider-component class="slider-mobile-gutter{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-      <ul
-        id="Slider-{{ section.id }}"
-        class="blog__posts articles-wrapper contains-card contains-card--article{% if settings.blog_card_style == 'standard' %} contains-card--standard{% endif %} grid grid--peek grid--2-col-tablet grid--{{ section.settings.columns_desktop }}-col-desktop slider {% if posts_displayed > 2 %}slider--tablet{% else %}slider--mobile{% endif %}"
-        role="list"
-      >
-        {%- if section.settings.blog != blank and section.settings.blog.articles_count > 0 -%}
-          {%- for article in section.settings.blog.articles limit: section.settings.post_limit -%}
-            <li
-              id="Slide-{{ section.id }}-{{ forloop.index }}"
-              class="blog__post grid__item article slider__slide slider__slide--full-width{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-              {% if settings.animations_reveal_on_scroll %}
-                data-cascade
-                style="--animation-order: {{ forloop.index }};"
-              {% endif %}
-            >
-              {% render 'article-card',
-                article: article,
-                show_image: section.settings.show_image,
-                show_date: section.settings.show_date,
-                show_author: section.settings.show_author,
-                show_excerpt: true
-              %}
-            </li>
-          {%- endfor -%}
-        {%- else -%}
-          {% for i in (1..section.settings.post_limit) -%}
-            <li
-              id="Slide-{{ section.id }}-{{ forloop.index }}"
-              class="blog__post grid__item article slider__slide slider__slide--full-width{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-              {% if settings.animations_reveal_on_scroll %}
-                data-cascade
-                style="--animation-order: {{ forloop.index }};"
-              {% endif %}
-            >
-              <div class="article-card-wrapper h-full">
-                {%- liquid
-                  assign onboarding_title = 'sections.featured_blog.onboarding_title' | t
-                  assign onboarding_content = 'sections.featured_blog.onboarding_content' | t
-                  assign onboarding_action = 'general.read_more' | t
-                -%}
-                {%- render 'plt-article-card',
-                  title: onboarding_title,
-                  url: '#',
-                  excerpt: onboarding_content,
-                  action_label: onboarding_action
-                -%}
-              </div>
-            </li>
-          {%- endfor -%}
-        {%- endif -%}
-      </ul>
-      {%- if posts_exceed_limit -%}
-        <div class="slider-buttons{% if section.settings.post_limit < 3 %} medium-hide{% endif %}{% if section.settings.post_limit < 2 %} small-hide{% endif %}">
-          <button
-            type="button"
-            class="slider-button slider-button--prev"
-            name="previous"
-            aria-label="{{ 'general.slider.previous_slide' | t }}"
-          >
-            <span class="svg-wrapper">
-              {{- 'icon-caret.svg' | inline_asset_content -}}
-            </span>
-          </button>
-          <div class="slider-counter caption">
-            <span class="slider-counter--current">1</span>
-            <span aria-hidden="true"> / </span>
-            <span class="visually-hidden">{{ 'general.slider.of' | t }}</span>
-            <span class="slider-counter--total">{{ section.settings.post_limit }}</span>
-          </div>
-          <button
-            type="button"
-            class="slider-button slider-button--next"
-            name="next"
-            aria-label="{{ 'general.slider.next_slide' | t }}"
-          >
-            <span class="svg-wrapper">
-              {{- 'icon-caret.svg' | inline_asset_content -}}
-            </span>
-          </button>
-        </div>
-      {%- endif -%}
-    </slider-component>
+    {%- render 'ds-carousel',
+      slides: slides,
+      interval_ms: 0,
+      class: 'plt-carousel--grid-lg',
+      columns: section.settings.columns_desktop,
+      prev_label: prev_label,
+      next_label: next_label,
+      prev_icon: prev_icon,
+      next_icon: next_icon
+    -%}
 
     {%- if section.settings.show_view_all and section.settings.post_limit < section.settings.blog.articles_count -%}
       <div

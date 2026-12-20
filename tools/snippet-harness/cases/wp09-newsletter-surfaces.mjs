@@ -1,15 +1,17 @@
 // WP-09 (C80ga): sections/newsletter.liquid, sections/aa-newsletter.liquid and
 // sections/aa-email-signup.liquid map color_scheme to a DS section surface (data-plt-surface via
-// snippets/_plt-surface.liquid) on the color-* wrapper. The newsletter card is a light card, so it
+// snippets/_plt-surface.liquid). The newsletter card is a light card, so it
 // takes data-plt-surface="base" inside the section surface ("Section surfaces" in components.md).
-// The color-* classes stay for Shopify gradients until C80k (EX-1); schemas and assets/theme.css
+// C80kb retires the color-*/gradient wrapper classes (EX-1); schemas and assets/theme.css
 // are unchanged. The password page sections are covered by wp09-password-surfaces (C80gb).
+// C74: aa-newsletter and aa-email-signup now render the same DS Newsletter card as newsletter.liquid
+// (plt-newsletter/d-card) with the form on d-input / d-btn; the Dawn newsletter sheets are retired.
 //
 // Renders the three real sections (schema stripped) with the scheme values of
 // config/settings_data.json. Static checks: schemas keep color_scheme, the approved mapping on every
 // wrapper and the customer form contract. Browser checks at 375 and 1440 px with the Shopify scheme
 // rules of layout/theme.liquid placed before theme.css: the DS surface wins over the scheme colours,
-// a Shopify gradient stays as background-image, the card keeps the page palette, text, fields,
+// C80kb paints no Shopify gradient on the wrapper, the card keeps the page palette, text, fields,
 // messages and the submit icon stay legible, no horizontal overflow.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -151,7 +153,7 @@ export default async ({engine}) => {
     for (const [scheme, surface] of SURFACES) {
       assert.match(
         await render(name, 'probe', scheme, 'default'),
-        new RegExp(`color-${scheme}[^>]*" data-plt-surface="${surface}"`),
+        new RegExp(`data-plt-surface="${surface}"`),  // C80kb: no color-* class on the wrapper
         `${name} color_scheme "${scheme}" -> ${surface}`,
       );
     }
@@ -251,41 +253,22 @@ export async function verify({root}) {
         const expected = probe[surfaceOf[scheme]];
         const painted = await style(wrapper);
 
-        // The DS surface wins over the scheme colours; a Shopify gradient stays on top of it.
+        // The DS surface wins over the scheme colours; C80kb paints no Shopify gradient.
         assert.equal(painted.color, expected.color, `${label}: surface ink`);
         assert.equal(painted.backgroundColor, expected.backgroundColor, `${label}: surface ground`);
-        if (scheme === GRADIENT) assert.match(painted.backgroundImage, /^linear-gradient/, `${label}: Shopify gradient kept`);
-        else assert.equal(painted.backgroundImage, 'none', `${label}: no background image`);
+        assert.equal(painted.backgroundImage, 'none', `${label}: no background image (C80kb)`);
 
         const heading = `#case-${id} h2`;
         const message = state === 'default' ? null : `#case-${id} [id^=Newsletter-${state === 'error' ? 'error' : 'success'}]`;
         const input = `#case-${id} input[type=email]`;
 
-        if (name === 'newsletter') {
-          // Light card on the page palette whatever the section surface is.
-          const card = await style(`#case-${id} .plt-newsletter__card`);
-          assert.equal(card.backgroundColor, probe.base.backgroundColor, `${label}: card ground`);
-          assert.equal(card.color, probe.base.color, `${label}: card ink`);
-          for (const sel of [heading, `#case-${id} .theme-body-lg p`, input, `#case-${id} #Subscribe`, message]) {
-            if (sel) assert.ok((await contrast(sel)) >= 4.5, `${label}: legible ${sel}`);
-          }
-          continue;
-        }
-
-        // aa-*: text sits on the surface. A gradient has no single ground, so its ink is checked above.
-        if (scheme !== GRADIENT) {
-          for (const sel of [heading, `#case-${id} .newsletter__subheading p`, message]) {
-            if (sel) assert.ok((await contrast(sel)) >= 4.5, `${label}: legible ${sel}`);
-          }
-        }
-        if (name === 'aa-email-signup') {
-          // d-input paints a light field: typed text is legible on every scheme, and the submit icon
-          // (drawn over the field) takes the solid surface ground. On base/muted that icon is still
-          // white on white, as before this cycle.
-          assert.ok((await contrast(input)) >= 4.5, `${label}: legible field`);
-          if (['inverse', 'accent', 'info'].includes(surfaceOf[scheme])) {
-            assert.ok((await contrast(`#case-${id} #Subscribe`, input)) >= 3, `${label}: submit icon over the field`);
-          }
+        // C74: all three sections render the DS Newsletter card — light card on the page palette
+        // whatever the section surface is; heading, text, field, submit and messages legible.
+        const card = await style(`#case-${id} .plt-newsletter__card`);
+        assert.equal(card.backgroundColor, probe.base.backgroundColor, `${label}: card ground`);
+        assert.equal(card.color, probe.base.color, `${label}: card ink`);
+        for (const sel of [heading, `#case-${id} .theme-body-lg p`, input, `#case-${id} #Subscribe`, message]) {
+          if (sel) assert.ok((await contrast(sel)) >= 4.5, `${label}: legible ${sel}`);
         }
       }
 

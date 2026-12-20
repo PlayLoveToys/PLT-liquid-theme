@@ -12,7 +12,7 @@
   }
 {%- endstyle -%}
 
-<div class="color-{{ section.settings.color_scheme }} section-{{ section.id }}-padding{% if section.settings.full_width == false %} page-width{% endif %}" {% render '_plt-surface', scheme_id: section.settings.color_scheme %}>
+<div class="section-{{ section.id }}-padding{% if section.settings.full_width == false %} page-width{% endif %}" {% render '_plt-surface', scheme_id: section.settings.color_scheme %}>
   <section class="plt-newsletter">
     <div class="d-card bg-base-100 theme-bordered theme-elevated plt-newsletter__card" data-plt-surface="base">
       <div class="d-card-body plt-newsletter__content">
@@ -46,11 +46,12 @@
               <div {{ block.shopify_attributes }}>
                 {% form 'customer', class: 'plt-newsletter__form' %}
                   <input type="hidden" name="contact[tags]" value="newsletter">
+                  <label class="sr-only" for="NewsletterForm--{{ section.id }}">{{ 'newsletter.label' | t }}</label>
                   <input
                     id="NewsletterForm--{{ section.id }}"
-                    class="d-input"
                     type="email"
                     name="contact[email]"
+                    class="d-input box-border w-full text-base"
                     value="{{ form.email }}"
                     aria-required="true"
                     autocorrect="off"
@@ -68,34 +69,29 @@
                   >
                   <button
                     type="submit"
-                    class="d-btn d-btn-primary theme-bordered theme-elevated theme-label-bold"
+                    class="d-btn d-btn-primary theme-label-bold"
                     name="commit"
                     id="Subscribe"
                     aria-label="{{ 'newsletter.button_label' | t }}"
                   >
-                    <span class="svg-wrapper">
+                    <span class="inline-flex w-4">
                       {{- 'icon-arrow.svg' | inline_asset_content -}}
                     </span>
                   </button>
                   {%- if form.errors -%}
-                    <small class="form__message" id="Newsletter-error--{{ section.id }}">
-                      <span class="svg-wrapper">
-                        {{- 'icon-error.svg' | inline_asset_content -}}
-                      </span>
+                    <p class="d-alert d-alert-error m-0 text-sm" id="Newsletter-error--{{ section.id }}">
+                      <span class="sr-only">{{ 'accessibility.error' | t }} </span>
                       {{- form.errors.translated_fields.email | capitalize }}
                       {{ form.errors.messages.email -}}
-                    </small>
+                    </p>
                   {%- endif -%}
                   {%- if form.posted_successfully? -%}
                     <h3
-                      class="form__message theme-label-bold"
+                      class="d-alert d-alert-success m-0 text-sm"
                       id="Newsletter-success--{{ section.id }}"
                       tabindex="-1"
                       autofocus
                     >
-                      <span class="svg-wrapper">
-                        {{- 'icon-success.svg' | inline_asset_content -}}
-                      </span>
                       {{- 'newsletter.success' | t }}
                     </h3>
                   {%- endif -%}

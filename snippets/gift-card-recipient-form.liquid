@@ -35,8 +35,7 @@
         hidden
       {% endunless %}
     >
-      <h2 class="form__message" tabindex="-1" autofocus>
-        {{- 'icon-error.svg' | inline_asset_content -}}
+      <h2 class="d-alert d-alert-error m-0 text-sm font-bold" tabindex="-1" autofocus>
         <span class="error-message">{{ 'templates.contact.form.error_heading' | t }}</span>
       </h2>
 
@@ -64,9 +63,9 @@
     <div class="recipient-fields">
       <hr>
       <div class="recipient-fields__field">
-        <div class="field">
+        <div class="flex flex-col gap-1">
           <input
-            class="field__input"
+            class="d-input box-border w-full text-base"
             id="Recipient-email-{{ section.id }}"
             type="email"
             placeholder="{{ 'recipient.form.email' | t }}"
@@ -77,7 +76,7 @@
               aria-describedby="RecipientForm-email-error-{{ section.id }}"
             {% endif %}
           >
-          <label class="field__label" for="Recipient-email-{{ section.id }}">
+          <label class="d-label" for="Recipient-email-{{ section.id }}">
             <span class="recipient-email-label required">{{ 'recipient.form.email_label' | t }}</span>
             <span class="recipient-email-label optional">
               {{- 'recipient.form.email_label_optional_for_no_js_behavior' | t -}}
@@ -87,9 +86,8 @@
 
         <div
           id="RecipientForm-email-error-{{ section.id }}"
-          class="form__message{% unless form.errors contains 'email' %} hidden{% endunless %}"
+          class="d-alert d-alert-error m-0 text-sm{% unless form.errors contains 'email' %} hidden{% endunless %}"
         >
-          {{- 'icon-error.svg' | inline_asset_content -}}
           <span class="error-message">
             {%- if form.errors contains 'email' -%}
               {{ form.errors.messages.email }}.
@@ -99,9 +97,9 @@
       </div>
 
       <div class="recipient-fields__field">
-        <div class="field">
+        <div class="flex flex-col gap-1">
           <input
-            class="field__input"
+            class="d-input box-border w-full text-base"
             autocomplete="name"
             type="text"
             id="Recipient-name-{{ section.id }}"
@@ -113,16 +111,15 @@
               aria-describedby="RecipientForm-name-error-{{ section.id }}"
             {% endif %}
           >
-          <label class="field__label" for="Recipient-name-{{ section.id }}">
+          <label class="d-label" for="Recipient-name-{{ section.id }}">
             {{- 'recipient.form.name_label' | t -}}
           </label>
         </div>
 
         <div
           id="RecipientForm-name-error-{{ section.id }}"
-          class="form__message{% unless form.errors contains 'name' %} hidden{% endunless %}"
+          class="d-alert d-alert-error m-0 text-sm{% unless form.errors contains 'name' %} hidden{% endunless %}"
         >
-          {{- 'icon-error.svg' | inline_asset_content -}}
           <span class="error-message">
             {%- if form.errors contains 'name' -%}
               {{ form.errors.messages.name }}.
@@ -135,11 +132,11 @@
         {%- assign max_chars_message = 200 -%}
         {%- assign max_chars_message_rendered = 'recipient.form.max_characters' | t: max_chars: max_chars_message -%}
         {%- assign message_label_rendered = 'recipient.form.message_label' | t -%}
-        <div class="field">
+        <div class="flex flex-col gap-1">
           <textarea
             rows="10"
             id="Recipient-message-{{ section.id }}"
-            class="text-area field__input"
+            class="d-textarea box-border w-full text-base"
             name="properties[Message]"
             maxlength="{{ max_chars_message }}"
             placeholder="{{ 'recipient.form.message' | t }}"
@@ -149,20 +146,19 @@
               aria-describedby="RecipientForm-message-error-{{ section.id }}"
             {% endif %}
           >{{ form.message }}</textarea>
-          <label class="form__label field__label" for="Recipient-message-{{ section.id }}">
+          <label class="d-label" for="Recipient-message-{{ section.id }}">
             {{ message_label_rendered }}
           </label>
         </div>
 
-        <label class="form__label recipient-form-field-label recipient-form-field-label--space-between">
+        <label class="recipient-form-field-label recipient-form-field-label--space-between">
           <span>{{ max_chars_message_rendered }}</span>
         </label>
 
         <div
           id="RecipientForm-message-error-{{ section.id }}"
-          class="form__message{% unless form.errors contains 'message' %} hidden{% endunless %}"
+          class="d-alert d-alert-error m-0 text-sm{% unless form.errors contains 'message' %} hidden{% endunless %}"
         >
-          {{- 'icon-error.svg' | inline_asset_content -}}
           <span class="error-message">
             {%- if form.errors contains 'message' -%}
               {{ form.errors.messages.message }}.
@@ -172,9 +168,9 @@
       </div>
 
       <div class="recipient-fields__field">
-        <div class="field">
+        <div class="flex flex-col gap-1">
           <input
-            class="field__input text-body"
+            class="d-input box-border w-full text-base text-body"
             autocomplete="send_on"
             type="date"
             id="Recipient-send-on-{{ section.id }}"
@@ -187,16 +183,15 @@
               aria-describedby="RecipientForm-send_on-error-{{ section.id }}"
             {% endif %}
           >
-          <label class="form__label field__label" for="Recipient-send-on-{{ section.id }}">
+          <label class="d-label" for="Recipient-send-on-{{ section.id }}">
             {{ 'recipient.form.send_on_label' | t }}
           </label>
         </div>
 
         <div
           id="RecipientForm-send_on-error-{{ section.id }}"
-          class="form__message{% unless form.errors contains 'send_on' %} hidden{% endunless %}"
+          class="d-alert d-alert-error m-0 text-sm{% unless form.errors contains 'send_on' %} hidden{% endunless %}"
         >
-          {{- 'icon-error.svg' | inline_asset_content -}}
           <span class="error-message">
             {%- if form.errors contains 'send_on' -%}
               {{ form.errors.messages.send_on }}.

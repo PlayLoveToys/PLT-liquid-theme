@@ -1,16 +1,18 @@
 {%- comment -%}
   WP-06 (C44b): multicolumn-2x2 on the same DS primitives as multicolumn (snippets/ds-multicolumn.liquid), with its own
-  heading_tag. color_scheme has never been applied by this section and stays that way: no new use of exception EX-1.
+  heading_tag. C80kc (2026-12-19): the color_scheme setting, never applied by this section, is removed from the schema.
 {%- endcomment -%}
 {%- render 'ds-multicolumn', section: section, heading_tag: section.settings.heading_tag -%}
 
-{% schema %}
-{
+{% schema %}{
   "name": "Multicolumn 2x2",
   "class": "section",
   "tag": "section",
   "disabled_on": {
-    "groups": ["header", "footer"]
+    "groups": [
+      "header",
+      "footer"
+    ]
   },
   "settings": [
     {
@@ -24,12 +26,30 @@
       "id": "heading_tag",
       "label": "Etiqueta de encabezado",
       "options": [
-        { "value": "h1", "label": "H1" },
-        { "value": "h2", "label": "H2" },
-        { "value": "h3", "label": "H3" },
-        { "value": "h4", "label": "H4" },
-        { "value": "h5", "label": "H5" },
-        { "value": "h6", "label": "H6" }
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        }
       ],
       "default": "h2",
       "info": "Selecciona el nivel de encabezado"
@@ -178,12 +198,6 @@
       ],
       "default": "primary",
       "label": "t:sections.multicolumn.settings.background_style.label"
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "t:sections.all.colors.label",
-      "default": "scheme-1"
     },
     {
       "type": "header",

@@ -173,16 +173,11 @@ export default async ({engine}) => {
   const notPerformed = await engine.parseAndRender(sectionSource, {predictive_search: {performed: false}, settings, routes});
   assert.equal(notPerformed.trim(), '');
 
-  // Layout: bridge loaded sitewide, Dawn predictive search only on the search template, no Dawn search
-  // sheet from the header.
+  // Layout: bridge loaded sitewide; since C34 the search template uses the same element, so the layout loads no
+  // Dawn predictive search sheet or script (nor the price sheet it needed) on any template.
   const layout = read('layout/theme.liquid');
   assert.match(layout, /<script src="\{\{ 'plt-predictive-search-bridge\.js' \| asset_url \}\}" defer><\/script>/);
-  const dawnSheet = layout.indexOf("'component-predictive-search.css'");
-  const dawnScript = layout.indexOf("'predictive-search.js'");
-  for (const at of [dawnSheet, dawnScript]) {
-    assert(at > 0);
-    assert.match(layout.slice(layout.lastIndexOf('{%-', at), at), /if settings\.predictive_search_enabled and template\.name == 'search'/);
-  }
+  assert.doesNotMatch(layout, /component-predictive-search\.css|'predictive-search\.js'|component-price\.css/);
   assert.doesNotMatch(read('sections/header.liquid'), /component-search\.css/);
 
   const responses = Object.fromEntries(

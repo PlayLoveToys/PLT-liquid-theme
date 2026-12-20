@@ -165,23 +165,12 @@ const pltDsTokenStyle = async () => {
     type_header_font: harnessFont(raw.type_header_font, 'Roboto Condensed'),
     type_body_font: harnessFont(raw.type_body_font, 'Inter'),
   };
-  const color_schemes = Object.entries(raw.color_schemes ?? {}).map(([id, entry]) => ({
-    id,
-    settings: entry.settings ?? entry,
-  }));
-  if (color_schemes.length === 0) return '';
-  const first = color_schemes[0];
-  const tokenTpl = `{% for scheme in color_schemes -%}
-{% if forloop.first %}:root,{% endif %}
-.color-{{ scheme.id }} {
-{% render '_plt-ds-token-vars', scope: 'color_scheme', scheme: scheme %}
-}
-{% endfor -%}
-:root {
+  // C80kc: the layouts no longer emit per-scheme loops; only the global :root tokens remain.
+  const tokenTpl = `:root {
 {% render '_plt-ds-token-vars', scope: 'global' %}
 }
 `;
-  const css = await engine.parseAndRender(tokenTpl, {color_schemes, settings, scheme: first});
+  const css = await engine.parseAndRender(tokenTpl, {settings});
   return `<style data-source="plt-ds-tokens">${css}</style>`;
 };
 
@@ -217,12 +206,12 @@ const CAROUSEL_HARNESS_CASES = new Set([
   'multicolumn-carousel',
   'multicolumn-2x2',
   'pdp-complementary',
+  'featured-collection-product-grid',
+  'featured-blog-slider',
 ]);
+// R32: plt-carousel-compat.css is retired; its rules live in theme.css (inlined below).
 const carouselExtras = CAROUSEL_HARNESS_CASES.has(name)
-  ? [
-      `<style data-source="plt-carousel-compat.css">${readAsset('plt-carousel-compat.css')}</style>`,
-      `<script defer>${readAsset('plt-carousel.js')}</script>`,
-    ].join('\n')
+  ? `<script defer>${readAsset('plt-carousel.js')}</script>`
   : '';
 const PLT_CUSTOM_STYLE_CASES = new Set([
   'article-card-legacy-bulma',

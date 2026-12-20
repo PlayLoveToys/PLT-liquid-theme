@@ -1,8 +1,7 @@
 // WP-09 (C80gb): layout/password.liquid loads the design system (theme.css over Dawn in @layer legacy,
 // DS token variables, DS fonts) and sections/email-signup-banner.liquid, main-password-header.liquid
 // and main-password-footer.liquid map color_scheme to a DS section surface (data-plt-surface via
-// snippets/_plt-surface.liquid). The color-* classes stay for the Dawn CSS and the Shopify gradients
-// until C80k (EX-1).
+// snippets/_plt-surface.liquid). C80kb retires the color-*/gradient wrapper classes (EX-1).
 //
 // Renders the real layout with the three real sections (schema stripped) and the scheme values of
 // config/settings_data.json into whole pages, so the stylesheet order under test is the layout's.
@@ -191,15 +190,17 @@ export default async ({engine}) => {
   assert.ok(at.every((i, n) => i > -1 && (n === 0 || i > at[n - 1])), `layout sheet order: ${at}`);
   assert.doesNotMatch(html, /<link rel="stylesheet" href="[^"]*(?:base|section-password)\.css/, 'Dawn sheets load only in the legacy layer');
   assert.match(html, /--plt-page-width:/, 'global DS token variables');
-  assert.match(html, /\.color-scheme-4 \{[^}]*--plt-color-base-content:/, 'DS token variables per color scheme');
+  // C80kc (EX-1 closed): the layout has no per-scheme .color-* rules anymore; DS tokens are global in :root.
+  assert.doesNotMatch(html, /\.color-scheme-\d/, 'no per-scheme .color-* rules in the layout (C80kc)');
   assert.match(html, /--font-body-family: var\(--plt-font-body\)/, 'Dawn markup reads the DS body font');
 
   // Approved C80a mapping on the three sections; a blank scheme falls back to base.
   for (const [scheme, surface] of Object.entries(SURFACES)) {
-    const page = await pages.template.render({header: scheme, footer: scheme, banner: scheme});
-    for (const wrapper of [`<div class="color-${scheme} gradient"`, `<div class="password__footer color-${scheme} gradient"`, `color-${scheme} gradient content-container--full-width-mobile"`]) {
-      assert.ok(page.includes(`${wrapper} data-plt-surface="${surface}"`), `"${scheme}" -> ${surface} on ${wrapper}`);
-    }
+    const page = (await pages.template.render({header: scheme, footer: scheme, banner: scheme})).replace(/\s+/g, ' ');
+    assert.ok(page.includes(`<div data-plt-surface="${surface}"`), `"${scheme}" -> ${surface} on the header`);
+    assert.ok(page.includes(`<div class="password__footer" data-plt-surface="${surface}"`), `"${scheme}" -> ${surface} on the footer`);
+    assert.ok(page.includes(`content-container--full-width-mobile" data-plt-surface="${surface}"`), `"${scheme}" -> ${surface} on the banner`);
+    if (scheme) assert.doesNotMatch(page, new RegExp('class="[^"]*color-' + scheme), `"${scheme}": no color-* class on a wrapper (C80kb; C80kc removed the layout's scheme rules too)`);
   }
   assert.doesNotMatch(pages.nobox.html, /content-container--full-width-mobile"[^>]*data-plt-surface/, 'no surface without a text box');
 
@@ -282,20 +283,20 @@ export async function verify({root}) {
         const footer = '.password__footer';
         const box = '.email-signup-banner__box';
         const heading = '.email-signup-banner__heading';
-        const paragraph = '.newsletter__subheading p';
+        const paragraph = '.email-signup-banner__box .rte';
         const boxed = v.box !== false;
         const overPhoto = v.below === false && width < 750;
 
-        // The DS surface wins over the scheme colours; a Shopify gradient stays on top of it.
+        // The DS surface wins over the scheme colours; C80kb paints no Shopify gradient.
         for (const [sel, scheme] of [[header, v.header], [footer, v.footer], ...(boxed && !overPhoto ? [[box, v.banner]] : [])]) {
           const painted = await styleOf(page, sel);
           const expected = await styleOf(page, `#probe-${SURFACES[scheme]}`);
-          // Dawn (section-image-banner.css) clears a scheme-1 box under the photo on small screens.
-          const cleared = sel === box && scheme === 'scheme-1' && width < 750;
-          assert.equal(painted.backgroundColor, cleared ? 'rgba(0, 0, 0, 0)' : expected.backgroundColor, `${label}: ${sel} ground`);
+          // C80kb: the box carries no color-* class, so the Dawn rule that cleared a scheme-1 box
+          // on small screens (section-image-banner.css) no longer matches; the DS surface ground wins
+          // at every viewport. Over-photo copy stays white via the .banner__box rule.
+          assert.equal(painted.backgroundColor, expected.backgroundColor, `${label}: ${sel} ground`);
           assert.equal(painted.color, expected.color, `${label}: ${sel} ink`);
-          if (scheme === GRADIENT) assert.match(painted.backgroundImage, /^linear-gradient/, `${label}: ${sel} gradient kept`);
-          else assert.equal(painted.backgroundImage, 'none', `${label}: ${sel} no background image`);
+          assert.equal(painted.backgroundImage, 'none', `${label}: ${sel} no background image (C80kb)`);
         }
 
         assert.match((await styleOf(page, heading)).fontFamily, /Fjalla One/, `${label}: DS display font`);
@@ -324,13 +325,13 @@ export async function verify({root}) {
         } else if (v.banner !== GRADIENT) {
           await readable(heading);
           await readable(paragraph);
-          if (v.state === 'error') await readable('.newsletter-form__message');
-          if (v.state === 'success') await readable('.newsletter-form__message--success');
+          if (v.state === 'error') await readable('[id^="Newsletter-error"]');
+          if (v.state === 'success') await readable('[id^="Newsletter-success"]');
         }
         // The signup field and the password dialog keep the Dawn scheme colours. Two pairs were already
         // below 4.5:1 before this cycle: the accent scheme (white on pink, 3.58) and the gradient scheme
         // (white on its light solid background, 1.1; not measured).
-        if (!overPhoto && v.banner !== GRADIENT) await readable('.email-signup-banner .field__input');
+        if (!overPhoto && v.banner !== GRADIENT) await readable('.email-signup-banner .d-input');
 
         assert.ok(
           await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1),
@@ -344,10 +345,10 @@ export async function verify({root}) {
           await page.keyboard.press('Enter');
         }
         await page.waitForSelector('.password-modal[open] .password-form', {state: 'visible'});
-        for (const sel of ['.password-modal__content-heading', '#Password', '.password-button', '.password-modal .password__footer-text']) {
-          if (v.header !== GRADIENT) await readable(sel, v.header === ACCENT || sel === '.password-button' ? 3 : 4.5);
+        for (const sel of ['.password-modal__content-heading', '#Password', '.password-form .d-btn', '.password-modal .password__footer-text']) {
+          if (v.header !== GRADIENT) await readable(sel, v.header === ACCENT || sel === '.password-form .d-btn' ? 3 : 4.5);
         }
-        if (v.wrongPassword) await readable('#PasswordLoginForm-password-error .form__message');
+        if (v.wrongPassword) await readable('#PasswordLoginForm-password-error');
         await page.focus('#Password');
         await page.keyboard.press('Escape');
         await page.waitForSelector('.password-modal:not([open])', {state: 'attached'});

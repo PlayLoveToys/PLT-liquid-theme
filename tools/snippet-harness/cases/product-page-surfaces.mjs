@@ -5,7 +5,7 @@
 // Renders the three real sections (schema stripped) on scheme-1 (muted), scheme-2 (base), scheme-4 (inverse),
 // scheme-ad2f… (accent), scheme-95e… (info) and the dark gradient scheme (inverse), with the scheme variables of
 // layout/theme.liquid (config/settings_data.json colours) placed before theme.css. Static checks: surface on
-// every wrapper, gradient only where Dawn painted it, alert nested on base, drawer surface on the trigger.
+// every wrapper, with no color-*/gradient class and no painted Shopify gradient (C80kb), alert nested on base.
 // Browser checks at 375 and 1440 px: the DS surface wins over the scheme colours, product text reaches 4.5:1 on
 // the ground it sits on, the product error is a status alert on a base surface, pickup-availability.js moves the
 // surface to the drawer, and nothing overflows. DS inks that already miss 4.5:1 on a light ground outside any
@@ -152,14 +152,20 @@ export default async ({engine}) => {
     for (const [name, renderIt] of Object.entries(render)) {
       const id = `${name}-${label}`;
       const html = await renderIt(id, scheme);
-      const wrappers = html.match(new RegExp(`color-${scheme}\\b[^"]*"\\s+data-plt-surface="${surface}"`, 'g')) ?? [];
-      // featured-product: the section and the box it holds.
-      assert.equal(wrappers.length, name === 'featured-product' ? 2 : 1, `${id}: section surface`);
-      assert.equal(
-        (html.match(new RegExp(`data-plt-surface="${surface}" style="background-image: var\\(--gradient-background\\);"`, 'g')) ?? []).length,
-        wrappers.length,
-        `${id}: the gradient of the scheme stays`,
-      );
+      // C80kb: the wrappers carry the DS surface and no color-*/gradient class, and paint no Shopify gradient.
+      assert.doesNotMatch(html, new RegExp(`color-${scheme}`), `${id}: no color-* class (C80kb)`);
+      assert.doesNotMatch(html, /background-image: var\(--gradient-background\)/, `${id}: no wrapper gradient (C80kb)`);
+      if (name === 'main-product') {
+        assert.match(html, new RegExp(`<product-info[^>]*class="section-${id}-padding"\\s+data-plt-surface="${surface}"`), `${id}: section surface`);
+      }
+      if (name === 'featured-product') {
+        // The section and the box it holds.
+        assert.match(html, new RegExp(`<section class="[^"]*"\\s+data-plt-surface="${surface}"`), `${id}: section surface`);
+        assert.match(html, new RegExp(`<div class="featured-product [^"]*"\\s+data-plt-surface="${surface}"`), `${id}: box surface`);
+      }
+      if (name === 'quick-order-list') {
+        assert.match(html, new RegExp(`<div\\s+class="quick-order-list-container"\\s+data-plt-surface="${surface}"`), `${id}: section surface`);
+      }
       if (name !== 'quick-order-list') {
         assert.match(html, /<div class="rounded-box mb-4" data-plt-surface="base">\s*<div class="d-alert d-alert-error">/, `${id}: alert on base`);
       }
@@ -174,22 +180,22 @@ export default async ({engine}) => {
         const solid = ['inverse', 'accent', 'info'].includes(surface);
         assert.match(html, new RegExp(`class="product-popup-modal__button link ${solid ? 'text-base-content' : ''}"`), `${id}: popup ink`);
         // Only the product page shows pickup availability.
-        assert.match(html, new RegExp(`data-product-page-color-scheme="gradient color-${scheme}"\\s+data-product-page-surface="${surface}"`), `${id}: drawer surface`);
+        assert.match(html, new RegExp(`data-product-page-color-scheme="gradient"\\s+data-product-page-surface="${surface}"`), `${id}: drawer surface (C80kb: trigger carries no color class)`);
       }
       out.push(`<div class="shopify-section section" id="shopify-section-${id}" data-label="${label}" data-surface="${surface}">${html}</div>`);
     }
   }
 
-  // "Secondary background": Dawn paints no gradient on the outer section, only on the box.
+  // "Secondary background": the outer section carries no color class either (C80kb).
   const secondary = await render['featured-product']('secondary', 'scheme-4', {secondary_background: true});
-  assert.match(secondary, /<section class="color-scheme-4 background-secondary" data-plt-surface="inverse"\s*>/, 'secondary background: no gradient');
-  assert.match(secondary, /class="featured-product [^"]*color-scheme-4[^"]*"\s+data-plt-surface="inverse" style=/, 'secondary background: box');
+  assert.match(secondary, /<section class="background-secondary" data-plt-surface="inverse"\s*>/, 'secondary background: no color class on the section');
+  assert.match(secondary, /class="featured-product [^"]*"\s+data-plt-surface="inverse"/, 'secondary background: box');
 
   // Inside the bulk modal the list takes the surface but not the gradient.
   const modal = await engine.parseAndRender("{% render 'quick-order-list', product: product, is_modal: true %}", {product}, {
     globals: globals({id: 'modal', settings: {...SETTINGS, color_scheme: 'scheme-4', variants_per_page: 50}}),
   });
-  assert.match(modal, /class="quick-order-list-container color-scheme-4"\s+data-plt-surface="inverse"\s*>/, 'modal list');
+  assert.match(modal, /class="quick-order-list-container"\s+data-plt-surface="inverse"\s*>/, 'modal list');
 
   const probes = `<div aria-hidden="true" style="position:absolute;left:-9999px">
     ${['base', 'muted', 'inverse', 'accent', 'info'].map((surface) => `<div data-plt-surface="${surface}" id="probe-${surface}">x</div>`).join('')}
@@ -288,7 +294,9 @@ export async function verify({root}) {
         for (const host of document.querySelectorAll('.shopify-section')) {
           const {label, surface} = host.dataset;
           const expected = background(document.getElementById(`probe-${surface}`));
-          for (const wrapper of host.querySelectorAll('[data-plt-surface]:is([class*="color-"])')) {
+          // C80kb: wrappers carry no color-* class; check every surface wrapper except the nested base alert.
+          for (const wrapper of host.querySelectorAll('[data-plt-surface]')) {
+            if (wrapper.closest('[data-plt-product-error]')) continue;
             if (background(wrapper) !== expected) failures.push(`${host.id}: ground ${background(wrapper)} != ${expected}`);
           }
           for (const el of host.querySelectorAll(TEXT)) {
@@ -335,7 +343,7 @@ export async function verify({root}) {
         host.setAttribute('available', '');
       });
       await page.addScriptTag({path: path.join(root, 'assets/pickup-availability.js')});
-      await page.waitForSelector('body > pickup-availability-drawer[data-plt-surface="inverse"].color-scheme-4', {state: 'attached'});
+      await page.waitForSelector('body > pickup-availability-drawer[data-plt-surface="inverse"]', {state: 'attached'});
       assert.equal(
         await page.evaluate(() => getComputedStyle(document.querySelector('body > pickup-availability-drawer')).backgroundColor),
         await page.evaluate(() => getComputedStyle(document.getElementById('probe-inverse')).backgroundColor),

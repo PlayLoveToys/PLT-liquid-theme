@@ -35,7 +35,7 @@ export default async ({engine}) => {
   const option = (id) => schema.settings.find((s) => s.id === id).options.map((o) => o.value);
   assert.deepEqual(
     schema.settings.filter((s) => s.id).map((s) => s.id),
-    ['title', 'heading_tag', 'heading_size', 'image_width', 'image_ratio', 'button_label', 'button_link', 'columns_desktop', 'column_alignment', 'background_style', 'color_scheme', 'columns_mobile', 'swipe_on_mobile', 'padding_top', 'padding_bottom'],
+    ['title', 'heading_tag', 'heading_size', 'image_width', 'image_ratio', 'button_label', 'button_link', 'columns_desktop', 'column_alignment', 'background_style', 'columns_mobile', 'swipe_on_mobile', 'padding_top', 'padding_bottom'],
     'section setting ids',
   );
   assert.deepEqual(

@@ -6,8 +6,7 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */
-{
+ */{
   "settings_schema": {
     "sentry": {
       "name": "Monitoreo de errores con Sentry",
@@ -248,12 +247,6 @@
             "label": "Arriba a la derecha"
           },
           "label": "Posición de las tarjetas"
-        },
-        "sale_badge_color_scheme": {
-          "label": "Esquema de color de distintivo de oferta"
-        },
-        "sold_out_badge_color_scheme": {
-          "label": "Esquema de color de emblema de agotado"
         }
       }
     },
@@ -1035,9 +1028,6 @@
         },
         "header__1": {
           "content": "Color"
-        },
-        "menu_color_scheme": {
-          "label": "Esquema de colores del menú"
         },
         "enable_customer_avatar": {
           "label": "Avatar de cuenta de cliente",
