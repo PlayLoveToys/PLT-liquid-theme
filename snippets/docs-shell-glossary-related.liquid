@@ -18,11 +18,58 @@
     assign has_native_terms = true
   endif
 
-  assign has_related_links = false
-  if term.related_links != blank and term.related_links.value != blank
-    assign has_related_links = true
+  assign root_path = routes.root_url
+  if root_path == '/'
+    assign root_path = ''
   endif
 %}
+
+{% capture related_link_items %}
+  {% for link in term.related_links.value %}
+    {% liquid
+      assign link_url = link.url | default: ''
+      if link_url == '#'
+        assign link_url = ''
+      endif
+      if link_url == blank and link.link != blank
+        assign link_url = link.link.value.url | default: link.link.value.system.url
+      endif
+      if link_url == blank or link_url == '#'
+        assign link_url = ''
+        if link.handle != blank
+          case link.type
+            when 'product'
+              assign link_url = root_path | append: '/products/' | append: link.handle
+            when 'collection'
+              assign link_url = root_path | append: '/collections/' | append: link.handle
+            when 'article'
+              if link.blog_handle != blank
+                assign link_url = root_path | append: '/blogs/' | append: link.blog_handle | append: '/' | append: link.handle
+              endif
+            when 'metaobject'
+              if link.url_handle != blank
+                assign link_url = root_path | append: '/pages/' | append: link.url_handle | append: '/' | append: link.handle
+              endif
+          endcase
+        endif
+      endif
+      assign link_label = link.label | default: link.link.value.term.value | default: link_url
+    %}
+    {% if link_url != blank and link_url != '#' and link_label != blank %}
+      <li>
+        <a href="{{ link_url | escape }}" class="d-link d-link-hover group inline-flex items-center gap-2 text-accent no-underline">
+          <span class="theme-body">{{ link_label | escape }}</span>
+          <svg class="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </li>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign related_link_items = related_link_items | strip %}
+{% assign has_related_links = false %}
+{% if related_link_items != blank %}
+  {% assign has_related_links = true %}
+{% endif %}
 
 {% if has_synonyms or has_native_terms or has_related_links %}
   <div class="d-card bg-base-100 theme-bordered p-5 flex flex-col gap-6">
@@ -60,31 +107,7 @@
       <div>
         <p class="theme-label-bold text-xs text-base-content/60 uppercase mb-2">{{ 'glossary.related_topics' | t }}</p>
         <ul class="d-list d-list-none flex flex-col gap-2 p-0 m-0">
-          {% for link in term.related_links.value %}
-            {% liquid
-              if link.url != blank
-                assign link_url = link.url
-              elsif link.link != blank
-                assign link_url = link.link.value.url
-              else
-                assign link_url = '#'
-              endif
-
-              if link.label != blank
-                assign link_label = link.label
-              elsif link.link != blank
-                assign link_label = link.link.value.term.value
-              else
-                assign link_label = link_url
-              endif
-            %}
-            <li>
-              <a href="{{ link_url | escape }}" class="d-link d-link-hover group inline-flex items-center gap-2 text-accent no-underline">
-                <span class="theme-body">{{ link_label | escape }}</span>
-                <svg class="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-              </a>
-            </li>
-          {% endfor %}
+          {{ related_link_items }}
         </ul>
       </div>
     {% endif %}
