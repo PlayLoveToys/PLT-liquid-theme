@@ -39,7 +39,7 @@ export default async ({engine}) => {
   const cards = Array.from(
     {length: 8},
     (_, i) =>
-      `<li class="grid__item" style="min-height:120px;border:1px solid rgba(0,0,0,.12);background:#f8f4ef">Card ${i + 1}</li>`,
+      `<li style="min-height:120px;border:1px solid rgba(0,0,0,.12);background:#f8f4ef">Card ${i + 1}</li>`,
   );
 
   const facetCss = ['component-facets.css', 'component-card.css', 'template-collection.css']
@@ -70,7 +70,12 @@ export default async ({engine}) => {
   `;
 
   return `${facetCss}${harnessVars}
-<section class="case" id="zone-collection-facets">
+  <style>
+    #zone-collection-facets .plt-product-grid { --plt-product-grid-columns: 2; }
+    @media (min-width: 990px) { #zone-collection-facets .plt-product-grid { --plt-product-grid-columns: 4; } }
+    @media (min-width: 1200px) { #zone-collection-facets .plt-product-grid { --plt-product-grid-columns: 5; } }
+  </style>
+ <section class="case" id="zone-collection-facets">
   <h3>Collection facets-vertical (sanity)</h3>
   <div
     id="product-grid-container"
@@ -84,7 +89,7 @@ export default async ({engine}) => {
     <div class="product-grid-container w-full" id="ProductGridContainer">
       <div class="collection">
         <ul
-          class="grid product-grid contains-card contains-card--product grid--2-col-tablet-down grid--4-col-desktop"
+          class="plt-product-grid list-none m-0 p-0"
           role="list"
         >
           ${cards.join('\n')}
@@ -121,8 +126,8 @@ export async function verify({root}) {
         const container = document.getElementById('product-grid-container');
         const sortForm = document.getElementById('FacetSortForm');
         const aside = document.getElementById('main-collection-filters');
-        const grid = document.querySelector('#ProductGridContainer ul.grid');
-        const items = [...document.querySelectorAll('#ProductGridContainer .grid__item')].map((el) => {
+        const grid = document.querySelector('#ProductGridContainer ul.plt-product-grid');
+        const items = [...document.querySelectorAll('#ProductGridContainer .plt-product-grid > li')].map((el) => {
           const r = el.getBoundingClientRect();
           return {top: r.top, left: r.left, width: r.width};
         });
