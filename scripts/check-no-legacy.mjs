@@ -327,6 +327,12 @@ const GUARDED_FILES = {
   // C74: gift card recipient fields and the share URL field on d-input / d-textarea / d-label; no Dawn field classes.
   'snippets/gift-card-recipient-form.liquid': /field__|form__label|form__message|class="[^"]*(?<![\w-])field(?=[\s"])/,
   'snippets/share-button.liquid': /field__|class="[^"]*(?<![\w-])field(?=[\s"])/,
+  // ops-us-location-template / ops-us-locations-index: US local page and locations index on DS primitives; no Dawn
+  // sheet, page-width, rte, scroll animations or heading-size classes.
+  'sections/main-local-page.liquid':
+    /(?:section|component)-[\w-]+\.css|class="[^"]*(?<![\w-])(?:page-width[\w-]*|rte|scroll-trigger|animate--[\w-]+|h[0-6])(?=[\s"])/,
+  'sections/main-locations-index.liquid':
+    /(?:section|component)-[\w-]+\.css|class="[^"]*(?<![\w-])(?:page-width[\w-]*|rte|scroll-trigger|animate--[\w-]+|h[0-6])(?=[\s"])/,
 };
 
 /** Attribute-style directives only (avoids `[x-cloak]` rules in inline CSS). */

@@ -19,7 +19,10 @@
     "check:no-legacy": "node scripts/check-no-legacy.mjs",
     "test:harness": "node scripts/run-harness-cases.mjs",
     "harness:snippet": "node tools/snippet-harness/render.mjs",
-    "inventory:ds": "node scripts/inventory-ds.mjs"
+    "inventory:ds": "node scripts/inventory-ds.mjs",
+    "check:ds-authority": "node scripts/check-ds-authority.mjs",
+    "check:ds-coverage": "node scripts/check-ds-coverage.mjs",
+    "test:visual-regression": "node scripts/test-visual-regression.mjs"
   },
   "dependencies": {
     "@playlovetoys/platform": "github:PlayLoveToys/PLT-design-system#8f283f072c5126ee0400bee2d93f4846d730c98d",
