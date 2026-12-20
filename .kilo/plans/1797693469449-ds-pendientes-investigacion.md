@@ -1,4 +1,4 @@
-# Plan: pendientes de migración al PLT Design System (rev. 12, 2026-12-20 — C63 hecho (PR #390); siguiente R33)
+# Plan: pendientes de migración al PLT Design System (rev. 13, 2026-12-20 — C63 (PR #390) y R33 (PR #392) hechos; siguiente WP-10 cola)
 
 **Contrato vigente:** `docs/ds-implementation-plan.md`, `docs/ds-agent-cycles-plan.md`, `docs/ds-migration-registry.json`, `docs/ds-architecture.md`. `docs/ds-port-plan.md` es histórico.
 **Convención de IDs:** decena = WP (C3x=WP-05, C6x=WP-08, C7x=WP-09, R-n=WP-10). Registrar cada ID nuevo en §5 **antes** de crear la rama.
@@ -19,7 +19,8 @@
 | C33b (grid main-collection a plt-product-grid) | ✅ merged | PR #384, merge `6a3988b` |
 | C33c (main-list-collections a plt-auto-grid) | ✅ merged | PR #385, merge `ae64c17` |
 | C63 (main-article resto, page, video, _collection-seo-faqs a DS) | ✅ merged | PR #390 |
-| R33 huérfanos C34, WP-10 cola, Fase 6 tooling | ⛓ registrados en §5 del cycles-plan, pendientes | ver §1 |
+| R33 (huérfanos de búsqueda de C34 retirados) | ✅ merged | PR #392 |
+| WP-10 cola, Fase 6 tooling | ⛓ registrados en §5 del cycles-plan, pendientes | ver §1 |
 | Quick add `bulk` | ⛔ bloqueado upstream DS#22 | — |
 | Preview C01 / V-n | ⛔ bloqueado infra (allowlist proxy `*.shopifypreview.com`, H1) | al desbloquear, WO-007 debe incluir el **cambio visible de C80kc**: texto del body al 100 % (antes 75 %) — nada lo ha visto en Preview |
 | 4 decisiones de tokens + U13 | ⛔ decisión de Alejandro | `docs/fase1-settings-token-map.md:71-76` |
@@ -28,7 +29,7 @@
 
 | # | Ciclo | Rama | Alcance | Aceptación |
 |---|---|---|---|---|
-| 1 | R33 huérfanos de C34 | `agent/R33-search-legacy` | Retirar `component-search.css`, `main-search.js`, `search-form.js`, `predictive-search.js`, `component-predictive-search.css`, `sections/predictive-search.liquid` (huérfanos tras C34). C63 dejó además huérfanas `video-section.css`, `section-main-page.css` y `section-blog-post.css` (R-n posterior; **no** `component-deferred-media.css`: la cargan `main-product` y `featured-product`) | `git grep` limpio de consumidores; gates verdes |
+| 1 | R-n huérfanos de C63 | `agent/R34-...` (registrar ID en §5 antes) | Retirar `video-section.css`, `section-main-page.css`, `section-blog-post.css` (huérfanas tras C63; **no** `component-deferred-media.css`: la cargan `main-product` y `featured-product`) | `git grep` limpio de consumidores; gates verdes |
 | 2 | WP-10 cola | R-n seriados | Retirar `base.css` de `@layer legacy`, preflight (necesita DS#24), raíz al 100 % (cierra EX-4) | cero CSS Dawn activo |
 | 3 | Fase 6 | `agent/ops-visual-regression` | Crear `test:visual-regression` + `check:ds-authority` + `check:ds-coverage` y publicarlos en `.github/workflows/ci.yml` | jobs CI verdes |
 
