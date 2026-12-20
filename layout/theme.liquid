@@ -32,17 +32,14 @@
     {% render '_theme-brand-fonts' %}
 
     {% style %}
-      body {
-        color: rgba(var(--color-foreground), 0.75);
-        background-color: rgb(var(--color-background));
-      }
-
       :root {
-        /* C80ka (2026-12-12): el body vive en la superficie `muted` del DS (data-plt-surface="muted"),
-           sin la clase `gradient`. Los --color-* de Dawn que aún consumen las hojas legacy de
-           assets/ resuelven en :root desde los tokens del DS (pin vigente), como tripletes de
-           canales; --gradient-background pasa a color sólido derivado del token. C80kc
-           (2026-12-19) retiró el bucle .color-<esquema>: estos valores son la única fuente. */
+         /* C80ka (2026-12-12): el body vive en la superficie `muted` del DS (data-plt-surface="muted"),
+            sin la clase `gradient`. Los --color-* de Dawn que aún consumen las hojas legacy de
+            assets/ resuelven en :root desde los tokens del DS (pin vigente), como tripletes de
+            canales; --gradient-background pasa a color sólido derivado del token. C80kc (2026-12-19)
+            retiró el bucle por esquema y la regla del body (EX-1 cerrada): el texto del body hereda
+            el gris del DS al 100 % (antes 75 % vía rgba(var(--color-foreground), 0.75)); el fondo
+            no cambia. */
         --color-background: 250,250,251; /* --plt-color-base-200 #fafafb (muted) */
         --gradient-background: var(--plt-color-base-200);
         --color-foreground: 84,92,82; /* --plt-color-base-content #545c52 */
@@ -88,7 +85,9 @@
         --media-shadow-blur-radius: {{ settings.media_shadow_blur }}px;
         --media-shadow-visible: {% if settings.media_shadow_opacity > 0 %}1{% else %}0{% endif %};
 
-        --page-width: {{ settings.page_width | divided_by: 10 }}rem;
+        /* Legacy Dawn wrappers include their inline padding in the max width;
+           keep their content edges aligned to the shared DS page canvas. */
+        --page-width: calc(var(--plt-page-width) + 2 * var(--plt-page-margin));
         --page-width-margin: {% if settings.page_width == '1600' %}2{% else %}0{% endif %}rem;
 
         --product-card-image-padding: {{ settings.card_image_padding | divided_by: 10.0 }}rem;
@@ -351,7 +350,6 @@
     <script src="{{ 'plt-section-nav.js' | asset_url }}" defer></script>
     <script src="{{ 'plt-cart-drawer-bridge.js' | asset_url }}" defer></script>
     <script src="{{ 'plt-predictive-search-bridge.js' | asset_url }}" defer></script>
-    {{ 'plt-carousel-compat.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'plt-carousel.js' | asset_url }}" defer></script>
 
     {% comment %}

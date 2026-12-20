@@ -1,26 +1,23 @@
 {%- comment -%}
   Variables CSS --plt-* del design system (@playlovetoys/platform, tema playlovetoys).
-  Invocado desde layout/theme.liquid. Tabla de mapeo: docs/fase1-settings-token-map.md
-  Parámetros:
-    scope — 'global' (C80kc, 2026-12-19: la rama 'color_scheme' se retiró al cerrar EX-1;
-            superficie y texto salen solo de las superficies del DS)
+  Invocado desde layout/theme.liquid con scope 'global'. C80kc (2026-12-19) retiró el scope
+  'color_scheme' junto con los bucles de esquema de los layouts (EX-1 cerrada).
+  Tabla de mapeo: docs/fase1-settings-token-map.md
 {%- endcomment -%}
-{%- if scope == 'global' -%}
-  {%- liquid
-    assign plt_btn_border = settings.buttons_border_thickness
-    if settings.buttons_border_opacity == 0
-      assign plt_btn_border = 0
-    endif
-    assign plt_shadow_vis = false
-    if settings.buttons_shadow_opacity > 0
-      assign plt_shadow_vis = true
-    endif
-  -%}
-  --plt-page-width: {{ settings.page_width | divided_by: 10.0 }}rem;
-  {%- comment -%} Fonts, radii, borders and shadows come from the design-system theme. {%- endcomment -%}
-  --plt-merchant-buttons-border-px: {{ plt_btn_border }}px;
-  --plt-merchant-buttons-radius-px: {{ settings.buttons_radius }}px;
-  {%- if plt_shadow_vis -%}
-  --plt-merchant-buttons-shadow-y: {{ settings.buttons_shadow_vertical_offset }}px;
-  {%- endif -%}
+{%- liquid
+  assign plt_btn_border = settings.buttons_border_thickness
+  if settings.buttons_border_opacity == 0
+    assign plt_btn_border = 0
+  endif
+  assign plt_shadow_vis = false
+  if settings.buttons_shadow_opacity > 0
+    assign plt_shadow_vis = true
+  endif
+-%}
+--plt-page-width: {{ settings.page_width | divided_by: 10.0 }}rem;
+{%- comment -%} Fonts, radii, borders and shadows come from the design-system theme. {%- endcomment -%}
+--plt-merchant-buttons-border-px: {{ plt_btn_border }}px;
+--plt-merchant-buttons-radius-px: {{ settings.buttons_radius }}px;
+{%- if plt_shadow_vis -%}
+--plt-merchant-buttons-shadow-y: {{ settings.buttons_shadow_vertical_offset }}px;
 {%- endif -%}

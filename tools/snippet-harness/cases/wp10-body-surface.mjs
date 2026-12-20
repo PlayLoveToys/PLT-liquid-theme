@@ -1,8 +1,7 @@
-// WP-10 (C80ka): layout/theme.liquid and layout/password.liquid put <body> on the DS `muted`
+// WP-10 (C80ka + C80kc): layout/theme.liquid and layout/password.liquid put <body> on the DS `muted`
 // surface (data-plt-surface="muted", no `gradient` class), and the Dawn --color-* variables
-// (plus --gradient-background as a solid color) resolve in :root from the pinned DS tokens,
-// so the legacy sheets in assets/ (base.css in @layer legacy) keep working until C80kc
-// removes the per-scheme loop.
+// (plus --gradient-background as a solid color) resolve in :root from the pinned DS tokens.
+// C80kc (2026-12-19, EX-1) removed the per-scheme loop and the body text rule from both layouts.
 //
 // Renders both real layouts into whole pages with the scheme values of
 // config/settings_data.json, so the stylesheet order under test is the layout's.
@@ -146,9 +145,9 @@ export default async ({engine}) => {
     ]) {
       assert.ok(rootBlock.slice(0, 1600).includes(declaration), `${id}: ${declaration}`);
     }
-    // C80kc: the per-scheme loop is gone, so the :root block is the only source of --color-*.
-    assert.doesNotMatch(html, /\.color-scheme-[\w-]+\s*[,{]/, `${id}: no .color-<scheme> rules (C80kc)`);
-    assert.equal(html.split('--color-background:').length - 1, 1, `${id}: --color-background declared once, in :root`);
+    // C80kc: the per-scheme loop is gone from the layouts; only the :root token block remains.
+    assert.doesNotMatch(html, /\.color-/, `${id}: no per-scheme .color-* selectors`);
+    assert.doesNotMatch(html, /color-\{\{/, `${id}: no scheme interpolation left`);
 
     // Sheet order: DS theme.css before Dawn base.css in @layer legacy.
     const themeAt = html.indexOf('assets/theme.css');
@@ -185,6 +184,11 @@ export async function verify({root}) {
         const body = await styleOf(page, 'body');
         assert.equal(body.backgroundColor, 'rgb(250, 250, 251)', `${label}: body background`);
         assert.equal(body.backgroundImage, 'none', `${label}: body has no background image`);
+
+        // C80kc (EX-1): the body text rule (rgba 75 %) is gone; body text is the DS base-content at
+        // 100 %. If anyone reintroduces the 75 % rule, this fails.
+        const bodyColor = await page.evaluate(() => getComputedStyle(document.body).color);
+        assert.equal(bodyColor, 'rgb(84, 92, 82)', `${label}: body text is the DS base-content at 100%`);
 
         // The :root variables resolve from the DS tokens.
         const vars = await page.evaluate(() => {

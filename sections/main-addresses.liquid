@@ -2,14 +2,14 @@
   WP-09 (C71): customer address book on DS form controls. SectionHeader anatomy (h1 theme-headline-lg), d-label +
   d-input / d-select fields (box-border, w-full, text-base, as in the C70 customer forms), d-btn actions, saved
   addresses as d-card theme-bordered and a d-link back to the account, inside the DS narrow container; no
-  customer.css, Dawn floating labels (placeholder + label after the input), caret icons or field / select /
+  Dawn customer sheet, Dawn floating labels (placeholder + label after the input), caret icons or field / select /
   svg-wrapper markup. Shopify and customer.js contracts kept: form type customer_address (new and per address, with
   aria-labelledBy on the new one), field names and ids (Address*New, Address*_{form.id}), autocomplete,
   data-customer-addresses / data-address containers, the aria-expanded / aria-controls toggle buttons, reset buttons
   as cancel, data-target / data-confirm-message delete buttons, data-address-country-select / data-form-id and the
   AddressProvinceContainer* elements that Shopify.CountryProvinceSelector shows and hides, the set-as-default
   checkbox and paginate by 5 with the shared DS pagination snippet. The add / edit forms stay hidden while their
-  toggle is aria-expanded="false" (the customer.css rule), with the Tailwind peer-not-aria-expanded: variant (not
+  toggle is aria-expanded="false" (the Dawn customer sheet rule), with the Tailwind peer-not-aria-expanded: variant (not
   the hidden utility: Dawn base.css sets .hidden to display: none !important in the legacy layer). The padding
   settings stay as section glue (the DS leaves section spacing to the theme).
 {%- endcomment -%}

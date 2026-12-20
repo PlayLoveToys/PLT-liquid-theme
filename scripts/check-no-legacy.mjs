@@ -86,9 +86,18 @@ const RETIRED_ASSET_FILENAMES = [
   'icon-zoom.svg',
   // R30: Dawn list menu sheet, without consumers since C22da (the header menus are DS d-menu and plt-megamenu).
   'component-list-menu.css',
+  // R31: Dawn customer pages sheet, without consumers since C73 (main-order was the last loader).
+  'customer.css',
   // C22c: the Dawn header drawer sheet and its compat sheet (EX-2); the drawer is the DS Navbar modal drawer.
   'component-menu-drawer.css',
   'plt-header-nav-compat.css',
+  // R32: overlay-nav parity sheet of the DS Carousel; rules moved to styles/global.css (EX-3 closed).
+  'plt-carousel-compat.css',
+  // C74: Dawn newsletter sheets; aa-newsletter / aa-email-signup / email-signup-banner are on the DS Newsletter
+  // anatomy and no file loads these sheets anymore.
+  'component-newsletter.css',
+  'newsletter-section.css',
+  'section-email-signup-banner.css',
 ];
 
 const SKIP_DIR_NAMES = new Set([
@@ -265,6 +274,21 @@ const GUARDED_FILES = {
   // color-* class for Shopify gradients until C80k (EX-1). The padding {% style %} stays.
   'sections/contact-form.liquid':
     /section-contact-form\.css|<style\b|icon-(?:error|success)\.svg|placeholder=|class="[^"]*(?<![\w:-])(?:contact|contact__[\w-]+|field[\w-]*|form__[\w-]+|form-status[\w-]*|text-area|svg-wrapper|visually-hidden|button|button--[\w-]+|link|title|title-wrapper[\w-]*|inline-richtext|caption-large|page-width[\w-]*|scroll-trigger|animate--[\w-]+)(?=[\s"])/,
+  // C74: newsletter sections on the DS Newsletter anatomy (plt-newsletter/d-card) with d-input / d-btn fields and
+  // DS messages; never the retired newsletter sheets or Dawn field / form__message / newsletter-* markup again.
+  'sections/newsletter.liquid': /component-newsletter\.css|newsletter-section\.css|field__|form__message|newsletter-form|(?<![\w-])newsletter__(?=[\w-])/,
+  'sections/aa-newsletter.liquid': /component-newsletter\.css|newsletter-section\.css|field__|form__message|newsletter-form|(?<![\w-])newsletter__(?=[\w-])/,
+  'sections/aa-email-signup.liquid': /component-newsletter\.css|newsletter-section\.css|field__|form__message|newsletter-form|(?<![\w-])newsletter__(?=[\w-])/,
+  // C74: email-signup-banner keeps the Dawn banner shell (section-image-banner.css) but the signup form, heading
+  // and text are DS; never the retired newsletter sheets or Dawn field / newsletter markup again.
+  'sections/email-signup-banner.liquid':
+    /component-newsletter\.css|newsletter-section\.css|section-email-signup-banner\.css|field__|form__message|newsletter-form|(?<![\w-])newsletter__(?=[\w-])/,
+  // C74: password storefront field on d-label + d-input + d-btn; no Dawn field / form__message / button classes.
+  'sections/main-password-header.liquid':
+    /field__|form__message|visually-hidden|password-field|class="[^"]*(?<![\w-])(?:field|button|button--[\w-]+)(?=[\s"])/,
+  // C74: gift card recipient fields and the share URL field on d-input / d-textarea / d-label; no Dawn field classes.
+  'snippets/gift-card-recipient-form.liquid': /field__|form__label|form__message|class="[^"]*(?<![\w-])field(?=[\s"])/,
+  'snippets/share-button.liquid': /field__|class="[^"]*(?<![\w-])field(?=[\s"])/,
 };
 
 /** Attribute-style directives only (avoids `[x-cloak]` rules in inline CSS). */

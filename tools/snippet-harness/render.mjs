@@ -165,8 +165,7 @@ const pltDsTokenStyle = async () => {
     type_header_font: harnessFont(raw.type_header_font, 'Roboto Condensed'),
     type_body_font: harnessFont(raw.type_body_font, 'Inter'),
   };
-  // C80kc (2026-12-19): layout/theme.liquid no longer prints a .color-<scheme> loop, so the
-  // harness only mirrors the global token scope.
+  // C80kc: the layouts no longer emit per-scheme loops; only the global :root tokens remain.
   const tokenTpl = `:root {
 {% render '_plt-ds-token-vars', scope: 'global' %}
 }
@@ -208,11 +207,9 @@ const CAROUSEL_HARNESS_CASES = new Set([
   'multicolumn-2x2',
   'pdp-complementary',
 ]);
+// R32: plt-carousel-compat.css is retired; its rules live in theme.css (inlined below).
 const carouselExtras = CAROUSEL_HARNESS_CASES.has(name)
-  ? [
-      `<style data-source="plt-carousel-compat.css">${readAsset('plt-carousel-compat.css')}</style>`,
-      `<script defer>${readAsset('plt-carousel.js')}</script>`,
-    ].join('\n')
+  ? `<script defer>${readAsset('plt-carousel.js')}</script>`
   : '';
 const PLT_CUSTOM_STYLE_CASES = new Set([
   'article-card-legacy-bulma',

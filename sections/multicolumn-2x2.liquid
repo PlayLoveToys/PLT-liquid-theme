@@ -4,13 +4,15 @@
 {%- endcomment -%}
 {%- render 'ds-multicolumn', section: section, heading_tag: section.settings.heading_tag -%}
 
-{% schema %}
-{
+{% schema %}{
   "name": "Multicolumn 2x2",
   "class": "section",
   "tag": "section",
   "disabled_on": {
-    "groups": ["header", "footer"]
+    "groups": [
+      "header",
+      "footer"
+    ]
   },
   "settings": [
     {
@@ -24,12 +26,30 @@
       "id": "heading_tag",
       "label": "Etiqueta de encabezado",
       "options": [
-        { "value": "h1", "label": "H1" },
-        { "value": "h2", "label": "H2" },
-        { "value": "h3", "label": "H3" },
-        { "value": "h4", "label": "H4" },
-        { "value": "h5", "label": "H5" },
-        { "value": "h6", "label": "H6" }
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        }
       ],
       "default": "h2",
       "info": "Selecciona el nivel de encabezado"
