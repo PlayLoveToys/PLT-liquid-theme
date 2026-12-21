@@ -280,8 +280,7 @@
         "component-facets.css"
       ],
       "consumers": [
-        "templates/collection.json",
-        "templates/collection.lingerie.json"
+        "templates/collection.json"
       ],
       "evidence": {
         "functional_tests": "pending",
@@ -307,8 +306,6 @@
       "consumers": [
         "templates/404.json",
         "templates/collection.json",
-        "templates/collection.lingerie.json",
-        "templates/collection.plt.json",
         "templates/collection.sanity-content-collection.json",
         "templates/index.json",
         "templates/list-collections.json",
@@ -412,8 +409,6 @@
       ],
       "consumers": [
         "templates/collection.json (disabled)",
-        "templates/collection.lingerie.json (disabled)",
-        "templates/collection.plt.json (disabled)",
         "templates/collection.sanity-content-collection.json (disabled)"
       ],
       "evidence": {
@@ -687,8 +682,6 @@
       ],
       "consumers": [
         "templates/collection.json",
-        "templates/collection.lingerie.json",
-        "templates/collection.plt.json",
         "templates/collection.sanity-content-collection.json",
         "templates/page.json",
         "templates/product.lingerie-product.json",
@@ -1409,8 +1402,6 @@
         "templates/blog.masonry-blog.json",
         "templates/cart.json",
         "templates/collection.json",
-        "templates/collection.lingerie.json",
-        "templates/collection.plt.json",
         "templates/collection.sanity-content-collection.json",
         "templates/index.json",
         "templates/list-collections.json",
