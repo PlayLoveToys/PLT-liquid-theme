@@ -32,6 +32,17 @@
   endcapture
   assign localized_intro = localized_intro | strip
 
+  # Fallback for collections without Sanity header content: native collection data
+  if localized_h1 == blank
+    assign localized_h1 = collection.metafields.custom.collection_title.value | default: collection.title
+  endif
+  if localized_subtitle == blank
+    assign localized_subtitle = collection.metafields.custom.collection_subtitle.value
+  endif
+  if localized_intro == blank
+    assign localized_intro = collection.description | strip
+  endif
+
   if localized_intro != blank
     assign has_content = true
   else
