@@ -2,6 +2,14 @@
   Variables CSS --plt-* del design system (@playlovetoys/platform, tema playlovetoys).
   Invocado desde layout/theme.liquid con scope 'global'. C80kc (2026-12-19) retiró el scope
   'color_scheme' junto con los bucles de esquema de los layouts (EX-1 cerrada).
+  2026-12-20 (4 decisiones de Alejandro aprobadas): este snippet emite en :root los tokens globales
+  editables desde el editor — fuentes (plt_font_display / plt_font_accent), geometría (border-width,
+  shadow-*-offset, radius-box vía card_corner_radius) y los 8 colores semánticos plt_color_* — con
+  defaults iguales a los valores vivos del pin del DS, salvo radius-box (0.8rem por decisión 4).
+  Van con !important porque el bundle del DS declara los mismos tokens en un :root unlayered que se
+  carga tras este <style> inline; sin !important el valor del editor no vencería al pin.
+  Sigue prohibido emitir desde aquí los colores de esquema (primary/secondary/accent), la fuente body
+  o cualquier scope 'color_scheme'; la guarda allowlist vive en scripts/check-no-legacy.mjs.
   Tabla de mapeo: docs/fase1-settings-token-map.md
 {%- endcomment -%}
 {%- liquid
@@ -15,7 +23,21 @@
   endif
 -%}
 --plt-page-width: {{ settings.page_width | divided_by: 10.0 }}rem;
-{%- comment -%} Fonts, radii, borders and shadows come from the design-system theme. {%- endcomment -%}
+--plt-font-display: "{{ settings.plt_font_display.family }}", "Arial Narrow", sans-serif !important;
+--plt-font-accent: "{{ settings.plt_font_accent.family }}", Arial, sans-serif !important;
+--plt-border-width: {{ settings.plt_border_width }}px !important;
+--plt-shadow-offset: {{ settings.plt_shadow_offset }}px !important;
+--plt-shadow-hover-offset: {{ settings.plt_shadow_hover_offset }}px !important;
+--plt-shadow-active-offset: {{ settings.plt_shadow_active_offset }}px !important;
+--plt-radius-box: {{ settings.card_corner_radius | divided_by: 10.0 }}rem !important;
+--plt-color-info: {{ settings.plt_color_info }} !important;
+--plt-color-info-content: {{ settings.plt_color_info_content }} !important;
+--plt-color-success: {{ settings.plt_color_success }} !important;
+--plt-color-success-content: {{ settings.plt_color_success_content }} !important;
+--plt-color-warning: {{ settings.plt_color_warning }} !important;
+--plt-color-warning-content: {{ settings.plt_color_warning_content }} !important;
+--plt-color-error: {{ settings.plt_color_error }} !important;
+--plt-color-error-content: {{ settings.plt_color_error_content }} !important;
 --plt-merchant-buttons-border-px: {{ plt_btn_border }}px;
 --plt-merchant-buttons-radius-px: {{ settings.buttons_radius }}px;
 {%- if plt_shadow_vis -%}

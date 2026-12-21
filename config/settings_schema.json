@@ -104,6 +104,58 @@
           "on_secondary_button": "secondary_button_label",
           "secondary_button_border": "secondary_button_label"
         }
+      },
+      {
+        "type": "header",
+        "content": "Semantic colors (design system)"
+      },
+      {
+        "type": "color",
+        "id": "plt_color_info",
+        "label": "Info color",
+        "default": "#0c7489"
+      },
+      {
+        "type": "color",
+        "id": "plt_color_info_content",
+        "label": "Info content color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "plt_color_success",
+        "label": "Success color",
+        "default": "#48c78e"
+      },
+      {
+        "type": "color",
+        "id": "plt_color_success_content",
+        "label": "Success content color",
+        "default": "#12281f"
+      },
+      {
+        "type": "color",
+        "id": "plt_color_warning",
+        "label": "Warning color",
+        "default": "#ffb70f"
+      },
+      {
+        "type": "color",
+        "id": "plt_color_warning_content",
+        "label": "Warning content color",
+        "default": "#2e2b35"
+      },
+      {
+        "type": "color",
+        "id": "plt_color_error",
+        "label": "Error color",
+        "default": "#ff5a78"
+      },
+      {
+        "type": "color",
+        "id": "plt_color_error_content",
+        "label": "Error content color",
+        "default": "#2e2b35"
       }
     ]
   },
@@ -392,6 +444,50 @@
         "step": 5,
         "unit": "px",
         "label": "t:settings_schema.global.settings.blur.label",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Design system geometry"
+      },
+      {
+        "type": "range",
+        "id": "plt_border_width",
+        "min": 0,
+        "max": 4,
+        "step": 0.5,
+        "unit": "px",
+        "label": "Border width (design system)",
+        "default": 1
+      },
+      {
+        "type": "range",
+        "id": "plt_shadow_offset",
+        "min": 0,
+        "max": 8,
+        "step": 1,
+        "unit": "px",
+        "label": "Shadow offset (design system)",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "plt_shadow_hover_offset",
+        "min": 0,
+        "max": 8,
+        "step": 1,
+        "unit": "px",
+        "label": "Shadow hover offset (design system)",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "plt_shadow_active_offset",
+        "min": 0,
+        "max": 8,
+        "step": 1,
+        "unit": "px",
+        "label": "Shadow active offset (design system)",
         "default": 0
       }
     ]
