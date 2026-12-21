@@ -73,7 +73,10 @@
     endif
 
     assign card_title = article.title | truncate: 100
-    assign card_action_label = 'general.read_more' | t | append: ': ' | append: card_title
+    comment
+      The title is already the card heading (and the image/title links share the same URL), so the CTA stays short.
+    endcomment
+    assign card_action_label = 'general.read_more' | t
   -%}
   <div class="article-card-wrapper h-full">
     {%- render 'plt-article-card',

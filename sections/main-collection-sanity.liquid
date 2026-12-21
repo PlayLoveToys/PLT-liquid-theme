@@ -25,17 +25,16 @@
 {% assign sanity_locale = sanity_locale | strip %}
 
 <!-- Hero -->
+{% comment %} Always rendered: falls back to native collection data when there is no Sanity header {% endcomment %}
 {% assign header_content = collection.metafields['app--6007307--sanity-fields'].header.value %}
-{% if header_content %}
-  <section class="py-6">
-    <div class="page-width w-full max-w-screen-2xl mx-auto">
-      {% render '_collection-hero-collapsable-content',
-        header_content: header_content,
-        hero_image: section.settings.hero_image
-      %}
-    </div>
-  </section>
-{% endif %}
+<section class="py-6">
+  <div class="page-width w-full max-w-screen-2xl mx-auto">
+    {% render '_collection-hero-collapsable-content',
+      header_content: header_content,
+      hero_image: section.settings.hero_image
+    %}
+  </div>
+</section>
 
 <!-- Collection Products Grid -->
 <section class="py-6">
