@@ -1,4 +1,4 @@
-# Plan: pendientes de migración al PLT Design System (rev. 15, 2026-12-20 — C63 #390, R33 #392, R34 #393, Fase 6 #394 hechos; queda WP-10 cola base.css, bloqueada en DS#24)
+# Plan: pendientes de migración al PLT Design System (rev. 16, 2026-12-21 — C63 #390, R33 #392, R34 #393, Fase 6 #394, token editor map #396 hechos; queda U13 + DS#20–24 + WP-10 cola base.css bloqueada en DS#24)
 
 **Contrato vigente:** `docs/ds-implementation-plan.md`, `docs/ds-agent-cycles-plan.md`, `docs/ds-migration-registry.json`, `docs/ds-architecture.md`. `docs/ds-port-plan.md` es histórico.
 **Convención de IDs:** decena = WP (C3x=WP-05, C6x=WP-08, C7x=WP-09, R-n=WP-10). Registrar cada ID nuevo en §5 **antes** de crear la rama.
@@ -22,10 +22,12 @@
 | R33 (huérfanos de búsqueda de C34 retirados) | ✅ merged | PR #392 |
 | R34 (hojas huérfanas de C63 retiradas) | ✅ merged | PR #393 |
 | Fase 6 (check:ds-authority, check:ds-coverage, test:visual-regression en CI) | ✅ merged | PR #394 |
+| Token editor map (4 decisiones de Alejandro 2026-12-20 → settings plt_* + :root) | ✅ merged | PR #396 |
 | WP-10 cola base.css | ⛓ registrado en §5 del cycles-plan, pendiente; ⛔ preflight bloqueado en DS#24 (upstream, merge humano) | ver §1 |
 | Quick add `bulk` | ⛔ bloqueado upstream DS#22 | — |
 | Preview C01 / V-n | ⛔ bloqueado infra (allowlist proxy `*.shopifypreview.com`, H1) | al desbloquear, WO-007 debe incluir el **cambio visible de C80kc**: texto del body al 100 % (antes 75 %) — nada lo ha visto en Preview |
-| 4 decisiones de tokens + U13 | ⛔ decisión de Alejandro | `docs/fase1-settings-token-map.md:71-76` |
+| 4 decisiones de tokens | ✅ merged (2026-12-21) | PR #396, plan `.kilo/plans/1797803821265-token-editor-mapping.md`, mapeo final en `docs/fase1-settings-token-map.md` |
+| U13 | ⛔ sigue bloqueado (no se decidió en la ronda 2026-12-20) | — |
 
 ## 1. Lote siguiente (ordenado)
 
@@ -47,4 +49,4 @@
 
 ## 3. Fuera de alcance del agente
 
-4 decisiones de tokens y U13 (Alejandro); C01/Preview (allowlist proxy + preview activo, H1); DS#20–24 upstream (merge humano H2/H3); promociones a stage/main y branch protection (Alejandro); `docs/ds-port-plan.md` histórico no se toca.
+U13 (Alejandro); C01/Preview (allowlist proxy + preview activo, H1); DS#20–24 upstream (merge humano H2/H3); promociones a stage/main y branch protection (Alejandro); `docs/ds-port-plan.md` histórico no se toca.

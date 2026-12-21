@@ -183,9 +183,14 @@ const GUARDED_FILES = {
   'snippets/_collection-seo-faqs.liquid': /class="[^"]*\brte\b|class="[^"]*(?<![\w-])h[0-6](?=[\s"])/,
   'snippets/buy-buttons.liquid': /button--(?:primary|secondary|full-width)|class="product-form__error-message-wrapper"/,
   'snippets/product-description.liquid': /(?:section|component)-[\w-]+\.css|class="[^"]*\brte\b/,
-  // C80kc: EX-1 closed, no per-scheme surface/text branch.
+  // C80kc: EX-1 closed, no per-scheme surface/text branch. 2026-12-20 (4 decisiones de Alejandro):
+  // allowlist de tokens --plt-* que el snippet puede emitir en :root — los históricos page-width y
+  // merchant-buttons-*, más los aprobados font-display/font-accent, radius-box, border-width,
+  // shadow-*-offset y los semánticos color-(info|success|warning|error)(-content). Cualquier otro
+  // --plt-… (p. ej. color-primary/secondary/accent, font-body, radius-field, border-color) sigue
+  // prohibido, igual que scope == 'color_scheme'.
   'snippets/_plt-ds-token-vars.liquid':
-    /--plt-(?:color-(?:primary|secondary|accent|info|success|warning|error)|font-|radius-|border-|shadow-)|scope == 'color_scheme'/,
+    /--plt-(?!(?:page-width|merchant-buttons-(?:border-px|radius-px|shadow-y)|color-(?:info|success|warning|error)(?:-content)?|font-(?:display|accent)|radius-box|border-width|shadow-(?:hover-|active-)?offset)\b)[a-z-]+|scope == 'color_scheme'/,
   // C80kc: no .color-<scheme> loop over settings.color_schemes.
   'layout/theme.liquid': /settings\.type_(?:body|header)_font|\.color-\{\{|settings\.color_schemes|scope: 'color_scheme'/,
   'layout/password.liquid': /\.color-\{\{|settings\.color_schemes|scope: 'color_scheme'/,

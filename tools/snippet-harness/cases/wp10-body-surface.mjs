@@ -9,6 +9,10 @@
 // Browser checks at 375 and 1440 px: body ground is the muted surface, --color-* resolve in
 // :root, a legacy rgb(var(--color-background)) consumer and a legacy .gradient consumer
 // follow, the DS base surface is unchanged, no horizontal overflow.
+// 2026-12-20 (4 decisiones de tokens aprobadas): :root también emite los tokens editables
+// plt_font_display/plt_font_accent, border-width, shadow-*-offset, radius-box (card_corner_radius)
+// y los 8 semánticos plt_color_*; se afirma su valor computado y que un valor pisado en el
+// fixture (página theme-override) llega al :root.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -52,7 +56,7 @@ const styleTag = (engine, name) => {
   engine.registerTag(`end${name}`, {parse() {}, *render() {}});
 };
 
-const settings = () => {
+const settings = (overrides = {}) => {
   const data = settingsData();
   return {
     ...data,
@@ -70,6 +74,7 @@ const settings = () => {
     plt_font_accent: {family: 'Space Grotesk'},
     type_body_font: {family: 'Inter', system: false},
     type_header_font: {family: 'Roboto Condensed', system: false},
+    ...overrides,
   };
 };
 
@@ -90,7 +95,7 @@ const baseContext = {
   content_for_layout: `<main id="MainContent">${PROBES}</main>`,
 };
 
-async function renderLayout(engine, file, extraStrip) {
+async function renderLayout(engine, file, extraStrip, overrides) {
   styleTag(engine, 'style');
   engine.registerFilter('stylesheet_tag', (url) => `<link rel="stylesheet" href="${url}">`);
   engine.registerFilter('image_url', (image) => String(image));
@@ -115,7 +120,10 @@ async function renderLayout(engine, file, extraStrip) {
     '',
   );
   if (extraStrip) source = extraStrip(source);
-  const html = await engine.parseAndRender(source, baseContext);
+  // Shopify exposes `settings` as a global inside {% render %}'d snippets; liquidjs isolates the
+  // render scope, so pass it as a per-render global to mirror that (the token snippet reads it).
+  const ctxSettings = settings(overrides);
+  const html = await engine.parseAndRender(source, {...baseContext, settings: ctxSettings}, {globals: {settings: ctxSettings}});
   // The layout's store scripts have no backend here; the checks below are style-only.
   return html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<script[^>]*\/>/g, '');
 }
@@ -124,6 +132,12 @@ export default async ({engine}) => {
   const pages = {
     theme: await renderLayout(engine, 'layout/theme.liquid'),
     password: await renderLayout(engine, 'layout/password.liquid'),
+    // 2026-12-20: valores pisados del editor llegan al :root (decisiones 1-3 de Alejandro).
+    'theme-override': await renderLayout(engine, 'layout/theme.liquid', undefined, {
+      plt_color_info: '#123456',
+      plt_border_width: 2,
+      plt_font_accent: {family: 'Inter'},
+    }),
   };
 
   for (const [id, html] of Object.entries(pages)) {
@@ -175,7 +189,7 @@ export async function verify({root}) {
   const browser = await chromium.launch({headless: true});
   try {
     for (const width of [375, 1440]) {
-      for (const id of ['theme', 'password']) {
+      for (const id of ['theme', 'password', 'theme-override']) {
         const label = `${width} ${id}`;
         const page = await browser.newPage({viewport: {width, height: 900}});
         await page.goto(pathToFileURL(outFile(root, id)).href, {waitUntil: 'load'});
@@ -193,11 +207,27 @@ export async function verify({root}) {
         // The :root variables resolve from the DS tokens.
         const vars = await page.evaluate(() => {
           const cs = getComputedStyle(document.documentElement);
+          const pick = (name) => cs.getPropertyValue(name).trim();
           return {
-            background: cs.getPropertyValue('--color-background').trim(),
-            foreground: cs.getPropertyValue('--color-foreground').trim(),
-            gradient: cs.getPropertyValue('--gradient-background').trim(),
-            muted: cs.getPropertyValue('--plt-color-base-200').trim(),
+            background: pick('--color-background'),
+            foreground: pick('--color-foreground'),
+            gradient: pick('--gradient-background'),
+            muted: pick('--plt-color-base-200'),
+            fontDisplay: pick('--plt-font-display'),
+            fontAccent: pick('--plt-font-accent'),
+            borderWidth: pick('--plt-border-width'),
+            shadowOffset: pick('--plt-shadow-offset'),
+            shadowHoverOffset: pick('--plt-shadow-hover-offset'),
+            shadowActiveOffset: pick('--plt-shadow-active-offset'),
+            radiusBox: pick('--plt-radius-box'),
+            colorInfo: pick('--plt-color-info'),
+            colorInfoContent: pick('--plt-color-info-content'),
+            colorSuccess: pick('--plt-color-success'),
+            colorSuccessContent: pick('--plt-color-success-content'),
+            colorWarning: pick('--plt-color-warning'),
+            colorWarningContent: pick('--plt-color-warning-content'),
+            colorError: pick('--plt-color-error'),
+            colorErrorContent: pick('--plt-color-error-content'),
           };
         });
         assert.equal(vars.background, '250,250,251', `${label}: --color-background`);
@@ -205,6 +235,29 @@ export async function verify({root}) {
         // Computed custom properties have already substituted var() references.
         assert.ok(vars.muted, `${label}: muted DS token resolves`);
         assert.equal(vars.gradient, vars.muted, `${label}: --gradient-background resolves to the solid token`);
+
+        // 2026-12-20 token editor map: the approved tokens resolve in :root from the settings,
+        // with the live DS pin values as defaults (radius-box 0.8rem per decision 4); the
+        // theme-override page proves that edited values reach :root.
+        const overridden = id === 'theme-override';
+        assert.equal(vars.colorInfo, overridden ? '#123456' : '#0c7489', `${label}: --plt-color-info`);
+        assert.equal(vars.borderWidth, overridden ? '2px' : '1px', `${label}: --plt-border-width`);
+        assert.ok(
+          vars.fontAccent.includes(overridden ? 'Inter' : 'Space Grotesk'),
+          `${label}: --plt-font-accent contains the picked family (${vars.fontAccent})`,
+        );
+        assert.equal(vars.fontDisplay, '"Fjalla One", "Arial Narrow", sans-serif', `${label}: --plt-font-display`);
+        assert.equal(vars.radiusBox, '0.8rem', `${label}: --plt-radius-box from card_corner_radius=8`);
+        assert.equal(vars.shadowOffset, '0px', `${label}: --plt-shadow-offset`);
+        assert.equal(vars.shadowHoverOffset, '0px', `${label}: --plt-shadow-hover-offset`);
+        assert.equal(vars.shadowActiveOffset, '0px', `${label}: --plt-shadow-active-offset`);
+        assert.equal(vars.colorInfoContent, '#ffffff', `${label}: --plt-color-info-content`);
+        assert.equal(vars.colorSuccess, '#48c78e', `${label}: --plt-color-success`);
+        assert.equal(vars.colorSuccessContent, '#12281f', `${label}: --plt-color-success-content`);
+        assert.equal(vars.colorWarning, '#ffb70f', `${label}: --plt-color-warning`);
+        assert.equal(vars.colorWarningContent, '#2e2b35', `${label}: --plt-color-warning-content`);
+        assert.equal(vars.colorError, '#ff5a78', `${label}: --plt-color-error`);
+        assert.equal(vars.colorErrorContent, '#2e2b35', `${label}: --plt-color-error-content`);
 
         // Legacy consumer: the Dawn .gradient rule resolves var(--gradient-background), which in
         // :root is the solid token var(--plt-color-base-200). The DS surface primitive
