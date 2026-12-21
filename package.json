@@ -25,7 +25,7 @@
     "test:visual-regression": "node scripts/test-visual-regression.mjs"
   },
   "dependencies": {
-    "@playlovetoys/platform": "github:PlayLoveToys/PLT-design-system#8f283f072c5126ee0400bee2d93f4846d730c98d",
+    "@playlovetoys/platform": "github:PlayLoveToys/PLT-design-system#eadb529c31815ea53b4e444c6f5bcc419fb430d3",
     "@tailwindcss/cli": "^4.3.2",
     "tailwindcss": "^4.3.2"
   },
