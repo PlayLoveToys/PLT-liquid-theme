@@ -18,6 +18,9 @@
   @param {string} [pagination_label] — default Carousel pages (accessible name of the indicator)
   @param {string} [page_label] — default Go to page (dot and number buttons)
   @param {string} [of_label] — default of
+  @param {boolean} [list] — render the track as a `<ul role="list">` (list-none, no margin or padding); set it
+    when every slide is an `<li>`, so the list items have a list parent (axe `listitem`)
+  @param {string} [list_label] — accessible name of the slide list when `list` is set
 {% endcomment %}
 {%- liquid
   assign prev_l = prev_label | default: 'Previous'
@@ -50,9 +53,15 @@
     <h2 class="theme-headline-lg plt-carousel__heading">{{ heading | escape }}</h2>
   {%- endif -%}
   <div class="plt-carousel__viewport">
-    <div class="plt-carousel__track{% if track_extra != blank %} {{ track_extra | escape }}{% endif %}" data-plt-carousel-track>
-      {{ slides }}
-    </div>
+    {%- if list -%}
+      <ul class="plt-carousel__track list-none m-0 p-0{% if track_extra != blank %} {{ track_extra | escape }}{% endif %}" role="list"{% if list_label != blank %} aria-label="{{ list_label | escape }}"{% endif %} data-plt-carousel-track>
+        {{ slides }}
+      </ul>
+    {%- else -%}
+      <div class="plt-carousel__track{% if track_extra != blank %} {{ track_extra | escape }}{% endif %}" data-plt-carousel-track>
+        {{ slides }}
+      </div>
+    {%- endif -%}
   </div>
   <div class="plt-carousel__nav" data-plt-carousel-nav>
     <button
