@@ -14,6 +14,16 @@
   #shopify-section-{{ section.id }} .plt-product-grid {
     --plt-product-grid-columns: 2;
   }
+  {%- comment -%}
+    Phones: the horizontal cards (row_cards_mobile) go one per row, as the DS ProductGrid intends. The id
+    selector above outranks the DS `.plt-product-grid:has(.plt-product-card--row)` rule, which left two
+    narrow row cards side by side with ~50px photos.
+  {%- endcomment -%}
+  @media screen and (max-width: 640px) {
+    #shopify-section-{{ section.id }} .plt-product-grid:has(.plt-product-card--row) {
+      --plt-product-grid-columns: 1;
+    }
+  }
   @media screen and (min-width: 990px) {
     #shopify-section-{{ section.id }} .plt-product-grid {
       --plt-product-grid-columns: 4;
@@ -28,7 +38,8 @@
 {% comment %} Always rendered: falls back to native collection data when there is no Sanity header {% endcomment %}
 {% assign header_content = collection.metafields['app--6007307--sanity-fields'].header.value %}
 <section class="py-6">
-  <div class="page-width w-full max-w-screen-2xl mx-auto">
+  {% comment %} The snippet brings its own .page-width; a second one here doubled the side gutter. {% endcomment %}
+  <div class="w-full max-w-screen-2xl mx-auto">
     {% render '_collection-hero-collapsable-content',
       header_content: header_content,
       hero_image: section.settings.hero_image
@@ -72,7 +83,7 @@
 
       <div class="product-grid-container w-full" id="ProductGridContainer">
         {%- if collection.products.size == 0 -%}
-          <div class="collection collection--empty page-width text-center" id="product-grid" data-id="{{ section.id }}">
+          <div class="collection collection--empty text-center" id="product-grid" data-id="{{ section.id }}">
             <div class="loading-overlay gradient" style="display: none;"></div>
             <div class="title-wrapper center">
               <h2 class="title title--primary theme-headline-sm">
@@ -86,7 +97,8 @@
             </div>
           </div>
         {%- else -%}
-          <div class="collection page-width" id="product-grid" data-id="{{ section.id }}">
+          {% comment %} No .page-width here: #product-grid-container already sets the page gutter. {% endcomment %}
+          <div class="collection" id="product-grid" data-id="{{ section.id }}">
             <div class="loading-overlay gradient" style="display: none;"></div>
             <ul
               class="plt-product-grid list-none m-0 p-0"

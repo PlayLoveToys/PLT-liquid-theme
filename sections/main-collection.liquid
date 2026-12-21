@@ -7,6 +7,12 @@
   #shopify-section-{{ section.id }} .plt-product-grid {
     --plt-product-grid-columns: 2;
   }
+  {%- comment -%} Phones: horizontal cards one per row (the id selector above outranks the DS :has rule). {%- endcomment -%}
+  @media screen and (max-width: 640px) {
+    #shopify-section-{{ section.id }} .plt-product-grid:has(.plt-product-card--row) {
+      --plt-product-grid-columns: 1;
+    }
+  }
   @media screen and (min-width: 990px) {
     #shopify-section-{{ section.id }} .plt-product-grid {
       --plt-product-grid-columns: 4;
@@ -40,7 +46,7 @@
     data-plt-section-id="{{ section.id }}"
     data-plt-morph-target="#product-grid-container"
   >
-    <div class="facets facets-vertical-sort page-width small-hide" id="FacetSortForm">
+    <div class="facets facets-vertical-sort small-hide" id="FacetSortForm">
       {% render 'plt-sort-select',
         options: collection.sort_options,
         current: collection_sort_by,
@@ -63,7 +69,7 @@
     <div class="product-grid-container" id="ProductGridContainer">
       {%- if collection.products.size == 0 -%}
         <div
-          class="collection collection--empty page-width"
+          class="collection collection--empty"
           id="product-grid"
           data-id="{{ section.id }}"
         >
@@ -80,7 +86,8 @@
           </div>
         </div>
       {%- else -%}
-        <div class="collection page-width" id="product-grid" data-id="{{ section.id }}">
+        {% comment %} No .page-width here: #product-grid-container already sets the page gutter. {% endcomment %}
+        <div class="collection" id="product-grid" data-id="{{ section.id }}">
           <div class="loading-overlay gradient" style="display: none;"></div>
           <ul
             class="plt-product-grid list-none m-0 p-0"
