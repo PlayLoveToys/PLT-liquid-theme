@@ -38,13 +38,13 @@
   capture slides
     if section.settings.blog != blank and section.settings.blog.articles_count > 0
       for art in section.settings.blog.articles limit: section.settings.post_limit
-        echo '<li id="Slide-' | append: section.id | append: '-' | append: forloop.index | append: '" class="min-w-0 shrink-0 w-4\/5 md:w-2\/5 lg:w-auto">'
+        echo '<li id="Slide-' | append: section.id | append: '-' | append: forloop.index | append: '" class="min-w-0 shrink-0 w-4/5 md:w-2/5 lg:w-auto">'
         render 'article-card', article: art, show_image: section.settings.show_image, show_date: section.settings.show_date, show_author: section.settings.show_author, show_excerpt: true
         echo '</li>'
       endfor
     else
       for i in (1..section.settings.post_limit)
-        echo '<li id="Slide-' | append: section.id | append: '-' | append: forloop.index | append: '" class="min-w-0 shrink-0 w-4\/5 md:w-2\/5 lg:w-auto">'
+        echo '<li id="Slide-' | append: section.id | append: '-' | append: forloop.index | append: '" class="min-w-0 shrink-0 w-4/5 md:w-2/5 lg:w-auto">'
         echo '<div class="article-card-wrapper h-full">'
         assign onboarding_title = 'sections.featured_blog.onboarding_title' | t
         assign onboarding_content = 'sections.featured_blog.onboarding_content' | t
