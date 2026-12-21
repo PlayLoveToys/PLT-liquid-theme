@@ -11,6 +11,15 @@
 {{ 'component-facets.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
+  {%- comment -%}
+    Phones: collection pages use an 8px side gutter (instead of the DS page gutter, ~15-25px) so the product
+    cards get the width. Every .page-width / .plt-container in this section reads --plt-page-margin.
+  {%- endcomment -%}
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} {
+      --plt-page-margin: 8px;
+    }
+  }
   #shopify-section-{{ section.id }} .plt-product-grid {
     --plt-product-grid-columns: 2;
   }
