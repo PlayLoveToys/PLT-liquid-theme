@@ -78,8 +78,10 @@
               | image_url: width: 1200
               | image_tag:
                 widths: '300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1050, 1100, 1150, 1200',
+                sizes: '(min-width: 768px) 33vw, calc(100vw - 6rem)',
                 preload: true,
                 loading: 'eager',
+                fetchpriority: 'high',
                 alt: alt_text,
                 class: 'h-auto w-full'
             }}
