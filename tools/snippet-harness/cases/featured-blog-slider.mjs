@@ -100,6 +100,9 @@ export default async ({engine}) => {
   assert.doesNotMatch(sourceCode, /<slider-component/, 'source still has slider-component');
   assert.doesNotMatch(sourceCode, /component-slider\.css/, 'source still loads component-slider.css');
   assert.match(source, /render 'ds-carousel'/);
+  // Shopify Liquid keeps a backslash inside a string literal (liquidjs drops it), so `w-4\/5` reaches the page as a
+  // class no Tailwind rule matches: the mobile slides lost their width (2026-12-20 regression).
+  assert.doesNotMatch(source, /'[^'\n]*\\\/[^'\n]*'/, 'featured-blog: backslash-escaped slash in a Liquid string');
   const liquid = source.replace(/\{% schema %\}[\s\S]*/, '');
 
   const render = (id, settings) =>

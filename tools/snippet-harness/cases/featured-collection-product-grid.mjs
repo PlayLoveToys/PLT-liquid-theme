@@ -192,6 +192,9 @@ export default async ({engine}) => {
   const source = fs.readFileSync(path.join(root, 'sections/featured-collection.liquid'), 'utf8');
   assert.match(source, /class="plt-product-grid[^"]*"/);
   assert.match(source, /render 'card-product'/);
+  // Shopify Liquid keeps a backslash inside a string literal (liquidjs drops it), so `w-4\/5` reaches the page as a
+  // class no Tailwind rule matches: the mobile slides lost their width (2026-12-20 regression).
+  assert.doesNotMatch(source, /'[^'\n]*\\\/[^'\n]*'/, 'featured-collection: backslash-escaped slash in a Liquid string');
   const liquid = source
     .replace(/\{% schema %\}[\s\S]*/, '')
     .replace(/\{%-?\s*style\s*-?%\}/g, '<style>')
