@@ -250,18 +250,17 @@ button.carousel-nav:focus-visible {
 
 
 
-  .d-select:focus,
-  .d-input:focus,
-  .d-btn:focus,
-  .d-select:focus-visible,
-  .d-input:focus-visible,
-  .d-btn:focus-visible,
-  .d-select:focus-within,
-  .d-input:focus-within,
-  .d-btn:focus-within,
-  .d-select:active,
-  .d-input:active,
-  .d-btn:active {
+  /* Hide the focus ring for mouse focus only. Keyboard focus (:focus-visible) keeps the DS
+     outline (WCAG 2.4.7); text fields always match :focus-visible, so they show it too. */
+  .d-select:focus:not(:focus-visible),
+  .d-input:focus:not(:focus-visible),
+  .d-btn:focus:not(:focus-visible),
+  .d-select:focus-within:not(:focus-visible):not(:has(:focus-visible)),
+  .d-input:focus-within:not(:focus-visible):not(:has(:focus-visible)),
+  .d-btn:focus-within:not(:focus-visible):not(:has(:focus-visible)),
+  .d-select:active:not(:focus-visible),
+  .d-input:active:not(:focus-visible),
+  .d-btn:active:not(:focus-visible) {
     outline: none;
   }
 
