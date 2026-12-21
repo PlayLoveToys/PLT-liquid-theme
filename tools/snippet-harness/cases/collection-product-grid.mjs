@@ -94,6 +94,17 @@ export default async ({engine}) => {
     if (!/class="plt-product-grid list-none m-0 p-0"/.test(source)) throw new Error(`${file}: no plt-product-grid`);
     if (/grid--\d+-col/.test(source)) throw new Error(`${file}: Dawn grid--N-col classes remain`);
     if (!/"id": "row_cards_mobile"[\s\S]*?"default": true/.test(source)) throw new Error(`${file}: row_cards_mobile setting`);
+    // The section's id-scoped column count outranks the DS `:has(.plt-product-card--row)` rule, so the section
+    // must set one column for row cards on phones itself (otherwise two ~130px row cards share a row).
+    if (
+      !/@media screen and \(max-width: 640px\) \{\s*#shopify-section-\{\{ section\.id \}\} \.plt-product-grid:has\(\.plt-product-card--row\) \{\s*--plt-product-grid-columns: 1;/.test(
+        source,
+      )
+    ) {
+      throw new Error(`${file}: no one-column rule for row cards below 640px`);
+    }
+    // #product-grid-container already carries .page-width; a nested one doubles the side gutter on phones.
+    if (/class="collection[^"]*\bpage-width\b/.test(source)) throw new Error(`${file}: nested .page-width on .collection`);
   }
 
   const rowCards = [];
