@@ -17,6 +17,16 @@
 {%- liquid
   assign quick_add = quick_add | default: 'none'
   assign card_section_id = section_id | default: section.id
+  # `sizes` for the card photo, so phones fetch the 300–400 px file instead of the 600 px one.
+  # Callers can pass image_sizes; the default fits the collection grids (2 columns, 4 from 990px,
+  # and with row_mobile the photo is ~40% of the card below 40rem).
+  if image_sizes != blank
+    assign card_image_sizes = image_sizes
+  elsif row_mobile
+    assign card_image_sizes = '(min-width: 990px) 25vw, (min-width: 640px) 50vw, 40vw'
+  else
+    assign card_image_sizes = '(min-width: 990px) 25vw, 50vw'
+  endif
 -%}
 {%- unless skip_styles -%}
   {%- if quick_add == 'bulk' -%}
@@ -63,6 +73,7 @@
               | image_url: width: 600, height: 600, pad_color: image_pad_color
               | image_tag:
                 widths: '300, 350, 400, 450, 500, 550, 600',
+                sizes: card_image_sizes,
                 preload: false,
                 loading: 'lazy',
                 alt: card_alt
@@ -73,6 +84,7 @@
               | image_url: width: 600, pad_color: image_pad_color
               | image_tag:
                 widths: '300, 350, 400, 450, 500, 550, 600',
+                sizes: card_image_sizes,
                 preload: false,
                 loading: 'lazy',
                 alt: card_alt
@@ -86,6 +98,7 @@
                   | image_url: width: 600, height: 600, pad_color: image_pad_color
                   | image_tag:
                     widths: '300, 350, 400, 450, 500, 550, 600',
+                    sizes: card_image_sizes,
                     preload: false,
                     loading: 'lazy',
                     alt: ''
@@ -96,6 +109,7 @@
                   | image_url: width: 600, pad_color: image_pad_color
                   | image_tag:
                     widths: '300, 350, 400, 450, 500, 550, 600',
+                    sizes: card_image_sizes,
                     preload: false,
                     loading: 'lazy',
                     alt: ''
