@@ -323,7 +323,7 @@
       }
     {% endstyle %}
 
-    {{ 'a-plt-custom-style.css' | asset_url | stylesheet_tag }}
+    {%- comment -%} a-plt-custom-style.css is appended to theme.css at build time (scripts/append-custom-style.mjs): one render-blocking request instead of two. {%- endcomment -%}
 
     <script src="{{ 'cart-api.js' | asset_url }}" defer></script>
     <script src="{{ 'cart-fragment.js' | asset_url }}" defer="defer"></script>
