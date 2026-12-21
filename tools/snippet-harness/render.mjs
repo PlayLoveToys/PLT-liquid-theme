@@ -37,6 +37,18 @@ const engine = new Liquid({
   extname: '.liquid',
   strictFilters: false,
 });
+// Shopify exposes `settings` as a global inside {% render %}'d snippets; liquidjs isolates the
+// render scope. Promote the caller's top-level `settings` to a per-render global so rendered
+// snippets (e.g. _plt-ds-token-vars.liquid from the layouts) read the same settings as production.
+const parseAndRender = engine.parseAndRender.bind(engine);
+engine.parseAndRender = (source, scope = {}, renderOptions = {}) =>
+  parseAndRender(source, scope, {
+    ...renderOptions,
+    globals: {
+      ...renderOptions.globals,
+      ...(scope.settings !== undefined ? {settings: scope.settings} : {}),
+    },
+  });
 engine.registerTag('doc', {
   parse(_token, remaining) {
     while (remaining.length) {
