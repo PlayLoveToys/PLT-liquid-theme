@@ -258,9 +258,9 @@ button.carousel-nav:focus-visible {
   .d-select:focus:not(:focus-visible),
   .d-input:focus:not(:focus-visible),
   .d-btn:focus:not(:focus-visible),
-  .d-select:focus-within:not(:has(:focus-visible)),
-  .d-input:focus-within:not(:has(:focus-visible)),
-  .d-btn:focus-within:not(:has(:focus-visible)),
+  .d-select:focus-within:not(:focus-visible):not(:has(:focus-visible)),
+  .d-input:focus-within:not(:focus-visible):not(:has(:focus-visible)),
+  .d-btn:focus-within:not(:focus-visible):not(:has(:focus-visible)),
   .d-select:active:not(:focus-visible),
   .d-input:active:not(:focus-visible),
   .d-btn:active:not(:focus-visible) {
