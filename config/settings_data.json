@@ -6,14 +6,12 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "current": {
     "logo": "shopify://shop_images/PlayLoveToys-Logo.svg",
     "logo_width": 130,
     "favicon": "shopify://shop_images/favicon-playlovetoys-32x32.png",
-    "type_header_font": "roboto_condensed_n4",
-    "plt_font_display": "fjalla_one_n4",
-    "plt_font_accent": "space_grotesk_n5",
     "plt_color_info": "#0c7489",
     "plt_color_info_content": "#ffffff",
     "plt_color_success": "#48c78e",
@@ -22,10 +20,9 @@
     "plt_color_warning_content": "#2e2b35",
     "plt_color_error": "#ff5a78",
     "plt_color_error_content": "#2e2b35",
-    "plt_border_width": 1,
-    "plt_shadow_offset": 0,
-    "plt_shadow_hover_offset": 0,
-    "plt_shadow_active_offset": 0,
+    "type_header_font": "roboto_condensed_n4",
+    "plt_font_display": "fjalla_one_n4",
+    "plt_font_accent": "space_grotesk_n5",
     "heading_scale": 115,
     "type_body_font": "inter_n4",
     "body_scale": 110,
@@ -42,6 +39,10 @@
     "buttons_shadow_horizontal_offset": 0,
     "buttons_shadow_vertical_offset": 4,
     "buttons_shadow_blur": 5,
+    "plt_border_width": 1,
+    "plt_shadow_offset": 0,
+    "plt_shadow_hover_offset": 0,
+    "plt_shadow_active_offset": 0,
     "variant_pills_border_thickness": 1,
     "variant_pills_border_opacity": 55,
     "variant_pills_radius": 40,
@@ -226,19 +227,6 @@
           "custom_switcher_border_color": "rgba(0,0,0,0)"
         }
       },
-      "9674181886073616913": {
-        "type": "shopify://apps/mida-fraud-ip-blocker/blocks/blocker-script/09aab972-8c77-47b1-a9a0-4712e9f2405d",
-        "disabled": true,
-        "settings": {}
-      },
-      "14717942367183170102": {
-        "type": "shopify://apps/chizy-ai-chatbot/blocks/chat-bubble/fd61935c-4053-4b60-9385-bcbc00e2b2be",
-        "disabled": false,
-        "settings": {
-          "api_base_url": "https://ai-agent.chizy.io",
-          "app_url": "https://chatbot.chizy.io"
-        }
-      },
       "2200952712151285029": {
         "type": "shopify://apps/microsoft-clarity/blocks/brandAgents_js/31c3d126-8116-4b4a-8ba1-baeda7c4aeea",
         "disabled": true,
@@ -262,21 +250,33 @@
       },
       "15683396631634586217": {
         "type": "shopify://apps/inbox/blocks/chat/841fc607-4181-4ad1-842d-e24d7f8bad6b",
-        "disabled": true,
+        "disabled": false,
         "settings": {
           "greeting_message": "",
           "show_featured_products": true,
           "featured_products": [],
-          "background_color": "#FFFFFF",
+          "background_color": "#ffffff",
           "font_color": "#000000",
+          "agent_invert_activator_colors": true,
           "button_color": "#f4f4f4",
+          "launcher_style": "button",
           "button_icon": "chat_bubble",
           "button_text": "chat_with_us",
           "button_horizontal_position": "bottom_left",
           "button_vertical_position": "higher",
           "agent_inherit_fonts": true,
           "agent_font": "system_ui_n4",
+          "agent_font_size": 14,
+          "agent_activator_font_size": 16,
           "agent_border_radius": 16
+        }
+      },
+      "14717942367183170102": {
+        "type": "shopify://apps/chizy-ai-chatbot/blocks/chat-bubble/fd61935c-4053-4b60-9385-bcbc00e2b2be",
+        "disabled": true,
+        "settings": {
+          "api_base_url": "https://ai-agent.chizy.io",
+          "app_url": "https://chatbot.chizy.io"
         }
       }
     },
