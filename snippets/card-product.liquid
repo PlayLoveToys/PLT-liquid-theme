@@ -8,8 +8,8 @@
   popover stay on Dawn, so the Dawn volume-pricing / quick-order-list / quantity-popover sheets load only for it.
   C31a: the wrapper takes the grid cell height with `h-full` (the Dawn card sheet set it on `.card-wrapper`), so
   the cards of a row in a DS ProductGrid line up without component-card.css.
-  Collection-only (main-collection): collection_grid_free_badge (a "Free shipping" line under the price
-  from $75, in the card body so it never covers the photo), show_type, show_savings_percentage,
+  Collection-only (main-collection): collection_grid_free_badge (the free-shipping-note line under the price,
+  in the card body so it never covers the photo), show_type, show_savings_percentage,
   pad_color, media_aspect_ratio, row_mobile (DS `plt-product-card--row`: photo left, details right on phones,
   below 40rem; the card is vertical from 40rem).
   surface (C80e): DS section surface the card sits on (`base` in sections that carry data-plt-surface, so the card
@@ -39,10 +39,6 @@
 {%- if card_product and card_product != empty -%}
   {%- liquid
     assign image_pad_color = pad_color | default: 'ffffff'
-    assign show_collection_free_badge = false
-    if collection_grid_free_badge and card_product.price >= 7500
-      assign show_collection_free_badge = true
-    endif
 
     assign show_card_badge = false
     assign badge_label = ''
@@ -188,29 +184,8 @@
           {% render 'product-card-price', product: card_product, show_savings_percentage: show_savings_percentage %}
         </div>
 
-        {%- if show_collection_free_badge -%}
-          <p class="plt-product-card__free-shipping" data-plt-free-shipping>
-            <svg
-              class="plt-product-card__free-shipping-icon"
-              xmlns="http://www.w3.org/2000/svg"
-              transform="scale(-1,1)"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
-              <path d="M15 18H9"/>
-              <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
-              <circle cx="7" cy="18" r="2"/>
-              <circle cx="17" cy="18" r="2"/>
-            </svg>
-            <span>{{ 'products.product.free_shipping' | t }}</span>
-          </p>
+        {%- if collection_grid_free_badge -%}
+          {% render 'free-shipping-note', price: card_product.price, variant: 'card' %}
         {%- endif -%}
 
         {%- if card_product.quantity_price_breaks_configured? -%}

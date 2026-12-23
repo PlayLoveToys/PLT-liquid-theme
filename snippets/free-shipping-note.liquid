@@ -1,0 +1,43 @@
+{% doc %}
+  Free shipping note: truck icon + translated "Free shipping", shown when the price reaches the free
+  shipping threshold ($75, the same rule the collection cards used since #38). One snippet so the product
+  card line and the product page badge share the threshold, the text and the icon.
+
+  Renders nothing below the threshold. Styles: `.plt-free-shipping-note` in styles/global.css (px through
+  ds-rem-to-px, so the size does not shrink on Dawn's 62.5% root).
+
+  @param {number} price - Price in cents (card: product price; product page: selected variant price)
+  @param {string} [variant] - 'card' (line under the card price, default) or 'detail' (product page badge)
+
+  @example
+  {% render 'free-shipping-note', price: product.selected_or_first_available_variant.price, variant: 'detail' %}
+{% enddoc %}
+{%- liquid
+  assign free_shipping_threshold = 7500
+  assign note_variant = variant | default: 'card'
+-%}
+{%- if price >= free_shipping_threshold -%}
+  <p class="plt-free-shipping-note plt-free-shipping-note--{{ note_variant }}" data-plt-free-shipping>
+    <svg
+      class="plt-free-shipping-note__icon"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.25"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <g transform="translate(24 0) scale(-1 1)">
+        <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
+        <path d="M15 18H9"/>
+        <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
+        <circle cx="7" cy="18" r="2"/>
+        <circle cx="17" cy="18" r="2"/>
+      </g>
+    </svg>
+    <span>{{ 'products.product.free_shipping' | t }}</span>
+  </p>
+{%- endif -%}

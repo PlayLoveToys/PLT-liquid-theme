@@ -319,6 +319,7 @@ export async function verify({root}) {
                 fontSize: parseFloat(style(el).fontSize),
                 color: style(el).color,
                 iconHidden: el.querySelector('svg')?.getAttribute('aria-hidden'),
+                iconSize: Math.round(box(el.querySelector('svg')).width),
               };
             })(),
             srOnly: [...card.querySelectorAll('.plt-product-card__price .sr-only')].map((el) => ({text: text(el), width: box(el).width})),
@@ -379,7 +380,9 @@ export async function verify({root}) {
       assert.equal(state.type, 'Vibrators');
       assert.equal(state.freeBadge, false, 'Free shipping line only from $75');
 
-      // Free shipping: a readable line under the price in the card body, never on the photo.
+      // Free shipping: a readable line under the price in the card body, never on the photo. Read under
+      // Dawn's 62.5% root (layout/theme.liquid) so a rem size that would shrink to ~9px fails here.
+      await page.evaluate(() => (document.documentElement.style.fontSize = '62.5%'));
       for (const id of ['free-ship', 'free-ship-row']) {
         state = await read(id);
         const free = state.freeShipping;
@@ -392,7 +395,9 @@ export async function verify({root}) {
         assert(free.fontSize >= 14, `${width} ${id}: free shipping at least 14px (${free.fontSize})`);
         assert.equal(free.color, probe.primary, `${width} ${id}: free shipping in the DS primary`);
         assert.equal(free.iconHidden, 'true', `${width} ${id}: truck icon hidden from screen readers`);
+        assert(free.iconSize >= 20, `${width} ${id}: truck icon at least 20px (${free.iconSize})`);
       }
+      await page.evaluate(() => (document.documentElement.style.fontSize = ''));
 
       state = await read('sold');
       expectDsPrice(state, 'sold out');
