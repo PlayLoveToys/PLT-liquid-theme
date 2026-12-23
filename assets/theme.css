@@ -255,12 +255,14 @@ button.carousel-nav:focus-visible {
    carousels). The DS lays the pair out flush at the left edge of the section with an 8px gap, so on phones
    it sat against the screen edge and did not line up with the centred "View all" below it. Below 1024px,
    where plt-carousel--grid-lg still shows the pair, it is centred with a 12px gap inside the page gutter,
-   and each button is a 44px tap target. The overlay nav (collection list) and desktop are unchanged. */
+   each button is a 44px tap target, and 16px more space separates it from the "View all" button below.
+   The overlay nav (collection list) and desktop are unchanged. */
 @media screen and (max-width: 1023px) {
   .plt-carousel:not(.plt-carousel--overlay-nav) > .plt-carousel__nav {
     justify-content: center;
     gap: 12px;
     padding-inline: var(--plt-page-margin);
+    margin-bottom: 16px;
   }
 
   .plt-carousel:not(.plt-carousel--overlay-nav) > .plt-carousel__nav > .plt-carousel__btn {
