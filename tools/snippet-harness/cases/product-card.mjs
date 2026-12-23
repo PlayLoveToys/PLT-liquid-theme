@@ -73,6 +73,16 @@ const FIXTURES = {
     compare_at_price: 2999,
     selected_or_first_available_variant: variant({price: 1999, compare_at_price: 2999}),
   },
+  freeShipping: {
+    ...baseProduct,
+    id: 1010,
+    title: 'Free-shipping toy',
+    price: 9999,
+    price_min: 9999,
+    price_max: 9999,
+    compare_at_price: 12999,
+    selected_or_first_available_variant: variant({price: 9999, compare_at_price: 12999}),
+  },
   soldOut: {
     ...baseProduct,
     id: 1003,
@@ -187,6 +197,12 @@ export default async ({engine}) => {
     sale: await render(
       `{% render 'card-product', card_product: onSale, show_vendor: true, show_type: true, show_savings_percentage: true, collection_grid_free_badge: true %}`,
     ),
+    freeShip: await render(
+      `{% render 'card-product', card_product: freeShipping, show_vendor: true, collection_grid_free_badge: true %}`,
+    ),
+    freeShipRow: await render(
+      `{% render 'card-product', card_product: freeShipping, show_vendor: true, collection_grid_free_badge: true, row_mobile: true %}`,
+    ),
     sold: await render(`{% render 'card-product', card_product: soldOut, show_vendor: true %}`),
     rated: await render(`{% render 'card-product', card_product: rated, show_vendor: true, show_rating: true %}`),
     ratedLow: await render(`{% render 'card-product', card_product: ratedLow, show_rating: true %}`),
@@ -219,6 +235,8 @@ export default async ({engine}) => {
   return `${dawn}${probes}
     ${cell('regular', 'Regular', cards.regular)}
     ${cell('sale', 'On sale: badge, savings %, type, Free badge', cards.sale)}
+    ${cell('free-ship', 'Free shipping from $75 (collection grid)', cards.freeShip)}
+    ${cell('free-ship-row', 'Free shipping, row card on phones', cards.freeShipRow)}
     ${cell('sold', 'Sold out', cards.sold)}
     ${cell('rated', 'Rating 4.5 (12)', cards.rated)}
     ${cell('rated-low', 'Rating 3.2 → 3', cards.ratedLow)}
@@ -284,7 +302,25 @@ export async function verify({root}) {
             unit: text(unit),
             badges: [...card.querySelectorAll('.plt-media-card__body > .d-badge')].map((el) => ({text: text(el), visible: visible(el), sale: el.classList.contains('d-badge-secondary')})),
             type: text(card.querySelector('.plt-product-card__type')),
-            freeBadge: visible(card.querySelector('.plt-product-card__collection-free-badge')),
+            freeBadge: visible(card.querySelector('[data-plt-free-shipping]')),
+            freeShipping: (() => {
+              const el = card.querySelector('[data-plt-free-shipping]');
+              if (!el) return null;
+              const media = card.querySelector('.plt-media-card__media');
+              const b = box(el);
+              const m = media ? box(media) : null;
+              const overlapsMedia = Boolean(m && b.left < m.right && b.right > m.left && b.top < m.bottom && b.bottom > m.top);
+              return {
+                text: text(el),
+                visible: visible(el),
+                inBody: Boolean(el.closest('.plt-media-card__body')),
+                overlapsMedia,
+                inside: inside(el),
+                fontSize: parseFloat(style(el).fontSize),
+                color: style(el).color,
+                iconHidden: el.querySelector('svg')?.getAttribute('aria-hidden'),
+              };
+            })(),
             srOnly: [...card.querySelectorAll('.plt-product-card__price .sr-only')].map((el) => ({text: text(el), width: box(el).width})),
             rating: rating && {
               label: rating.querySelector('.d-rating').getAttribute('aria-label'),
@@ -341,7 +377,22 @@ export async function verify({root}) {
       assert.deepEqual(state.badges, [{text: 'Sale', visible: true, sale: true}]);
       assert.deepEqual(state.srOnly.map((sr) => sr.text), ['Sale price', 'Regular price']);
       assert.equal(state.type, 'Vibrators');
-      assert.equal(state.freeBadge, false, 'Free badge only from $75');
+      assert.equal(state.freeBadge, false, 'Free shipping line only from $75');
+
+      // Free shipping: a readable line under the price in the card body, never on the photo.
+      for (const id of ['free-ship', 'free-ship-row']) {
+        state = await read(id);
+        const free = state.freeShipping;
+        assert(free, `${width} ${id}: free shipping line rendered`);
+        assert.equal(free.text, 'Free shipping', `${width} ${id}: translated label`);
+        assert(free.visible, `${width} ${id}: free shipping visible`);
+        assert(free.inBody, `${width} ${id}: free shipping in the card body`);
+        assert.equal(free.overlapsMedia, false, `${width} ${id}: free shipping does not cover the photo`);
+        assert(free.inside, `${width} ${id}: free shipping inside the card`);
+        assert(free.fontSize >= 14, `${width} ${id}: free shipping at least 14px (${free.fontSize})`);
+        assert.equal(free.color, probe.primary, `${width} ${id}: free shipping in the DS primary`);
+        assert.equal(free.iconHidden, 'true', `${width} ${id}: truck icon hidden from screen readers`);
+      }
 
       state = await read('sold');
       expectDsPrice(state, 'sold out');

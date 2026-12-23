@@ -147,23 +147,12 @@ export default async ({engine}) => {
     );
   }
 
-  /* Stack #38 badge styles (harness preview only; production CSS comes from merged #37/#39) */
-  const stackPreviewCss = `
-    .plt-product-card__media-link { position: relative; display: block; }
-    .plt-product-card__collection-free-badge {
-      position: absolute; top: 0.5rem; left: 0.5rem; z-index: 1; pointer-events: none;
-      border: 0; background-color: hsl(346deg 89% 61%); color: #fff;
-      font-size: 0.75rem; line-height: 1.25; padding: 0.2rem 0.45rem; gap: 0.25rem;
-    }
-  `;
-
   const templateCollectionCss = fs.readFileSync(
     path.join(process.cwd(), 'assets', 'template-collection.css'),
     'utf8',
   );
 
   return `
-    <style data-harness-preview>${stackPreviewCss}</style>
     <style data-source="template-collection.css">${templateCollectionCss}</style>
     <style>
       .case:first-of-type .plt-product-grid { --plt-product-grid-columns: 2; }

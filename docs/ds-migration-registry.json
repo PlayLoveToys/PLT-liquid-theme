@@ -467,7 +467,7 @@
         "component-volume-pricing.css + quick-order-list.css + quantity-popover.css (quick add 'bulk' volume pricing popover; loaded only with 'bulk' since C32)",
         "snippets/card-product-quick-add.liquid 'bulk' branch (Dawn quick-add-bulk, modal-dialog + bulk-modal quick order list, snippets/price.liquid in the bulk modal)",
         "assets/a-plt-custom-style.css product card title typography (production parity, WP-01)",
-        "assets/template-collection.css Free badge (#38) local colour",
+        "assets/template-collection.css free shipping line under the price (local layout; colour is the DS primary token)",
         "component-card.css / component-price.css still loaded by featured-collection only for the bulk quick add (C31b); main-search (C31a) and related-products (C31c) no longer load them"
       ],
       "consumers": [
