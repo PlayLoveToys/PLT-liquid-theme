@@ -321,3 +321,62 @@ button.carousel-nav:focus-visible {
     --plt-page-margin: 8px;
   }
 }
+
+/* Pagination (blog, collections, search, account). The page links lost their underline only inside a
+   d-join on some surfaces, and the current page could read as a plain outlined box; keep both explicit. */
+.plt-pagination a.d-btn {
+  text-decoration: none;
+}
+
+.plt-pagination .d-btn[aria-current='page'] {
+  background-color: var(--plt-color-primary);
+  border-color: var(--plt-color-primary);
+  color: var(--plt-color-primary-content);
+  opacity: 1;
+}
+
+/* Phones: one centred row. "Previous page" / "Next page" became wide uppercase boxes and pushed "Next"
+   onto a second line, so the first and last buttons show an arrow instead (their text stays for screen
+   readers, and the links keep their aria-label). Page numbers are 42 x 44 px tap targets; the ellipsis is
+   narrower because it is not a link. */
+@media screen and (max-width: 749px) {
+  .plt-pagination--compact .d-join {
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 100%;
+  }
+
+  .plt-pagination--compact .d-btn {
+    min-width: 42px;
+    min-height: 44px;
+    padding-inline: 8px;
+    letter-spacing: 0;
+  }
+
+  .plt-pagination--compact .d-join-item.d-btn-disabled:not(:first-child):not(:last-child) {
+    min-width: 24px;
+    padding-inline: 4px;
+  }
+
+  .plt-pagination--compact .d-join-item:first-child,
+  .plt-pagination--compact .d-join-item:last-child {
+    min-width: 44px;
+    font-size: 0;
+  }
+
+  .plt-pagination--compact .d-join-item:first-child::before,
+  .plt-pagination--compact .d-join-item:last-child::after {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .plt-pagination--compact .d-join-item:first-child::before {
+    content: '\2039';
+    content: '\2039' / '';
+  }
+
+  .plt-pagination--compact .d-join-item:last-child::after {
+    content: '\203A';
+    content: '\203A' / '';
+  }
+}
