@@ -394,3 +394,27 @@ button.carousel-nav:focus-visible {
     content: '\203A' / '';
   }
 }
+
+/* DS media cards that wrap the photo in <figure> (CollectionCard, LocationCard): the browser's
+   default figure margin (16px 40px) shrank the media box to a ~100px thumbnail inside the card.
+   Reset it so the photo fills the card width, as on product cards. */
+figure.plt-media-card__media {
+  margin: 0;
+}
+
+/* Collection link grids (glossary terms, local pages): card titles sized like product card titles. */
+.plt-collection-links .plt-collection-card .plt-media-card__title.theme-headline-sm {
+  font-size: 16px;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.plt-collection-links .plt-collection-card .plt-media-card__body {
+  padding: 12px;
+}
+
+@media screen and (min-width: 750px) {
+  .plt-collection-links .plt-collection-card .plt-media-card__title.theme-headline-sm {
+    font-size: 18px;
+  }
+}
