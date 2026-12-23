@@ -248,6 +248,23 @@ button.carousel-nav:focus-visible {
   outline-offset: 2px;
 }
 
+/* DS Carousel prev/next under the slides (featured collection, related products, blog and multicolumn
+   carousels). The DS lays the pair out flush at the left edge of the section with an 8px gap, so on phones
+   it sat against the screen edge and did not line up with the centred "View all" below it. Below 1024px,
+   where plt-carousel--grid-lg still shows the pair, it is centred with a 12px gap inside the page gutter,
+   and each button is a 44px tap target. The overlay nav (collection list) and desktop are unchanged. */
+@media screen and (max-width: 1023px) {
+  .plt-carousel:not(.plt-carousel--overlay-nav) > .plt-carousel__nav {
+    justify-content: center;
+    gap: 12px;
+    padding-inline: var(--plt-page-margin);
+  }
+
+  .plt-carousel:not(.plt-carousel--overlay-nav) > .plt-carousel__nav > .plt-carousel__btn {
+    --d-size: 44px;
+  }
+}
+
 
 
   /* Hide the focus ring for mouse focus only. Keyboard focus (:focus-visible) keeps the DS
