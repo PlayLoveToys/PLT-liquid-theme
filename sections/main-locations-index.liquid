@@ -9,6 +9,8 @@
   DS anatomy: Breadcrumbs, SectionHeader (the only h1) + RichText intro,
   ChipPills anatomy for the state jump links, and one LocationCard per city in
   plt-auto-grid, as on the Canada index (blocks/service-area-link-list.liquid).
+  Phones (assets/a-plt-custom-style.css, "City lists"): two-column link tiles
+  without the state line, and an 8px side gutter as on collection pages.
 {% endcomment %}
 {%- liquid
   assign listing_locale = 'en-US'
@@ -24,7 +26,7 @@
   assign index_title = 'locations_index.title' | t
 -%}
 
-<div class="plt-container plt-section-stack py-8">
+<div class="plt-container plt-section-stack plt-locations-index py-8">
   <nav class="d-breadcrumbs plt-breadcrumbs" aria-label="{{ 'breadcrumbs.label' | t | escape }}">
     <ol>
       <li><a href="{{ routes.root_url }}">{{ 'breadcrumbs.home' | t | escape }}</a></li>
@@ -45,7 +47,7 @@
     {%- for state in states -%}
       <section class="flex flex-col gap-4" id="state-{{ state.key | handleize }}" aria-labelledby="state-heading-{{ state.key | handleize }}">
         <h2 class="theme-headline-sm theme-headline-underline" id="state-heading-{{ state.key | handleize }}">{{ state.key | escape }}</h2>
-        <ul class="plt-auto-grid list-none m-0 p-0">
+        <ul class="plt-auto-grid plt-location-links list-none m-0 p-0">
           {%- for item in state.items -%}
             {%- if item.city != blank and item.path != blank -%}
               <li class="m-0">

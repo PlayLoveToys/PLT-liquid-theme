@@ -4,22 +4,32 @@
   location of the selected region metaobject, laid out with plt-auto-grid.
   The 250-per-page paginate loop and the empty states are unchanged.
 
+  Phones (assets/a-plt-custom-style.css, "City lists"): the cards become
+  two-column link tiles without the province line (the region heading already
+  names it), and the section keeps one 8px side gutter.
+
   Schema trimmed to content (C62): title, description and region; the
   presentation-only settings (widths, gaps, margins, columns, typography,
   colors, radii) were removed and are not painted.
 {% enddoc %}
 {% assign selected_region = block.settings.region %}
 
-<div class="plt-container" {{ block.shopify_attributes }}>
-  <div class="plt-section-header">
-    {% if block.settings.title != blank %}
-      <h2 class="theme-headline-lg plt-section-header__title">{{ block.settings.title | escape }}</h2>
-    {% endif %}
+<div class="plt-container plt-location-links-block" {{ block.shopify_attributes }}>
+  {%- comment -%}
+    The header renders only with a title or a description: empty, its divider and 32px bottom padding
+    stacked one blank band per region on the Our Locations page (11 blocks, all without a title).
+  {%- endcomment -%}
+  {% if block.settings.title != blank or block.settings.description != blank %}
+    <div class="plt-section-header">
+      {% if block.settings.title != blank %}
+        <h2 class="theme-headline-lg plt-section-header__title">{{ block.settings.title | escape }}</h2>
+      {% endif %}
 
-    {% if block.settings.description != blank %}
-      <div class="plt-prose">{{ block.settings.description }}</div>
-    {% endif %}
-  </div>
+      {% if block.settings.description != blank %}
+        <div class="plt-prose">{{ block.settings.description }}</div>
+      {% endif %}
+    </div>
+  {% endif %}
 
   {% if selected_region != blank %}
     <h3 class="theme-headline-sm theme-headline-underline">
@@ -27,7 +37,7 @@
     </h3>
     {% assign location_pages = selected_region.location_pages.value %}
     {% if location_pages %}
-      <ul class="plt-auto-grid list-none m-0 p-0">
+      <ul class="plt-auto-grid plt-location-links list-none m-0 p-0">
         {% paginate location_pages by 250 %}
           {% for loc in location_pages %}
             <li class="m-0">
