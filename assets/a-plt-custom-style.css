@@ -266,3 +266,55 @@ button.carousel-nav:focus-visible {
 
 
 
+
+/* City lists on phones: Our Locations (blocks/service-area-link-list, also on region pages) and the US
+   locations index (sections/main-locations-index). One tall LocationCard per city showed about four cities
+   per screen; here each city is a two-column link tile (min 48px tap target) and the province/state meta
+   line is hidden, because the region heading above already names it. Desktop and tablet are unchanged. */
+@media screen and (max-width: 749px) {
+  .plt-location-links {
+    --plt-grid-gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .plt-location-links .plt-location-card {
+    --d-card-p: 10px 12px;
+  }
+
+  .plt-location-links .plt-media-card__body {
+    min-height: 48px;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .plt-location-links .plt-media-card__title {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .plt-location-links .plt-media-card__meta {
+    display: none;
+  }
+
+  /* One 8px side gutter, as on collection pages (PR #421). The Our Locations section nests two page-width
+     wrappers (custom_section + snippets/section) around the block's own container, which added up to about
+     72px per side. */
+  .section-wrapper:has(.plt-location-links-block) {
+    --plt-page-margin: 8px;
+  }
+
+  .section-wrapper:has(.plt-location-links-block) .page-width {
+    padding-inline: 0;
+  }
+
+  .section-wrapper .plt-location-links-block {
+    width: 100%;
+  }
+
+  .plt-locations-index {
+    --plt-page-margin: 8px;
+  }
+}
