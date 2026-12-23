@@ -14,6 +14,10 @@
   `placeholder` (featured-product without a product in the editor) renders Dawn's sample price (1999)
   with no badge, unit price or installment form.
 
+  The free shipping badge (`free-shipping-note`, variant 'detail') sits inside `#price-<section>`, so
+  `product-info.js` swaps it with the price when the shopper picks another variant: it follows the selected
+  variant's price and hides for sold-out variants.
+
   @param {object} product - Shopify product
   @param {object} block - Shopify block (editor attributes)
   @param {string} section_id - Section id used in the element ids
@@ -83,6 +87,9 @@
       {%- endif -%}
     </div>
   </div>
+  {%- if placeholder != true and variant.available -%}
+    {% render 'free-shipping-note', price: variant.price, variant: 'detail' %}
+  {%- endif -%}
   {%- if placeholder != true and variant.unit_price_measurement -%}
     <div class="theme-meta mt-1" data-plt-unit-price>
       <span class="sr-only">{{ 'products.product.price.unit_price' | t }}</span>
