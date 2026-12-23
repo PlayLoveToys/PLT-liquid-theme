@@ -793,7 +793,7 @@
         "theme": "playlovetoys",
         "components": [
           "RichText (plt-prose via snippets/plt-prose.liquid) for article.content",
-          "Headline scale (theme-headline-2xl title, theme-headline-lg comment headings, U1)",
+          "Headline scale (theme-headline-lg title and comment headings, U1)",
           "Layout primitives (plt-container max-w-5xl; rounded-box muted surface for the comment list)",
           "Form controls (d-label above d-input / d-textarea box-border w-full text-base, as C70/C72)",
           "Button (d-btn d-btn-primary theme-label-bold submit; d-btn d-btn-link d-btn-outline back link)",
@@ -808,7 +808,7 @@
         "functional_tests": "article-hero-image harness (C63): static assert that sections/main-article.liquid loads no Dawn sheet and uses the plt-container max-w-5xl overflow-x-clip article shell; the hero figure fixture mirrors the migrated markup and at 390 px the img stays inside the figure and the viewport. Guards in check-no-legacy ban the blog-post sheet, article-template__ / form__message / form-status / svg-wrapper / status icons and Dawn page-width / rte / heading / scroll-animation classes. Shopify comment contracts kept: form new_comment, CommentForm-author/email/body ids + -error, aria-invalid / aria-describedby, #Comments- anchor, paginate by 5 + pagination snippet, time_tag. Shopify Preview pending (C01)",
         "preview_verified": false
       },
-      "note": "C63 (2026-12-20): article shell on plt-container (schema class back to \"section\"), title theme-headline-2xl, date theme-meta, content in plt-prose, disclaimer d-alert d-alert-warning d-alert-soft with d-link, comments in a rounded-box muted surface (comment cards rounded-box border-base-300, theme-meta bylines) and the comment form on DS controls with d-alert error/success summaries and text-error per-field errors with sr-only prefix — form__message / form-status / svg-wrapper / icon-error|success.svg gone. section-blog-post.css is now an orphan (retired by a later R-n, not in C63). Guarded in check-no-legacy. Not verified: Shopify Preview (C01)."
+      "note": "C63 (2026-12-20): article shell on plt-container (schema class back to \"section\"), title theme-headline-2xl (theme-headline-lg since 2026-12-23: 2xl was 52-88px and filled the phone screen), date theme-meta, content in plt-prose, disclaimer d-alert d-alert-warning d-alert-soft with d-link, comments in a rounded-box muted surface (comment cards rounded-box border-base-300, theme-meta bylines) and the comment form on DS controls with d-alert error/success summaries and text-error per-field errors with sr-only prefix — form__message / form-status / svg-wrapper / icon-error|success.svg gone. section-blog-post.css is now an orphan (retired by a later R-n, not in C63). Guarded in check-no-legacy. Not verified: Shopify Preview (C01)."
     },
     {
       "id": "rich-text",
