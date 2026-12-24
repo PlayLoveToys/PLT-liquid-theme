@@ -11,6 +11,28 @@
   "name": "t:sections.footer.name",
   "type": "footer",
   "sections": {
+    "b_section_N3UkNY": {
+      "type": "b-section",
+      "blocks": {
+        "b_header_x7J78W": {
+          "type": "b-header",
+          "settings": {
+            "title_text": "{{ metaobjects[\"app--437477900289--plt_cms_guide\"][\"creating-documents\"].title.value }}",
+            "title_tag": "h1",
+            "subtitle_text": "subtitle",
+            "subtitle_tag": "h3"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "b_header_x7J78W"
+      ],
+      "name": "B-Section",
+      "settings": {
+        "section_size": ""
+      }
+    },
     "footer": {
       "type": "footer",
       "blocks": {
@@ -60,6 +82,7 @@
     }
   },
   "order": [
+    "b_section_N3UkNY",
     "footer"
   ]
 }
