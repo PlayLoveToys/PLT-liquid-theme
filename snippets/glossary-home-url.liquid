@@ -1,0 +1,36 @@
+{%- comment -%}
+  Prints the URL where a glossary term is indexed: its "home". Glossary terms are
+  independent entries per locale, and Shopify serves every entry under every
+  domain and locale prefix (playlovetoys.ca/pages/glossary/muneca-sexual serves
+  the Spanish entry). Each language has one home:
+    es    -> https://playlovetoys.com/es/pages/glossary/<handle>
+    fr    -> https://playlovetoys.ca/fr/pages/glossary/<handle>
+    en-ca -> https://playlovetoys.ca/pages/glossary/<handle>
+    en-us -> https://playlovetoys.com/pages/glossary/<handle>
+    en    -> the English root of the domain serving the page
+  Prints nothing when the locale is unknown or the host is not one of the two
+  storefront domains (theme preview).
+  Accepts: metaobject (glossary_term), request
+{%- endcomment -%}
+{%- liquid
+  assign gh_locale = metaobject.locale.value | strip | downcase | replace: '_', '-'
+  assign gh_lang = gh_locale | slice: 0, 2
+  assign gh_handle = metaobject.system.handle
+  assign gh_url = ''
+  if gh_handle != blank and gh_locale != blank
+    if gh_lang == 'es'
+      assign gh_url = 'https://playlovetoys.com/es/pages/glossary/' | append: gh_handle
+    elsif gh_lang == 'fr'
+      assign gh_url = 'https://playlovetoys.ca/fr/pages/glossary/' | append: gh_handle
+    elsif gh_locale == 'en-ca'
+      assign gh_url = 'https://playlovetoys.ca/pages/glossary/' | append: gh_handle
+    elsif gh_locale == 'en-us'
+      assign gh_url = 'https://playlovetoys.com/pages/glossary/' | append: gh_handle
+    elsif gh_lang == 'en'
+      if request.host == 'playlovetoys.ca' or request.host == 'playlovetoys.com'
+        assign gh_url = 'https://' | append: request.host | append: '/pages/glossary/' | append: gh_handle
+      endif
+    endif
+  endif
+  echo gh_url
+-%}

@@ -1,18 +1,31 @@
 {%- comment -%}
   Glossary terms are independent entries per locale (no translation links).
   If a term whose `locale` differs from the storefront language is requested
-  (e.g. /es/pages/glossary/dominance-submission serves the English entry),
-  keep it out of the index and send the visitor to the glossary index of the
-  current language.
+  (e.g. playlovetoys.ca/pages/glossary/muneca-sexual serves the Spanish entry),
+  send the visitor to the term's own page in its language (glossary-home-url).
+  meta-tags points the canonical there too, so search engines move the ranking
+  to that page instead of dropping it. Without a known home, keep the old
+  behaviour: noindex and send the visitor to the glossary index of the current
+  language. The language selector already sends visitors to the index
+  (ds-market-selector), so this only handles direct visits and search results.
 {%- endcomment -%}
 {%- if request.page_type == 'metaobject' and metaobject.system.type == 'glossary_term' -%}
   {%- assign term_locale = metaobject.locale.value | strip | downcase -%}
   {%- assign store_locale = request.locale.iso_code | downcase -%}
   {%- if term_locale != blank and term_locale != store_locale -%}
-    {%- assign glossary_index_url = routes.root_url | append: '/pages/glossary/' | replace: '//', '/' -%}
-    <meta name="robots" content="noindex, follow">
-    <script>
-      window.location.replace({{ glossary_index_url | json }});
-    </script>
+    {%- capture glossary_home_url -%}{%- render 'glossary-home-url', metaobject: metaobject, request: request -%}{%- endcapture -%}
+    {%- assign glossary_home_url = glossary_home_url | strip -%}
+    {%- assign current_url = canonical_url | split: '?' | first -%}
+    {%- if glossary_home_url != blank and glossary_home_url != current_url -%}
+      <script>
+        window.location.replace({{ glossary_home_url | json }});
+      </script>
+    {%- else -%}
+      {%- assign glossary_index_url = routes.root_url | append: '/pages/glossary/' | replace: '//', '/' -%}
+      <meta name="robots" content="noindex, follow">
+      <script>
+        window.location.replace({{ glossary_index_url | json }});
+      </script>
+    {%- endif -%}
   {%- endif -%}
 {%- endif -%}
