@@ -23,7 +23,7 @@
             "description": "<p><strong>Discreet delivery to {{ closest.metaobject.location_page.city.value }} in 2–7 business days</strong> · Free shipping on orders over $75 CAD · Plain, unmarked box</p>",
             "image_position": "right",
             "primary_button_text": "Shop best sellers",
-            "primary_button_link": "shopify://collections/avada-best-sellers",
+            "primary_button_link": "shopify://collections/best-sex-toys",
             "secondary_button_text": "",
             "secondary_button_link": "",
             "layout_direction": "row",
@@ -447,7 +447,7 @@
       "type": "featured-collection",
       "name": "Best Adult Toys",
       "settings": {
-        "collection": "avada-best-sellers",
+        "collection": "best-sex-toys",
         "products_to_show": 8,
         "title": "{{ metaobject.city.value }} Best Sex Toys",
         "heading_size": "h2",
