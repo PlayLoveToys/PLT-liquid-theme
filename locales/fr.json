@@ -179,6 +179,7 @@
       "description": "Description",
       "on_sale": "Promotion",
       "free_shipping_badge": "Gratuit",
+      "free_shipping": "Livraison gratuite",
       "savings_percentage_off": "{{ percent }} % de réduction",
       "product_variants": "Variantes de produits",
       "quantity": {

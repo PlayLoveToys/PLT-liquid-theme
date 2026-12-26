@@ -56,6 +56,23 @@
     assign canonical_clean = canonical_clean | append: '?page=' | append: current_page
   endif
 
+  # A glossary term served under another language (Shopify serves every entry on every
+  # domain and prefix) points its canonical at the term's own page in its language, so
+  # its ranking moves there. glossary-locale-guard sends visitors to the same URL.
+  if request.page_type == 'metaobject' and metaobject.system.type == 'glossary_term'
+    assign gt_term_locale = metaobject.locale.value | strip | downcase
+    assign gt_store_locale = request.locale.iso_code | downcase
+    if gt_term_locale != blank and gt_term_locale != gt_store_locale
+      capture gt_home_url
+        render 'glossary-home-url', metaobject: metaobject, request: request
+      endcapture
+      assign gt_home_url = gt_home_url | strip
+      if gt_home_url != blank
+        assign canonical_clean = gt_home_url
+      endif
+    endif
+  endif
+
   assign og_title = seo_title
   assign og_url = canonical_clean | default: request.origin
   assign og_type = 'website'

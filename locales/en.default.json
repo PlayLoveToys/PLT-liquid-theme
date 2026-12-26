@@ -187,6 +187,7 @@
       "sku": "SKU",
       "on_sale": "Sale",
       "free_shipping_badge": "Free",
+      "free_shipping": "Free shipping",
       "savings_percentage_off": "{{ percent }}% OFF",
       "product_variants": "Product variants",
       "media": {

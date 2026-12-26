@@ -248,6 +248,25 @@ button.carousel-nav:focus-visible {
   outline-offset: 2px;
 }
 
+/* DS Carousel prev/next under the slides (featured collection, related products, blog and multicolumn
+   carousels). The DS lays the pair out flush at the left edge of the section with an 8px gap, so on phones
+   it sat against the screen edge and did not line up with the centred "View all" below it. Below 1024px,
+   where plt-carousel--grid-lg still shows the pair, it is centred with a 12px gap inside the page gutter,
+   each button is a 44px tap target, and 16px more space separates it from the "View all" button below.
+   The overlay nav (collection list) and desktop are unchanged. */
+@media screen and (max-width: 1023px) {
+  .plt-carousel:not(.plt-carousel--overlay-nav) > .plt-carousel__nav {
+    justify-content: center;
+    gap: 12px;
+    padding-inline: var(--plt-page-margin);
+    margin-bottom: 16px;
+  }
+
+  .plt-carousel:not(.plt-carousel--overlay-nav) > .plt-carousel__nav > .plt-carousel__btn {
+    --d-size: 44px;
+  }
+}
+
 
 
   /* Hide the focus ring for mouse focus only. Keyboard focus (:focus-visible) keeps the DS
@@ -266,3 +285,138 @@ button.carousel-nav:focus-visible {
 
 
 
+
+/* City lists on phones: Our Locations (blocks/service-area-link-list, also on region pages) and the US
+   locations index (sections/main-locations-index). One tall LocationCard per city showed about four cities
+   per screen; here each city is a two-column link tile (min 48px tap target) and the province/state meta
+   line is hidden, because the region heading above already names it. Desktop and tablet are unchanged. */
+@media screen and (max-width: 749px) {
+  .plt-location-links {
+    --plt-grid-gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .plt-location-links .plt-location-card {
+    --d-card-p: 10px 12px;
+  }
+
+  .plt-location-links .plt-media-card__body {
+    min-height: 48px;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .plt-location-links .plt-media-card__title {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .plt-location-links .plt-media-card__meta {
+    display: none;
+  }
+
+  /* One 8px side gutter, as on collection pages (PR #421). The Our Locations section nests two page-width
+     wrappers (custom_section + snippets/section) around the block's own container, which added up to about
+     72px per side. */
+  .section-wrapper:has(.plt-location-links-block) {
+    --plt-page-margin: 8px;
+  }
+
+  .section-wrapper:has(.plt-location-links-block) .page-width {
+    padding-inline: 0;
+  }
+
+  .section-wrapper .plt-location-links-block {
+    width: 100%;
+  }
+
+  .plt-locations-index {
+    --plt-page-margin: 8px;
+  }
+}
+
+/* Pagination (blog, collections, search, account). The page links lost their underline only inside a
+   d-join on some surfaces, and the current page could read as a plain outlined box; keep both explicit. */
+.plt-pagination a.d-btn {
+  text-decoration: none;
+}
+
+.plt-pagination .d-btn[aria-current='page'] {
+  background-color: var(--plt-color-primary);
+  border-color: var(--plt-color-primary);
+  color: var(--plt-color-primary-content);
+  opacity: 1;
+}
+
+/* Phones: one centred row. "Previous page" / "Next page" became wide uppercase boxes and pushed "Next"
+   onto a second line, so the first and last buttons show an arrow instead (their text stays for screen
+   readers, and the links keep their aria-label). Page numbers are 42 x 44 px tap targets; the ellipsis is
+   narrower because it is not a link. */
+@media screen and (max-width: 749px) {
+  .plt-pagination--compact .d-join {
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 100%;
+  }
+
+  .plt-pagination--compact .d-btn {
+    min-width: 42px;
+    min-height: 44px;
+    padding-inline: 8px;
+    letter-spacing: 0;
+  }
+
+  .plt-pagination--compact .d-join-item.d-btn-disabled:not(:first-child):not(:last-child) {
+    min-width: 24px;
+    padding-inline: 4px;
+  }
+
+  .plt-pagination--compact .d-join-item:first-child,
+  .plt-pagination--compact .d-join-item:last-child {
+    min-width: 44px;
+    font-size: 0;
+  }
+
+  .plt-pagination--compact .d-join-item:first-child::before,
+  .plt-pagination--compact .d-join-item:last-child::after {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .plt-pagination--compact .d-join-item:first-child::before {
+    content: '\2039';
+    content: '\2039' / '';
+  }
+
+  .plt-pagination--compact .d-join-item:last-child::after {
+    content: '\203A';
+    content: '\203A' / '';
+  }
+}
+
+/* DS media cards that wrap the photo in <figure> (CollectionCard, LocationCard): the browser's
+   default figure margin (16px 40px) shrank the media box to a ~100px thumbnail inside the card.
+   Reset it so the photo fills the card width, as on product cards. */
+figure.plt-media-card__media {
+  margin: 0;
+}
+
+/* Collection link grids (glossary terms, local pages): card titles sized like product card titles. */
+.plt-collection-links .plt-collection-card .plt-media-card__title.theme-headline-sm {
+  font-size: 16px;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.plt-collection-links .plt-collection-card .plt-media-card__body {
+  padding: 12px;
+}
+
+@media screen and (min-width: 750px) {
+  .plt-collection-links .plt-collection-card .plt-media-card__title.theme-headline-sm {
+    font-size: 18px;
+  }
+}

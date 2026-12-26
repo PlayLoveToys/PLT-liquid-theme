@@ -75,6 +75,9 @@ const STATIC = {
     product: product(VARIANTS[0], {quantity_price_breaks_configured: true, 'quantity_price_breaks_configured?': true}),
   },
   currency: {product: product(VARIANTS[0]), settings: {currency_code_enabled: true}},
+  // $75 and up: free shipping badge for an available variant, none when it is sold out.
+  'free-shipping': {product: product({...VARIANTS[2], id: 104, price: 9999, unit_price: null, unit_price_measurement: null})},
+  'free-shipping-sold-out': {product: product({...VARIANTS[1], id: 105, price: 9999})},
   'tax-note': {
     product: product(VARIANTS[2]),
     cart: {taxes_included: true, duties_included: false},
@@ -243,6 +246,8 @@ export async function verify({root}) {
           const badge = root.querySelector('[data-plt-price-badge]');
           const unit = root.querySelector('[data-plt-unit-price]');
           const note = root.querySelector('[data-plt-price-tax-note]');
+          const free = root.querySelector('[data-plt-free-shipping]');
+          const freeIcon = free?.querySelector('svg');
           const visible = (el) => Boolean(el && box(el).width > 0 && box(el).height > 0 && style(el).visibility !== 'hidden');
           return {
             priceFont: style(price)?.fontFamily,
@@ -255,6 +260,18 @@ export async function verify({root}) {
             compareDecoration: style(compare)?.textDecorationLine,
             badge: badge ? {kind: badge.dataset.pltPriceBadge, visible: visible(badge), classes: badge.className} : null,
             unit: unit?.textContent.replace(/\s+/g, ' ').trim() ?? null,
+            free: free
+              ? {
+                  text: free.textContent.replace(/\s+/g, ' ').trim(),
+                  visible: visible(free),
+                  inPrice: Boolean(free.closest('[id^="price-"]')),
+                  fontSize: parseFloat(style(free).fontSize),
+                  color: style(free).color,
+                  background: style(free).backgroundColor,
+                  iconSize: Math.round(box(freeIcon).width),
+                  iconHidden: freeIcon?.getAttribute('aria-hidden'),
+                }
+              : null,
             noteFont: style(note)?.fontFamily,
             noteLink: note?.querySelector('a') ? {cls: note.querySelector('a').className, href: note.querySelector('a').getAttribute('href')} : null,
             installment: root.querySelector('form.installment')?.getAttribute('id'),
@@ -292,12 +309,29 @@ export async function verify({root}) {
       assert.equal(sale.installmentValue, '101');
       assert(sale.terms, 'Shopify payment terms kept in the installment form');
 
+      // Free shipping badge from $75, inside #price-<section> so product-info.js swaps it with the variant.
+      // Read under Dawn's 62.5% root (layout/theme.liquid), where a rem size would shrink.
+      await page.evaluate(() => (document.documentElement.style.fontSize = '62.5%'));
+      const freeShip = await read('#case-free-shipping');
+      assert(freeShip.free, `${width}: free shipping badge rendered from $75`);
+      assert.equal(freeShip.free.text, 'Free shipping');
+      assert(freeShip.free.visible, `${width}: free shipping badge visible`);
+      assert(freeShip.free.inPrice, 'free shipping badge inside #price-<section>');
+      assert(freeShip.free.fontSize >= 16, `${width}: free shipping badge at least 16px (${freeShip.free.fontSize})`);
+      assert(freeShip.free.iconSize >= 24, `${width}: truck icon at least 24px (${freeShip.free.iconSize})`);
+      assert.equal(freeShip.free.iconHidden, 'true');
+      assert.equal(freeShip.free.background, probe.primary, `${width}: badge on the DS primary`);
+      assert.notEqual(freeShip.free.color, probe.primary, `${width}: badge text is not primary on primary`);
+      assert.equal((await read('#case-free-shipping-sold-out')).free, null, 'no free shipping badge for a sold-out variant');
+      await page.evaluate(() => (document.documentElement.style.fontSize = ''));
+
       const regular = await read('#case-regular');
       assert.equal(regular.current, '$24.99');
       assert(regular.currentVisible);
       assert.equal(regular.compare, null);
       assert.equal(regular.badge, null);
       assert.equal(regular.unit, 'Unit price $12.50 / per 100ml');
+      assert.equal(regular.free, null, 'no free shipping badge under $75');
       assert.deepEqual(regular.labels, ['Regular price']);
 
       const soldOut = await read('#case-sold-out');

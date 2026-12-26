@@ -109,41 +109,6 @@
   margin-top: 1rem;
 }
 
-/* Collection grid only: “Free” badge (#38); markup uses plt-product-card__collection-free-badge */
-.plt-product-card__media-link {
-  position: relative;
-  display: block;
-}
-
-.plt-product-card__collection-free-badge {
-  position: absolute;
-  top: 0.5rem;
-  left: 0.5rem;
-  z-index: 1;
-  pointer-events: none;
-  border: 0;
-  background-color: hsl(346deg 89% 61%);
-  color: #fff;
-  font-size: 0.75rem;
-  line-height: 1.25;
-  padding: 0.2rem 0.45rem;
-  gap: 0.25rem;
-}
-
-@media screen and (min-width: 990px) {
-  .plt-product-card__collection-free-badge {
-    font-size: 0.875rem;
-    padding: 0.25rem 0.55rem;
-  }
-}
-
-@media screen and (min-width: 1280px) {
-  .plt-product-card__collection-free-badge {
-    font-size: 1rem;
-    padding: 0.3rem 0.65rem;
-  }
-}
-
 /* #27: 5-col widescreen (badge Free CSS en pila #38/#39). The card price and savings badge are the
  * DS product-card-price adapter since C30, so the #37 overrides of Dawn component-price.css are gone. */
 @media screen and (min-width: 1400px) {
