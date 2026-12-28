@@ -4,6 +4,7 @@
  * scripts/check-location-pages.mjs.
  */
 import assert from 'node:assert/strict';
+import {storeSettings} from '../lib/store-settings.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -11,8 +12,10 @@ import {fileURLToPath} from 'node:url';
 const theme = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
 export default async function build({engine}) {
+  const settings = storeSettings();
   const render = (host) =>
     engine.parseAndRender("{% render '_theme-hreflang', request: request, metaobject: metaobject %}", {
+      settings,
       request: {page_type: 'metaobject', host},
       metaobject: {system: {type: 'location_page', handle: 'whitehorse'}},
     });

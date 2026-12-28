@@ -3,10 +3,13 @@
  * so the alternates must not repeat (or leave an empty slot for) the blog segment.
  */
 import assert from 'node:assert/strict';
+import {storeSettings} from '../lib/store-settings.mjs';
 
 export default async function build({engine}) {
+  const settings = storeSettings();
   const render = async (article) => {
     const html = await engine.parseAndRender("{% render '_theme-hreflang', request: request, article: article %}", {
+      settings,
       request: {page_type: 'article', host: 'playlovetoys.ca'},
       article,
     });

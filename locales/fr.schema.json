@@ -173,13 +173,9 @@
         "enabled": {
           "label": "Activer les balises hreflang personnalisées"
         },
-        "append_path": {
-          "label": "Ajouter le chemin de la page actuelle à chaque URL de base",
-          "info": "Utilise request.path pour que les URL de produits et collections restent alignées entre les locales (par exemple /products/handle)."
-        },
         "alternates": {
           "label": "Locales alternatives",
-          "info": "Une entrée par ligne : code hreflang, barre verticale, URL de base. Les lignes commençant par # sont ignorées.",
+          "info": "Une ligne par locale : code hreflang, barre verticale, URL de base (par exemple en-CA|https://example.ca). Les codes de même région (CA dans en-CA) forment un marché, servi par le domaine de sa première URL. Une ligne x-default fixe la valeur par défaut. Les alternatives sortent dans l'ordre des lignes. Les lignes commençant par # sont ignorées.",
           "placeholder": "x-default|https://example.com\nen-CA|https://example.ca"
         },
         "duplicates": {
