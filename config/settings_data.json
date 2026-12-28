@@ -12,6 +12,8 @@
     "logo": "shopify://shop_images/PlayLoveToys-Logo.svg",
     "logo_width": 130,
     "favicon": "shopify://shop_images/favicon-playlovetoys-32x32.png",
+    "hreflang_enabled": true,
+    "hreflang_alternates": "x-default|https://playlovetoys.com\nen-US|https://playlovetoys.com\nes-US|https://playlovetoys.com/es\nen-CA|https://playlovetoys.ca\nfr-CA|https://playlovetoys.ca/fr",
     "plt_color_info": "#0c7489",
     "plt_color_info_content": "#ffffff",
     "plt_color_success": "#48c78e",

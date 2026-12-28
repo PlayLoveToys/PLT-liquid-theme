@@ -3,12 +3,15 @@
  * links), so a page only declares itself, and only when the entry locale matches the served locale.
  */
 import assert from 'node:assert/strict';
+import {storeSettings} from '../lib/store-settings.mjs';
 
 export default async function build({engine}) {
+  const settings = storeSettings();
   const render = async (entryLocale, storeLocale) => {
     const html = await engine.parseAndRender(
       "{% render '_theme-hreflang', request: request, metaobject: metaobject, canonical_url: canonical_url %}",
       {
+        settings,
         request: {page_type: 'metaobject', host: 'example.test', locale: {iso_code: storeLocale}},
         canonical_url: 'https://example.test/pages/glossary/term',
         metaobject: {

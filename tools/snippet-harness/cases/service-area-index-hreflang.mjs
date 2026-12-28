@@ -5,12 +5,14 @@
  * pages keep the five alternates.
  */
 import assert from 'node:assert/strict';
+import {storeSettings} from '../lib/store-settings.mjs';
 
 export default async function build({engine}) {
+  const settings = storeSettings();
   const render = async (handle, suffix, host) => {
     const html = await engine.parseAndRender(
       "{% render '_theme-hreflang', request: request, page: page, template: template %}",
-      {request: {page_type: 'page', host}, page: {handle}, template: {suffix}},
+      {settings, request: {page_type: 'page', host}, page: {handle}, template: {suffix}},
     );
     return {
       alternates: Object.fromEntries(
