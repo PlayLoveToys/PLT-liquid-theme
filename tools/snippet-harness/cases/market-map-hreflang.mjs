@@ -62,9 +62,12 @@ export default async function build({engine}) {
   const byHost = await render({request: {page_type: 'product', host: 'shop.example.de'}, product: {handle: 'mug'}});
   assert.deepEqual(byHost.alternates.map(([code]) => code), ['x-default', 'de-DE', 'fr-DE']);
 
-  // A page scoped to a market the map does not have (the CA service-area index): nothing.
+  // A page scoped to a market the map does not have: nothing.
   assert.deepEqual(
-    await render({request: {page_type: 'page', host: 'shop.example'}, page: {handle: 'our-locations'}, template: {suffix: 'our-locations'}}),
+    await render(
+      {request: {page_type: 'page', host: 'shop.example'}, page: {handle: 'our-locations'}, template: {suffix: 'our-locations'}},
+      {hreflang_enabled: true, hreflang_alternates: MAP, hreflang_market_templates: 'page.our-locations|CA'},
+    ),
     {alternates: [], noindex: false},
   );
 
