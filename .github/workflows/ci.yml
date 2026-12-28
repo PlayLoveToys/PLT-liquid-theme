@@ -78,6 +78,9 @@ jobs:
       - name: check:theme-schemas
         run: npm run check:theme-schemas -- --self-test && npm run check:theme-schemas
 
+      - name: check:template-settings (range/number values in JSON templates)
+        run: npm run check:template-settings -- --self-test && npm run check:template-settings
+
       - name: check:tailwind-arbitrary
         run: npm run check:tailwind-arbitrary
 
