@@ -6,7 +6,8 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
     "a_matrix_KPxFQ3": {
       "type": "a-matrix",
@@ -765,6 +766,35 @@
         "padding-block-start": 0,
         "padding-block-end": 0
       }
+    },
+    "1798581862f57d2620": {
+      "type": "apps",
+      "blocks": {
+        "instafeed_app_block_R9twHK": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "https://instagram.com/playlovetoys/",
+            "title_color": "#F1DBEC",
+            "title_size_v2": 36,
+            "alignment": "left",
+            "instafeed_margin_top": 12,
+            "instafeed_margin_bottom": 12,
+            "instafeed_margin_sides": 12,
+            "show_instagram_link": true,
+            "link_alignment": "right",
+            "link_color": "#FFFFFF",
+            "background_color": "#2E2D2D",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_R9twHK"
+      ],
+      "settings": {
+        "include_margins": true
+      }
     }
   },
   "order": [
@@ -780,6 +810,7 @@
     "b_section_Yz9JwQ",
     "featured_collection_AHDTiU",
     "custom_section_KxjEwk",
-    "1779418052259f7105"
+    "1779418052259f7105",
+    "1798581862f57d2620"
   ]
 }
