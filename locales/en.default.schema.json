@@ -379,6 +379,10 @@
         "show_cart_note": {
           "label": "Cart note"
         },
+        "free_shipping_threshold": {
+          "label": "Free shipping threshold",
+          "info": "Order amount, in the currency the customer sees, from which shipping is free. Shows the free shipping note on product cards and product pages, and replaces [free_shipping_threshold] in text. Leave empty to hide the note."
+        },
         "cart_drawer": {
           "header": "Cart drawer",
           "collection": {

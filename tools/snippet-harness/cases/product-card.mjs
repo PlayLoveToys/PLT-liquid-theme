@@ -177,7 +177,7 @@ export default async ({engine}) => {
   assert.doesNotMatch(source, /render 'price'/);
   assert.doesNotMatch(source, /component-rating\.css|component-price\.css/);
 
-  const data = {settings: {currency_code_enabled: false}, section: {id: 'harness-product-card'}, ...FIXTURES};
+  const data = {settings: {currency_code_enabled: false, free_shipping_threshold: 75}, section: {id: 'harness-product-card'}, ...FIXTURES};
   const render = async (template) => {
     const html = await engine.parseAndRender(template, data);
     assert.doesNotMatch(html, DAWN_PRICE_HOOKS, `Dawn price/rating hook in: ${template}`);

@@ -135,6 +135,7 @@ engine.registerFilter('t', (key, ...rest) =>
   translate(key, Object.fromEntries(rest.filter(Array.isArray))),
 );
 engine.registerFilter('money_without_currency', (cents) => (Number(cents) / 100).toFixed(2));
+engine.registerFilter('money_without_trailing_zeros', (cents) => '$' + (Number(cents) / 100).toFixed(2).replace(/\.00$/, ''));
 engine.registerFilter('asset_url', (file) => `../../../assets/${file}`);
 
 const hexToRgb = (hex) => {

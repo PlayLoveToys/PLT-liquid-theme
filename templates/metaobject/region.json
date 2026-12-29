@@ -727,7 +727,7 @@
           "name": "FAQ item 4",
           "settings": {
             "question": "Are there shipping fees or free shipping options in {{ metaobject.province.value }}?",
-            "answer": "<p>Shipping fees depend on the order total—delivery is free for orders over $75 CAD. Otherwise, a flat fee of $9.99 is applied. Current shipping options are displayed clearly at checkout before payment.</p>",
+            "answer": "<p>Shipping fees depend on the order total—delivery is free for orders over [free_shipping_threshold] CAD. Otherwise, a flat fee of $9.99 is applied. Current shipping options are displayed clearly at checkout before payment.</p>",
             "link_url": "shopify://policies/shipping-policy",
             "link_label": "Check Our Shipping Policy"
           }

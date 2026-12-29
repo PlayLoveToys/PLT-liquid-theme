@@ -28,7 +28,7 @@
           </h3>
 
           <div class="rte mt-2">
-            {{ block.settings.answer }}
+            {% render 'store-text', text: block.settings.answer %}
 
             {% if block.settings.link_url != blank and block.settings.link_label != blank %}
               <p class="mt-2">
