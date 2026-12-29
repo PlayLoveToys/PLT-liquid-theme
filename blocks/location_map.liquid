@@ -3,7 +3,10 @@
   the copy (h2 theme-headline-lg, h3 theme-headline-sm subtitle), plt-prose for
   the rich text and d-btn d-btn-primary for the CTA; the Google Maps embed keeps
   its url_encode query inside a theme-bordered wrapper. The JSON-LD Service
-  schema (areaServed) is unchanged and emits plain, non-encoded names.
+  schema (areaServed) emits plain, non-encoded names. Provider, currency and
+  country come from the shop, the cart and the market; the store's own texts
+  (name, description, service type, audience) and logo are block settings, with
+  [area] replaced by the city or province.
 
   Schema trimmed to content and map fields (C62); the presentation-only settings
   (fonts, sizes, colors, paddings, radii, shadows, widths, directions) were
@@ -45,7 +48,7 @@
       <iframe
         class="w-full border-0"
         src="https://www.google.com/maps/embed/v1/place?q={%if city != blank and city != 'None' %}{{ city | url_encode }}+{% endif %}{{ province | url_encode }}+{{ country | url_encode }}&zoom={{ map_zoom }}&key={{ map_api_key }}"
-        alt="{{ city | url_encode }}-{{ province | url_encode }}-{{ country | url_encode }}-Service-Area-PlayLoveToys"
+        alt="{{ city | url_encode }}-{{ province | url_encode }}-{{ country | url_encode }}-Service-Area-{{ shop.name | url_encode }}"
         title="{{ block.settings.title | default: province | escape }} map"
         height="{{ map_height }}"
         loading="lazy"
@@ -57,6 +60,8 @@
 
 {% if schema_area_served %}
   {% assign area_served_type_city = false %}
+  {% assign schema_country_name = country | default: localization.country.name %}
+  {% assign schema_country_code = block.settings.country_code | default: localization.country.iso_code %}
   {% if metaobject.system.type == 'location_page' %}
     {% assign province = metaobject.province %}
     {% assign province_code = metaobjects.region[province].province_code %}
@@ -71,28 +76,39 @@
 
   {% else %}
     {% assign area_name = province %}
-    {% assign area_name_full = province | append: ', ' | append: 'Canada' %}
+    {% assign area_name_full = province | append: ', ' | append: schema_country_name %}
     {% assign province_code = metaobject.province_code %}
   {% endif %}
+
+  {% comment %} Store texts come from the block settings; [area] is replaced with the area name. {% endcomment %}
+  {% if block.settings.schema_name != blank %}
+    {% assign schema_name = block.settings.schema_name | replace: '[area]', area_name_full %}
+  {% else %}
+    {% assign schema_name = shop.name | append: ' in ' | append: area_name_full %}
+  {% endif %}
+  {% assign schema_description = block.settings.schema_description | replace: '[area]', area_name_full %}
+  {% assign schema_channel_description = block.settings.schema_channel_description | replace: '[area]', area_name_full %}
+  {% assign schema_logo = block.settings.schema_logo | default: settings.logo %}
+  {% assign schema_currency = cart.currency.iso_code | default: shop.currency %}
 
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      "name": {{ "Online Retail of Couples' Sex Toys and Wellness Products in " | append: area_name_full | json }},
-      "description": {{ "PlayLoveToys is a safe, inclusive, and empowering Canadian online source for high-quality, ethically sourced sex toys and sexual wellness information, serving couples across " | append: area_name_full | append: "." | json }},
+      "name": {{ schema_name | json }},
+      {% if schema_description != blank %}"description": {{ schema_description | json }},{% endif %}
       "provider": {
         "@type": "Organization",
-        "name": "PlayLoveToys",
-        "url": "{{ request.origin }}",
-        "logo": "https://cdn.shopify.com/s/files/1/0603/8198/6891/files/logo_transparent_background_square_768x768_65346903-4d6a-4994-b915-c43edcc06000.png"
+        "name": {{ shop.name | json }},
+        "url": "{{ request.origin }}"
+        {% if schema_logo != blank %}, "logo": {{ schema_logo | image_url: width: 768 | prepend: 'https:' | json }}{% endif %}
       },
       "areaServed": {
         "@type": {% if area_served_type_city %}"City"{% else %}"AdministrativeArea"{% endif %},
           "name": {{ area_name | json }},
           "address": {
             "@type": "PostalAddress",
-            "addressCountry": "CA",
+            {% if schema_country_code != blank %}"addressCountry": {{ schema_country_code | json }},{% endif %}
             "addressRegion": {{ province_code | json }}
             {% if area_served_type_city %}, "addressLocality": {{ area_name | json }}{% endif %}
           }
@@ -111,26 +127,27 @@
         "opens": "00:00",
         "closes": "23:59"
       },
-
-      "serviceType": "E-commerce for Adult Wellness Products",
+      {% if block.settings.schema_service_type != blank %}"serviceType": {{ block.settings.schema_service_type | json }},{% endif %}
       "availableChannel": {
         "@type": "ServiceChannel",
-        "serviceUrl": "{{ request.origin }}{{ request.path }}",
-        "description": {{ "Online store accessible 24/7 with discreet shipping to all of " | append: area_name_full | append: "." | json }}
+        "serviceUrl": "{{ request.origin }}{{ request.path }}"
+        {% if schema_channel_description != blank %}, "description": {{ schema_channel_description | json }}{% endif %}
       },
       "audience": {
         "@type": "Audience",
-        "audienceType": "Couples aged 25-55",
+        {% if block.settings.schema_audience != blank %}"audienceType": {{ block.settings.schema_audience | json }},{% endif %}
         "geographicArea": {
           "@type": {% if area_served_type_city %}"City"{% else %}"AdministrativeArea"{% endif %},
           "name": {{ area_name_full | json }}
         }
       },
+      {% if schema_currency != blank %}
       "offers": {
         "@type": "Offer",
         "businessFunction": "http://purl.org/goodrelations/v1#Sell",
-        "priceCurrency": "CAD"
+        "priceCurrency": {{ schema_currency | json }}
       },
+      {% endif %}
       "termsOfService": "{{ request.origin }}/policies/terms-of-service"
     }
   </script>
@@ -212,8 +229,7 @@
     {
       "type": "text",
       "id": "Country",
-      "label": "Country",
-      "default": "Canada"
+      "label": "Country"
     },
     {
       "type": "text",
@@ -229,6 +245,46 @@
       "id": "schema_area_served",
       "label": "Emit JSON-LD Service schema with areaServed",
       "default": true
+    },
+    {
+      "type": "text",
+      "id": "country_code",
+      "label": "Country code for the schema",
+      "info": "Two-letter code, e.g. CA. Empty uses the country of the visitor's market."
+    },
+    {
+      "type": "text",
+      "id": "schema_name",
+      "label": "Service name",
+      "info": "[area] is replaced with the city or province. Empty uses the shop name and the area."
+    },
+    {
+      "type": "textarea",
+      "id": "schema_description",
+      "label": "Service description",
+      "info": "[area] is replaced with the city or province. Empty leaves it out."
+    },
+    {
+      "type": "text",
+      "id": "schema_service_type",
+      "label": "Service type"
+    },
+    {
+      "type": "text",
+      "id": "schema_channel_description",
+      "label": "Online channel description",
+      "info": "[area] is replaced with the city or province."
+    },
+    {
+      "type": "text",
+      "id": "schema_audience",
+      "label": "Audience"
+    },
+    {
+      "type": "image_picker",
+      "id": "schema_logo",
+      "label": "Provider logo",
+      "info": "Empty uses the theme logo."
     }
   ],
   "presets": [

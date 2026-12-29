@@ -857,7 +857,14 @@
             "Province": "{{ closest.metaobject.region.province.value }}",
             "Country": "Canada",
             "GoogleMapsAPIKey": "{{ metaobjects.api_tokens[\"google-static-map-api\"].token.value }}",
-            "schema_area_served": true
+            "schema_area_served": true,
+            "country_code": "CA",
+            "schema_name": "Online Retail of Couples' Sex Toys and Wellness Products in [area]",
+            "schema_description": "PlayLoveToys is a safe, inclusive, and empowering Canadian online source for high-quality, ethically sourced sex toys and sexual wellness information, serving couples across [area].",
+            "schema_service_type": "E-commerce for Adult Wellness Products",
+            "schema_channel_description": "Online store accessible 24/7 with discreet shipping to all of [area].",
+            "schema_audience": "Couples aged 25-55",
+            "schema_logo": "shopify://shop_images/logo_transparent_background_square_768x768_65346903-4d6a-4994-b915-c43edcc06000.png"
           },
           "blocks": {}
         },
