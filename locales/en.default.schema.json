@@ -46,6 +46,10 @@
           "info": "For metaobjects with one entry per language. One line per type: template, pipe, path, then pipe and code=handle prefix for each language. For example metaobject.local_page|pages/location|en-US=en-us-|es-US=es-us-. The entries with the same name after the prefix become each other's alternates.",
           "placeholder": "metaobject.city|pages/city|en-US=en-|es-US=es-"
         },
+        "glossary_path": {
+          "label": "Glossary path",
+          "info": "Path that glossary_term metaobject pages are served under, as set in the metaobject definition. Used for the glossary canonical, its redirects and the glossary index links."
+        },
         "duplicates": {
           "info": "Shopify may also output hreflang tags via Markets. Review page source to avoid duplicate or conflicting tags."
         }

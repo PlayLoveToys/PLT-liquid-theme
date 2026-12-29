@@ -1667,6 +1667,13 @@
         "placeholder": "t:settings_schema.hreflang.settings.language_pairs.placeholder"
       },
       {
+        "type": "text",
+        "id": "glossary_path",
+        "label": "t:settings_schema.hreflang.settings.glossary_path.label",
+        "info": "t:settings_schema.hreflang.settings.glossary_path.info",
+        "default": "pages/glossary"
+      },
+      {
         "type": "paragraph",
         "content": "t:settings_schema.hreflang.settings.duplicates.info"
       }
