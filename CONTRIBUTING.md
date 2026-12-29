@@ -35,6 +35,7 @@ From the repo root after `npm ci`:
 | `npm run check:theme-css` | OK |
 | `npm run check:tailwind-arbitrary` | OK (`--self-test` for fixtures) |
 | `npm run check:theme-schemas` | OK |
+| `npm run check:template-settings` | OK (range/number values in `templates/` and `sections/*.json` are numbers, inside min..max and on their step; `--self-test` for fixtures) |
 | `npm run test:templates:ci` | 42/42, no allowlisted failures |
 | `npm run test:harness` | All cases pass |
 | `npm run check:no-legacy` | OK (`--self-test` available) |

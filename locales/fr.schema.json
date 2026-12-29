@@ -173,14 +173,20 @@
         "enabled": {
           "label": "Activer les balises hreflang personnalisées"
         },
-        "append_path": {
-          "label": "Ajouter le chemin de la page actuelle à chaque URL de base",
-          "info": "Utilise request.path pour que les URL de produits et collections restent alignées entre les locales (par exemple /products/handle)."
-        },
         "alternates": {
           "label": "Locales alternatives",
-          "info": "Une entrée par ligne : code hreflang, barre verticale, URL de base. Les lignes commençant par # sont ignorées.",
+          "info": "Une ligne par locale : code hreflang, barre verticale, URL de base (par exemple en-CA|https://example.ca). Les codes de même région (CA dans en-CA) forment un marché, servi par le domaine de sa première URL. Une ligne x-default fixe la valeur par défaut. Les alternatives sortent dans l'ordre des lignes. Les lignes commençant par # sont ignorées.",
           "placeholder": "x-default|https://example.com\nen-CA|https://example.ca"
+        },
+        "market_templates": {
+          "label": "Modèles d'un seul marché",
+          "info": "Une ligne par modèle : modèle, barre verticale, marché (la région d'un code de locale, comme CA) et, pour un métaobjet, barre verticale et le chemin où ses entrées sont servies. Par exemple page.our-locations|CA ou metaobject.location_page|CA|pages/canada-location. Ces pages ne listent que les locales de ce marché et sont noindex sur les domaines des autres marchés.",
+          "placeholder": "page.our-locations|CA\nmetaobject.city|CA|pages/city"
+        },
+        "language_pairs": {
+          "label": "Paires de langues",
+          "info": "Pour les métaobjets avec une entrée par langue. Une ligne par type : modèle, barre verticale, chemin, puis barre verticale et code=préfixe de handle pour chaque langue. Par exemple metaobject.local_page|pages/location|en-US=en-us-|es-US=es-us-. Les entrées de même nom après le préfixe deviennent des alternatives entre elles.",
+          "placeholder": "metaobject.city|pages/city|en-US=en-|es-US=es-"
         },
         "duplicates": {
           "info": "Shopify peut également générer des balises hreflang via Markets. Vérifiez le code source de la page pour éviter les balises en double ou conflictuelles."

@@ -5,12 +5,15 @@
  * language's prefix on playlovetoys.com.
  */
 import assert from 'node:assert/strict';
+import {storeSettings} from '../lib/store-settings.mjs';
 
 const EN = 'https://playlovetoys.com/pages/location/en-us-new-york-new-york';
 const ES = 'https://playlovetoys.com/es/pages/location/es-us-new-york-new-york';
 
 export default async function build({engine}) {
+  const settings = storeSettings();
   const context = (handle, storeLocale, host = 'playlovetoys.com', entries = null) => ({
+    settings,
     request: {page_type: 'metaobject', host, locale: {iso_code: storeLocale}},
     metaobject: {system: {type: 'local_page', handle}},
     metaobjects: {
