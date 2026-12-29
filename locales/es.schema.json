@@ -304,6 +304,10 @@
         "show_cart_note": {
           "label": "Nota del carrito"
         },
+        "free_shipping_threshold": {
+          "label": "Umbral de envío gratis",
+          "info": "Monto del pedido, en la moneda que ve el cliente, desde el que el envío es gratis. Muestra el aviso de envío gratis en tarjetas y fichas de producto y reemplaza [free_shipping_threshold] en los textos. Déjalo vacío para ocultar el aviso."
+        },
         "cart_drawer": {
           "header": "Carrito lateral",
           "collection": {

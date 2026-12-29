@@ -213,7 +213,7 @@
       {% endif %}
 
       {% if block.settings.description != blank %}
-        <div class="flexible-content__description-{{ ai_gen_id }}">{{ block.settings.description }}</div>
+        <div class="flexible-content__description-{{ ai_gen_id }}">{% render 'store-text', text: block.settings.description %}</div>
       {% endif %}
       <div class="flexible-content__buttons-{{ ai_gen_id }}">
         {% if block.settings.primary_button_text != blank and block.settings.primary_button_link != blank %}

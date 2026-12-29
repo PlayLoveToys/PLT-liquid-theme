@@ -20,7 +20,7 @@
             "title_tag": "h1",
             "subtitle": "{{ closest.metaobject.location_page.header2.value }}",
             "subtitle_tag": "h2",
-            "description": "<p><strong>Discreet delivery to {{ closest.metaobject.location_page.city.value }} in 2–7 business days</strong> · Free shipping on orders over $75 CAD · Plain, unmarked box</p>",
+            "description": "<p><strong>Discreet delivery to {{ closest.metaobject.location_page.city.value }} in 2–7 business days</strong> · Free shipping on orders over [free_shipping_threshold] CAD · Plain, unmarked box</p>",
             "image_position": "right",
             "primary_button_text": "Shop best sellers",
             "primary_button_link": "shopify://collections/best-sex-toys",

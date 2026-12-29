@@ -1,9 +1,10 @@
 {% doc %}
   Free shipping note: truck icon + translated "Free shipping", shown when the price reaches the free
-  shipping threshold ($75, the same rule the collection cards used since #38). One snippet so the product
-  card line and the product page badge share the threshold, the text and the icon.
+  shipping threshold (theme setting "Free shipping threshold", settings.free_shipping_threshold, in the
+  currency the customer sees). One snippet so the product card line and the product page badge share the
+  threshold, the text and the icon.
 
-  Renders nothing below the threshold. Styles: `.plt-free-shipping-note` in styles/global.css (px through
+  Renders nothing below the threshold, or when the setting is empty. Styles: `.plt-free-shipping-note` in styles/global.css (px through
   ds-rem-to-px, so the size does not shrink on Dawn's 62.5% root).
 
   @param {number} price - Price in cents (card: product price; product page: selected variant price)
@@ -13,10 +14,10 @@
   {% render 'free-shipping-note', price: product.selected_or_first_available_variant.price, variant: 'detail' %}
 {% enddoc %}
 {%- liquid
-  assign free_shipping_threshold = 7500
+  assign free_shipping_threshold = settings.free_shipping_threshold | times: 100
   assign note_variant = variant | default: 'card'
 -%}
-{%- if price >= free_shipping_threshold -%}
+{%- if settings.free_shipping_threshold != blank and free_shipping_threshold > 0 and price >= free_shipping_threshold -%}
   <p class="plt-free-shipping-note plt-free-shipping-note--{{ note_variant }}" data-plt-free-shipping>
     <svg
       class="plt-free-shipping-note__icon"
