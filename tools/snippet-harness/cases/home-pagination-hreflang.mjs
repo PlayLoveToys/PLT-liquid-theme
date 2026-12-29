@@ -4,12 +4,14 @@
  * and page 2+ alternates carry the same "?page=N" as the page's own canonical.
  */
 import assert from 'node:assert/strict';
+import {storeSettings} from '../lib/store-settings.mjs';
 
 export default async function build({engine}) {
+  const settings = storeSettings();
   const render = async (vars) => {
     const html = await engine.parseAndRender(
       "{% render '_theme-hreflang', request: request, collection: collection, current_page: current_page %}",
-      vars,
+      {...vars, settings},
     );
     return Object.fromEntries(
       [...html.matchAll(/hreflang="([^"]*)"\s+href="([^"]*)"/g)].map((match) => [match[1], match[2]]),

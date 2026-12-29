@@ -1646,19 +1646,25 @@
         "default": false
       },
       {
-        "type": "checkbox",
-        "id": "hreflang_append_path",
-        "label": "t:settings_schema.hreflang.settings.append_path.label",
-        "info": "t:settings_schema.hreflang.settings.append_path.info",
-        "default": true
-      },
-      {
         "type": "textarea",
         "id": "hreflang_alternates",
         "label": "t:settings_schema.hreflang.settings.alternates.label",
         "info": "t:settings_schema.hreflang.settings.alternates.info",
-        "placeholder": "t:settings_schema.hreflang.settings.alternates.placeholder",
-        "default": "x-default|https://playlovetoys.com\nen-CA|https://playlovetoys.ca\nfr-CA|https://playlovetoys.ca/fr\nen-US|https://playlovetoys.com\nes-US|https://playlovetoys.com/es"
+        "placeholder": "t:settings_schema.hreflang.settings.alternates.placeholder"
+      },
+      {
+        "type": "textarea",
+        "id": "hreflang_market_templates",
+        "label": "t:settings_schema.hreflang.settings.market_templates.label",
+        "info": "t:settings_schema.hreflang.settings.market_templates.info",
+        "placeholder": "t:settings_schema.hreflang.settings.market_templates.placeholder"
+      },
+      {
+        "type": "textarea",
+        "id": "hreflang_language_pairs",
+        "label": "t:settings_schema.hreflang.settings.language_pairs.label",
+        "info": "t:settings_schema.hreflang.settings.language_pairs.info",
+        "placeholder": "t:settings_schema.hreflang.settings.language_pairs.placeholder"
       },
       {
         "type": "paragraph",

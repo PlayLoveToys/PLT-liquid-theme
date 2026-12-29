@@ -5,11 +5,14 @@
  * (request.host) is emitted; an unknown host (theme preview) keeps both.
  */
 import assert from 'node:assert/strict';
+import {storeSettings} from '../lib/store-settings.mjs';
 
 export default async function build({engine}) {
+  const settings = storeSettings();
   const render = async (markets, host = 'playlovetoys.ca') => {
     const metafields = markets === undefined ? {} : {plt: {markets: {value: markets}}};
     const html = await engine.parseAndRender("{% render '_theme-hreflang', request: request, product: product %}", {
+      settings,
       request: {page_type: 'product', host},
       product: {handle: 'kiiroo-lumen', metafields},
     });
