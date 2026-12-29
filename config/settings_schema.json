@@ -1653,6 +1653,20 @@
         "placeholder": "t:settings_schema.hreflang.settings.alternates.placeholder"
       },
       {
+        "type": "textarea",
+        "id": "hreflang_market_templates",
+        "label": "t:settings_schema.hreflang.settings.market_templates.label",
+        "info": "t:settings_schema.hreflang.settings.market_templates.info",
+        "placeholder": "t:settings_schema.hreflang.settings.market_templates.placeholder"
+      },
+      {
+        "type": "textarea",
+        "id": "hreflang_language_pairs",
+        "label": "t:settings_schema.hreflang.settings.language_pairs.label",
+        "info": "t:settings_schema.hreflang.settings.language_pairs.info",
+        "placeholder": "t:settings_schema.hreflang.settings.language_pairs.placeholder"
+      },
+      {
         "type": "paragraph",
         "content": "t:settings_schema.hreflang.settings.duplicates.info"
       }
