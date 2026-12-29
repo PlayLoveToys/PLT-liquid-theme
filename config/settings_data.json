@@ -139,6 +139,8 @@
     "show_cart_note": false,
     "cart_drawer_collection": "lubricant",
     "storefront_public_access_token": "3e26b62b29d0391ee6599156c04e33fb",
+    "sentry_enabled": true,
+    "sentry_public_key": "6842ab6f8947af0ea944c9acee9cf1e2",
     "sections": {
       "main-password-header": {
         "type": "main-password-header",
