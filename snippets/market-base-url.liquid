@@ -1,0 +1,56 @@
+{%- comment -%}
+  Prints the base URL that the store's market map (theme setting "Alternate locales",
+  settings.hreflang_alternates) gives a locale, with no trailing slash, for example
+  "https://example.com/es". A locale with a region ("en-CA") matches that code; a locale
+  that has none, or whose code the map lacks ("en", "es-MX"), matches the codes of its
+  language: the one served by `host` first, else the only one. Prints nothing when no
+  code fits or the map is empty.
+  Accepts: locale (string), host (string, usually request.host)
+{%- endcomment -%}
+{%- liquid
+  assign mb_locale = locale | strip | downcase | replace: '_', '-'
+  assign mb_lang = mb_locale | split: '-' | first
+  assign mb_exact = ''
+  assign mb_on_host = ''
+  assign mb_single = ''
+  assign mb_count = 0
+  assign mb_lines = settings.hreflang_alternates | newline_to_br | split: '<br />'
+  for mb_raw in mb_lines
+    assign mb_line = mb_raw | strip
+    assign mb_first = mb_line | slice: 0
+    if mb_line == blank or mb_first == '#'
+      continue
+    endif
+    assign mb_parts = mb_line | split: '|'
+    assign mb_code = mb_parts[0] | strip | downcase
+    assign mb_base = mb_parts[1] | strip
+    assign mb_last = mb_base | slice: -1
+    if mb_last == '/'
+      assign mb_base = mb_base | remove_last: '/'
+    endif
+    if mb_code == blank or mb_code == 'x-default' or mb_base == blank
+      continue
+    endif
+    if mb_code == mb_locale
+      assign mb_exact = mb_base
+    endif
+    assign mb_code_lang = mb_code | split: '-' | first
+    if mb_code_lang == mb_lang
+      assign mb_count = mb_count | plus: 1
+      assign mb_single = mb_base
+      assign mb_host = mb_base | remove_first: 'https://' | remove_first: 'http://' | split: '/' | first
+      if mb_on_host == blank and host != blank and mb_host == host
+        assign mb_on_host = mb_base
+      endif
+    endif
+  endfor
+  if mb_locale == blank
+    echo ''
+  elsif mb_exact != blank
+    echo mb_exact
+  elsif mb_on_host != blank
+    echo mb_on_host
+  elsif mb_count == 1
+    echo mb_single
+  endif
+-%}
