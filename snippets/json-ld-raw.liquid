@@ -1,0 +1,47 @@
+{% doc %}
+  Prints a JSON-LD script from a metafield (or text) that already holds a whole JSON-LD
+  document, such as an FAQPage pasted by an editor. It prints only when the value is a JSON
+  object or array: it must start with { or [ and end with the matching } or ]. Anything else
+  (a paste that lost its braces, a URL, a handle, a JSON string) is left out, because Google
+  reports it as "Unparsable structured data" and drops every rich result on the page.
+  A json-type metafield is serialized with | json, so a JSON string stored in one is also
+  left out. Text values are not fully parsed; this check only catches the common breaks.
+
+  @param {object} value - Metafield, or a string holding JSON-LD
+  @param {string} [label] - Optional HTML comment printed before the script
+
+  @example
+  {% render 'json-ld-raw', value: collection.metafields.custom.faqs, label: 'FAQ' %}
+{% enddoc %}
+
+{%- liquid
+  assign json_ld = ''
+  if value.type == 'json'
+    assign json_ld = value.value | json
+  elsif value.type
+    assign json_ld = value.value | append: ''
+  else
+    assign json_ld = value | append: ''
+  endif
+  assign json_ld = json_ld | strip
+  assign json_ld_first = json_ld | slice: 0
+  assign json_ld_last = json_ld | slice: -1
+  assign json_ld_ok = false
+  if json_ld_first == '{' and json_ld_last == '}'
+    assign json_ld_ok = true
+  elsif json_ld_first == '[' and json_ld_last == ']'
+    assign json_ld_ok = true
+  endif
+  assign json_ld_lower = json_ld | downcase
+  if json_ld_lower contains '</script'
+    assign json_ld_ok = false
+  endif
+-%}
+{%- if json_ld_ok -%}
+  {%- if label != blank %}
+  <!-- {{ label | escape }} -->
+  {%- endif %}
+  <script type="application/ld+json">
+    {{ json_ld }}
+  </script>
+{%- endif -%}
