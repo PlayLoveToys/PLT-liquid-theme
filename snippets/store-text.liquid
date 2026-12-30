@@ -1,0 +1,18 @@
+{%- comment -%}
+  Prints a merchant text with the store tokens filled in, so a template's copy can say the store's own
+  values instead of writing them out:
+    [free_shipping_threshold] -> the theme setting "Free shipping threshold" as money (for example "$75")
+  A token whose setting is empty is removed.
+  Accepts: text (string)
+{%- endcomment -%}
+{%- liquid
+  assign st_text = text
+  if st_text contains '[free_shipping_threshold]'
+    assign st_amount = ''
+    if settings.free_shipping_threshold != blank
+      assign st_amount = settings.free_shipping_threshold | times: 100 | money_without_trailing_zeros
+    endif
+    assign st_text = st_text | replace: '[free_shipping_threshold]', st_amount
+  endif
+  echo st_text
+-%}

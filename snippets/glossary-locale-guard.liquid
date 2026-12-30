@@ -1,7 +1,7 @@
 {%- comment -%}
   Glossary terms are independent entries per locale (no translation links).
   If a term whose `locale` differs from the storefront language is requested
-  (e.g. playlovetoys.ca/pages/glossary/muneca-sexual serves the Spanish entry),
+  (Shopify serves the Spanish entry under the English root too, for example),
   send the visitor to the term's own page in its language (glossary-home-url).
   meta-tags points the canonical there too, so search engines move the ranking
   to that page instead of dropping it. Without a known home, keep the old
@@ -21,7 +21,8 @@
         window.location.replace({{ glossary_home_url | json }});
       </script>
     {%- else -%}
-      {%- assign glossary_index_url = routes.root_url | append: '/pages/glossary/' | replace: '//', '/' -%}
+      {%- capture glossary_path -%}{%- render 'glossary-path' -%}{%- endcapture -%}
+      {%- assign glossary_index_url = routes.root_url | append: '/' | append: glossary_path | append: '/' | replace: '//', '/' -%}
       <meta name="robots" content="noindex, follow">
       <script>
         window.location.replace({{ glossary_index_url | json }});

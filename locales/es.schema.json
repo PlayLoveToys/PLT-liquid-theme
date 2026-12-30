@@ -173,14 +173,24 @@
         "enabled": {
           "label": "Activar etiquetas hreflang personalizadas"
         },
-        "append_path": {
-          "label": "Añadir la ruta de la página actual a cada URL base",
-          "info": "Usa request.path para que las URLs de productos y colecciones se mantengan alineadas entre locales (por ejemplo /products/handle)."
-        },
         "alternates": {
           "label": "Locales alternativos",
-          "info": "Una entrada por línea: código hreflang, barra vertical, URL base. Las líneas que empiezan con # se ignoran.",
+          "info": "Una línea por locale: código hreflang, barra vertical, URL base (por ejemplo en-CA|https://example.ca). Los códigos con la misma región (CA en en-CA) forman un mercado, servido por el dominio de su primera URL. Una línea x-default fija la predeterminada. Las alternativas salen en el orden de las líneas. Las líneas que empiezan con # se ignoran.",
           "placeholder": "x-default|https://example.com\nen-CA|https://example.ca"
+        },
+        "market_templates": {
+          "label": "Plantillas de un solo mercado",
+          "info": "Una línea por plantilla: plantilla, barra vertical, mercado (la región de un código de locale, como CA) y, para un metaobjeto, barra vertical y la ruta en la que se sirven sus entradas. Por ejemplo page.our-locations|CA o metaobject.location_page|CA|pages/canada-location. Esas páginas solo listan los locales de ese mercado y son noindex en los dominios de otros mercados.",
+          "placeholder": "page.our-locations|CA\nmetaobject.city|CA|pages/city"
+        },
+        "language_pairs": {
+          "label": "Pares de idioma",
+          "info": "Para metaobjetos con una entrada por idioma. Una línea por tipo: plantilla, barra vertical, ruta y luego barra vertical y código=prefijo de handle por idioma. Por ejemplo metaobject.local_page|pages/location|en-US=en-us-|es-US=es-us-. Las entradas con el mismo nombre después del prefijo son alternativas entre sí.",
+          "placeholder": "metaobject.city|pages/city|en-US=en-|es-US=es-"
+        },
+        "glossary_path": {
+          "label": "Ruta del glosario",
+          "info": "Ruta en la que se sirven las páginas del metaobjeto glossary_term, como está en la definición del metaobjeto. Se usa en el canonical del glosario, sus redirecciones y los enlaces del índice."
         },
         "duplicates": {
           "info": "Shopify también puede generar etiquetas hreflang mediante Markets. Revisa el código fuente de la página para evitar etiquetas duplicadas o conflictivas."
@@ -293,6 +303,10 @@
         },
         "show_cart_note": {
           "label": "Nota del carrito"
+        },
+        "free_shipping_threshold": {
+          "label": "Umbral de envío gratis",
+          "info": "Monto del pedido, en la moneda que ve el cliente, desde el que el envío es gratis. Muestra el aviso de envío gratis en tarjetas y fichas de producto y reemplaza [free_shipping_threshold] en los textos. Déjalo vacío para ocultar el aviso."
         },
         "cart_drawer": {
           "header": "Carrito lateral",

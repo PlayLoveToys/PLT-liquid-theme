@@ -31,14 +31,24 @@
         "enabled": {
           "label": "Enable custom hreflang tags"
         },
-        "append_path": {
-          "label": "Append current page path to each base URL",
-          "info": "Uses request.path so product and collection URLs stay aligned across locales (for example /products/handle)."
-        },
         "alternates": {
           "label": "Alternate locales",
-          "info": "One entry per line: hreflang code, pipe, base URL. Lines starting with # are ignored.",
+          "info": "One line per locale: hreflang code, pipe, base URL (for example en-CA|https://example.ca). Codes with the same region (CA in en-CA) form one market, served by the domain of its first URL. An x-default line sets the default. Alternates are printed in line order. Lines starting with # are ignored.",
           "placeholder": "x-default|https://example.com\nen-CA|https://example.ca"
+        },
+        "market_templates": {
+          "label": "One-market templates",
+          "info": "One line per template: template, pipe, market (the region of a locale code, such as CA), and for a metaobject, pipe and the path its entries are served under. For example page.our-locations|CA or metaobject.location_page|CA|pages/canada-location. Those pages only list that market's locales and are noindex on other markets' domains.",
+          "placeholder": "page.our-locations|CA\nmetaobject.city|CA|pages/city"
+        },
+        "language_pairs": {
+          "label": "Language pairs",
+          "info": "For metaobjects with one entry per language. One line per type: template, pipe, path, then pipe and code=handle prefix for each language. For example metaobject.local_page|pages/location|en-US=en-us-|es-US=es-us-. The entries with the same name after the prefix become each other's alternates.",
+          "placeholder": "metaobject.city|pages/city|en-US=en-|es-US=es-"
+        },
+        "glossary_path": {
+          "label": "Glossary path",
+          "info": "Path that glossary_term metaobject pages are served under, as set in the metaobject definition. Used for the glossary canonical, its redirects and the glossary index links."
         },
         "duplicates": {
           "info": "Shopify may also output hreflang tags via Markets. Review page source to avoid duplicate or conflicting tags."
@@ -368,6 +378,10 @@
         },
         "show_cart_note": {
           "label": "Cart note"
+        },
+        "free_shipping_threshold": {
+          "label": "Free shipping threshold",
+          "info": "Order amount, in the currency the customer sees, from which shipping is free. Shows the free shipping note on product cards and product pages, and replaces [free_shipping_threshold] in text. Leave empty to hide the note."
         },
         "cart_drawer": {
           "header": "Cart drawer",
