@@ -188,6 +188,10 @@
           "info": "Pour les métaobjets avec une entrée par langue. Une ligne par type : modèle, barre verticale, chemin, puis barre verticale et code=préfixe de handle pour chaque langue. Par exemple metaobject.local_page|pages/location|en-US=en-us-|es-US=es-us-. Les entrées de même nom après le préfixe deviennent des alternatives entre elles.",
           "placeholder": "metaobject.city|pages/city|en-US=en-|es-US=es-"
         },
+        "glossary_path": {
+          "label": "Chemin du glossaire",
+          "info": "Chemin sous lequel les pages du métaobjet glossary_term sont servies, comme défini dans le métaobjet. Sert au canonical du glossaire, à ses redirections et aux liens de l'index."
+        },
         "duplicates": {
           "info": "Shopify peut également générer des balises hreflang via Markets. Vérifiez le code source de la page pour éviter les balises en double ou conflictuelles."
         }
@@ -299,6 +303,10 @@
         },
         "show_cart_note": {
           "label": "Note de panier"
+        },
+        "free_shipping_threshold": {
+          "label": "Seuil de livraison gratuite",
+          "info": "Montant de commande, dans la devise affichée au client, à partir duquel la livraison est gratuite. Affiche la mention de livraison gratuite sur les cartes et fiches produit et remplace [free_shipping_threshold] dans les textes. Laisser vide pour masquer la mention."
         },
         "cart_drawer": {
           "header": "Panier coulissant",

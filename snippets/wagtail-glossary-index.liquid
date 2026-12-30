@@ -1,4 +1,6 @@
 {% comment %} Adapted from plt-editorial-liquid-theme wagtail-root-index parse/sections. Wagtail root_page is the authoritative index. {% endcomment %}
+{%- capture glossary_path -%}{%- render 'glossary-path' -%}{%- endcapture -%}
+{%- assign glossary_term_prefix = '/' | append: glossary_path | append: '/' -%}
 {% liquid
   assign language = localization.language.iso_code | downcase | split: '-' | first
   assign country = localization.country.iso_code | downcase
@@ -70,7 +72,7 @@
                   {% endcomment %}
                   {% assign term_path = item.path | default: '' %}
                   {% if term_path == blank %}
-                    {% assign term_path = '/pages/glossary/' | append: item.handle %}
+                    {% assign term_path = glossary_term_prefix | append: item.handle %}
                   {% endif %}
                   {% if prefix != blank and prefix != '/' %}
                     {% assign prefix_start = term_path | slice: 0, prefix_size %}

@@ -78,13 +78,15 @@
     term that may not exist there.
   {%- endcomment -%}
   {%- if request.page_type == 'metaobject' and metaobject.system.type == 'glossary_term' -%}
+    {%- capture glossary_path -%}{%- render 'glossary-path' -%}{%- endcapture -%}
+    {%- assign glossary_index_path = '/' | append: glossary_path | append: '/' -%}
     <script>
       (function () {
         var form = document.getElementById({{ language_form_id | json }});
         if (!form) return;
         form.addEventListener('submit', function () {
           form.querySelectorAll('input[name="return_to"]').forEach(function (input) {
-            input.value = '/pages/glossary/';
+            input.value = {{ glossary_index_path | json }};
           });
         });
       })();

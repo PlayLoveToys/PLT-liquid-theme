@@ -12,6 +12,7 @@
     "logo": "shopify://shop_images/PlayLoveToys-Logo.svg",
     "logo_width": 130,
     "favicon": "shopify://shop_images/favicon-playlovetoys-32x32.png",
+    "free_shipping_threshold": 75,
     "hreflang_enabled": true,
     "hreflang_alternates": "x-default|https://playlovetoys.com\nen-US|https://playlovetoys.com\nes-US|https://playlovetoys.com/es\nen-CA|https://playlovetoys.ca\nfr-CA|https://playlovetoys.ca/fr",
     "hreflang_market_templates": "page.our-locations|CA\npage.locations|US\nmetaobject.location_page|CA|pages/canada-location\nmetaobject.region|CA|pages/canada",

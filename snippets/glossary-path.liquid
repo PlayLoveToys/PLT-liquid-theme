@@ -1,0 +1,17 @@
+{%- comment -%}
+  Prints the path that glossary entries are served under, with no leading or trailing
+  slash: theme setting "Glossary path" (settings.glossary_path), "pages/glossary" when
+  empty. It must match the URL handle of the store's glossary_term metaobject pages.
+{%- endcomment -%}
+{%- liquid
+  assign gp_path = settings.glossary_path | strip | default: 'pages/glossary'
+  assign gp_first = gp_path | slice: 0
+  if gp_first == '/'
+    assign gp_path = gp_path | slice: 1, gp_path.size
+  endif
+  assign gp_last = gp_path | slice: -1
+  if gp_last == '/'
+    assign gp_path = gp_path | remove_last: '/'
+  endif
+  echo gp_path
+-%}

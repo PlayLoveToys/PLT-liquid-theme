@@ -5,9 +5,12 @@
  * being dropped. Unknown locales or hosts keep the old noindex + glossary index redirect.
  */
 import assert from 'node:assert/strict';
+import {storeSettings} from '../lib/store-settings.mjs';
 
 export default async function build({engine}) {
+  const settings = storeSettings();
   const ctx = (entryLocale, storeLocale, host, path) => ({
+    settings,
     request: {page_type: 'metaobject', host, locale: {iso_code: storeLocale}},
     canonical_url: `https://${host}${path}`,
     routes: {root_url: storeLocale === 'en' ? '/' : `/${storeLocale}`},

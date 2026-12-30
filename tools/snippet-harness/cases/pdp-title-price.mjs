@@ -104,7 +104,7 @@ export default async ({engine}) => {
   const priceTpl = "{% render 'product-detail-price', product: product, block: block, section_id: section_id %}";
   const titleTpl = "{% render 'product-detail-title', product: product, block: block %}";
   const block = {shopify_attributes: 'data-harness-block'};
-  const globals = {settings: {currency_code_enabled: false}, cart: {}, shop: {shipping_policy: {body: ''}}};
+  const globals = {settings: {currency_code_enabled: false, free_shipping_threshold: 75}, cart: {}, shop: {shipping_policy: {body: ''}}};
 
   const statics = [];
   for (const [name, data] of Object.entries(STATIC)) {

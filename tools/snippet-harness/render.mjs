@@ -135,7 +135,13 @@ engine.registerFilter('t', (key, ...rest) =>
   translate(key, Object.fromEntries(rest.filter(Array.isArray))),
 );
 engine.registerFilter('money_without_currency', (cents) => (Number(cents) / 100).toFixed(2));
+engine.registerFilter('money_without_trailing_zeros', (cents) => '$' + (Number(cents) / 100).toFixed(2).replace(/\.00$/, ''));
 engine.registerFilter('asset_url', (file) => `../../../assets/${file}`);
+engine.registerFilter('image_url', (image, ...args) => {
+  const width = (args.find((arg) => Array.isArray(arg) && arg[0] === 'width') || [])[1];
+  const file = String(image?.src ?? image).split('/').pop();
+  return `//cdn.example/files/${file}${width ? `?width=${width}` : ''}`;
+});
 
 const hexToRgb = (hex) => {
   const h = String(hex).replace('#', '');
