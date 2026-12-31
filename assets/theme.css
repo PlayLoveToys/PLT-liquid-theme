@@ -423,3 +423,23 @@ figure.plt-media-card__media {
     font-size: 18px;
   }
 }
+
+/*
+ * Breadcrumbs: keep them on one line inside the page. A long current-page title (product names)
+ * made the design system's breadcrumb strip scroll sideways on phones, with a visible scrollbar.
+ * The current item is cut with an ellipsis instead; links before it keep their full text.
+ */
+.plt-breadcrumbs {
+  overflow: hidden;
+}
+
+.plt-breadcrumbs > ol > li:last-child {
+  min-width: 0;
+}
+
+.plt-breadcrumbs > ol > li:last-child > span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
