@@ -32,7 +32,6 @@ export async function verify({root}) {
         await tab.setContent(`<!doctype html><html><head>
         <style>@layer legacy { ${read('assets/base.css')} }</style>
         <style>${read('assets/theme.css')}</style>
-        <style>${read('assets/component-slider.css')}</style>
         <style>:root{--page-width:${alias};--grid-desktop-horizontal-spacing: 16px}html{box-sizing:border-box;font-size:${width<769?10:14.3}px}*,*::before,*::after{box-sizing:inherit}body{margin:0}</style>
         </head><body>${markup}</body></html>`);
         const m = await tab.evaluate(() => {
