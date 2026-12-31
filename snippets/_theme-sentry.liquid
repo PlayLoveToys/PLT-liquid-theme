@@ -33,12 +33,16 @@
           /\/cdn\/wpm\//,
           /cdn\.shopify\.com\/extensions\//,
           /server\.avendano\.site/,
-          /tracking\.aadigitalbusiness\.com/
+          /tracking\.aadigitalbusiness\.com/,
+          // Shopify's customer-events sandbox (app pixels) runs in its own worker on the store domain.
+          /\/web-pixels[@\/]/
         ],
         ignoreErrors: [
           /^Script error\.?$/,
           'ResizeObserver loop limit exceeded',
-          'ResizeObserver loop completed with undelivered notifications'
+          'ResizeObserver loop completed with undelivered notifications',
+          // An app pixel's script blocked or offline inside that sandbox worker; the theme loads no workers.
+          /Failed to execute 'importScripts' on 'WorkerGlobalScope'/
         ],
         beforeSend: function (event) {
           var cleanUrl = function (value) {
