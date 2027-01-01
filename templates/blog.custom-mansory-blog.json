@@ -61,9 +61,9 @@
       "type": "aa-header-section",
       "name": "AA Header Section",
       "settings": {
-        "main_title": "Section heading",
+        "main_title": "{{ blog.metafields.custom.open_title.value }}",
         "title_htag": "Section heading",
-        "subtitle": "Section heading",
+        "subtitle": "{{ blog.metafields.custom.tagline.value }}",
         "subtitle_htag": "Section heading",
         "content": "Share information about your store with your customers.",
         "button_link": "/",

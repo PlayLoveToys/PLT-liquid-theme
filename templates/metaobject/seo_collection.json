@@ -226,7 +226,7 @@
         "products_to_show": 6,
         "title": "New arrivals",
         "heading_size": "Section heading",
-        "description": "Share information about your store with your customers.",
+        "description": "{{ section.settings.collection.description }}",
         "show_description": false,
         "description_style": "body",
         "columns_desktop": 4,

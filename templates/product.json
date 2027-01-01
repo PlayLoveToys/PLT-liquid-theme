@@ -68,7 +68,7 @@
         "text_vendor": {
           "type": "text",
           "settings": {
-            "text": "Share information about your store with your customers.",
+            "text": "{{ product.vendor }}",
             "text_style": "uppercase"
           }
         },

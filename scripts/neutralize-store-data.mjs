@@ -9,12 +9,12 @@
  * blanks what belongs to one store:
  * - references to store resources: shopify:// images, links, collections, products, pages, blogs
  *   and menus, and handle values of settings named like collection/product/page/blog/menu/link;
- * - free text longer than four words, text with Liquid in it, and per-card titles
+ * - free text longer than four words, text mixing copy with Liquid, and per-card titles
  *   (collection_N_title, …) that otherwise fall back to the resource's own title;
  * - custom Liquid/HTML settings;
  * - in config/settings_data.json: logo, favicon, brand image, social links, hreflang alternates,
  *   Sentry keys and any shopify:// value.
- * Blanked text becomes a short placeholder of the same kind (heading, rich text, button label).
+ * Settings bound to a dynamic source ({{ closest.metaobject.… }}) are kept. Blanked text becomes a short placeholder of the same kind (heading, rich text, button label).
  *
  * The store's own copy of these files lives with the store (for example in its content repo),
  * not in this theme. --report lists the short texts that were kept, for a human look.
@@ -64,6 +64,8 @@ function placeholder(key, value) {
 function neutralValue(key, value) {
   if (Array.isArray(value) && REFERENCE_KEY.test(key) && value.every((v) => typeof v === 'string')) return [];
   if (typeof value !== 'string' || value === '') return value;
+  // A setting bound to a dynamic source (a metaobject field, the current collection…) is structure, not copy.
+  if (/^\s*\{\{\s*[\w.\[\]'"]+\s*\}\}\s*$/.test(value)) return value;
   if (PLACE_KEY.test(key)) return '';
   if (value.startsWith('shopify://')) return '';
   if (CODE_KEY.test(key)) return '';

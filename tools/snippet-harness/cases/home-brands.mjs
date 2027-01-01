@@ -1,4 +1,4 @@
-// The home Brands section rendered from templates/index.json. Image files are stubbed (no store here): what is
+// The home Brands section rendered from templates/index.json (example brands when none are configured). Image files are stubbed (no store here): what is
 // checked is that every configured brand produces a visible, linked logo card at mobile and desktop widths.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -8,9 +8,29 @@ import {DAWN_ROOT, registerShopify} from './multicolumn-carousel.mjs';
 
 const CASE = 'home-brands';
 
-const readBrands = (root) =>
-  JSON.parse(fs.readFileSync(path.join(root, 'templates/index.json'), 'utf8').replace(/^\s*\/\*[\s\S]*?\*\//, ''))
-    .sections.multicolumn;
+const readBrands = (root) => {
+  const section = JSON.parse(
+    fs.readFileSync(path.join(root, 'templates/index.json'), 'utf8').replace(/^\s*\/\*[\s\S]*?\*\//, ''),
+  ).sections.multicolumn;
+  const configured = section.block_order.some((id) => section.blocks[id].settings.image && section.blocks[id].settings.link);
+  if (configured) return section;
+  // The theme's neutral templates configure no brands: fill the section's own blocks with example brands so the
+  // rendering is still checked. A store branch with its own brands is checked with those.
+  const blocks = Object.fromEntries(
+    section.block_order.map((id, i) => [
+      id,
+      {
+        ...section.blocks[id],
+        settings: {
+          ...section.blocks[id].settings,
+          image: `shopify://shop_images/brand-${i + 1}.png`,
+          link: `shopify://collections/brand-${i + 1}`,
+        },
+      },
+    ]),
+  );
+  return {...section, blocks};
+};
 
 const logo = (name) => ({
   src: `data:image/svg+xml,${encodeURIComponent(

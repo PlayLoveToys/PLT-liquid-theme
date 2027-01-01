@@ -133,7 +133,7 @@
             "show_description": true,
             "truncatewords": 23,
             "cta_text": "Shop now",
-            "cta_url": "Shop now"
+            "cta_url": "{{ closest.collection.url }}"
           },
           "blocks": {}
         },
@@ -156,8 +156,8 @@
             "priority": false,
             "show_description": true,
             "truncatewords": 23,
-            "cta_text": "Shop now",
-            "cta_url": "Shop now"
+            "cta_text": "{{ closest.collection.title }}",
+            "cta_url": "{{ closest.collection.url }}"
           },
           "blocks": {}
         },
@@ -276,9 +276,9 @@
       "settings": {
         "collection": "",
         "products_to_show": 8,
-        "title": "Section heading",
+        "title": "{{ section.settings.collection.title }}",
         "heading_size": "Section heading",
-        "description": "Share information about your store with your customers.",
+        "description": "{{ section.settings.collection.description }}",
         "show_description": true,
         "description_style": "subtitle",
         "columns_desktop": 3,
@@ -601,7 +601,7 @@
       "settings": {
         "collection": "",
         "products_to_show": 8,
-        "title": "Section heading",
+        "title": "{{ section.settings.collection.title }}",
         "heading_size": "Section heading",
         "description": "",
         "show_description": true,

@@ -612,7 +612,7 @@
         "products_to_show": 8,
         "title": "Section heading",
         "heading_size": "Section heading",
-        "description": "Share information about your store with your customers.",
+        "description": "{{ section.settings.collection.description }}",
         "show_description": false,
         "description_style": "body",
         "columns_desktop": 4,
@@ -847,7 +847,7 @@
             "map_height": 700,
             "map_zoom": 5,
             "City": "",
-            "Province": "",
+            "Province": "{{ closest.metaobject.region.province.value }}",
             "Country": "",
             "GoogleMapsAPIKey": "{{ metaobjects.api_tokens[\"google-static-map-api\"].token.value }}",
             "schema_area_served": true,
@@ -867,7 +867,7 @@
           "settings": {
             "title": "Section heading",
             "description": "",
-            "region": ""
+            "region": "{{ closest.metaobject.region }}"
           },
           "blocks": {}
         }
