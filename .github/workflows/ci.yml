@@ -6,6 +6,9 @@ on:
       - main
       - stage
       - dev-ai
+      # Store branches (store/<name>) hold one store's templates and settings; the gates catch a
+      # Shopify editor sync that drops images or breaks a template.
+      - 'store/**'
   pull_request:
     branches:
       - main

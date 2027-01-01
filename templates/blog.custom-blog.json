@@ -16,13 +16,13 @@
           "type": "heading",
           "settings": {
             "heading": "Image banner",
-            "heading_size": "h1"
+            "heading_size": "Section heading"
           }
         },
         "text_pfEUGt": {
           "type": "text",
           "settings": {
-            "text": "Give customers details about the banner image(s) or content on the template.",
+            "text": "Share information about your store with your customers.",
             "text_style": "body"
           }
         },
@@ -45,9 +45,9 @@
       ],
       "name": "t:sections.image-banner.presets.name",
       "settings": {
-        "image": "shopify://shop_images/cloudinary__dv0xafomh__image__upload__we-vibe-toys-1q0r2uvFYIs-unsplash_pdeviz__cld.jpg",
+        "image": "",
         "image_overlay_opacity": 0,
-        "image_height": "adapt",
+        "image_height": "",
         "desktop_content_position": "middle-center",
         "desktop_content_alignment": "center",
         "show_text_box": true,
@@ -88,8 +88,8 @@
         "color_scheme": "",
         "background_media": "none",
         "background_color": "#ffffff",
-        "video_position": "cover",
-        "background_image_position": "cover",
+        "video_position": "",
+        "background_image_position": "",
         "border": "none",
         "border_width": 1,
         "border_opacity": 100,
@@ -105,14 +105,13 @@
         "custom_class": "custom-section-class"
       }
     },
-
     "main": {
       "type": "main-blog",
       "disabled": true,
       "settings": {
         "layout": "grid",
         "show_image": true,
-        "image_height": "medium",
+        "image_height": "",
         "show_date": true,
         "show_author": false,
         "padding_top": 36,

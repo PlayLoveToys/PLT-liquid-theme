@@ -40,8 +40,8 @@
         "color_scheme": "",
         "background_media": "none",
         "background_color": "#ffffff",
-        "video_position": "cover",
-        "background_image_position": "cover",
+        "video_position": "",
+        "background_image_position": "",
         "border": "none",
         "border_width": 1,
         "border_opacity": 100,
@@ -62,10 +62,10 @@
       "name": "AA Header Section",
       "settings": {
         "main_title": "{{ blog.metafields.custom.open_title.value }}",
-        "title_htag": "h1",
+        "title_htag": "Section heading",
         "subtitle": "{{ blog.metafields.custom.tagline.value }}",
-        "subtitle_htag": "h2",
-        "content": "{{ blog.metafields.custom.description | metafield_tag }}",
+        "subtitle_htag": "Section heading",
+        "content": "Share information about your store with your customers.",
         "button_link": "/",
         "button_text": "Shop Now"
       }
@@ -77,13 +77,13 @@
           "type": "heading",
           "settings": {
             "heading": "Learn, Grow, Connect",
-            "heading_size": "h2"
+            "heading_size": "Section heading"
           }
         },
         "paragraph_TLFAtg": {
           "type": "paragraph",
           "settings": {
-            "text": "<p>Get access to expert articles, how-to guides, and educational resources.</p>"
+            "text": "<p>Share information about your store with your customers.</p>"
           }
         },
         "email_form_ajFcih": {
@@ -109,7 +109,7 @@
       "settings": {
         "layout": "grid",
         "show_image": true,
-        "image_height": "adapt",
+        "image_height": "",
         "show_date": true,
         "show_author": false,
         "padding_top": 100,
