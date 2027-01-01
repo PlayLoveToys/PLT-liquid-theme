@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
- * Guardrail: range and number settings saved in JSON templates must be valid for
- * the schema of the section or block they belong to.
+ * Guardrail: range, number, select, radio and checkbox settings saved in JSON
+ * templates must be valid for the schema of the section or block they belong to.
  *
  * Shopify refuses to upload a template (for example with `shopify theme dev`) when a
  * range value is a string ("44" instead of 44), is outside min..max, or is not on the
- * setting's step. This script reads every {% schema %} in sections/ and blocks/, then
+ * setting's step, and when a select or radio value is not one of its options
+ * (an empty string included), or a checkbox is not true/false. This script reads every {% schema %} in sections/ and blocks/, then
  * checks templates/**\/*.json and sections/*.json against them, including nested
  * theme blocks and section-local blocks.
  *
@@ -45,10 +46,12 @@ function loadSchemas(dir, errors) {
   return schemas;
 }
 
+const CHECKED_TYPES = new Set(['range', 'number', 'select', 'radio', 'checkbox']);
+
 function numericDefs(settings) {
   const defs = new Map();
   for (const setting of settings ?? []) {
-    if (setting && (setting.type === 'range' || setting.type === 'number') && setting.id) {
+    if (setting && CHECKED_TYPES.has(setting.type) && setting.id) {
       defs.set(setting.id, setting);
     }
   }
@@ -59,6 +62,15 @@ function numericDefs(settings) {
 export function checkValue(value, def) {
   // Dynamic sources such as "{{ closest.metaobject... }}" are resolved by Shopify.
   if (typeof value === 'string' && value.includes('{{')) return null;
+  if (def.type === 'select' || def.type === 'radio') {
+    const options = (def.options ?? []).map((o) => o.value);
+    return options.includes(value)
+      ? null
+      : `${JSON.stringify(value)} is not one of the options (${options.map((o) => JSON.stringify(o)).join(', ')})`;
+  }
+  if (def.type === 'checkbox') {
+    return typeof value === 'boolean' ? null : `must be true or false, found ${JSON.stringify(value)}`;
+  }
   if (def.type === 'number') {
     if (value === null || value === '') return null;
     return typeof value === 'number' ? null : `must be a number, found ${JSON.stringify(value)}`;
@@ -161,6 +173,12 @@ function runSelfTest() {
     [8, {type: 'range', id: 'z', min: 1, max: 10, step: 2}, true],
     [3, {type: 'number', id: 'n'}, false],
     ['3', {type: 'number', id: 'n'}, true],
+    ['h2', {type: 'select', id: 's', options: [{value: 'h1'}, {value: 'h2'}]}, false],
+    ['', {type: 'select', id: 's', options: [{value: 'h1'}, {value: 'h2'}]}, true],
+    ['Section heading', {type: 'select', id: 's', options: [{value: 'h1'}]}, true],
+    ['left', {type: 'radio', id: 'r', options: [{value: 'left'}]}, false],
+    [true, {type: 'checkbox', id: 'c'}, false],
+    ['true', {type: 'checkbox', id: 'c'}, true],
   ];
   let failed = 0;
   for (const [value, def, expectProblem] of cases) {
