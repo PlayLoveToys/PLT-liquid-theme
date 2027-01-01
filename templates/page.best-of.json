@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-listing-index",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

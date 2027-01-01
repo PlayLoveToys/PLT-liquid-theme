@@ -20,6 +20,19 @@
     endif
   endif
 
+  if request.page_type == 'metaobject' and metaobject.system.type == 'product_listing'
+    if metaobject.seo_title.value != blank
+      assign seo_title = metaobject.seo_title.value
+      assign use_glossary_seo_title = true
+    endif
+    if metaobject.seo_description.value != blank
+      assign seo_description = metaobject.seo_description.value
+    endif
+    if metaobject.image.value != blank
+      assign glossary_page_image = metaobject.image.value
+    endif
+  endif
+
   if request.page_type == 'collection'
     assign sanity_meta_title = collection.metafields['app--6007307--sanity-fields'].metatitle.value
     assign sanity_meta_description = collection.metafields['app--6007307--sanity-fields'].metadescription.value
@@ -71,6 +84,24 @@
         assign canonical_clean = gt_home_url
       endif
     endif
+  endif
+
+  # A product listing served under a locale that is not its own points its canonical at
+  # the version for this locale or at its own home (product-listing-home-url), the same
+  # URL that product-listing-locale-guard sends visitors to.
+  if request.page_type == 'metaobject' and metaobject.system.type == 'product_listing'
+    capture pl_locale_match
+      render 'product-listing-locale-match', listing: metaobject
+    endcapture
+    unless pl_locale_match contains 'true'
+      capture pl_home_url
+        render 'product-listing-home-url', metaobject: metaobject, request: request
+      endcapture
+      assign pl_home_url = pl_home_url | strip
+      if pl_home_url != blank
+        assign canonical_clean = pl_home_url
+      endif
+    endunless
   endif
 
   assign og_title = seo_title

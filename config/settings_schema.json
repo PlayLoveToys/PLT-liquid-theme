@@ -1680,6 +1680,13 @@
         "default": "pages/glossary"
       },
       {
+        "type": "text",
+        "id": "product_listing_path",
+        "label": "t:settings_schema.hreflang.settings.product_listing_path.label",
+        "info": "t:settings_schema.hreflang.settings.product_listing_path.info",
+        "default": "pages/best-of"
+      },
+      {
         "type": "paragraph",
         "content": "t:settings_schema.hreflang.settings.duplicates.info"
       }
