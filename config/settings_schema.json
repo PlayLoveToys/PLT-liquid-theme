@@ -1,7 +1,7 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "PlayLoveToys-storefront",
+    "theme_name": "PLT-liquid-theme",
     "theme_version": "15.4.0",
     "theme_author": "Shopify",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
@@ -1473,13 +1473,13 @@
         "type": "text",
         "id": "social_bluesky_link",
         "label": "bluesky",
-        "placeholder": "https://bsky.app/profile/playlovetoys.bsky.social"
+        "placeholder": "https://bsky.app/profile/yourstore.bsky.social"
       },
       {
         "type": "text",
         "id": "social_tiktok_link",
         "label": "t:settings_schema.social-media.settings.social_tiktok_link.label",
-        "placeholder": "https://bsky.app/profile/playlovetoys.bsky.social"
+        "placeholder": "https://www.tiktok.com/@yourstore"
       },
       {
         "type": "text",

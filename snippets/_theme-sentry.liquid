@@ -25,7 +25,7 @@
         allowUrls: [
           /\/cdn\/shop\/t\/\d+\/assets\//,
           /cdn\.shopify\.com\/s\/files\/.+\/t\/\d+\/assets\//,
-          /^https:\/\/(www\.)?playlovetoys\.(ca|com)\/(?!cdn\/)/
+          new RegExp('^https://' + window.location.host.replace(/\./g, '\\.') + '/(?!cdn/)')
         ],
         denyUrls: [
           /^(chrome|moz|safari(-web)?)-extension:\/\//,
