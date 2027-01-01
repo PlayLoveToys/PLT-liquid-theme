@@ -56,7 +56,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           tools="$RUNNER_TEMP/tools"
           mkdir -p "$tools"
-          cp scripts/sync-store-branch.mjs scripts/validate-template-json.mjs scripts/check-template-settings.mjs "$tools/"
+          cp scripts/sync-store-branch.mjs "$tools/"
           main_sha=$(git rev-parse --short origin/main)
 
           branches=$(git ls-remote --heads origin 'store/*' | sed 's#.*refs/heads/##')
@@ -77,11 +77,9 @@ jobs:
             fi
 
             checks=ok
-            ( cp "$tools/validate-template-json.mjs" "$tools/check-template-settings.mjs" scripts/ \
-              && node scripts/validate-template-json.mjs \
-              && node scripts/check-template-settings.mjs ) > "$RUNNER_TEMP/checks.log" 2>&1 || checks=failed
-            git checkout -q -- scripts 2>/dev/null || true
-            git clean -fdq scripts 2>/dev/null || true
+            # The merged tree carries main's scripts.
+            ( node scripts/validate-template-json.mjs && node scripts/check-template-settings.mjs ) \
+              > "$RUNNER_TEMP/checks.log" 2>&1 || checks=failed
 
             git push -q --force origin "HEAD:refs/heads/$sync"
 
