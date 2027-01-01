@@ -67,12 +67,10 @@ async function snapshot(context, url, themeId, label, slug) {
   const page = await context.newPage();
   const target = new URL(url);
   if (themeId) target.searchParams.set('preview_theme_id', themeId);
-  let status = 0;
-  page.on('response', (response) => {
-    if (response.url().split('?')[0] === target.href.split('?')[0] && !status) status = response.status();
-  });
   await page.setViewportSize({width: WIDTHS[1], height: 900});
-  await page.goto(target.href, {waitUntil: 'networkidle', timeout: 60000}).catch(() => {});
+  // The final response after redirects (a preview link redirects once to set its cookie).
+  const response = await page.goto(target.href, {waitUntil: 'networkidle', timeout: 60000}).catch(() => null);
+  const status = response ? response.status() : 0;
   const data = await page.evaluate(() => {
     document.querySelectorAll('#preview-bar-iframe, #PBarNextFrameWrapper, [id^="shopify-pc__banner"]').forEach((e) => e.remove());
     const attr = (sel, name) => [...document.querySelectorAll(sel)].map((e) => e.getAttribute(name));
@@ -143,6 +141,9 @@ for (const [i, url] of urls.entries()) {
   const differences = diffFields(a, b);
   report.push({url, same: differences.length === 0, differences});
   console.log(`${differences.length ? 'DIFF' : 'same'} ${url}${differences.length ? ' → ' + differences.map((d) => d.field).join(', ') : ''}`);
+  for (const d of differences) {
+    console.log(`     ${d.field}\n       live:      ${JSON.stringify(d.live).slice(0, 400)}\n       candidate: ${JSON.stringify(d.candidate).slice(0, 400)}`);
+  }
 }
 await browser.close();
 
