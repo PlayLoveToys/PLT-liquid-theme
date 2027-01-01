@@ -39,8 +39,8 @@
         "color_scheme": "",
         "background_media": "none",
         "background_color": "#ffffff",
-        "video_position": "",
-        "background_image_position": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
         "border": "none",
         "border_width": 1,
         "border_opacity": 100,
@@ -62,7 +62,7 @@
       "settings": {
         "title": "Collections",
         "sort": "alphabetical",
-        "image_ratio": "",
+        "image_ratio": "adapt",
         "columns_desktop": 5,
         "columns_mobile": "2"
       }
@@ -75,11 +75,11 @@
           "name": "Flex Content",
           "settings": {
             "title": "Section heading",
-            "title_tag": "Section heading",
+            "title_tag": "h1",
             "subtitle": "",
-            "subtitle_tag": "Section heading",
+            "subtitle_tag": "h2",
             "description": "",
-            "image_position": "",
+            "image_position": "right",
             "primary_button_text": "Shop now",
             "primary_button_link": "",
             "secondary_button_text": "Learn more",
@@ -109,15 +109,15 @@
             "image_max_width": 600,
             "image_border_radius": 8,
             "background_color": "#f4f4f4",
-            "title_color": "Section heading",
-            "subtitle_color": "Section heading",
-            "text_color": "Share information about your store with your customers.",
-            "primary_button_color": "Shop now",
+            "title_color": "#333333",
+            "subtitle_color": "#555555",
+            "text_color": "#666666",
+            "primary_button_color": "#000000",
             "primary_button_text_color": "#ffffff",
-            "primary_button_hover_color": "Shop now",
+            "primary_button_hover_color": "#333333",
             "secondary_button_color": "#ffffff",
-            "secondary_button_text_color": "Shop now",
-            "secondary_button_hover_color": "Shop now",
+            "secondary_button_text_color": "#000000",
+            "secondary_button_hover_color": "#f5f5f5",
             "padding_top": 60,
             "padding_right": 60,
             "padding_bottom": 60,
@@ -170,8 +170,8 @@
         "color_scheme": "",
         "background_media": "image",
         "background_color": "#ffffff",
-        "video_position": "",
-        "background_image_position": "",
+        "video_position": "cover",
+        "background_image_position": "fit",
         "border": "none",
         "border_width": 1,
         "border_opacity": 100,
@@ -231,9 +231,9 @@
       "name": "Collections",
       "settings": {
         "title": "Collections",
-        "heading_size": "Section heading",
+        "heading_size": "h1",
         "show_secondary_image": false,
-        "image_ratio": "",
+        "image_ratio": "square",
         "columns_desktop": 5,
         "show_view_all": false,
         "columns_mobile": "1",
@@ -279,9 +279,9 @@
       "name": "Collections",
       "settings": {
         "title": "Collections",
-        "heading_size": "Section heading",
+        "heading_size": "h1",
         "show_secondary_image": false,
-        "image_ratio": "",
+        "image_ratio": "square",
         "columns_desktop": 4,
         "show_view_all": false,
         "columns_mobile": "1",
@@ -296,7 +296,7 @@
         "column_bhwMGp": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -308,7 +308,7 @@
         "column_JNNwyR": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -320,7 +320,7 @@
         "column_GRLCpN": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -332,7 +332,7 @@
         "column_d7hnk9": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -344,7 +344,7 @@
         "column_KTCQqf": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -356,7 +356,7 @@
         "column_EwQ6yz": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -368,7 +368,7 @@
         "column_BEkqN3": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -380,7 +380,7 @@
         "column_rUVpNT": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -392,7 +392,7 @@
         "column_63ebTM": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -404,7 +404,7 @@
         "column_gEVK6M": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -416,7 +416,7 @@
         "column_67tTN3": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -428,7 +428,7 @@
         "column_f4kPhC": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -456,8 +456,8 @@
       "settings": {
         "title": "",
         "heading_size": "hxxl",
-        "image_width": "",
-        "image_ratio": "",
+        "image_width": "full",
+        "image_ratio": "adapt",
         "button_label": "",
         "button_link": "",
         "columns_desktop": 6,
@@ -521,9 +521,9 @@
       "name": "t:sections.collection-list.presets.name",
       "settings": {
         "title": "Collections",
-        "heading_size": "Section heading",
+        "heading_size": "h1",
         "show_secondary_image": false,
-        "image_ratio": "",
+        "image_ratio": "square",
         "columns_desktop": 6,
         "show_view_all": false,
         "columns_mobile": "2",
@@ -539,7 +539,7 @@
         "collection": "",
         "products_to_show": 10,
         "title": "New Arrivals",
-        "heading_size": "Section heading",
+        "heading_size": "h1",
         "description": "",
         "show_description": false,
         "description_style": "body",
@@ -549,8 +549,8 @@
         "show_view_all": true,
         "view_all_style": "solid",
         "color_scheme": "",
-        "image_ratio": "",
-        "image_shape": "",
+        "image_ratio": "square",
+        "image_shape": "default",
         "show_secondary_image": false,
         "show_vendor": true,
         "show_rating": false,
@@ -583,15 +583,15 @@
             "padding": 0,
             "spacing": 20,
             "border_radius": 8,
-            "image_aspect_ratio": "",
+            "image_aspect_ratio": "16/9",
             "image_border_radius": 8,
             "background_color": "#f4f4f4",
-            "title_color": "Section heading",
-            "title_hover_color": "Section heading",
+            "title_color": "#533278",
+            "title_hover_color": "#555555",
             "meta_color": "#777777",
-            "content_color": "Share information about your store with your customers.",
-            "button_color": "Shop now",
-            "button_hover_color": "Shop now",
+            "content_color": "#333333",
+            "button_color": "#000000",
+            "button_hover_color": "#555555",
             "title_font_size": 28,
             "title_font_weight": 700,
             "meta_font_size": 14,
@@ -620,8 +620,8 @@
         "color_scheme": "",
         "background_media": "none",
         "background_color": "#ffffff",
-        "video_position": "",
-        "background_image_position": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
         "border": "none",
         "border_width": 1,
         "border_opacity": 100,

@@ -5,9 +5,9 @@
       "name": "AA Header Section",
       "settings": {
         "main_title": "{{ metaobject.title.value }}",
-        "title_htag": "Section heading",
+        "title_htag": "h1",
         "subtitle": "",
-        "subtitle_htag": "Section heading",
+        "subtitle_htag": "h2",
         "content": "",
         "button_link": "/",
         "button_text": "Shop Now"

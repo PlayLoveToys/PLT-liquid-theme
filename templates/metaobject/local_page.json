@@ -268,9 +268,9 @@
       "name": "Top Categories",
       "settings": {
         "title": "Section heading",
-        "heading_size": "Section heading",
+        "heading_size": "h1",
         "show_secondary_image": false,
-        "image_ratio": "",
+        "image_ratio": "portrait",
         "columns_desktop": 3,
         "show_view_all": false,
         "columns_mobile": "1",
@@ -319,8 +319,8 @@
         "color_scheme": "",
         "background_media": "none",
         "background_color": "#ffffff",
-        "video_position": "",
-        "background_image_position": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
         "border": "none",
         "border_width": 1,
         "border_opacity": 100,
@@ -343,7 +343,7 @@
         "collection": "",
         "products_to_show": 8,
         "title": "Section heading",
-        "heading_size": "Section heading",
+        "heading_size": "h2",
         "description": "<p>Share information about your store with your customers.</p>",
         "show_description": false,
         "description_style": "body",
@@ -353,8 +353,8 @@
         "show_view_all": true,
         "view_all_style": "solid",
         "color_scheme": "scheme-3",
-        "image_ratio": "",
-        "image_shape": "",
+        "image_ratio": "square",
+        "image_shape": "default",
         "show_secondary_image": false,
         "show_vendor": true,
         "show_rating": false,
@@ -372,7 +372,7 @@
         "column1": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -384,7 +384,7 @@
         "column2": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -396,7 +396,7 @@
         "column_ERdMBw": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -408,7 +408,7 @@
         "column4": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -420,7 +420,7 @@
         "column5": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -432,7 +432,7 @@
         "column6": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -444,7 +444,7 @@
         "column_eWRKL9": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -456,7 +456,7 @@
         "column_EhwgVD": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -468,7 +468,7 @@
         "column_FGqXiG": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -480,7 +480,7 @@
         "column_j3HkVJ": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -492,7 +492,7 @@
         "column_XL4QcY": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -504,7 +504,7 @@
         "column_zKrE7L": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "",
@@ -535,8 +535,8 @@
       "settings": {
         "title": "",
         "heading_size": "hxxl",
-        "image_width": "",
-        "image_ratio": "",
+        "image_width": "full",
+        "image_ratio": "adapt",
         "button_label": "",
         "button_link": "",
         "columns_desktop": 4,
@@ -555,7 +555,7 @@
         "column_Rhy9JY": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "<strong>Quality and Safe Products</strong>",
@@ -567,7 +567,7 @@
         "column_mfb8rc": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "Privacy & Discretion",
@@ -579,7 +579,7 @@
         "column_EicGVg": {
           "type": "column",
           "settings": {
-            "image_source": "",
+            "image_source": "shopify",
             "image": "",
             "cloudinary_src": "",
             "title": "<strong>Inclusivity & Respect</strong>",
@@ -597,9 +597,9 @@
       "name": "Our Values",
       "settings": {
         "title": "<strong>Our Values</strong>",
-        "heading_size": "Section heading",
-        "image_width": "",
-        "image_ratio": "",
+        "heading_size": "h1",
+        "image_width": "third",
+        "image_ratio": "adapt",
         "button_label": "",
         "button_link": "",
         "columns_desktop": 3,
@@ -619,7 +619,7 @@
         "collection": "",
         "products_to_show": 8,
         "title": "Section heading",
-        "heading_size": "Section heading",
+        "heading_size": "h1",
         "description": "<p>Share information about your store with your customers.</p>",
         "show_description": false,
         "description_style": "body",
@@ -629,8 +629,8 @@
         "show_view_all": true,
         "view_all_style": "outline",
         "color_scheme": "",
-        "image_ratio": "",
-        "image_shape": "",
+        "image_ratio": "square",
+        "image_shape": "default",
         "show_secondary_image": false,
         "show_vendor": true,
         "show_rating": false,

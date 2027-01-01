@@ -6,7 +6,8 @@
  * Usage: node scripts/neutralize-store-data.mjs [--check] [--report]
  *
  * Keeps every section, block, order and layout setting (numbers, booleans, colours, choices), and
- * blanks what belongs to one store:
+ * blanks what belongs to one store. Only settings whose schema type is text or a store resource are
+ * touched (TEXT_TYPES); a select, range, checkbox, colour or font keeps its value whatever its id:
  * - references to store resources: shopify:// images, links, collections, products, pages, blogs
  *   and menus, and handle values of settings named like collection/product/page/blog/menu/link;
  * - free text longer than four words, text mixing copy with Liquid, and per-card titles
@@ -53,6 +54,34 @@ const PLACE_KEY = /^(country|province|region|city|address)$/i;
 
 const kept = new Set();
 
+// Setting types whose values are copy or store resources. Anything else (select, radio, range,
+// number, checkbox, color, color_scheme, font_picker, text_alignment…) is layout and is kept.
+const TEXT_TYPES = new Set([
+  'text', 'textarea', 'richtext', 'inline_richtext', 'html', 'liquid', 'url', 'image_picker', 'video',
+  'video_url', 'collection', 'collection_list', 'product', 'product_list', 'page', 'blog', 'article',
+  'link_list', 'metaobject', 'metaobject_list',
+]);
+const SCHEMA_RE = /\{%-?\s*schema\s*-?%\}([\s\S]*?)\{%-?\s*endschema\s*-?%\}/;
+function loadSchemas(dir) {
+  const schemas = new Map();
+  const full = path.join(root, dir);
+  if (!fs.existsSync(full)) return schemas;
+  for (const name of fs.readdirSync(full)) {
+    if (!name.endsWith('.liquid')) continue;
+    const match = fs.readFileSync(path.join(full, name), 'utf8').match(SCHEMA_RE);
+    if (!match) continue;
+    try {
+      schemas.set(name.replace(/\.liquid$/, ''), JSON.parse(match[1]));
+    } catch {
+      // Invalid schemas are reported by check:theme-schemas.
+    }
+  }
+  return schemas;
+}
+const sectionSchemas = loadSchemas('sections');
+const blockSchemas = loadSchemas('blocks');
+const settingTypes = (schema) => new Map((schema?.settings ?? []).filter((x) => x && x.id).map((x) => [x.id, x.type]));
+
 function placeholder(key, value) {
   const rich = /^\s*</.test(value);
   if (BUTTON_KEY.test(key)) return 'Shop now';
@@ -80,17 +109,33 @@ function neutralValue(key, value) {
   return value;
 }
 
-function neutralSettings(settings) {
+function neutralSettings(settings, types) {
   if (!settings || typeof settings !== 'object') return settings;
-  return Object.fromEntries(Object.entries(settings).map(([k, v]) => [k, neutralValue(k, v)]));
+  return Object.fromEntries(
+    Object.entries(settings).map(([k, v]) => {
+      const type = types?.get(k);
+      if (type && !TEXT_TYPES.has(type)) return [k, v];
+      return [k, neutralValue(k, v)];
+    }),
+  );
 }
 
-function neutralNode(node) {
+/** schema: the section or block schema of this node, or null when unknown (key names decide). */
+function neutralNode(node, schema = null, parentSchema = null) {
   if (!node || typeof node !== 'object') return node;
   const out = {...node};
-  if (out.settings) out.settings = neutralSettings(out.settings);
-  if (out.blocks) out.blocks = Object.fromEntries(Object.entries(out.blocks).map(([id, b]) => [id, neutralNode(b)]));
-  if (out.sections) out.sections = Object.fromEntries(Object.entries(out.sections).map(([id, s]) => [id, neutralNode(s)]));
+  const own =
+    schema ??
+    (typeof node.type === 'string'
+      ? blockSchemas.get(node.type) ?? (parentSchema?.blocks ?? []).find((b) => b && b.type === node.type) ?? null
+      : null);
+  if (out.settings) out.settings = neutralSettings(out.settings, own ? settingTypes(own) : null);
+  if (out.blocks) out.blocks = Object.fromEntries(Object.entries(out.blocks).map(([id, b]) => [id, neutralNode(b, null, own)]));
+  if (out.sections) {
+    out.sections = Object.fromEntries(
+      Object.entries(out.sections).map(([id, s]) => [id, neutralNode(s, sectionSchemas.get(s?.type) ?? null)]),
+    );
+  }
   return out;
 }
 
