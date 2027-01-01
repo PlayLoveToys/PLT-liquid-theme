@@ -1,0 +1,109 @@
+name: Sync store branches
+
+# Each store branch (store/<name>) is connected to one store's live theme through
+# Shopify's GitHub integration and holds that store's templates, section groups,
+# settings_data and edited locale strings. When main changes, this workflow
+# merges main's theme code into every store branch, keeps the store data
+# (scripts/sync-store-branch.mjs), and opens or updates one pull request per
+# store branch. Merging that pull request is what ships the code to the store.
+#
+# Pull requests opened with GITHUB_TOKEN do not start other workflows, so the
+# job runs the template checks on the merged files itself and writes the result
+# in the pull request. CI runs on the store branch once the pull request merges.
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      store_branch:
+        description: 'One store branch to sync (e.g. store/example). Empty = all store/* branches.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-store-branches
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Sync each store branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ONLY: ${{ github.event.inputs.store_branch }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          tools="$RUNNER_TEMP/tools"
+          mkdir -p "$tools"
+          cp scripts/sync-store-branch.mjs scripts/validate-template-json.mjs scripts/check-template-settings.mjs "$tools/"
+          main_sha=$(git rev-parse --short origin/main)
+
+          branches=$(git ls-remote --heads origin 'store/*' | sed 's#.*refs/heads/##')
+          if [ -n "$ONLY" ]; then branches="$ONLY"; fi
+          if [ -z "$branches" ]; then echo "No store branches."; exit 0; fi
+
+          for store in $branches; do
+            echo "::group::$store"
+            sync="sync/main-to-${store#store/}"
+            git fetch -q origin "+refs/heads/$store:refs/remotes/origin/$store"
+            git checkout -q -B "$sync" "origin/$store"
+            report="$RUNNER_TEMP/report-${store//\//-}.md"
+            node "$tools/sync-store-branch.mjs" --source origin/main --report "$report"
+            if [ ! -s "$report" ]; then
+              echo "$store already has main's code."
+              echo "::endgroup::"
+              continue
+            fi
+
+            checks=ok
+            ( cp "$tools/validate-template-json.mjs" "$tools/check-template-settings.mjs" scripts/ \
+              && node scripts/validate-template-json.mjs \
+              && node scripts/check-template-settings.mjs ) > "$RUNNER_TEMP/checks.log" 2>&1 || checks=failed
+            git checkout -q -- scripts 2>/dev/null || true
+            git clean -fdq scripts 2>/dev/null || true
+
+            git push -q --force origin "HEAD:refs/heads/$sync"
+
+            body="$RUNNER_TEMP/body.md"
+            {
+              echo "Brings theme code from \`main\` (\`$main_sha\`) into \`$store\` and keeps this store's templates, section groups, settings and edited locale strings."
+              echo
+              echo "Merging this pull request changes the live theme connected to \`$store\`."
+              echo
+              echo "Template checks on the merged files: **$checks**."
+              if [ "$checks" = failed ]; then echo; echo '```'; tail -40 "$RUNNER_TEMP/checks.log"; echo '```'; fi
+              echo
+              cat "$report"
+            } > "$body"
+
+            existing=$(gh api "repos/$REPO/pulls?state=open&base=$store&head=${REPO%%/*}:$sync" --jq '.[0].number // empty')
+            if [ -n "$existing" ]; then
+              gh api -X PATCH "repos/$REPO/pulls/$existing" -F body=@"$body" >/dev/null
+              echo "Updated pull request #$existing"
+            else
+              gh api "repos/$REPO/pulls" -f base="$store" -f head="$sync" \
+                -f title="Sync main into $store ($main_sha)" -F body=@"$body" --jq '"Opened pull request #\(.number)"'
+            fi
+            echo "::endgroup::"
+          done
