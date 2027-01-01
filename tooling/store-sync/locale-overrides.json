@@ -1,0 +1,20 @@
+{
+  "en.default": {
+    "locations_index.title": "Service areas in the United States",
+    "locations_index.intro": "We ship discreetly across the United States. Pick your state and city to see delivery details and local favorites.",
+    "local_page.value_quality_body": "We curate high-quality, body-safe adult toys and wellness products for {{ city }}.",
+    "local_page.value_privacy_label": "Privacy and discretion"
+  },
+  "es": {
+    "locations_index.title": "Zonas de servicio en Estados Unidos",
+    "locations_index.intro": "Enviamos con total discreción a todo Estados Unidos. Elige tu estado y tu ciudad para ver los detalles de entrega y los favoritos locales.",
+    "local_page.value_quality_body": "Seleccionamos juguetes para adultos y productos de bienestar de calidad y seguros para el cuerpo para {{ city }}.",
+    "local_page.value_privacy_body": "Cada pedido a {{ city }} llega en un empaque discreto y sin marcas."
+  },
+  "fr": {
+    "locations_index.title": "Zones desservies aux États-Unis",
+    "locations_index.intro": "Nous livrons discrètement partout aux États-Unis. Choisissez votre État et votre ville pour voir les détails de livraison.",
+    "locations_index.empty": "Nos zones desservies aux États-Unis ne sont pas disponibles pour le moment.",
+    "local_page.value_quality_body": "Nous sélectionnons des jouets pour adultes et des produits de bien-être de qualité et sans danger pour le corps pour {{ city }}."
+  }
+}
