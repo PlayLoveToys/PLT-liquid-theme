@@ -16,7 +16,8 @@
   assign listing_path = listing_path | strip
   assign listing_index_handle = listing_path | remove_first: 'pages/'
   assign listing_index = pages[listing_index_handle]
-  assign listing_entries = listing.entries.value | sort: 'rank'
+  # Entries show in the order of the list field; rank is the label the editor sets.
+  assign listing_entries = listing.entries.value
   assign shown_count = 0
 -%}
 
