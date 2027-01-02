@@ -1,0 +1,254 @@
+{% comment %}theme-check-disable RemoteAsset{% endcomment %}
+{%- comment -%}
+  Market hero: renders a hero from a metaobject entry chosen by the visitor's language and country, so a content
+  system (PLT-CMS or any other) can publish one hero per market without touching the theme. Nothing here is tied to
+  one store: the metaobject type and the handle prefix are section settings.
+
+  Lookup, with prefix `home-` and a visitor on Spanish / United States:
+    1. <prefix><language>-<country>  e.g. home-es-us
+    2. <prefix><language>            e.g. home-es
+    3. nothing found: the section renders nothing (in the theme editor it shows a short notice instead).
+  The language is request.locale.iso_code without its region, the country is localization.country.iso_code, both
+  lowercase. Only active entries are visible on the storefront (publishable metaobjects).
+
+  Field keys read from the entry (the metaobject definition's contract, see docs/market-hero.md):
+    hero_eyebrow, hero_heading, hero_subheading (single line text), hero_body (rich text),
+    hero_primary_cta_label + hero_primary_cta_url, hero_secondary_cta_label + hero_secondary_cta_url (url),
+    hero_image_url (url). Missing fields are skipped; a button renders only with both a label and a URL.
+
+  Markup follows the DS Hero anatomy (snippets/ds-hero.liquid, contracts/components.md § Hero). ds-hero takes a
+  Shopify image object and this entry holds an image URL, so the image is an <img>; a cdn.shopify.com URL gets a
+  responsive srcset through its width parameter. RemoteAsset is disabled because that URL is content, not an
+  asset. The heading is an h2: the header's logo is the home page h1.
+{%- endcomment -%}
+{%- liquid
+  assign mh_type = section.settings.metaobject_type | strip
+  assign mh_prefix = section.settings.handle_prefix | strip
+  assign mh_lang = request.locale.iso_code | downcase | split: '-' | first
+  assign mh_country = localization.country.iso_code | downcase
+  assign mh_handle_market = mh_prefix | append: mh_lang | append: '-' | append: mh_country
+  assign mh_handle_lang = mh_prefix | append: mh_lang
+  assign entry = nil
+  assign mh_handle_used = ''
+  if mh_type != blank
+    assign entry = metaobjects[mh_type][mh_handle_market]
+    assign mh_handle_used = mh_handle_market
+    if entry == blank
+      assign entry = metaobjects[mh_type][mh_handle_lang]
+      assign mh_handle_used = mh_handle_lang
+    endif
+  endif
+
+  if entry != blank
+    assign eyebrow = entry.hero_eyebrow.value | strip
+    assign heading = entry.hero_heading.value | strip
+    assign subheading = entry.hero_subheading.value | strip
+    assign body_html = ''
+    if entry.hero_body.value != blank
+      capture body_html
+        echo entry.hero_body | metafield_tag
+      endcapture
+      assign body_text = body_html | strip_html | strip
+      if body_text == blank
+        assign body_html = ''
+      endif
+    endif
+    assign primary_label = entry.hero_primary_cta_label.value | strip
+    assign primary_url = entry.hero_primary_cta_url.value | strip
+    assign secondary_label = entry.hero_secondary_cta_label.value | strip
+    assign secondary_url = entry.hero_secondary_cta_url.value | strip
+    assign image_src = entry.hero_image_url.value | strip
+
+    assign has_primary = false
+    if primary_label != blank and primary_url != blank
+      assign has_primary = true
+    endif
+    assign has_secondary = false
+    if secondary_label != blank and secondary_url != blank
+      assign has_secondary = true
+    endif
+
+    assign has_copy = false
+    if eyebrow != blank or heading != blank or subheading != blank or body_html != blank or has_primary or has_secondary
+      assign has_copy = true
+    endif
+
+    case section.settings.image_height
+      when 'small'
+        assign height_class = 'plt-hero--sm'
+      when 'large'
+        assign height_class = 'plt-hero--lg'
+      else
+        assign height_class = 'plt-hero--md'
+    endcase
+
+    assign image_srcset = ''
+    if image_src contains 'cdn.shopify.com'
+      assign width_sep = '?'
+      if image_src contains '?'
+        assign width_sep = '&'
+      endif
+      assign widths = '375,550,750,1100,1500,1780,2000,3000,3840' | split: ','
+      for w in widths
+        assign candidate = image_src | append: width_sep | append: 'width=' | append: w | escape | append: ' ' | append: w | append: 'w'
+        if forloop.first
+          assign image_srcset = candidate
+        else
+          assign image_srcset = image_srcset | append: ', ' | append: candidate
+        endif
+      endfor
+    endif
+    assign image_alt = heading | default: subheading
+  endif
+
+  assign show_hero = false
+  if entry != blank
+    if has_copy or image_src != blank
+      assign show_hero = true
+    endif
+  endif
+-%}
+{%- if show_hero -%}
+  <div
+    class="d-hero plt-hero {{ height_class }}{% if image_src != blank %} plt-hero--media{% endif %}"
+    style="--plt-hero-overlay: {{ section.settings.image_overlay_opacity }}%"
+    data-market-hero-handle="{{ mh_handle_used | escape }}"
+  >
+    {%- if image_src != blank -%}
+      <div class="plt-hero__media">
+        <img
+          src="{{ image_src | escape }}"
+          width="1920"
+          height="1080"
+          {% if image_srcset != blank %}
+            srcset="{{ image_srcset }}"
+            sizes="100vw"
+          {% endif %}
+          alt="{{ image_alt | escape }}"
+          {% if section.index == 1 %}
+            fetchpriority="high"
+          {% else %}
+            loading="lazy"
+          {% endif %}
+          decoding="async"
+        >
+      </div>
+    {%- endif -%}
+    {%- if has_copy -%}
+      {%- if image_src != blank -%}
+        <div class="d-hero-overlay plt-hero__overlay" aria-hidden="true"></div>
+      {%- endif -%}
+      <div class="d-hero-content plt-hero__content">
+        <div class="plt-hero__copy">
+          {%- if eyebrow != blank -%}
+            <span class="d-badge d-badge-secondary theme-label-bold">{{ eyebrow | escape_once }}</span>
+          {%- endif -%}
+          {%- if heading != blank -%}
+            <h2 class="theme-headline-lg">{{ heading | escape_once }}</h2>
+          {%- endif -%}
+          {%- if subheading != blank -%}
+            <p class="theme-body-lg">{{ subheading | escape_once }}</p>
+          {%- endif -%}
+          {%- if body_html != blank -%}
+            <div class="theme-body-lg">{{ body_html }}</div>
+          {%- endif -%}
+          {%- if has_primary or has_secondary -%}
+            <div class="plt-hero__actions">
+              {%- if has_primary -%}
+                <a
+                  class="d-btn d-btn-primary d-btn-lg theme-bordered theme-elevated theme-label-bold"
+                  href="{{ primary_url | escape }}"
+                >
+                  {{- primary_label | escape_once -}}
+                </a>
+              {%- endif -%}
+              {%- if has_secondary -%}
+                <a
+                  class="d-btn d-btn-outline d-btn-lg theme-bordered theme-elevated theme-label-bold"
+                  href="{{ secondary_url | escape }}"
+                >
+                  {{- secondary_label | escape_once -}}
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="plt-container py-12 theme-body-lg">
+    {%- if mh_type == blank -%}
+      Market hero: set a metaobject type in this section's settings.
+    {%- else -%}
+      Market hero: no active "{{ mh_type | escape }}" entry with handle "{{ mh_handle_market | escape }}" or "
+      {{- mh_handle_lang | escape }}". The section is hidden on the storefront until one exists.
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Market hero (metaobject)",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows the entry whose handle is the prefix plus language and country (for example home-en-us), then the prefix plus language (home-en). With neither, the section is hidden."
+    },
+    {
+      "type": "text",
+      "id": "metaobject_type",
+      "label": "Metaobject type",
+      "info": "Type of the metaobject definition that holds the hero entries.",
+      "default": "home_page"
+    },
+    {
+      "type": "text",
+      "id": "handle_prefix",
+      "label": "Handle prefix",
+      "info": "Start of each entry's handle, before the language and country.",
+      "default": "home-"
+    },
+    {
+      "type": "select",
+      "id": "image_height",
+      "label": "Height",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "range",
+      "id": "image_overlay_opacity",
+      "label": "Image overlay opacity",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "%",
+      "default": 30
+    }
+  ],
+  "presets": [
+    {
+      "name": "Market hero (metaobject)"
+    }
+  ]
+}
+{% endschema %}
