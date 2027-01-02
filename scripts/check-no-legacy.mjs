@@ -110,6 +110,9 @@ const RETIRED_ASSET_FILENAMES = [
   'video-section.css',
   'section-main-page.css',
   'section-blog-post.css',
+  // R35: Dawn slider sheet, without consumers since C12c/C33a/C42 (the PDP gallery, featured-collection and
+  // featured-blog render the DS Carousel); the .slider--* nowrap parity lives in styles/global.css (theme.css).
+  'component-slider.css',
 ];
 
 /** Retired non-asset files (sections); the `plt-` lookbehind keeps plt-predictive-search.* references valid. */

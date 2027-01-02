@@ -1,0 +1,73 @@
+{%- comment -%}
+  JSON-LD for a product listing page: an ItemList of the products shown (same market
+  swap as the page: the alternate product when the main one is not available, entries
+  with neither left out) and a BreadcrumbList (home, listing index if it exists, page).
+  Accepts: listing (product_listing metaobject), entries (sorted entries), index_page
+{%- endcomment -%}
+{%- liquid
+  assign page_url = request.origin | append: listing.system.url
+  assign position = 0
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ItemList",
+        "name": {{ listing.title.value | json }},
+        "url": {{ page_url | json }},
+        "itemListElement": [
+          {%- for entry in entries -%}
+            {%- liquid
+              assign sd_product = entry.product.value
+              if sd_product == blank or sd_product.available == false
+                assign sd_alt = entry.alt_product.value
+                if sd_alt != blank and sd_alt.available
+                  assign sd_product = sd_alt
+                else
+                  assign sd_product = nil
+                endif
+              endif
+              if sd_product == blank
+                continue
+              endif
+              assign position = position | plus: 1
+            -%}
+            {%- if position > 1 -%},{%- endif -%}
+            {
+              "@type": "ListItem",
+              "position": {{ position }},
+              "name": {{ sd_product.title | json }},
+              "url": {{ request.origin | append: sd_product.url | json }}
+            }
+          {%- endfor -%}
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": {{ shop.name | json }},
+            "item": {{ request.origin | append: routes.root_url | json }}
+          },
+          {%- if index_page != blank -%}
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": {{ index_page.title | json }},
+              "item": {{ request.origin | append: index_page.url | json }}
+            },
+          {%- endif -%}
+          {
+            "@type": "ListItem",
+            "position": {% if index_page != blank %}3{% else %}2{% endif %},
+            "name": {{ listing.title.value | json }},
+            "item": {{ page_url | json }}
+          }
+        ]
+      }
+    ]
+  }
+</script>
