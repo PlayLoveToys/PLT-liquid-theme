@@ -1,0 +1,71 @@
+{% comment %}
+  Index of product listings (metaobject product_listing) for the storefront locale:
+  an entry with a language ("en") shows in every market of that language, an entry
+  with a region ("en-CA") only in that market (product-listing-locale-match).
+  Reads up to 250 entries per page of the type. Place it on the Shopify page whose
+  handle matches the "Product listing path" theme setting (template page.best-of).
+{% endcomment %}
+<div class="plt-container plt-section-stack product-listing-index">
+  {% render 'plt-section-header',
+    title: page.title,
+    description_html: page.content,
+    eyebrow: section.settings.eyebrow
+  %}
+
+  {%- paginate metaobjects.product_listing.values by 250 -%}
+    {%- assign index_count = 0 -%}
+    <ul class="product-listing-index__grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
+      {%- for listing in metaobjects.product_listing.values -%}
+        {%- capture index_match -%}{%- render 'product-listing-locale-match', listing: listing -%}{%- endcapture -%}
+        {%- unless index_match contains 'true' -%}
+          {%- continue -%}
+        {%- endunless -%}
+        {%- assign index_count = index_count | plus: 1 -%}
+        <li class="d-card d-card-border">
+          {%- if listing.image.value != blank -%}
+            <figure>
+              {{ listing.image.value | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 990px) 33vw, 100vw', alt: listing.title.value }}
+            </figure>
+          {%- endif -%}
+          <div class="d-card-body">
+            {%- if listing.year.value != blank -%}
+              <span class="d-badge d-badge-secondary theme-label-bold">{{ listing.year.value }}</span>
+            {%- endif -%}
+            <h2 class="theme-title-md">
+              <a class="d-link" href="{{ listing.system.url }}">{{ listing.title.value | escape }}</a>
+            </h2>
+            {%- if listing.seo_description.value != blank -%}
+              <p class="theme-body-sm">{{ listing.seo_description.value | escape }}</p>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if index_count == 0 -%}
+      <p role="status">{{ 'product_listing.index_empty' | t }}</p>
+    {%- endif -%}
+    {%- if paginate.pages > 1 -%}
+      {% render 'pagination', paginate: paginate %}
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Product listing index",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product listing index"
+    }
+  ]
+}
+{% endschema %}

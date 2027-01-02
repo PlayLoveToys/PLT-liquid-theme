@@ -127,7 +127,7 @@
           "type": "custom_liquid",
           "name": "Free Shipping Tag",
           "settings": {
-            "custom_liquid": "{% if product.price > 7499 %} \n\n<span class=\"free-shipping-tag\">Free Shipping Eligible</span>\n\n<style>\n  .free-shipping-tag {\n    display: inline; \n    background-color: #0C7489; \n    color: white; \n    padding: 5px 12px; \n    border-radius: 4px; \n    font-size: 0.85em; \n    font-weight: bold; \n    margin-left: 0px; \n    white-space: nowrap; \n  }\n</style>\n\n{% endif %}"
+            "custom_liquid": ""
           }
         },
         "inventory_cYdXmU": {
@@ -179,7 +179,7 @@
             "heading": "Shipping Info",
             "icon": "truck",
             "content": "<p></p><p></p>",
-            "page": "shipping-info"
+            "page": ""
           }
         }
       },
@@ -234,7 +234,7 @@
       "type": "featured-collection",
       "name": "t:sections.featured-collection.presets.name",
       "settings": {
-        "collection": "sex-toys-new-arrival",
+        "collection": "",
         "products_to_show": 6,
         "title": "Fresh Arrivals",
         "heading_size": "h1",
@@ -264,7 +264,7 @@
       "type": "featured-blog",
       "name": "Featured Blog",
       "settings": {
-        "blog": "pleasure-lab",
+        "blog": "",
         "post_limit": 4,
         "heading": "Blog posts",
         "heading_size": "h2",

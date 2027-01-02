@@ -76,7 +76,7 @@
         "paragraph_K3iCzc": {
           "type": "paragraph",
           "settings": {
-            "text": "<p>Be the first to know about new collections and exclusive offers.</p>"
+            "text": "<p>Share information about your store with your customers.</p>"
           }
         },
         "email_form_qghYwQ": {
@@ -101,7 +101,7 @@
       "type": "featured-collection",
       "name": "t:sections.featured-collection.presets.name",
       "settings": {
-        "collection": "sex-toys-new-arrival",
+        "collection": "",
         "products_to_show": 8,
         "title": "New Arrivals",
         "heading_size": "h1",
@@ -133,37 +133,37 @@
         "featured_collection_xDR7hi": {
           "type": "featured_collection",
           "settings": {
-            "collection": "sex-toys-for-women"
+            "collection": ""
           }
         },
         "featured_collection_fQxVxU": {
           "type": "featured_collection",
           "settings": {
-            "collection": "sex-toys-for-couples"
+            "collection": ""
           }
         },
         "featured_collection_DzEjgG": {
           "type": "featured_collection",
           "settings": {
-            "collection": "sex-toys-for-men"
+            "collection": ""
           }
         },
         "featured_collection_jDMNXE": {
           "type": "featured_collection",
           "settings": {
-            "collection": "lubricant"
+            "collection": ""
           }
         },
         "featured_collection_kD7hwK": {
           "type": "featured_collection",
           "settings": {
-            "collection": "erotic-games"
+            "collection": ""
           }
         },
         "featured_collection_Aginza": {
           "type": "featured_collection",
           "settings": {
-            "collection": "gift-sets"
+            "collection": ""
           }
         }
       },
@@ -193,7 +193,7 @@
       "type": "featured-blog",
       "name": "Featured Blog",
       "settings": {
-        "blog": "sexual-wellness",
+        "blog": "",
         "post_limit": 4,
         "heading": "Blog posts",
         "heading_size": "h2",

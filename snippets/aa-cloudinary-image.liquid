@@ -3,7 +3,7 @@
 {%- if alt and alt != '' -%}
   {%- assign alt_text = alt -%}
 {%- else -%}
-  {%- assign alt_text = 'PlayLoveToys - ' | append: image_public_id -%}
+  {%- assign alt_text = shop.name | append: ' - ' | append: image_public_id -%}
 {%- endif -%}
 {%- assign sizes_mobile = image_size_mobile | default: '750px' -%}
 {%- assign sizes_tablet = image_size_tablet | default: '990px' -%}

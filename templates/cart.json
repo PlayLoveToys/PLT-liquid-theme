@@ -87,7 +87,7 @@
     "featured-collection": {
       "type": "featured-collection",
       "settings": {
-        "collection": "jo-lubricants",
+        "collection": "",
         "products_to_show": 5,
         "title": "More industry favorites",
         "heading_size": "h2",

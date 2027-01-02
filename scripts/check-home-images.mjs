@@ -3,25 +3,20 @@
  * A Shopify theme sync can drop image references from templates/index.json (commit 1cad12c): the brand
  * logos, the motto logo and the "Our Values" icons. Every brand block needs a logo and a link; the original brands keep
  * their logo, collection and relative order. Brands added in the theme editor are allowed.
+ *
+ * Which brands a store expects is store data: it is read from tooling/store-checks/home-images.json on the
+ * store's own branch (store/<name>). Without that file (neutral branches such as dev-ai and main) there is
+ * nothing to check and the script says so.
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const BRANDS = [
-  ['kiiroo.webp', 'kiiroo-sex-toys-for-men-strokers'],
-  ['Womanizer_logo.png', 'womanizer'],
-  ['dorcel.webp', 'dorcel'],
-  ['satisfyer_b3a89b80-25b3-4ec5-8a57-a3b1ca9b27e1.webp', 'satisfyer'],
-  ['b-vibe-Photoroom_1.webp', 'b-vibe'],
-  ['love-to-love.webp', 'sex-toys-love-to-love-toys'],
-  ['tenga_logo_9b39df2f-48d0-4861-9228-aa7b025da25b.png', 'tenga'],
-  ['jo-lubricants.avif', 'jo-lubricants'],
-  ['je-joue_d4c59e83-0441-490c-8cc3-e4cdf3fb1d4b.webp', 'je-joue-sex-toys-collection'],
-  ['emojibator.avif', 'emojibator'],
-  ['LELO_Logo.png', 'shop-by-brand-lelo'],
-  ['We-Vibe_logo_2018.png', 'we-vibe'],
-  ['lovense-logo.webp', 'shop-by-brand-lovense'],
-].map(([file, handle]) => `shopify://shop_images/${file} shopify://collections/${handle}`);
+const expectationsUrl = new URL('../tooling/store-checks/home-images.json', import.meta.url);
+if (!fs.existsSync(expectationsUrl)) {
+  console.log('check:home-images: no tooling/store-checks/home-images.json on this branch, nothing to check');
+  process.exit(0);
+}
+const BRANDS = JSON.parse(fs.readFileSync(expectationsUrl, 'utf8')).brands.map(({image, link}) => `${image} ${link}`);
 
 const template = JSON.parse(
   fs.readFileSync(new URL('../templates/index.json', import.meta.url), 'utf8').replace(/^\s*\/\*[\s\S]*?\*\//, ''),

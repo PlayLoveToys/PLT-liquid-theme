@@ -77,7 +77,7 @@
         "paragraph_K3iCzc": {
           "type": "paragraph",
           "settings": {
-            "text": "<p>Be the first to know about new collections and exclusive offers.</p>"
+            "text": "<p>Share information about your store with your customers.</p>"
           }
         },
         "email_form_qghYwQ": {
@@ -102,7 +102,7 @@
       "type": "featured-collection",
       "name": "t:sections.featured-collection.presets.name",
       "settings": {
-        "collection": "sex-toys-new-arrival",
+        "collection": "",
         "products_to_show": 18,
         "title": "New Arrivals",
         "heading_size": "h1",
@@ -135,8 +135,8 @@
           "type": "blog-carousel",
           "settings": {
             "heading": "Latest Blog Posts",
-            "subheading": "Stay updated with our latest articles and insights",
-            "blog": "playful-connect",
+            "subheading": "Section heading",
+            "blog": "",
             "max_posts": 12,
             "posts_per_view": 4,
             "posts_per_view_mobile": 1,

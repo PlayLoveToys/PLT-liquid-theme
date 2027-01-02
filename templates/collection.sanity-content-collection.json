@@ -68,7 +68,7 @@
     "product-grid": {
       "type": "main-collection-sanity",
       "settings": {
-        "logo": "shopify://shop_images/Logo-PlayLoveToys-3by2-800x534.png"
+        "logo": ""
       }
     },
     "custom_section_EWcpUz": {
@@ -152,37 +152,37 @@
         "featured_collection_MMWAwQ": {
           "type": "featured_collection",
           "settings": {
-            "collection": "sex-toys-for-women"
+            "collection": ""
           }
         },
         "featured_collection_9fx6fy": {
           "type": "featured_collection",
           "settings": {
-            "collection": "sex-toys-for-couples"
+            "collection": ""
           }
         },
         "featured_collection_tAdPtH": {
           "type": "featured_collection",
           "settings": {
-            "collection": "sex-toys-for-men"
+            "collection": ""
           }
         },
         "featured_collection_x7Yi7y": {
           "type": "featured_collection",
           "settings": {
-            "collection": "lubricant"
+            "collection": ""
           }
         },
         "featured_collection_Cwbnwt": {
           "type": "featured_collection",
           "settings": {
-            "collection": "erotic-games"
+            "collection": ""
           }
         },
         "featured_collection_bC3CHF": {
           "type": "featured_collection",
           "settings": {
-            "collection": "gift-sets"
+            "collection": ""
           }
         }
       },
@@ -212,7 +212,7 @@
       "type": "featured-blog",
       "name": "Featured Blog",
       "settings": {
-        "blog": "playful-connect",
+        "blog": "",
         "post_limit": 4,
         "heading": "Blog posts",
         "heading_size": "h2",
@@ -239,7 +239,7 @@
       "type": "after-page-richtext-content",
       "name": "After Page Richtext",
       "settings": {
-        "after_page_content": "{{ collection.metafields.custom.afterpage_richtext | metafield_tag }}",
+        "after_page_content": "Share information about your store with your customers.",
         "as_html": true,
         "content_padding": 20
       }
