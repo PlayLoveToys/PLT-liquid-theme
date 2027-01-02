@@ -7,6 +7,11 @@ name: Sync store branches
 # (scripts/sync-store-branch.mjs), and opens or updates one pull request per
 # store branch. Merging that pull request is what ships the code to the store.
 #
+# Opening the pull requests needs the repository setting Settings > Actions >
+# General > "Allow GitHub Actions to create and approve pull requests". Without
+# it the job still pushes each sync branch and prints the link to open the pull
+# request by hand, then fails so the run shows red.
+#
 # Pull requests opened with GITHUB_TOKEN do not start other workflows, so the
 # job runs the template checks on the merged files itself and writes the result
 # in the pull request. CI runs on the store branch once the pull request merges.
@@ -62,14 +67,17 @@ jobs:
           branches=$(git ls-remote --heads origin 'store/*' | sed 's#.*refs/heads/##')
           if [ -n "$ONLY" ]; then branches="$ONLY"; fi
           if [ -z "$branches" ]; then echo "No store branches."; exit 0; fi
+          failed=""
 
           for store in $branches; do
             echo "::group::$store"
             sync="sync/main-to-${store#store/}"
             git fetch -q origin "+refs/heads/$store:refs/remotes/origin/$store"
-            git checkout -q -B "$sync" "origin/$store"
+            git checkout -q -f -B "$sync" "origin/$store"
             report="$RUNNER_TEMP/report-${store//\//-}.md"
-            node "$tools/sync-store-branch.mjs" --source origin/main --report "$report"
+            if ! node "$tools/sync-store-branch.mjs" --source origin/main --report "$report"; then
+              echo "::error::$store: the merge script failed"; failed="$failed $store"; git merge --abort 2>/dev/null || true; echo "::endgroup::"; continue
+            fi
             if [ ! -s "$report" ]; then
               echo "$store already has main's code."
               echo "::endgroup::"
@@ -97,11 +105,21 @@ jobs:
 
             existing=$(gh api "repos/$REPO/pulls?state=open&base=$store&head=${REPO%%/*}:$sync" --jq '.[0].number // empty')
             if [ -n "$existing" ]; then
-              gh api -X PATCH "repos/$REPO/pulls/$existing" -F body=@"$body" >/dev/null
-              echo "Updated pull request #$existing"
+              if gh api -X PATCH "repos/$REPO/pulls/$existing" -F body=@"$body" >/dev/null; then
+                echo "Updated pull request #$existing"
+              else
+                echo "::warning::$store: pushed $sync, but could not update pull request #$existing"
+              fi
+            elif gh api "repos/$REPO/pulls" -f base="$store" -f head="$sync" \
+                -f title="Sync main into $store ($main_sha)" -F body=@"$body" --jq '"Opened pull request #\(.number)"'; then
+              :
             else
-              gh api "repos/$REPO/pulls" -f base="$store" -f head="$sync" \
-                -f title="Sync main into $store ($main_sha)" -F body=@"$body" --jq '"Opened pull request #\(.number)"'
+              echo "::error::$store: pushed $sync but could not open the pull request. Open it at https://github.com/$REPO/compare/$store...$sync (or allow GitHub Actions to create pull requests in the repository settings)."
+              failed="$failed $store"
             fi
             echo "::endgroup::"
           done
+          if [ -n "$failed" ]; then
+            echo "::error::No pull request for:$failed"
+            exit 1
+          fi
