@@ -1,0 +1,106 @@
+{% doc %}
+  Product card price adapter (WP-05, cycle C30): DS ProductCard price for a Shopify product.
+
+  Maps the product to the ProductCard contract price anatomy (`plt-product-card__price` with the struck
+  `plt-product-card__compare-price`) with no Dawn `price*` classes, so the Dawn price sheet (loaded
+  site-wide by the header with predictive search, and by the collection and search sections) cannot hide
+  the current price of a product on sale or restyle it. Replaces `snippets/price.liquid` inside
+  `card-product`; the quick-add modal (C32), predictive search and glossary related products still use
+  `snippets/price.liquid`.
+
+  Covers what the Dawn snippet rendered on cards: "From" price when the variants differ, sale price with
+  the compare-at price (hidden when only the compare-at prices vary), volume pricing range, unit price,
+  the collection grid savings badge (`show_savings_percentage`) and the editor placeholder price (1999).
+
+  @param {object} [product] - Shopify product (omit with `placeholder`)
+  @param {boolean} [show_savings_percentage] - Add the rounded "% OFF" badge when on sale
+  @param {boolean} [placeholder] - Render the sample price for an unset product
+
+  @example
+  {% render 'product-card-price', product: card_product, show_savings_percentage: true %}
+{% enddoc %}
+{%- liquid
+  assign price_cents = product.price
+  assign compare_cents = product.compare_at_price
+  assign volume_pricing = product.quantity_price_breaks_configured?
+  assign available = product.available
+  if placeholder
+    assign price_cents = 1999
+    assign compare_cents = nil
+    assign volume_pricing = false
+    assign available = true
+  endif
+
+  assign on_sale = false
+  if compare_cents > price_cents
+    assign on_sale = true
+  endif
+  assign show_compare = on_sale
+  if product.price_varies == false and product.compare_at_price_varies
+    assign show_compare = false
+  endif
+
+  if settings.currency_code_enabled
+    assign money_price = price_cents | money_with_currency
+    assign money_compare = compare_cents | money_with_currency
+    assign money_min = product.price_min | money_with_currency
+    assign money_max = product.price_max | money_with_currency
+  else
+    assign money_price = price_cents | money
+    assign money_compare = compare_cents | money
+    assign money_min = product.price_min | money
+    assign money_max = product.price_max | money
+  endif
+  if placeholder != true and product.price_varies
+    assign money_price = 'products.product.price.from_price_html' | t: price: money_price
+  endif
+
+  assign savings_percent = 0
+  if show_savings_percentage and on_sale and available and volume_pricing != true
+    assign saved_cents = compare_cents | minus: price_cents
+    assign savings_percent = saved_cents | times: 100 | divided_by: compare_cents | round
+  endif
+
+  assign unit_variant = product.selected_or_first_available_variant
+-%}
+<div class="flex flex-col gap-1">
+  <span class="plt-product-card__price">
+    {%- if volume_pricing -%}
+      {%- if show_compare and compare_cents -%}
+        <span class="sr-only">{{ 'products.product.price.regular_price' | t }}</span>
+        <span class="plt-product-card__compare-price" data-plt-price-compare>{{ money_compare }}</span>
+      {%- endif -%}
+      <span class="sr-only">{{ 'products.product.price.regular_price' | t }}</span>
+      <span data-plt-price-current>
+        {{- 'products.product.volume_pricing.price_range' | t: minimum: money_min, maximum: money_max -}}
+      </span>
+    {%- elsif show_compare -%}
+      <span class="sr-only">{{ 'products.product.price.sale_price' | t }}</span>
+      <span data-plt-price-current>{{ money_price }}</span>
+      <span class="sr-only">{{ 'products.product.price.regular_price' | t }}</span>
+      <span class="plt-product-card__compare-price" data-plt-price-compare>{{ money_compare }}</span>
+      {%- if savings_percent > 0 -%}
+        <span class="d-badge d-badge-secondary theme-label-bold" data-plt-price-savings>
+          {{- 'products.product.savings_percentage_off' | t: percent: savings_percent -}}
+        </span>
+      {%- endif -%}
+    {%- else -%}
+      <span class="sr-only">{{ 'products.product.price.regular_price' | t }}</span>
+      <span data-plt-price-current>{{ money_price }}</span>
+    {%- endif -%}
+  </span>
+  {%- if placeholder != true and unit_variant.unit_price_measurement -%}
+    <span class="theme-meta" data-plt-unit-price>
+      <span class="sr-only">{{ 'products.product.price.unit_price' | t }}</span>
+      <span>{{- unit_variant.unit_price | money -}}</span>
+      <span aria-hidden="true">/</span>
+      <span class="sr-only">&nbsp;{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span>
+      <span>
+        {%- if unit_variant.unit_price_measurement.reference_value != 1 -%}
+          {{- unit_variant.unit_price_measurement.reference_value -}}
+        {%- endif -%}
+        {{ unit_variant.unit_price_measurement.reference_unit }}
+      </span>
+    </span>
+  {%- endif -%}
+</div>

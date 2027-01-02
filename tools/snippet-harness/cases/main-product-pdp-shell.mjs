@@ -1,9 +1,11 @@
 /**
  * PDP shell: `.product.grid.grid--2-col-tablet`, galería móvil (14 slides), ATC y share.
  */
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 import {countDistinctTops} from '../lib/grid-layout.mjs';
 
@@ -13,7 +15,8 @@ export default async ({engine}) => {
   engine.registerFilter('t', (key) => key);
   engine.registerFilter('escape', (s) => String(s).replace(/"/g, '&quot;'));
 
-  const assetCss = ['section-main-product.css', 'component-slider.css', 'component-deferred-media.css']
+  // R35: component-slider.css is retired; the mobile gallery nowrap comes from theme.css (styles/global.css).
+  const assetCss = ['section-main-product.css', 'component-deferred-media.css']
     .map((file) => {
       const css = fs.readFileSync(path.join(process.cwd(), 'assets', file), 'utf8');
       return `<style data-source="${file}">${css}</style>`;
@@ -60,6 +63,28 @@ export default async ({engine}) => {
 };
 
 export async function verify({root}) {
+  // R23, R27: Dawn's copy and share icons are retired. snippets/icon-accordion.liquid builds file names from the merchant's
+  // icon setting (copy -> icon-copy.svg), so no section, block, snippet or template may offer or save those values.
+  // 'share' is also a block type and id, so only icon values count: schema options and defaults, saved settings, render args.
+  const shareIconValue = /['"]?\b(?:value|default|icon(?:_[123])?)['"]?\s*:\s*['"]share['"]/;
+  assert.match('"icon_1": "share"', shareIconValue);
+  assert.doesNotMatch('"type": "share"', shareIconValue);
+  assertRetiredAsset(root, 'icon-copy.svg');
+  assertRetiredAsset(root, 'icon-share.svg');
+  // R35: the Dawn slider sheet is retired from the theme, not merely unused by the PDP.
+  assertRetiredAsset(root, 'component-slider.css');
+  for (const dir of ['sections', 'blocks', 'snippets', 'templates']) {
+    for (const file of fs.readdirSync(path.join(root, dir), {recursive: true})) {
+      if (!/\.(?:liquid|json)$/.test(file)) continue;
+      const source = fs.readFileSync(path.join(root, dir, file), 'utf8');
+      assert.doesNotMatch(source, /['"]copy['"]/, `${dir}/${file}`);
+      assert.doesNotMatch(source, shareIconValue, `${dir}/${file}`);
+    }
+  }
+  const share = fs.readFileSync(path.join(root, 'snippets/share-button.liquid'), 'utf8');
+  assert.equal(share.match(/class="share-button__button[^>]*>\s*<span class="svg-wrapper me-3">\{\{ 'share-hub-icon\.svg' \| inline_asset_content \}\}/g)?.length, 2);
+  assert.match(share, /class="share-button__copy">[\s\S]*?'share-hub-icon\.svg' \| inline_asset_content/);
+
   const htmlPath = harnessOutPath(root, 'main-product-pdp-shell');
   const {chromium} = await import('playwright');
   const browser = await chromium.launch({headless: true});

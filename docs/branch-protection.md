@@ -9,7 +9,7 @@ This document is **documentation only**. It does not change GitHub settings. **A
 | `stage` | QA / audit before production |
 | `main` | Production storefront theme |
 
-`dev-ai` is the integration branch; protect optionally (require PR + gates, allow Chief of Staff merge without Alejandro if desired).
+`dev-ai` is the integration branch; proposed protection: require a PR and gates; permit the AGOS-scoped executor only after verified provisioning. The executor must not have a bypass for `stage` or `main`. No GitHub settings are changed by this document.
 
 ## Recommended rules (stage and main)
 

@@ -1,0 +1,103 @@
+{%- comment -%}
+  Metaobject types with one entry per language (theme setting "Language pairs",
+  settings.hreflang_language_pairs; for example US city pages: "en-us-<city>" in English,
+  "es-us-<city>" in Spanish). Shopify serves every entry under every locale prefix, so on
+  the domain of the pair's market an entry served under another language's prefix (for
+  example /es/pages/location/en-us-new-york-new-york) is kept out of the index and the
+  visitor is sent to the same entry in the storefront language, or to the entry in its
+  own language when that one has no version in the storefront language. Off the pair's
+  domains, _theme-hreflang already noindexes every entry.
+{%- endcomment -%}
+{%- if request.page_type == 'metaobject' and settings.hreflang_language_pairs != blank -%}
+  {%- liquid
+    assign guard_type = metaobject.system.type
+    assign guard_key = 'metaobject.' | append: guard_type
+    assign guard_line = ''
+    assign guard_lines = settings.hreflang_language_pairs | newline_to_br | split: '<br />'
+    for guard_raw in guard_lines
+      assign guard_parts = guard_raw | strip | split: '|'
+      assign guard_line_key = guard_parts[0] | strip
+      if guard_line_key == guard_key and guard_parts.size > 2
+        assign guard_line = guard_raw | strip
+        break
+      endif
+    endfor
+
+    assign guard_target = ''
+    if guard_line != blank
+      assign guard_parts = guard_line | split: '|'
+      assign guard_path = guard_parts[1] | strip
+      assign guard_first = guard_path | slice: 0
+      if guard_first == '/'
+        assign guard_path = guard_path | slice: 1, guard_path.size
+      endif
+      assign guard_last = guard_path | slice: -1
+      if guard_last == '/'
+        assign guard_path = guard_path | remove_last: '/'
+      endif
+      assign guard_handle = metaobject.system.handle | downcase
+      assign guard_store_lang = request.locale.iso_code | downcase | split: '-' | first
+
+      # Find the entry's language and slug, the storefront language's prefix, and whether
+      # this request's host serves one of the pair's languages.
+      assign guard_on_host = false
+      assign guard_entry_lang = ''
+      assign guard_entry_prefix_path = ''
+      assign guard_slug = ''
+      assign guard_store_prefix = ''
+      assign guard_store_prefix_path = ''
+      for guard_part in guard_parts offset: 2
+        assign guard_item = guard_part | strip | split: '='
+        assign guard_code = guard_item[0] | strip
+        assign guard_prefix = guard_item[1] | strip | downcase
+        if guard_code == blank or guard_prefix == blank
+          continue
+        endif
+        capture guard_base
+          render 'market-base-url', locale: guard_code, host: request.host
+        endcapture
+        assign guard_base = guard_base | strip
+        assign guard_host = guard_base | remove_first: 'https://' | remove_first: 'http://' | split: '/' | first
+        assign guard_prefix_path = guard_base | remove_first: 'https://' | remove_first: 'http://' | remove_first: guard_host
+        # Same domain: a path from the root; another domain: the whole base URL.
+        unless guard_host == request.host
+          assign guard_prefix_path = guard_base
+        endunless
+        if guard_base != blank and guard_host == request.host
+          assign guard_on_host = true
+        endif
+        assign guard_lang = guard_code | downcase | split: '-' | first
+        if guard_entry_lang == blank
+          assign guard_head = guard_handle | slice: 0, guard_prefix.size
+          if guard_head == guard_prefix
+            assign guard_entry_lang = guard_lang
+            assign guard_entry_prefix_path = guard_prefix_path
+            assign guard_slug = guard_handle | remove_first: guard_prefix
+          endif
+        endif
+        if guard_lang == guard_store_lang and guard_store_prefix == blank
+          assign guard_store_prefix = guard_prefix
+          assign guard_store_prefix_path = guard_prefix_path
+        endif
+      endfor
+
+      if guard_on_host and guard_entry_lang != blank and guard_entry_lang != guard_store_lang
+        assign guard_match = ''
+        if guard_store_prefix != blank
+          assign guard_match = guard_store_prefix | append: guard_slug
+        endif
+        if guard_match != blank and metaobjects[guard_type][guard_match] != blank
+          assign guard_target = guard_store_prefix_path | append: '/' | append: guard_path | append: '/' | append: guard_match
+        else
+          assign guard_target = guard_entry_prefix_path | append: '/' | append: guard_path | append: '/' | append: guard_handle
+        endif
+      endif
+    endif
+  -%}
+  {%- if guard_target != blank -%}
+    <meta name="robots" content="noindex, follow">
+    <script>
+      window.location.replace({{ guard_target | json }});
+    </script>
+  {%- endif -%}
+{%- endif -%}

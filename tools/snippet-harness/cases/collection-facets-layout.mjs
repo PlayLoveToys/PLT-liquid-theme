@@ -1,9 +1,11 @@
 /**
  * Collection sanity shell: facets-vertical + drawer facets bar (not Dawn sidebar flex).
  */
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 import {itemsPerRowEstimate} from '../lib/grid-layout.mjs';
 
@@ -37,7 +39,7 @@ export default async ({engine}) => {
   const cards = Array.from(
     {length: 8},
     (_, i) =>
-      `<li class="grid__item" style="min-height:120px;border:1px solid rgba(0,0,0,.12);background:#f8f4ef">Card ${i + 1}</li>`,
+      `<li style="min-height:120px;border:1px solid rgba(0,0,0,.12);background:#f8f4ef">Card ${i + 1}</li>`,
   );
 
   const facetCss = ['component-facets.css', 'component-card.css', 'template-collection.css']
@@ -68,7 +70,12 @@ export default async ({engine}) => {
   `;
 
   return `${facetCss}${harnessVars}
-<section class="case" id="zone-collection-facets">
+  <style>
+    #zone-collection-facets .plt-product-grid { --plt-product-grid-columns: 2; }
+    @media (min-width: 990px) { #zone-collection-facets .plt-product-grid { --plt-product-grid-columns: 4; } }
+    @media (min-width: 1200px) { #zone-collection-facets .plt-product-grid { --plt-product-grid-columns: 5; } }
+  </style>
+ <section class="case" id="zone-collection-facets">
   <h3>Collection facets-vertical (sanity)</h3>
   <div
     id="product-grid-container"
@@ -82,7 +89,7 @@ export default async ({engine}) => {
     <div class="product-grid-container w-full" id="ProductGridContainer">
       <div class="collection">
         <ul
-          class="grid product-grid contains-card contains-card--product grid--2-col-tablet-down grid--4-col-desktop"
+          class="plt-product-grid list-none m-0 p-0"
           role="list"
         >
           ${cards.join('\n')}
@@ -94,6 +101,16 @@ export default async ({engine}) => {
 };
 
 export async function verify({root}) {
+  // R22: Dawn's active facet close icon is retired. snippets/icon-accordion.liquid builds file names from the merchant's
+  // icon setting (close_small -> icon-close-small.svg), so no section, block or template may offer or save that value.
+  assertRetiredAsset(root, 'icon-close-small.svg');
+  for (const dir of ['sections', 'blocks', 'snippets', 'templates']) {
+    for (const file of fs.readdirSync(path.join(root, dir), {recursive: true})) {
+      if (!/\.(?:liquid|json)$/.test(file)) continue;
+      assert.doesNotMatch(fs.readFileSync(path.join(root, dir, file), 'utf8'), /['"]close[_-]small['"]/, `${dir}/${file}`);
+    }
+  }
+
   const htmlPath = harnessOutPath(root, 'collection-facets-layout');
   const {chromium} = await import('playwright');
   const browser = await chromium.launch({headless: true});
@@ -109,8 +126,8 @@ export async function verify({root}) {
         const container = document.getElementById('product-grid-container');
         const sortForm = document.getElementById('FacetSortForm');
         const aside = document.getElementById('main-collection-filters');
-        const grid = document.querySelector('#ProductGridContainer ul.grid');
-        const items = [...document.querySelectorAll('#ProductGridContainer .grid__item')].map((el) => {
+        const grid = document.querySelector('#ProductGridContainer ul.plt-product-grid');
+        const items = [...document.querySelectorAll('#ProductGridContainer .plt-product-grid > li')].map((el) => {
           const r = el.getBoundingClientRect();
           return {top: r.top, left: r.left, width: r.width};
         });

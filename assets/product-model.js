@@ -8,6 +8,7 @@ if (!customElements.get('product-model')) {
 
       loadContent() {
         super.loadContent();
+        this.adoptGalleryPresentation();
 
         Shopify.loadFeatures([
           {
@@ -16,6 +17,15 @@ if (!customElements.get('product-model')) {
             onLoad: this.setupModelViewerUI.bind(this),
           },
         ]);
+      }
+
+      // DS product gallery (snippets/product-gallery.liquid): the poster image and its button sit
+      // next to the viewer instead of behind Dawn's deferred-media CSS, so drop them once the
+      // viewer is in and let it fill the gallery frame.
+      adoptGalleryPresentation() {
+        if (!this.closest('plt-product-gallery') || !this.hasAttribute('loaded')) return;
+        this.querySelectorAll('[data-plt-model-poster]').forEach((poster) => poster.remove());
+        this.querySelector('model-viewer')?.classList.add('block', 'w-full', 'h-full');
       }
 
       setupModelViewerUI(errors) {
@@ -54,6 +64,25 @@ window.ProductModel = {
   },
 };
 
+// DS product gallery: the "View in your space" wrapper stays hidden until Shopify XR removes
+// data-shopify-xr-hidden from its button (devices with AR support).
+window.ProductModel.syncXRButtons = (root = document) => {
+  root.querySelectorAll('[data-plt-xr]').forEach((wrapper) => {
+    const button = wrapper.querySelector('[data-shopify-xr]');
+    if (!button) return;
+    const sync = () => {
+      wrapper.hidden = button.hasAttribute('data-shopify-xr-hidden');
+    };
+    sync();
+    if (wrapper.dataset.pltXrObserved) return;
+    wrapper.dataset.pltXrObserved = 'true';
+    new MutationObserver(sync).observe(button, { attributes: true, attributeFilter: ['data-shopify-xr-hidden'] });
+  });
+};
+
 window.addEventListener('DOMContentLoaded', () => {
-  if (window.ProductModel) window.ProductModel.loadShopifyXR();
+  if (window.ProductModel) {
+    window.ProductModel.syncXRButtons();
+    window.ProductModel.loadShopifyXR();
+  }
 });

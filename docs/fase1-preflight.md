@@ -1,3 +1,13 @@
+---
+id: plt-tailwind-preflight-decision
+type: architecture-design
+title: Decisión sobre Tailwind Preflight
+status: draft
+parent: plt-presentation-architecture
+references:
+  - plt-presentation-architecture
+---
+
 # Fase 1: decisión sobre preflight de Tailwind
 
 **Fecha:** 2026-11-18 (sincronizado con `dev-ai`, head ≥ `9a8593d`, incl. [#33](https://github.com/PlayLoveToys/PLT-liquid-theme/pull/33) `a-logo-motto`)  

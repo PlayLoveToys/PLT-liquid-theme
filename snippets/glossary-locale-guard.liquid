@@ -1,0 +1,32 @@
+{%- comment -%}
+  Glossary terms are independent entries per locale (no translation links).
+  If a term whose `locale` differs from the storefront language is requested
+  (Shopify serves the Spanish entry under the English root too, for example),
+  send the visitor to the term's own page in its language (glossary-home-url).
+  meta-tags points the canonical there too, so search engines move the ranking
+  to that page instead of dropping it. Without a known home, keep the old
+  behaviour: noindex and send the visitor to the glossary index of the current
+  language. The language selector already sends visitors to the index
+  (ds-market-selector), so this only handles direct visits and search results.
+{%- endcomment -%}
+{%- if request.page_type == 'metaobject' and metaobject.system.type == 'glossary_term' -%}
+  {%- assign term_locale = metaobject.locale.value | strip | downcase -%}
+  {%- assign store_locale = request.locale.iso_code | downcase -%}
+  {%- if term_locale != blank and term_locale != store_locale -%}
+    {%- capture glossary_home_url -%}{%- render 'glossary-home-url', metaobject: metaobject, request: request -%}{%- endcapture -%}
+    {%- assign glossary_home_url = glossary_home_url | strip -%}
+    {%- assign current_url = canonical_url | split: '?' | first -%}
+    {%- if glossary_home_url != blank and glossary_home_url != current_url -%}
+      <script>
+        window.location.replace({{ glossary_home_url | json }});
+      </script>
+    {%- else -%}
+      {%- capture glossary_path -%}{%- render 'glossary-path' -%}{%- endcapture -%}
+      {%- assign glossary_index_url = routes.root_url | append: '/' | append: glossary_path | append: '/' | replace: '//', '/' -%}
+      <meta name="robots" content="noindex, follow">
+      <script>
+        window.location.replace({{ glossary_index_url | json }});
+      </script>
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}

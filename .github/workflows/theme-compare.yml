@@ -1,0 +1,83 @@
+name: Theme compare
+
+# Renders the same storefront URLs with two themes of one store and fails on any difference in
+# title, meta, canonical, hreflang, JSON-LD, H1 or visible text. Screenshots are uploaded.
+#
+# Run it by pushing a branch named theme-compare/<anything> whose root holds theme-compare.json:
+#   {"domains": "shop.example,shop.example.ca", "candidate": "123", "live": "", "per_sitemap": 3, "urls": ""}
+# ("live" empty = the published theme), or with workflow_dispatch once this file is on the default branch.
+
+on:
+  push:
+    branches:
+      - 'theme-compare/**'
+  workflow_dispatch:
+    inputs:
+      domains:
+        description: Storefront domains, comma-separated
+        required: true
+      candidate:
+        description: Candidate theme ID
+        required: true
+      live:
+        description: Live theme ID (empty = published theme)
+        required: false
+        default: ''
+      per_sitemap:
+        description: URLs sampled from each child sitemap
+        required: false
+        default: '3'
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Read inputs
+        id: inputs
+        env:
+          IN_DOMAINS: ${{ inputs.domains }}
+          IN_CANDIDATE: ${{ inputs.candidate }}
+          IN_LIVE: ${{ inputs.live }}
+          IN_PER: ${{ inputs.per_sitemap }}
+        run: |
+          if [ -f theme-compare.json ] && [ -z "$IN_CANDIDATE" ]; then
+            node -e 'const c=require("./theme-compare.json");const o=require("fs").createWriteStream(process.env.GITHUB_OUTPUT,{flags:"a"});for(const [k,v] of Object.entries({domains:c.domains,candidate:c.candidate,live:c.live||"",per_sitemap:c.per_sitemap||3,urls:c.urls||""}))o.write(`${k}=${String(v).replace(/[\r\n]/g,"")}\n`)'
+          else
+            { echo "domains=$IN_DOMAINS"; echo "candidate=$IN_CANDIDATE"; echo "live=$IN_LIVE"; echo "per_sitemap=${IN_PER:-3}"; echo "urls="; } >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Compare pages
+        env:
+          DOMAINS: ${{ steps.inputs.outputs.domains }}
+          CANDIDATE: ${{ steps.inputs.outputs.candidate }}
+          LIVE: ${{ steps.inputs.outputs.live }}
+          PER: ${{ steps.inputs.outputs.per_sitemap }}
+          URLS: ${{ steps.inputs.outputs.urls }}
+        run: |
+          set -- --domains "$DOMAINS" --candidate "$CANDIDATE" --per-sitemap "$PER" --out theme-compare
+          [ -n "$LIVE" ] && set -- "$@" --live "$LIVE"
+          [ -n "$URLS" ] && set -- "$@" --urls "$URLS"
+          node scripts/compare-theme-pages.mjs "$@"
+
+      - name: Upload report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: theme-compare
+          path: theme-compare/
+          if-no-files-found: ignore

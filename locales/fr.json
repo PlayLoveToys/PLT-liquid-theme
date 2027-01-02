@@ -8,6 +8,72 @@
  * ------------------------------------------------------------
  */
 {
+  "locations_index": {
+    "title": "Zones desservies aux États-Unis",
+    "intro": "Nous livrons discrètement partout aux États-Unis. Choisissez votre État et votre ville pour voir les détails de livraison.",
+    "states_nav": "États",
+    "empty": "Nos zones desservies aux États-Unis ne sont pas disponibles pour le moment."
+  },
+  "local_page": {
+    "categories": "Magasiner par catégorie",
+    "best_sellers": "Meilleurs vendeurs à {{ city }}",
+    "view_all": "Tout voir",
+    "brands": "Nos marques",
+    "values_heading": "Nos valeurs",
+    "value_quality_label": "Produits sûrs et de qualité",
+    "value_quality_body": "Nous sélectionnons des jouets pour adultes et des produits de bien-être de qualité et sans danger pour le corps pour {{ city }}.",
+    "value_privacy_label": "Confidentialité et discrétion",
+    "value_privacy_body": "Chaque commande vers {{ city }} est livrée dans un emballage neutre, sans marque.",
+    "value_inclusive_label": "Inclusion et respect",
+    "value_inclusive_body": "Le plaisir pour tout le monde à {{ city }}, peu importe le genre, l’orientation ou la relation.",
+    "faq_heading": "Questions fréquentes",
+    "map_frame_title": "Carte de {{ place }}"
+  },
+  "product_listing": {
+    "breadcrumb_label": "Fil d’Ariane",
+    "home": "Accueil",
+    "reviewed": "Mis à jour",
+    "quick_picks": "Notre sélection en un coup d’œil",
+    "product": "Produit",
+    "award": "Idéal pour",
+    "price": "Prix",
+    "pros": "Points forts",
+    "cons": "Points faibles",
+    "no_products": "Les produits de cette liste ne sont pas disponibles dans votre région pour le moment.",
+    "faqs": "Questions fréquentes",
+    "related": "Listes associées",
+    "shop_collection": "Voir tout : {{ collection }}",
+    "index_empty": "Il n’y a pas encore de listes dans cette langue."
+  },
+  "glossary": {
+    "browse_nav_label": "Parcourir le glossaire",
+    "related_terms": "Termes associés",
+    "synonyms": "Synonymes",
+    "related_topics": "Sujets associés",
+    "external_references": "Références externes",
+    "related_collections": "Collections associées",
+    "related_products": "Produits associés",
+    "related_articles": "Articles associés",
+    "read_article": "Lire l’article",
+    "term_unavailable": "Ce terme n’est pas disponible dans votre langue et votre pays."
+  },
+  "glossary_index": {
+    "title": "Glossaire",
+    "search": "Rechercher dans le glossaire",
+    "navigation": "Parcourir les sections du glossaire",
+    "count": "{{ count }} termes",
+    "empty": "Aucun terme disponible pour cette langue et ce pays.",
+    "no_results": "Aucun terme correspondant."
+  },
+  "blogs_index": {
+    "title": "Blogues",
+    "search": "Rechercher des articles",
+    "navigation": "Parcourir les blogues",
+    "count": "{{ count }} articles",
+    "view_blog": "Voir le blogue",
+    "empty": "Aucun blogue ou article disponible pour cette langue et ce pays.",
+    "no_results": "Aucun article correspondant."
+  },
   "general": {
     "password_page": {
       "login_form_heading": "Accéder à la boutique à l'aide d'un mot de passe :",
@@ -129,6 +195,7 @@
       "description": "Description",
       "on_sale": "Promotion",
       "free_shipping_badge": "Gratuit",
+      "free_shipping": "Livraison gratuite",
       "savings_percentage_off": "{{ percent }} % de réduction",
       "product_variants": "Variantes de produits",
       "quantity": {
@@ -331,6 +398,7 @@
         "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Connectez-vous</a> pour payer plus vite."
       },
       "estimated_total": "Total estimé",
+      "summary": "Récapitulatif de la commande",
       "new_estimated_total": "Nouveau total estimé",
       "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Frais de douane et taxes inclus. Réductions et <a href=\"{{ link }}\">frais d’expédition</a> calculés à l’étape du paiement.",
       "duties_and_taxes_included_shipping_at_checkout_without_policy": "Frais de douane et taxes inclus. Réductions et frais d’expédition calculés à l’étape du paiement.",
@@ -342,7 +410,8 @@
       "taxes_at_checkout_shipping_at_checkout_without_policy": "Taxes, réductions et frais d’expédition calculés à l’étape du paiement."
     },
     "footer": {
-      "payment": "Moyens de paiement"
+      "payment": "Moyens de paiement",
+      "view_all": "Tout voir : {{ title }}"
     },
     "featured_blog": {
       "view_all": "Tout afficher",
@@ -564,5 +633,13 @@
       "expanded": "Formulaire de destinataire de carte-cadeau agrandi",
       "collapsed": "Formulaire de destinataire de carte-cadeau réduit"
     }
+  },
+  "breadcrumbs": {
+    "label": "Fil d’Ariane",
+    "home": "Accueil",
+    "cart": "Panier",
+    "search": "Recherche",
+    "search_results": "Résultats de recherche pour « {{ terms }} »",
+    "not_found": "Page introuvable"
   }
 }

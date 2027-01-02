@@ -6,8 +6,7 @@
  * en @layer base queda por encima de legacy y choca con resets Dawn; no es requisito
  * para retirar b-style (markup ya usa d-* / Tailwind).
  *
- * Canonical theme: design-system `cheesecake` (mirror of the Liquid `brand`
- * daisyUI theme). Do not redeclare @plugin "daisyui/theme" or @utility
+ * Canonical theme: design-system `playlovetoys`. Do not redeclare @plugin "daisyui/theme" or @utility
  * theme-* here; fix shared styles upstream and bump the pin in package.json.
  */
 @layer theme, base, components, utilities;
@@ -23,7 +22,13 @@
 @source "../node_modules/@playlovetoys/platform/packages/web-components/dist";
 @source "../node_modules/@playlovetoys/platform/packages/web-components/adapters/liquid";
 
-@import "@playlovetoys/platform/packages/design-system/themes/cheesecake.css";
+@import "@playlovetoys/platform/packages/design-system/themes/playlovetoys.css";
+@import "@playlovetoys/platform/packages/design-system/src/patterns.css";
+
+/* Keep the custom-element behaviour wrapper transparent to Dawn's header grid. */
+.plt-header-mega-menu {
+  display: contents;
+}
 
 /*
  * Dawn base.css defines `.grid { display: flex }` in @layer legacy. The Tailwind
@@ -86,3 +91,263 @@
     }
   }
 }
+
+/*
+ * WCAG AA contrast for collection cards. The design system's unlayered
+ * `a { color }` beats the text-* utilities, painting accent pink on primary
+ * purple (2.8:1). Unlayered on purpose so these scoped rules win.
+ */
+.collection-card-wrapper .d-card-title a {
+  color: var(--color-primary-content); /* 10:1 on primary */
+}
+
+/* Editorial cards place the title link on a light card surface; use the DS primary
+ * token instead of the global accent link, which is not AA on base surfaces. */
+.plt-editorial-card .plt-media-card__title a {
+  color: var(--plt-color-primary);
+}
+
+/* Glossary cards use a light base surface; keep their labels on the readable body token. */
+.plt-glossary-card {
+  color: var(--color-base-content);
+}
+
+.collection-card-wrapper .d-card-actions a,
+.collection-card-wrapper .d-card-actions a:hover {
+  color: var(--color-primary-content); /* 10:1 on primary */
+}
+
+.section-collection-list > div > a.d-btn-link,
+.section-collection-list > div > a.d-btn-link:hover {
+  color: var(--color-primary);
+}
+
+/*
+ * Dawn sets html to 62.5% * body scale (12.1px), so the design system's
+ * 0.875rem CTA label renders at 10.6px. Restore the intended 14px on CTAs only.
+ */
+.d-btn.theme-label-bold {
+  font-size: 14px;
+}
+
+/*
+ * Breadcrumbs: the design system's unlayered `a { color }` paints links accent
+ * pink (below 4.5:1 on the page background), so use the primary token. The
+ * second rule removes the duplicated page gutter when a custom section (two
+ * nested .page-width) holds the breadcrumbs, aligning them with the content.
+ */
+.plt-breadcrumbs a {
+  color: var(--color-primary);
+}
+
+.section-wrapper > .section.page-width:has(.section-content-wrapper > .plt-breadcrumbs) {
+  padding-inline: 0;
+}
+
+/* Keep mega-menu column labels at the DS 14px minimum under Dawn root scaling. */
+.plt-megamenu__title.theme-label-bold {
+  font-size: 14px;
+}
+
+/*
+ * DS bug: `plt-filter-bar[orientation="vertical"] .plt-filter-bar { display: flex }`
+ * ties the specificity of the fallback-hiding rule and comes later, so the no-JS
+ * form stayed visible over the live one in the facets drawer and swallowed clicks.
+ * shortcut: theme-side override, drop once the DS pin hides it itself.
+ */
+plt-filter-bar:defined > [data-plt-fallback] {
+  display: none !important;
+}
+
+/* Shopify custom-element hosts must shrink inside the DS card action row. */
+.plt-media-card__actions > :is(plt-quick-view, product-form) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/*
+ * Product gallery thumbnail carousel: keep thumbnails on a single horizontal
+ * scrollable row and cap visible items per viewport (4 mobile, 5 tablet, 6 desktop).
+ */
+.plt-product-detail__thumbs-wrap [data-plt-gallery-thumb-track] {
+  --plt-thumb-cols: 4;
+  flex: 1 1 0%;
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.plt-product-detail__thumbs-wrap [data-plt-gallery-thumb-track]::-webkit-scrollbar {
+  display: none;
+}
+
+.plt-product-detail__thumbs-wrap [data-plt-gallery-thumb-track] .plt-product-detail__thumb {
+  flex: 0 0 calc((100% - (var(--plt-thumb-cols) - 1) * 0.5rem) / var(--plt-thumb-cols));
+  width: auto;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 750px) {
+  .plt-product-detail__thumbs-wrap [data-plt-gallery-thumb-track] {
+    --plt-thumb-cols: 5;
+  }
+}
+
+@media (min-width: 990px) {
+  .plt-product-detail__thumbs-wrap [data-plt-gallery-thumb-track] {
+    --plt-thumb-cols: 6;
+  }
+}
+
+@media (max-width: 749px) {
+  .product-hero:not(.product--no-media) .product__info-wrapper {
+    padding-top: 1.5rem;
+  }
+}
+
+/*
+ * R32 / EX-3: moved verbatim from the retired assets/plt-carousel-compat.css (loaded
+ * site-wide after theme.css). Appended unlayered so the compiled theme.css keeps the same
+ * computed cascade: every selector below is >= (0,2,0) vs the DS base rules (0,1,0) in
+ * patterns.css, and no other sheet competes with them.
+ * shortcut: theme-side overlay-nav variant until a U-cycle owns plt-carousel--overlay-nav
+ * in the DS and a later pin lets us drop these rules.
+ */
+/* Bulma collection-list / b-carousel parity for DS Carousel overlay nav */
+.plt-carousel--overlay-nav {
+  position: relative;
+  display: block;
+}
+
+.plt-carousel--overlay-nav .plt-carousel__nav {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: block;
+}
+
+.plt-carousel--overlay-nav .plt-carousel__btn {
+  pointer-events: auto;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+}
+
+.plt-carousel--overlay-nav .plt-carousel__btn--prev {
+  left: 0.25rem;
+}
+
+.plt-carousel--overlay-nav .plt-carousel__btn--next {
+  right: 0.25rem;
+}
+
+@media screen and (min-width: 1152px) {
+  .plt-carousel--overlay-nav .plt-carousel__nav {
+    display: none;
+  }
+}
+
+/* Track carries legacy b-carousel scroll + desktop grid rules */
+.plt-carousel--overlay-nav .plt-carousel__viewport {
+  overflow: visible;
+}
+
+.plt-carousel--overlay-nav .plt-carousel__track.b-carousel {
+  display: flex;
+}
+
+/* Bulma: ~85% slide width on small screens. Use flex-basis + max-width (not min-width: 85vw) so
+   items stay within the viewport when the track gives children flex: 0 0 auto. */
+@media screen and (max-width: 1151px) {
+  .plt-carousel__track.b-carousel > .b-carousel-item {
+    flex: 0 0 85%;
+    max-width: 85vw;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .plt-carousel__track.b-carousel > .b-carousel-item .card-wrapper,
+  .plt-carousel__track.b-carousel > .b-carousel-item .d-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .plt-carousel__track.b-carousel > .b-carousel-item .theme-body,
+  .plt-carousel__track.b-carousel > .b-carousel-item p {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media screen and (min-width: 1152px) {
+  .plt-carousel__track.b-carousel {
+    flex-wrap: wrap;
+    overflow: visible;
+    scroll-snap-type: none;
+    gap: 1rem;
+  }
+
+  .plt-carousel__track.b-carousel > .b-carousel-item {
+    min-width: auto;
+    flex: 1 0 calc(25% - 0.75rem);
+    max-width: calc(25% - 0.75rem);
+    width: auto;
+  }
+
+  .plt-carousel__track.plt-carousel-track {
+    flex-wrap: wrap;
+    overflow: visible;
+    scroll-snap-type: none;
+    gap: 1rem;
+  }
+
+  .plt-carousel__track.plt-carousel-track > .carousel-item {
+    min-width: auto;
+    flex: 1 0 calc(25% - 0.75rem);
+    max-width: calc(25% - 0.75rem);
+    width: auto;
+  }
+}
+
+/*
+ * Free shipping note (snippets/free-shipping-note.liquid): truck icon + "Free shipping".
+ * Card: a line under the price. Product page: a solid primary badge under the price. Written in DS rem
+ * (ds-rem-to-px turns them into px), so the text is 14/16px and the icon 20/24px on Dawn's 62.5% root.
+ * The icon is large and heavy on purpose: it is what tells the shopper that "free" means shipping.
+ * Card: DS primary on the card surface (about 10:1). Badge: DS primary-content on primary (about 10:1).
+ */
+.plt-free-shipping-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.plt-free-shipping-note__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.plt-free-shipping-note--detail {
+  margin-top: 0.75rem;
+  padding: 0.375rem 0.875rem 0.375rem 0.625rem;
+  border-radius: 9999px;
+  background-color: var(--color-primary);
+  color: var(--color-primary-content);
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.plt-free-shipping-note--detail .plt-free-shipping-note__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+

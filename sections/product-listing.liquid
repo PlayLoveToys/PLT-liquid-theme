@@ -1,0 +1,206 @@
+{% comment %}
+  Product listing page (metaobject product_listing): a ranked "best of" list.
+  Fields: locale, translation_group, title, seo_title, seo_description, year, intro,
+  guide, faqs (json list of {question, answer}), collection, entries
+  (product_listing_entry: rank, award, product, alt_product, why, pros, cons),
+  related_listings, reviewed_at, image.
+  Market swap: when an entry's product is not available in the visitor's market, the
+  entry shows its alternate product; with neither available, the entry is left out.
+  Structured data: ItemList of the shown products and BreadcrumbList.
+{% endcomment %}
+{%- liquid
+  assign listing = metaobject
+  capture listing_path
+    render 'product-listing-path'
+  endcapture
+  assign listing_path = listing_path | strip
+  assign listing_index_handle = listing_path | remove_first: 'pages/'
+  assign listing_index = pages[listing_index_handle]
+  # Entries show in the order of the list field; rank is the label the editor sets.
+  assign listing_entries = listing.entries.value
+  assign shown_count = 0
+-%}
+
+<div class="plt-container plt-section-stack product-listing grid gap-8">
+  <nav class="d-breadcrumbs theme-body-sm" aria-label="{{ 'product_listing.breadcrumb_label' | t }}">
+    <ul>
+      <li><a href="{{ routes.root_url }}">{{ 'product_listing.home' | t }}</a></li>
+      {%- if listing_index != blank -%}
+        <li><a href="{{ listing_index.url }}">{{ listing_index.title | escape }}</a></li>
+      {%- endif -%}
+      <li aria-current="page">{{ listing.title.value | escape }}</li>
+    </ul>
+  </nav>
+
+  <header class="product-listing__header">
+    {%- if listing.year.value != blank -%}
+      <span class="d-badge d-badge-secondary theme-label-bold">{{ listing.year.value }}</span>
+    {%- endif -%}
+    <h1 class="theme-headline-lg">{{ listing.title.value | escape }}</h1>
+    {%- if listing.reviewed_at.value != blank -%}
+      <p class="theme-body-sm">
+        {{ 'product_listing.reviewed' | t }}
+        <time datetime="{{ listing.reviewed_at.value }}">{{ listing.reviewed_at.value | date: format: 'date' }}</time>
+      </p>
+    {%- endif -%}
+    {%- if listing.intro.value != blank -%}
+      {%- assign intro_html = listing.intro | metafield_tag -%}
+      {% render 'plt-prose', body: intro_html %}
+    {%- endif -%}
+  </header>
+
+  {%- capture cards_html -%}
+    {%- for entry in listing_entries -%}
+      {%- liquid
+        assign entry_product = entry.product.value
+        if entry_product == blank or entry_product.available == false
+          assign alt = entry.alt_product.value
+          if alt != blank and alt.available
+            assign entry_product = alt
+          else
+            assign entry_product = nil
+          endif
+        endif
+        if entry_product == blank
+          continue
+        endif
+        assign shown_count = shown_count | plus: 1
+        assign entry_anchor = 'pick-' | append: shown_count
+      -%}
+      <article id="{{ entry_anchor }}" class="d-card d-card-border product-listing__entry">
+        <div class="d-card-body">
+          <p class="theme-label-bold">
+            <span>#{{ shown_count }}</span>
+            {%- if entry.award.value != blank %} · {{ entry.award.value | escape }}{% endif -%}
+          </p>
+          <h2 class="theme-headline-sm">
+            <a class="d-link" href="{{ entry_product.url }}">{{ entry_product.title | escape }}</a>
+          </h2>
+          <div class="product-listing__entry-grid grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+            <div class="product-listing__entry-card">
+              {% render 'card-product', card_product: entry_product, quick_add: 'none', skip_styles: true, image_sizes: '(min-width: 990px) 25vw, 80vw' %}
+            </div>
+            <div class="product-listing__entry-copy md:col-span-2">
+              {%- if entry.why.value != blank -%}
+                <p class="theme-body-md">{{ entry.why.value | escape | newline_to_br }}</p>
+              {%- endif -%}
+              {%- if entry.pros.value != blank -%}
+                <h3 class="theme-title-sm">{{ 'product_listing.pros' | t }}</h3>
+                <ul class="product-listing__list list-disc pl-5">
+                  {%- for pro in entry.pros.value -%}<li>{{ pro | escape }}</li>{%- endfor -%}
+                </ul>
+              {%- endif -%}
+              {%- if entry.cons.value != blank -%}
+                <h3 class="theme-title-sm">{{ 'product_listing.cons' | t }}</h3>
+                <ul class="product-listing__list list-disc pl-5">
+                  {%- for con in entry.cons.value -%}<li>{{ con | escape }}</li>{%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      </article>
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {%- if shown_count > 0 -%}
+    <section class="product-listing__picks" aria-labelledby="ProductListingPicks-{{ section.id }}">
+      <h2 id="ProductListingPicks-{{ section.id }}" class="theme-headline-sm">{{ 'product_listing.quick_picks' | t }}</h2>
+      <div class="d-overflow-x-auto">
+        <table class="d-table">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">{{ 'product_listing.product' | t }}</th>
+              <th scope="col">{{ 'product_listing.award' | t }}</th>
+              <th scope="col">{{ 'product_listing.price' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- assign row = 0 -%}
+            {%- for entry in listing_entries -%}
+              {%- liquid
+                assign row_product = entry.product.value
+                if row_product == blank or row_product.available == false
+                  assign alt = entry.alt_product.value
+                  if alt != blank and alt.available
+                    assign row_product = alt
+                  else
+                    assign row_product = nil
+                  endif
+                endif
+                if row_product == blank
+                  continue
+                endif
+                assign row = row | plus: 1
+              -%}
+              <tr>
+                <td>{{ row }}</td>
+                <td><a class="d-link" href="#pick-{{ row }}">{{ row_product.title | escape }}</a></td>
+                <td>{{ entry.award.value | escape }}</td>
+                <td>{{ row_product.price | money }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="product-listing__entries">
+      {{ cards_html }}
+    </section>
+  {%- else -%}
+    <p role="status">{{ 'product_listing.no_products' | t }}</p>
+  {%- endif -%}
+
+  {%- if listing.guide.value != blank -%}
+    <section class="product-listing__guide">
+      {%- assign guide_html = listing.guide | metafield_tag -%}
+      {% render 'plt-prose', body: guide_html %}
+    </section>
+  {%- endif -%}
+
+  {%- assign faqs = listing.faqs.value -%}
+  {%- if faqs != blank and faqs.size > 0 -%}
+    <section class="product-listing__faqs" aria-labelledby="ProductListingFaqs-{{ section.id }}">
+      <h2 id="ProductListingFaqs-{{ section.id }}" class="theme-headline-sm">{{ 'product_listing.faqs' | t }}</h2>
+      {%- for faq in faqs -%}
+        {%- if faq.question != blank -%}
+          <details class="d-collapse d-collapse-arrow d-bg-base-200">
+            <summary class="d-collapse-title theme-title-sm">{{ faq.question | escape }}</summary>
+            <div class="d-collapse-content theme-body-md"><p>{{ faq.answer | escape | newline_to_br }}</p></div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+    </section>
+  {%- endif -%}
+
+  {%- if listing.related_listings.value != blank -%}
+    <section class="product-listing__related" aria-labelledby="ProductListingRelated-{{ section.id }}">
+      <h2 id="ProductListingRelated-{{ section.id }}" class="theme-headline-sm">{{ 'product_listing.related' | t }}</h2>
+      <ul class="product-listing__list list-disc pl-5">
+        {%- for related in listing.related_listings.value -%}
+          <li><a class="d-link" href="{{ related.system.url }}">{{ related.title.value | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endif -%}
+
+  {%- assign listing_collection = listing.collection.value -%}
+  {%- if listing_collection != blank -%}
+    <p class="product-listing__cta">
+      <a class="d-btn d-btn-primary" href="{{ listing_collection.url }}">
+        {{ 'product_listing.shop_collection' | t: collection: listing_collection.title }}
+      </a>
+    </p>
+  {%- endif -%}
+</div>
+
+{%- render 'product-listing-structured-data', listing: listing, entries: listing_entries, index_page: listing_index -%}
+
+{% schema %}
+{
+  "name": "Product listing",
+  "settings": []
+}
+{% endschema %}

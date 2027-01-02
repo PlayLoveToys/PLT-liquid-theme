@@ -20,6 +20,19 @@
     endif
   endif
 
+  if request.page_type == 'metaobject' and metaobject.system.type == 'product_listing'
+    if metaobject.seo_title.value != blank
+      assign seo_title = metaobject.seo_title.value
+      assign use_glossary_seo_title = true
+    endif
+    if metaobject.seo_description.value != blank
+      assign seo_description = metaobject.seo_description.value
+    endif
+    if metaobject.image.value != blank
+      assign glossary_page_image = metaobject.image.value
+    endif
+  endif
+
   if request.page_type == 'collection'
     assign sanity_meta_title = collection.metafields['app--6007307--sanity-fields'].metatitle.value
     assign sanity_meta_description = collection.metafields['app--6007307--sanity-fields'].metadescription.value
@@ -51,8 +64,48 @@
     endif
   endif
 
+  assign canonical_clean = canonical_url | default: '' | split: '?' | first
+  if canonical_clean != blank and current_page and current_page > 1
+    assign canonical_clean = canonical_clean | append: '?page=' | append: current_page
+  endif
+
+  # A glossary term served under another language (Shopify serves every entry on every
+  # domain and prefix) points its canonical at the term's own page in its language, so
+  # its ranking moves there. glossary-locale-guard sends visitors to the same URL.
+  if request.page_type == 'metaobject' and metaobject.system.type == 'glossary_term'
+    assign gt_term_locale = metaobject.locale.value | strip | downcase
+    assign gt_store_locale = request.locale.iso_code | downcase
+    if gt_term_locale != blank and gt_term_locale != gt_store_locale
+      capture gt_home_url
+        render 'glossary-home-url', metaobject: metaobject, request: request
+      endcapture
+      assign gt_home_url = gt_home_url | strip
+      if gt_home_url != blank
+        assign canonical_clean = gt_home_url
+      endif
+    endif
+  endif
+
+  # A product listing served under a locale that is not its own points its canonical at
+  # the version for this locale or at its own home (product-listing-home-url), the same
+  # URL that product-listing-locale-guard sends visitors to.
+  if request.page_type == 'metaobject' and metaobject.system.type == 'product_listing'
+    capture pl_locale_match
+      render 'product-listing-locale-match', listing: metaobject
+    endcapture
+    unless pl_locale_match contains 'true'
+      capture pl_home_url
+        render 'product-listing-home-url', metaobject: metaobject, request: request
+      endcapture
+      assign pl_home_url = pl_home_url | strip
+      if pl_home_url != blank
+        assign canonical_clean = pl_home_url
+      endif
+    endunless
+  endif
+
   assign og_title = seo_title
-  assign og_url = canonical_url | default: '' | split: '?' | first | default: request.origin
+  assign og_url = canonical_clean | default: request.origin
   assign og_type = 'website'
   assign og_description = seo_description
 
@@ -90,18 +143,28 @@
   assign og_image = glossary_page_image | default: page_image
 -%}
 {%- if og_image -%}
+  {%- liquid
+    assign og_image_w = og_image.width | at_most: 1200
+    assign og_image_h = og_image.height | times: og_image_w | divided_by: og_image.width
+  -%}
   <meta
     property="og:image"
-    content="https:{{ og_image | image_url }}"
+    content="https:{{ og_image | image_url: width: og_image_w }}"
   >
   <meta
     property="og:image:width"
-    content="{{ og_image.width }}"
+    content="{{ og_image_w }}"
   >
   <meta
     property="og:image:height"
-    content="{{ og_image.height }}"
+    content="{{ og_image_h }}"
   >
+  {% comment %}theme-check-disable RemoteAsset{% endcomment %}
+  <meta
+    name="twitter:image"
+    content="https:{{ og_image | image_url: width: og_image_w }}"
+  >
+  {% comment %}theme-check-enable RemoteAsset{% endcomment %}
 {%- endif -%}
 
 {%- if request.page_type == 'product' -%}
@@ -141,7 +204,9 @@
   {%- endif -%}
 </title>
 
-<link rel="canonical" href="{{ canonical_url | default: '' | split: '?' | first }}">
+{%- if canonical_clean != blank -%}
+  <link rel="canonical" href="{{ canonical_clean }}">
+{%- endif -%}
 
 {% if seo_description != blank %}
   <meta
@@ -154,8 +219,6 @@
   assign should_noindex = false
 
   if request.page_type == 'search'
-    assign should_noindex = true
-  elsif current_page and current_page > 1
     assign should_noindex = true
   endif
 

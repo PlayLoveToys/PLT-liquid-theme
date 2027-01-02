@@ -1,0 +1,31 @@
+{%- comment -%}
+  Prints the URL where a glossary term is indexed: its "home". Glossary terms are
+  independent entries per locale, and Shopify serves every entry under every
+  domain and locale prefix (for example the Spanish entry under the English root).
+  Each language has one home: the base URL that the market map gives the term's
+  locale (market-base-url), then the glossary path (theme setting "Glossary path",
+  settings.glossary_path) and the handle. A locale with no region ("en") takes the
+  domain serving the page when the map has that language on several domains.
+  Prints nothing when no base URL fits (unknown locale, or the theme preview host
+  with a language on several domains).
+  Accepts: metaobject (glossary_term), request
+{%- endcomment -%}
+{%- liquid
+  assign gh_locale = metaobject.locale.value | strip | downcase | replace: '_', '-'
+  assign gh_handle = metaobject.system.handle
+  assign gh_url = ''
+  if gh_handle != blank and gh_locale != blank
+    capture gh_base
+      render 'market-base-url', locale: gh_locale, host: request.host
+    endcapture
+    assign gh_base = gh_base | strip
+    if gh_base != blank
+      capture gh_path
+        render 'glossary-path'
+      endcapture
+      assign gh_path = gh_path | strip
+      assign gh_url = gh_base | append: '/' | append: gh_path | append: '/' | append: gh_handle
+    endif
+  endif
+  echo gh_url
+-%}

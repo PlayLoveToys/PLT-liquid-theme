@@ -10,21 +10,51 @@
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'component-facets.css' | asset_url | stylesheet_tag }}
 
+{%- style -%}
+  {%- comment -%}
+    Phones: collection pages use an 8px side gutter (instead of the DS page gutter, ~15-25px) so the product
+    cards get the width. Every .page-width / .plt-container in this section reads --plt-page-margin.
+  {%- endcomment -%}
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} {
+      --plt-page-margin: 8px;
+    }
+  }
+  #shopify-section-{{ section.id }} .plt-product-grid {
+    --plt-product-grid-columns: 2;
+  }
+  {%- comment -%}
+    Phones: the horizontal cards (row_cards_mobile) go one per row, as the DS ProductGrid intends. The id
+    selector above outranks the DS `.plt-product-grid:has(.plt-product-card--row)` rule, which left two
+    narrow row cards side by side with ~50px photos.
+  {%- endcomment -%}
+  @media screen and (max-width: 640px) {
+    #shopify-section-{{ section.id }} .plt-product-grid:has(.plt-product-card--row) {
+      --plt-product-grid-columns: 1;
+    }
+  }
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .plt-product-grid {
+      --plt-product-grid-columns: 4;
+    }
+  }
+{%- endstyle -%}
+
 {% capture sanity_locale %}{% render '_filter-locale' %}{% endcapture %}
 {% assign sanity_locale = sanity_locale | strip %}
 
 <!-- Hero -->
+{% comment %} Always rendered: falls back to native collection data when there is no Sanity header {% endcomment %}
 {% assign header_content = collection.metafields['app--6007307--sanity-fields'].header.value %}
-{% if header_content %}
-  <section class="py-6">
-    <div class="page-width w-full max-w-screen-2xl mx-auto">
-      {% render '_collection-hero-collapsable-content',
-        header_content: header_content,
-        hero_image: section.settings.hero_image
-      %}
-    </div>
-  </section>
-{% endif %}
+<section class="py-6">
+  {% comment %} The snippet brings its own .page-width; a second one here doubled the side gutter. {% endcomment %}
+  <div class="w-full max-w-screen-2xl mx-auto">
+    {% render '_collection-hero-collapsable-content',
+      header_content: header_content,
+      hero_image: section.settings.hero_image
+    %}
+  </div>
+</section>
 
 <!-- Collection Products Grid -->
 <section class="py-6">
@@ -62,7 +92,7 @@
 
       <div class="product-grid-container w-full" id="ProductGridContainer">
         {%- if collection.products.size == 0 -%}
-          <div class="collection collection--empty page-width text-center" id="product-grid" data-id="{{ section.id }}">
+          <div class="collection collection--empty text-center" id="product-grid" data-id="{{ section.id }}">
             <div class="loading-overlay gradient" style="display: none;"></div>
             <div class="title-wrapper center">
               <h2 class="title title--primary theme-headline-sm">
@@ -76,10 +106,11 @@
             </div>
           </div>
         {%- else -%}
-          <div class="collection page-width" id="product-grid" data-id="{{ section.id }}">
+          {% comment %} No .page-width here: #product-grid-container already sets the page gutter. {% endcomment %}
+          <div class="collection" id="product-grid" data-id="{{ section.id }}">
             <div class="loading-overlay gradient" style="display: none;"></div>
             <ul
-              class="grid product-grid contains-card contains-card--product{% if settings.card_style == 'standard' %} contains-card--standard{% endif %} grid--2-col-tablet-down grid--4-col-desktop"
+              class="plt-product-grid list-none m-0 p-0"
               role="list"
             >
               {%- assign skip_card_product_styles = false -%}
@@ -89,13 +120,20 @@
                   {%- if forloop.index > 2 -%}
                     {%- assign lazy_load = true -%}
                   {%- endif -%}
-                  <li class="grid__item">
+                  {%- liquid
+                    assign row_cards_mobile = true
+                    if section.settings.row_cards_mobile == false
+                      assign row_cards_mobile = false
+                    endif
+                  -%}
+                  <li{% if row_cards_mobile %} class="max-sm:w-full max-sm:max-w-full"{% endif %}>
                     {% render 'card-product',
                       card_product: product,
                       show_vendor: true,
                       media_aspect_ratio: 'square',
                       collection_grid_free_badge: true,
                       lazy_load: lazy_load,
+                      row_mobile: row_cards_mobile,
                       skip_styles: skip_card_product_styles
                     %}
                     {%- assign skip_card_product_styles = true -%}
@@ -167,7 +205,7 @@
 
 {% if after_page_content != blank %}
   <section class="py-8">
-    <div class="page-width w-full max-w-screen-2xl mx-auto">
+    <div class="plt-container">
       <div class="theme-body prose max-w-none">
         {% render '_sanity-portable-text', items: after_page_content, key_prefix: 'body', locale: sanity_locale %}
       </div>
@@ -219,6 +257,17 @@
       "type": "image_picker",
       "id": "logo",
       "label": "Logo"
+    },
+    {
+      "type": "header",
+      "content": "Product grid"
+    },
+    {
+      "type": "checkbox",
+      "id": "row_cards_mobile",
+      "label": "Horizontal product cards on mobile",
+      "info": "Below 640px: one card per row, photo on the left and details on the right (DS ProductCard row variant).",
+      "default": true
     },
     {
       "type": "header",

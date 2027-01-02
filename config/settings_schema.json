@@ -1,7 +1,7 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Trade",
+    "theme_name": "PLT-liquid-theme",
     "theme_version": "15.4.0",
     "theme_author": "Shopify",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
@@ -104,6 +104,58 @@
           "on_secondary_button": "secondary_button_label",
           "secondary_button_border": "secondary_button_label"
         }
+      },
+      {
+        "type": "header",
+        "content": "Semantic colors (design system)"
+      },
+      {
+        "type": "color",
+        "id": "plt_color_info",
+        "label": "Info color",
+        "default": "#0c7489"
+      },
+      {
+        "type": "color",
+        "id": "plt_color_info_content",
+        "label": "Info content color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "plt_color_success",
+        "label": "Success color",
+        "default": "#48c78e"
+      },
+      {
+        "type": "color",
+        "id": "plt_color_success_content",
+        "label": "Success content color",
+        "default": "#12281f"
+      },
+      {
+        "type": "color",
+        "id": "plt_color_warning",
+        "label": "Warning color",
+        "default": "#ffb70f"
+      },
+      {
+        "type": "color",
+        "id": "plt_color_warning_content",
+        "label": "Warning content color",
+        "default": "#2e2b35"
+      },
+      {
+        "type": "color",
+        "id": "plt_color_error",
+        "label": "Error color",
+        "default": "#ff5a78"
+      },
+      {
+        "type": "color",
+        "id": "plt_color_error_content",
+        "label": "Error content color",
+        "default": "#2e2b35"
       }
     ]
   },
@@ -119,6 +171,19 @@
         "id": "type_header_font",
         "default": "roboto_condensed_n4",
         "label": "t:settings_schema.typography.settings.type_header_font.label"
+      },
+      {
+        "type": "font_picker",
+        "id": "plt_font_display",
+        "default": "fjalla_one_n4",
+        "label": "Display font (storefront headings)"
+      },
+      {
+        "type": "font_picker",
+        "id": "plt_font_accent",
+        "default": "space_grotesk_n5",
+        "label": "Accent font (labels and prices)",
+        "info": "The body font, Atkinson Hyperlegible, is loaded from the theme files."
       },
       {
         "type": "range",
@@ -380,6 +445,50 @@
         "unit": "px",
         "label": "t:settings_schema.global.settings.blur.label",
         "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Design system geometry"
+      },
+      {
+        "type": "range",
+        "id": "plt_border_width",
+        "min": 0,
+        "max": 4,
+        "step": 0.5,
+        "unit": "px",
+        "label": "Border width (design system)",
+        "default": 1
+      },
+      {
+        "type": "range",
+        "id": "plt_shadow_offset",
+        "min": 0,
+        "max": 8,
+        "step": 1,
+        "unit": "px",
+        "label": "Shadow offset (design system)",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "plt_shadow_hover_offset",
+        "min": 0,
+        "max": 8,
+        "step": 1,
+        "unit": "px",
+        "label": "Shadow hover offset (design system)",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "plt_shadow_active_offset",
+        "min": 0,
+        "max": 8,
+        "step": 1,
+        "unit": "px",
+        "label": "Shadow active offset (design system)",
+        "default": 0
       }
     ]
   },
@@ -603,12 +712,6 @@
         "label": "t:settings_schema.global.settings.text_alignment.label"
       },
       {
-        "type": "color_scheme",
-        "id": "card_color_scheme",
-        "label": "t:sections.all.colors.label",
-        "default": "scheme-2"
-      },
-      {
         "type": "header",
         "content": "t:settings_schema.global.settings.header__border.content"
       },
@@ -738,12 +841,6 @@
         "label": "t:settings_schema.global.settings.text_alignment.label"
       },
       {
-        "type": "color_scheme",
-        "id": "collection_card_color_scheme",
-        "label": "t:sections.all.colors.label",
-        "default": "scheme-2"
-      },
-      {
         "type": "header",
         "content": "t:settings_schema.global.settings.header__border.content"
       },
@@ -871,12 +968,6 @@
         ],
         "default": "left",
         "label": "t:settings_schema.global.settings.text_alignment.label"
-      },
-      {
-        "type": "color_scheme",
-        "id": "blog_card_color_scheme",
-        "label": "t:sections.all.colors.label",
-        "default": "scheme-2"
       },
       {
         "type": "header",
@@ -1320,18 +1411,6 @@
         "unit": "px",
         "label": "t:settings_schema.global.settings.corner_radius.label",
         "default": 40
-      },
-      {
-        "type": "color_scheme",
-        "id": "sale_badge_color_scheme",
-        "label": "t:settings_schema.badges.settings.sale_badge_color_scheme.label",
-        "default": "scheme-5"
-      },
-      {
-        "type": "color_scheme",
-        "id": "sold_out_badge_color_scheme",
-        "label": "t:settings_schema.badges.settings.sold_out_badge_color_scheme.label",
-        "default": "scheme-3"
       }
     ]
   },
@@ -1394,13 +1473,13 @@
         "type": "text",
         "id": "social_bluesky_link",
         "label": "bluesky",
-        "placeholder": "https://bsky.app/profile/playlovetoys.bsky.social"
+        "placeholder": "https://bsky.app/profile/yourstore.bsky.social"
       },
       {
         "type": "text",
         "id": "social_tiktok_link",
         "label": "t:settings_schema.social-media.settings.social_tiktok_link.label",
-        "placeholder": "https://bsky.app/profile/playlovetoys.bsky.social"
+        "placeholder": "https://www.tiktok.com/@yourstore"
       },
       {
         "type": "text",
@@ -1506,6 +1585,12 @@
         "default": false
       },
       {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "t:settings_schema.cart.settings.free_shipping_threshold.label",
+        "info": "t:settings_schema.cart.settings.free_shipping_threshold.info"
+      },
+      {
         "type": "header",
         "content": "t:settings_schema.cart.settings.cart_drawer.header"
       },
@@ -1514,12 +1599,6 @@
         "id": "cart_drawer_collection",
         "label": "t:settings_schema.cart.settings.cart_drawer.collection.label",
         "info": "t:settings_schema.cart.settings.cart_drawer.collection.info"
-      },
-      {
-        "type": "color_scheme",
-        "id": "cart_color_scheme",
-        "label": "t:sections.all.colors.label",
-        "default": "scheme-1"
       }
     ]
   },
@@ -1535,6 +1614,35 @@
     ]
   },
   {
+    "name": "t:settings_schema.sentry.name",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "sentry_enabled",
+        "label": "t:settings_schema.sentry.settings.enabled.label",
+        "info": "t:settings_schema.sentry.settings.enabled.info",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "sentry_public_key",
+        "label": "t:settings_schema.sentry.settings.public_key.label",
+        "info": "t:settings_schema.sentry.settings.public_key.info"
+      },
+      {
+        "type": "range",
+        "id": "sentry_traces_sample_rate",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "unit": "%",
+        "label": "t:settings_schema.sentry.settings.traces_sample_rate.label",
+        "info": "t:settings_schema.sentry.settings.traces_sample_rate.info",
+        "default": 0
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.hreflang.name",
     "settings": [
       {
@@ -1544,19 +1652,39 @@
         "default": false
       },
       {
-        "type": "checkbox",
-        "id": "hreflang_append_path",
-        "label": "t:settings_schema.hreflang.settings.append_path.label",
-        "info": "t:settings_schema.hreflang.settings.append_path.info",
-        "default": true
-      },
-      {
         "type": "textarea",
         "id": "hreflang_alternates",
         "label": "t:settings_schema.hreflang.settings.alternates.label",
         "info": "t:settings_schema.hreflang.settings.alternates.info",
-        "placeholder": "t:settings_schema.hreflang.settings.alternates.placeholder",
-        "default": "x-default|https://playlovetoys.com\nen-CA|https://playlovetoys.ca\nfr-CA|https://playlovetoys.ca/fr\nen-US|https://playlovetoys.com\nes-US|https://playlovetoys.com/es"
+        "placeholder": "t:settings_schema.hreflang.settings.alternates.placeholder"
+      },
+      {
+        "type": "textarea",
+        "id": "hreflang_market_templates",
+        "label": "t:settings_schema.hreflang.settings.market_templates.label",
+        "info": "t:settings_schema.hreflang.settings.market_templates.info",
+        "placeholder": "t:settings_schema.hreflang.settings.market_templates.placeholder"
+      },
+      {
+        "type": "textarea",
+        "id": "hreflang_language_pairs",
+        "label": "t:settings_schema.hreflang.settings.language_pairs.label",
+        "info": "t:settings_schema.hreflang.settings.language_pairs.info",
+        "placeholder": "t:settings_schema.hreflang.settings.language_pairs.placeholder"
+      },
+      {
+        "type": "text",
+        "id": "glossary_path",
+        "label": "t:settings_schema.hreflang.settings.glossary_path.label",
+        "info": "t:settings_schema.hreflang.settings.glossary_path.info",
+        "default": "pages/glossary"
+      },
+      {
+        "type": "text",
+        "id": "product_listing_path",
+        "label": "t:settings_schema.hreflang.settings.product_listing_path.label",
+        "info": "t:settings_schema.hreflang.settings.product_listing_path.info",
+        "default": "pages/best-of"
       },
       {
         "type": "paragraph",

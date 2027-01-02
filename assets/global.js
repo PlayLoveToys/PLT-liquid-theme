@@ -80,7 +80,7 @@ document.querySelectorAll('[id^="Details-"] summary').forEach((summary) => {
     event.currentTarget.setAttribute('aria-expanded', !event.currentTarget.closest('details').hasAttribute('open'));
   });
 
-  if (summary.closest('header-drawer, menu-drawer')) return;
+  if (summary.closest('header-drawer')) return;
   summary.parentElement.addEventListener('keyup', onKeyUpEscape);
 });
 
@@ -419,192 +419,35 @@ Shopify.CountryProvinceSelector.prototype = {
   },
 };
 
-class MenuDrawer extends HTMLElement {
+// The header drawer is the DS Navbar modal drawer (<plt-navbar>). Escape closes the innermost open disclosure inside it
+// (submenu or market selector) first: preventDefault keeps the <dialog> open, stopPropagation keeps <plt-navbar> out.
+// Closing the drawer collapses every level, so it reopens at the top of the menu.
+class HeaderDrawer extends HTMLElement {
   constructor() {
     super();
-
-    this.mainDetailsToggle = this.querySelector('details');
-
-    this.addEventListener('keyup', this.onKeyUp.bind(this));
-    this.addEventListener('focusout', this.onFocusOut.bind(this));
-    this.bindEvents();
+    this.addEventListener('keydown', this.onKeyDown, true);
+    this.addEventListener('close', this.onClose, true); // <dialog> close does not bubble
   }
 
-  bindEvents() {
-    this.querySelectorAll('summary').forEach((summary) =>
-      summary.addEventListener('click', this.onSummaryClick.bind(this))
-    );
-    this.querySelectorAll(
-      'button:not(.localization-selector):not(.country-selector__close-button):not(.country-filter__reset-button)'
-    ).forEach((button) => button.addEventListener('click', this.onCloseButtonClick.bind(this)));
+  onClose() {
+    this.querySelectorAll('details[open]').forEach((details) => this.collapse(details));
   }
 
-  onKeyUp(event) {
-    if (event.code.toUpperCase() !== 'ESCAPE') return;
-
-    const openDetailsElement = event.target.closest('details[open]');
-    if (!openDetailsElement) return;
-
-    openDetailsElement === this.mainDetailsToggle
-      ? this.closeMenuDrawer(event, this.mainDetailsToggle.querySelector('summary'))
-      : this.closeSubmenu(openDetailsElement);
+  collapse(details) {
+    details.removeAttribute('open');
+    details.querySelector('summary').setAttribute('aria-expanded', false);
   }
 
-  onSummaryClick(event) {
-    const summaryElement = event.currentTarget;
-    const detailsElement = summaryElement.parentNode;
-    const parentMenuElement = detailsElement.closest('.has-submenu');
-    const isOpen = detailsElement.hasAttribute('open');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  onKeyDown(event) {
+    if (event.key !== 'Escape') return;
+    const details = event.target.closest('details[open]');
+    if (!details) return;
 
-    function addTrapFocus() {
-      trapFocus(summaryElement.nextElementSibling, detailsElement.querySelector('button'));
-      summaryElement.nextElementSibling.removeEventListener('transitionend', addTrapFocus);
-    }
-
-    if (detailsElement === this.mainDetailsToggle) {
-      if (isOpen) event.preventDefault();
-      isOpen ? this.closeMenuDrawer(event, summaryElement) : this.openMenuDrawer(summaryElement);
-
-      if (window.matchMedia('(max-width: 990px)')) {
-        document.documentElement.style.setProperty('--viewport-height', `${window.innerHeight}px`);
-      }
-    } else {
-      setTimeout(() => {
-        detailsElement.classList.add('menu-opening');
-        summaryElement.setAttribute('aria-expanded', true);
-        parentMenuElement && parentMenuElement.classList.add('submenu-open');
-        !reducedMotion || reducedMotion.matches
-          ? addTrapFocus()
-          : summaryElement.nextElementSibling.addEventListener('transitionend', addTrapFocus);
-      }, 100);
-    }
+    event.preventDefault();
+    event.stopPropagation();
+    this.collapse(details);
+    details.querySelector('summary').focus();
   }
-
-  openMenuDrawer(summaryElement) {
-    setTimeout(() => {
-      this.mainDetailsToggle.classList.add('menu-opening');
-    });
-    summaryElement.setAttribute('aria-expanded', true);
-    trapFocus(this.mainDetailsToggle, summaryElement);
-    document.body.classList.add(`overflow-hidden-${this.dataset.breakpoint}`);
-  }
-
-  closeMenuDrawer(event, elementToFocus = false) {
-    if (event === undefined) return;
-
-    this.mainDetailsToggle.classList.remove('menu-opening');
-    this.mainDetailsToggle.querySelectorAll('details').forEach((details) => {
-      details.removeAttribute('open');
-      details.classList.remove('menu-opening');
-    });
-    this.mainDetailsToggle.querySelectorAll('.submenu-open').forEach((submenu) => {
-      submenu.classList.remove('submenu-open');
-    });
-    removeTrapFocus(elementToFocus);
-    this.closeAnimation(this.mainDetailsToggle);
-
-    if (event instanceof KeyboardEvent) elementToFocus?.setAttribute('aria-expanded', false);
-  }
-
-  onFocusOut() {
-    setTimeout(() => {
-      if (this.mainDetailsToggle.hasAttribute('open') && !this.mainDetailsToggle.contains(document.activeElement))
-        this.closeMenuDrawer();
-    });
-  }
-
-  onCloseButtonClick(event) {
-    const detailsElement = event.currentTarget.closest('details');
-    this.closeSubmenu(detailsElement);
-  }
-
-  closeSubmenu(detailsElement) {
-    const parentMenuElement = detailsElement.closest('.submenu-open');
-    parentMenuElement && parentMenuElement.classList.remove('submenu-open');
-    detailsElement.classList.remove('menu-opening');
-    detailsElement.querySelector('summary').setAttribute('aria-expanded', false);
-    removeTrapFocus(detailsElement.querySelector('summary'));
-    this.closeAnimation(detailsElement);
-  }
-
-  closeAnimation(detailsElement) {
-    let animationStart;
-
-    const handleAnimation = (time) => {
-      if (animationStart === undefined) {
-        animationStart = time;
-      }
-
-      const elapsedTime = time - animationStart;
-
-      if (elapsedTime < 400) {
-        window.requestAnimationFrame(handleAnimation);
-      } else {
-        detailsElement.removeAttribute('open');
-        if (detailsElement.closest('details[open]')) {
-          trapFocus(detailsElement.closest('details[open]'), detailsElement.querySelector('summary'));
-        }
-      }
-    };
-
-    window.requestAnimationFrame(handleAnimation);
-  }
-}
-
-customElements.define('menu-drawer', MenuDrawer);
-
-class HeaderDrawer extends MenuDrawer {
-  constructor() {
-    super();
-  }
-
-  openMenuDrawer(summaryElement) {
-    this.header = this.header || document.querySelector('.section-header');
-    this.borderOffset =
-      this.borderOffset || this.closest('.header-wrapper').classList.contains('header-wrapper--border-bottom') ? 1 : 0;
-    document.documentElement.style.setProperty(
-      '--header-bottom-position',
-      `${parseInt(this.header.getBoundingClientRect().bottom - this.borderOffset)}px`
-    );
-    this.header.classList.add('menu-open');
-
-    setTimeout(() => {
-      this.mainDetailsToggle.classList.add('menu-opening');
-    });
-
-    summaryElement.setAttribute('aria-expanded', true);
-    window.addEventListener('resize', this.onResize);
-    trapFocus(this.mainDetailsToggle, summaryElement);
-
-    this.scrollPosition = window.scrollY;
-    const body = document.body;
-    body.style.position = 'fixed';
-    body.style.top = `-${this.scrollPosition}px`;
-    body.style.width = '100%';
-  }
-
-  closeMenuDrawer(event, elementToFocus) {
-    if (!elementToFocus) return;
-    super.closeMenuDrawer(event, elementToFocus);
-    this.header.classList.remove('menu-open');
-    window.removeEventListener('resize', this.onResize);
-
-    const body = document.body;
-    body.style.position = '';
-    body.style.top = '';
-    body.style.width = '';
-    window.scrollTo(0, this.scrollPosition);
-  }
-
-  onResize = () => {
-    this.header &&
-      document.documentElement.style.setProperty(
-        '--header-bottom-position',
-        `${parseInt(this.header.getBoundingClientRect().bottom - this.borderOffset)}px`
-      );
-    document.documentElement.style.setProperty('--viewport-height', `${window.innerHeight}px`);
-  };
 }
 
 customElements.define('header-drawer', HeaderDrawer);
@@ -1100,31 +943,35 @@ class VariantSelects extends HTMLElement {
     const { value, tagName } = target;
 
     if (tagName === 'SELECT' && target.selectedOptions.length) {
-      Array.from(target.options)
-        .find((option) => option.getAttribute('selected'))
-        .removeAttribute('selected');
-      target.selectedOptions[0].setAttribute('selected', 'selected');
-
-      const swatchValue = target.selectedOptions[0].dataset.optionSwatchValue;
-      const selectedDropdownSwatchValue = target
-        .closest('.product-form__input')
-        .querySelector('[data-selected-value] > .swatch');
-      if (!selectedDropdownSwatchValue) return;
-      if (swatchValue) {
-        selectedDropdownSwatchValue.style.setProperty('--swatch--background', swatchValue);
-        selectedDropdownSwatchValue.classList.remove('swatch--unavailable');
-      } else {
-        selectedDropdownSwatchValue.style.setProperty('--swatch--background', 'unset');
-        selectedDropdownSwatchValue.classList.add('swatch--unavailable');
+      const selectedOption = target.selectedOptions[0];
+      for (const previous of target.querySelectorAll('option[selected]')) {
+        if (previous !== selectedOption) previous.removeAttribute('selected');
       }
+      selectedOption.setAttribute('selected', 'selected');
 
-      selectedDropdownSwatchValue.style.setProperty(
-        '--swatch-focal-point',
-        target.selectedOptions[0].dataset.optionSwatchFocalPoint || 'unset'
-      );
+      const swatchGroup = target.closest('[data-plt-dropdown-swatch]');
+      if (swatchGroup) {
+        const preview = swatchGroup.querySelector('[data-plt-dropdown-swatch-preview]');
+        const template = Array.from(swatchGroup.querySelectorAll('template[data-plt-option-swatch]')).find(
+          (candidate) => candidate.dataset.pltOptionSwatch === selectedOption.dataset.optionValueId
+        );
+        if (preview) {
+          if (template) preview.replaceChildren(template.content.cloneNode(true));
+          else preview.replaceChildren();
+          preview.hidden = !template;
+        }
+      }
     } else if (tagName === 'INPUT' && target.type === 'radio') {
       const selectedSwatchValue = target.closest(`.product-form__input`).querySelector('[data-selected-value]');
-      if (selectedSwatchValue) selectedSwatchValue.innerHTML = value;
+      if (selectedSwatchValue) selectedSwatchValue.textContent = value;
+      const swatchGroup = target.closest('[data-plt-option-swatches]');
+      if (swatchGroup) {
+        swatchGroup.querySelectorAll('[data-plt-swatch-choice]').forEach((label) => {
+          const checked = label.querySelector('input[type="radio"]').checked;
+          label.classList.toggle('d-btn-primary', checked);
+          label.classList.toggle('d-btn-outline', !checked);
+        });
+      }
     }
   }
 
@@ -1135,6 +982,56 @@ class VariantSelects extends HTMLElement {
   get selectedOptionValues() {
     return Array.from(this.querySelectorAll('select option[selected], fieldset input:checked')).map(
       ({ dataset }) => dataset.optionValueId
+    );
+  }
+
+  /** DS VariantPicker contract: `[{ name, value }]` in option order, from the server-rendered selection. */
+  get selectedOptions() {
+    return Array.from(this.querySelectorAll('[data-plt-option-name]')).map((group) => {
+      const selected = group.querySelector('select option[selected], input:checked');
+      return { name: group.dataset.pltOptionName, value: selected ? selected.value : '' };
+    });
+  }
+
+  /** Shopify variant resolved by Section Rendering, or null for an unavailable combination. */
+  get selectedVariant() {
+    const json = this.querySelector('[data-selected-variant]')?.textContent.trim();
+    if (!json) return null;
+    try {
+      return JSON.parse(json);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  /**
+   * Bridge to the DS VariantPicker contract: emits `plt:variant-change` with
+   * `{ variantId, variant, available, selectedOptions, previousVariantId }` once Shopify
+   * has resolved the selection. `variant` is normalized to `{ id, options, available, title }`;
+   * prices, media and inventory stay on the Shopify `variantChange` pub/sub event.
+   */
+  dispatchVariantChange(previousVariantId = null) {
+    const source = this.selectedVariant;
+    const variant = source
+      ? {
+          id: String(source.id),
+          options: Array.isArray(source.options) ? source.options.map(String) : [],
+          available: source.available === true,
+          title: source.title === undefined || source.title === null ? undefined : String(source.title),
+        }
+      : null;
+    this.dispatchEvent(
+      new CustomEvent('plt:variant-change', {
+        bubbles: true,
+        composed: true,
+        detail: {
+          variantId: variant ? variant.id : null,
+          variant,
+          available: Boolean(variant && variant.available),
+          selectedOptions: this.selectedOptions,
+          previousVariantId: previousVariantId === null || previousVariantId === undefined ? null : String(previousVariantId),
+        },
+      })
     );
   }
 }
@@ -1177,9 +1074,14 @@ class ProductRecommendations extends HTMLElement {
           this.innerHTML = recommendations.innerHTML;
         }
 
-        if (!this.querySelector('slideshow-component') && this.classList.contains('complementary-products')) {
+        // Complementary products: keep the block only when the response rendered its list
+        // (the DS adapter, marked data-complementary-products).
+        if (!this.querySelector('[data-complementary-products]') && this.classList.contains('complementary-products')) {
           this.remove();
         }
+
+        // A DS Carousel in the response (complementary products over several pages) is wired after insertion.
+        window.PltCarousel?.scan(this);
 
         if (html.querySelector('.grid__item')) {
           this.classList.add('product-recommendations--loaded');

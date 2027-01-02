@@ -211,6 +211,7 @@ if (!customElements.get('product-info')) {
 
           const selector = updateFullPage ? "product-info[id^='MainProduct']" : 'product-info';
           const variant = this.getSelectedVariant(html.querySelector(selector));
+          const previousVariantId = this.getSelectedVariant(this)?.id ?? null;
           this.updateURL(productUrl, variant?.id);
 
           if (updateFullPage) {
@@ -230,6 +231,15 @@ if (!customElements.get('product-info')) {
               this.postProcessHtmlCallbacks
             );
           }
+
+          // DS VariantPicker contract (plt:variant-change) after a combined-listing product swap
+          // (C11): the swapped-in, connected <variant-selects> emits the sibling product's
+          // resolved variant. The Shopify pub/sub contract is unchanged (no variantChange on swaps).
+          const scope = updateFullPage ? document.querySelector('main') : this.parentNode;
+          const swapped = Array.from(
+            scope?.querySelectorAll(`product-info[data-url="${productUrl}"] variant-selects`) ?? []
+          ).find((el) => el.isConnected && el.closest('product-info')?.style.display !== 'none');
+          swapped?.dispatchVariantChange?.(previousVariantId);
         };
       }
 
@@ -284,6 +294,7 @@ if (!customElements.get('product-info')) {
       handleUpdateProductInfo(productUrl) {
         return (html) => {
           const variant = this.getSelectedVariant(html);
+          const previousVariantId = this.getSelectedVariant(this)?.id ?? null;
 
           this.pickupAvailability?.update(variant);
           this.updateOptionValues(html);
@@ -292,6 +303,7 @@ if (!customElements.get('product-info')) {
 
           if (!variant) {
             this.setUnavailable();
+            this.variantSelectors?.dispatchVariantChange?.(previousVariantId);
             return;
           }
 
@@ -328,6 +340,9 @@ if (!customElements.get('product-info')) {
               variant,
             },
           });
+
+          // DS VariantPicker contract (plt:variant-change) for the migrated option modes.
+          this.variantSelectors?.dispatchVariantChange?.(previousVariantId);
         };
       }
 
@@ -359,75 +374,28 @@ if (!customElements.get('product-info')) {
         document.querySelectorAll(selectors).forEach(({ classList }) => classList.add('hidden'));
       }
 
+      // DS product gallery (snippets/product-gallery.liquid). Same slides in the same order: select
+      // the variant's featured media. Otherwise (hide_variants, featured-product's single media, grid
+      // layouts that put the selected media first): take the server-rendered gallery, which already
+      // selects it.
       updateMedia(html, variantFeaturedMediaId) {
         if (!variantFeaturedMediaId) return;
 
-        const mediaGallerySource = this.querySelector('media-gallery ul');
-        const mediaGalleryDestination = html.querySelector(`media-gallery ul`);
+        const gallery = this.querySelector('plt-product-gallery');
+        if (!gallery) return;
 
-        const refreshSourceData = () => {
-          if (this.hasAttribute('data-zoom-on-hover')) enableZoomOnHover(2);
-          const mediaGallerySourceItems = Array.from(mediaGallerySource.querySelectorAll('li[data-media-id]'));
-          const sourceSet = new Set(mediaGallerySourceItems.map((item) => item.dataset.mediaId));
-          const sourceMap = new Map(
-            mediaGallerySourceItems.map((item, index) => [item.dataset.mediaId, { item, index }])
-          );
-          return [mediaGallerySourceItems, sourceSet, sourceMap];
-        };
+        const nextGallery = html.querySelector('plt-product-gallery');
+        const slideIds = (element) =>
+          Array.from(element.querySelectorAll('[data-plt-gallery-slide]'), (slide) => slide.dataset.mediaId).join(',');
 
-        if (mediaGallerySource && mediaGalleryDestination) {
-          let [mediaGallerySourceItems, sourceSet, sourceMap] = refreshSourceData();
-          const mediaGalleryDestinationItems = Array.from(
-            mediaGalleryDestination.querySelectorAll('li[data-media-id]')
-          );
-          const destinationSet = new Set(mediaGalleryDestinationItems.map(({ dataset }) => dataset.mediaId));
-          let shouldRefresh = false;
-
-          // add items from new data not present in DOM
-          for (let i = mediaGalleryDestinationItems.length - 1; i >= 0; i--) {
-            if (!sourceSet.has(mediaGalleryDestinationItems[i].dataset.mediaId)) {
-              mediaGallerySource.prepend(mediaGalleryDestinationItems[i]);
-              shouldRefresh = true;
-            }
-          }
-
-          // remove items from DOM not present in new data
-          for (let i = 0; i < mediaGallerySourceItems.length; i++) {
-            if (!destinationSet.has(mediaGallerySourceItems[i].dataset.mediaId)) {
-              mediaGallerySourceItems[i].remove();
-              shouldRefresh = true;
-            }
-          }
-
-          // refresh
-          if (shouldRefresh) [mediaGallerySourceItems, sourceSet, sourceMap] = refreshSourceData();
-
-          // if media galleries don't match, sort to match new data order
-          mediaGalleryDestinationItems.forEach((destinationItem, destinationIndex) => {
-            const sourceData = sourceMap.get(destinationItem.dataset.mediaId);
-
-            if (sourceData && sourceData.index !== destinationIndex) {
-              mediaGallerySource.insertBefore(
-                sourceData.item,
-                mediaGallerySource.querySelector(`li:nth-of-type(${destinationIndex + 1})`)
-              );
-
-              // refresh source now that it has been modified
-              [mediaGallerySourceItems, sourceSet, sourceMap] = refreshSourceData();
-            }
-          });
+        if (nextGallery && slideIds(nextGallery) !== slideIds(gallery)) {
+          const replacement = document.importNode(nextGallery, true);
+          gallery.replaceWith(replacement);
+          window.ProductModel?.syncXRButtons?.(replacement);
+          window.ShopifyXR?.setupXRElements?.();
+        } else {
+          gallery.selectMedia?.(String(variantFeaturedMediaId));
         }
-
-        // set featured media as active in the media gallery
-        this.querySelector(`media-gallery`)?.setActiveMedia?.(
-          `${this.dataset.section}-${variantFeaturedMediaId}`,
-          true
-        );
-
-        // update media modal
-        const modalContent = this.productModal?.querySelector(`.product-media-modal__content`);
-        const newModalContent = html.querySelector(`product-modal .product-media-modal__content`);
-        if (modalContent && newModalContent) modalContent.innerHTML = newModalContent.innerHTML;
       }
 
       setQuantityBoundries() {
@@ -501,10 +469,6 @@ if (!customElements.get('product-info')) {
 
       get productForm() {
         return this.querySelector(`product-form`);
-      }
-
-      get productModal() {
-        return document.querySelector(`#ProductModal-${this.dataset.section}`);
       }
 
       get pickupAvailability() {

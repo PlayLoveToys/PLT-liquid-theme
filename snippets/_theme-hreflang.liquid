@@ -1,149 +1,473 @@
+{% comment %}theme-check-disable RemoteAsset{% endcomment %}
+{% comment %}
+  Alternate links for every indexable page, built from the store's own market map: the
+  theme setting "Alternate locales" (settings.hreflang_alternates), one "code|base URL" per
+  line, for example:
+
+    x-default|https://example.com
+    en-US|https://example.com
+    es-US|https://example.com/es
+    en-CA|https://example.ca
+    fr-CA|https://example.ca/fr
+
+  The region of a code (US in en-US) is its market; the host of a market's first base URL is
+  the domain that serves it. Alternates are printed in the order of the lines. With the
+  setting off ("Enable custom hreflang tags") or the map empty, this snippet prints nothing.
+{% endcomment %}
 {% liquid
+  assign hl_codes = ''
+  assign hl_bases = ''
+  assign hl_markets = ''
+  assign hl_hosts = ''
+  assign hl_market_list = ''
+  assign hl_default = ''
+  assign hl_lines = settings.hreflang_alternates | newline_to_br | split: '<br />'
+  for hl_raw in hl_lines
+    assign hl_line = hl_raw | strip
+    assign hl_first = hl_line | slice: 0
+    if hl_line == blank or hl_first == '#'
+      continue
+    endif
+    assign hl_parts = hl_line | split: '|'
+    assign hl_code = hl_parts[0] | strip
+    assign hl_base = hl_parts[1] | strip
+    assign hl_last = hl_base | slice: -1
+    if hl_last == '/'
+      assign hl_base = hl_base | remove_last: '/'
+    endif
+    if hl_code == blank or hl_base == blank
+      continue
+    endif
+    if hl_code == 'x-default'
+      assign hl_default = hl_base
+      continue
+    endif
+    assign hl_market = ''
+    if hl_code contains '-'
+      assign hl_market = hl_code | split: '-' | last | upcase
+    endif
+    assign hl_host = hl_base | remove_first: 'https://' | remove_first: 'http://' | split: '/' | first
+    assign hl_codes = hl_codes | append: hl_code | append: ' '
+    assign hl_bases = hl_bases | append: hl_base | append: ' '
+    assign hl_markets = hl_markets | append: hl_market | append: '_ '
+    assign hl_hosts = hl_hosts | append: hl_host | append: ' '
+    if hl_market != blank
+      assign hl_market_check = ',' | append: hl_market_list | append: ','
+      assign hl_market_key = ',' | append: hl_market | append: ','
+      unless hl_market_check contains hl_market_key
+        if hl_market_list == blank
+          assign hl_market_list = hl_market
+        else
+          assign hl_market_list = hl_market_list | append: ',' | append: hl_market
+        endif
+      endunless
+    endif
+  endfor
+  assign hl_codes = hl_codes | strip | split: ' '
+  assign hl_bases = hl_bases | strip | split: ' '
+  assign hl_markets = hl_markets | strip | split: ' '
+  assign hl_hosts = hl_hosts | strip | split: ' '
+  assign hl_market_list = hl_market_list | split: ','
+
+  # Market served by this request's host, and the host of each market.
+  assign hl_request_market = ''
+  for hl_host in hl_hosts
+    if hl_host == request.host
+      assign hl_request_market = hl_markets[forloop.index0] | remove: '_'
+      break
+    endif
+  endfor
+  assign hl_default_market = ''
+  for hl_base in hl_bases
+    if hl_base == hl_default
+      assign hl_default_market = hl_markets[forloop.index0] | remove: '_'
+      break
+    endif
+  endfor
   assign page_type = request.page_type
   assign subfolder = ''
   assign handle_url = ''
-  assign ca_index_only = false
-  assign us_index_only = false
+  assign hl_scope = ''
+  assign hl_template_key = ''
+  assign hl_skip = ','
+  assign product_markets_only_host = false
   assign glossary_hreflang = false
+  assign listing_hreflang = false
+  assign local_hreflang = false
+  assign emit_hreflang = false
 
   case page_type
     when 'index'
+      assign emit_hreflang = true
       assign subfolder = ''
       assign handle_url = ''
 
     when 'product'
+      assign emit_hreflang = true
       assign subfolder = 'products/'
       assign handle_url = product.handle
+      # A product can be published in one market only. Liquid cannot see the other
+      # market, so product.metafields.plt.markets (list of "CA" / "US") says where it
+      # is published. Alternates then point only to those domains, so Google gets no
+      # link to a 404. With no usable value, the only market known to have the product
+      # is the one serving this page (it rendered, so it is published here): emit only
+      # that market. An unknown host (theme preview) keeps every market.
+      assign product_markets = product.metafields.plt.markets.value | join: ',' | upcase | remove: ' ' | split: ','
+      assign product_markets_known = false
+      for hl_market in hl_market_list
+        if product_markets contains hl_market
+          assign product_markets_known = true
+        endif
+      endfor
+      if product_markets_known
+        for hl_market in hl_market_list
+          unless product_markets contains hl_market
+            assign hl_skip = hl_skip | append: hl_market | append: ','
+          endunless
+        endfor
+      else
+        assign product_markets_only_host = true
+      endif
 
     when 'collection'
+      assign emit_hreflang = true
       assign subfolder = 'collections/'
       assign handle_url = collection.handle
 
     when 'blog'
+      assign emit_hreflang = true
       assign subfolder = 'blogs/'
       assign handle_url = blog.handle
 
     when 'article'
+      assign emit_hreflang = true
+      # article.handle already carries the blog handle ("blog/post")
       assign subfolder = 'blogs/'
       assign handle_url = article.handle
 
     when 'page'
+      assign emit_hreflang = true
       assign subfolder = 'pages/'
       assign handle_url = page.handle
+      if template.suffix != blank
+        assign hl_template_key = 'page.' | append: template.suffix
+      endif
 
     when 'metaobject'
-      if metaobject.system.type == 'location_page'
-        assign subfolder = 'pages/canada-location/'
-        assign handle_url = metaobject.system.handle
-        assign ca_index_only = true
-      elsif metaobject.system.type == 'region'
-        assign subfolder = 'pages/canada/'
-        assign handle_url = metaobject.system.handle
-        assign ca_index_only = true
-      elsif metaobject.system.type == 'local_page'
-        assign subfolder = 'pages/en-us/'
-        assign handle_url = metaobject.system.handle
-        assign us_index_only = true
-      elsif metaobject.system.type == 'glossary_term'
-        assign subfolder = 'pages/glossary/'
-        assign handle_url = metaobject.system.handle
+      if metaobject.system.type == 'glossary_term'
+        assign emit_hreflang = true
         assign glossary_hreflang = true
+      elsif metaobject.system.type == 'product_listing'
+        assign emit_hreflang = true
+        assign listing_hreflang = true
+      else
+        assign hl_template_key = 'metaobject.' | append: metaobject.system.type
+        assign handle_url = metaobject.system.handle
       endif
+    when 'list-collections'
+      assign emit_hreflang = true
+      assign subfolder = 'collections'
+      assign handle_url = ''
     when 'search'
+      assign emit_hreflang = true
       assign subfolder = 'search/'
       assign handle_url = ''
   endcase
+
+  # One-market templates (settings.hreflang_market_templates), one
+  # "template|market[|path]" per line, for example "page.our-locations|CA" or
+  # "metaobject.location_page|CA|pages/canada-location". A metaobject line gives the
+  # path its entries are served under. Language pairs
+  # (settings.hreflang_language_pairs), one "template|path|code=prefix|code=prefix" per
+  # line, for example "metaobject.local_page|pages/location|en-US=en-us-|es-US=es-us-":
+  # each language has its own entry, named with its prefix, and the alternates pair them.
+  # A metaobject type in neither list gets no alternates.
+  assign hl_pair_line = ''
+  if hl_template_key != blank
+    assign hl_template_lines = settings.hreflang_market_templates | newline_to_br | split: '<br />'
+    for hl_raw in hl_template_lines
+      assign hl_parts = hl_raw | strip | split: '|'
+      assign hl_key = hl_parts[0] | strip
+      if hl_key == hl_template_key
+        assign hl_scope = hl_parts[1] | strip | upcase
+        assign hl_path = hl_parts[2] | strip
+        assign hl_first = hl_path | slice: 0
+        if hl_first == '/'
+          assign hl_path = hl_path | slice: 1, hl_path.size
+        endif
+        if hl_path != blank
+          assign hl_last = hl_path | slice: -1
+          if hl_last == '/'
+            assign hl_path = hl_path | remove_last: '/'
+          endif
+          assign subfolder = hl_path | append: '/'
+        endif
+        if request.page_type == 'metaobject'
+          if hl_path == blank
+            assign hl_scope = ''
+          else
+            assign emit_hreflang = true
+          endif
+        endif
+        break
+      endif
+    endfor
+    if hl_scope == blank and request.page_type == 'metaobject'
+      assign hl_pair_lines = settings.hreflang_language_pairs | newline_to_br | split: '<br />'
+      for hl_raw in hl_pair_lines
+        assign hl_parts = hl_raw | strip | split: '|'
+        assign hl_key = hl_parts[0] | strip
+        if hl_key == hl_template_key and hl_parts.size > 2
+          assign hl_pair_line = hl_raw | strip
+          assign emit_hreflang = true
+          assign local_hreflang = true
+          break
+        endif
+      endfor
+    endif
+  endif
+
+  if product_markets_only_host and hl_request_market != blank
+    for hl_market in hl_market_list
+      if hl_market != hl_request_market
+        assign hl_skip = hl_skip | append: hl_market | append: ','
+      endif
+    endfor
+  endif
+  if settings.hreflang_enabled != true or hl_codes.size == 0
+    assign emit_hreflang = false
+  endif
 %}
 
-{% if glossary_hreflang %}
-  {% assign current_term = metaobject.term.value %}
-  {% assign glossary_default_url = metaobject.system.url | default: canonical_url %}
-
-  <link
-    rel="alternate"
-    hreflang="x-default"
-    href="{{ glossary_default_url }}"
-  >
-
-  {% if metaobject.locale.value != blank %}
-    <link
-      rel="alternate"
-      hreflang="{{ metaobject.locale.value }}"
-      href="{{ glossary_default_url }}"
-    >
-  {% endif %}
-
-  {% for glossary_entry in metaobjects.glossary_term.values %}
-    {% if glossary_entry.term.value == current_term and glossary_entry.system.handle != metaobject.system.handle %}
-      {% if glossary_entry.locale.value != blank and glossary_entry.system.url != blank %}
-        <link
-          rel="alternate"
-          hreflang="{{ glossary_entry.locale.value }}"
-          href="{{ glossary_entry.system.url }}"
-        >
-      {% endif %}
+{% if emit_hreflang == false %}
+  {%- comment -%}No alternates for cart, 404, account, password, gift card pages, or with the market map off.{%- endcomment -%}
+{% elsif glossary_hreflang %}
+  {% comment %}
+    Glossary terms are independent entries per locale (no translation links),
+    so each one only declares itself. Entries served under a different locale
+    prefix are noindexed by glossary-locale-guard and get no hreflang.
+  {% endcomment %}
+  {% liquid
+    assign term_locale = metaobject.locale.value | strip | downcase
+    assign store_locale = request.locale.iso_code | downcase
+  %}
+  {% if term_locale != blank and term_locale == store_locale %}
+    <link rel="alternate" hreflang="{{ term_locale }}" href="{{ canonical_url }}">
+    {% if term_locale == 'en' %}
+      <link rel="alternate" hreflang="x-default" href="{{ canonical_url }}">
     {% endif %}
-  {% endfor %}
-
-{% elsif ca_index_only %}
-  <link
-    rel="alternate"
-    hreflang="x-default"
-    href="https://playlovetoys.ca/{{- subfolder -}}{{- handle_url -}}"
-  >
-  <link
-    rel="alternate"
-    hreflang="en-CA"
-    href="https://playlovetoys.ca/{{- subfolder -}}{{- handle_url -}}"
-  >
-  <link
-    rel="alternate"
-    hreflang="fr-CA"
-    href="https://playlovetoys.ca/fr/{{- subfolder -}}{{- handle_url -}}"
-  >
-  {% if request.host != 'playlovetoys.ca' %}
-    <meta name="robots" content="noindex, follow">
   {% endif %}
 
-{% elsif us_index_only %}
-  <link
-    rel="alternate"
-    hreflang="x-default"
-    href="https://playlovetoys.com/{{- subfolder -}}{{- handle_url -}}"
-  >
-  <link
-    rel="alternate"
-    hreflang="en-US"
-    href="https://playlovetoys.com/es/{{- subfolder -}}{{- handle_url -}}"
-  >
-  {% if request.host != 'playlovetoys.com' %}
+{% elsif listing_hreflang %}
+  {% comment %}
+    Product listings are independent entries per locale. An entry declares itself
+    when it is served under its own locale; entries served under another locale are
+    redirected by product-listing-locale-guard and get no hreflang.
+  {% endcomment %}
+  {%- capture listing_match -%}{%- render 'product-listing-locale-match', listing: metaobject -%}{%- endcapture -%}
+  {% if listing_match contains 'true' %}
+    {% liquid
+      assign listing_code = metaobject.locale.value | strip | downcase | replace: '_', '-'
+    %}
+    <link rel="alternate" hreflang="{{ listing_code }}" href="{{ canonical_url }}">
+    {% if listing_code == 'en' %}
+      <link rel="alternate" hreflang="x-default" href="{{ canonical_url }}">
+    {% endif %}
+  {% endif %}
+
+{% elsif local_hreflang %}
+  {% comment %}
+    Entries with one metaobject per language (a language pair line, for example US city
+    pages: "en-us-<city>" in English and "es-us-<city>" in Spanish). The alternates pair
+    the entries of the same slug on each language's base URL of the market map. Shopify
+    serves every entry under every locale prefix: an entry served under another
+    language's prefix gets no alternates (local-page-locale-guard noindexes and
+    redirects it). Off the domains of the pair's markets every entry is noindex.
+  {% endcomment %}
+  {% liquid
+    assign pair_parts = hl_pair_line | split: '|'
+    assign pair_type = metaobject.system.type
+    assign pair_path = pair_parts[1] | strip
+    assign pair_first = pair_path | slice: 0
+    if pair_first == '/'
+      assign pair_path = pair_path | slice: 1, pair_path.size
+    endif
+    assign pair_last = pair_path | slice: -1
+    if pair_last == '/'
+      assign pair_path = pair_path | remove_last: '/'
+    endif
+    assign local_handle = metaobject.system.handle | downcase
+    assign store_locale = request.locale.iso_code | downcase
+
+    assign pair_codes = ''
+    assign pair_prefixes = ''
+    assign local_entry_lang = ''
+    assign local_slug = ''
+    for pair_part in pair_parts offset: 2
+      assign pair_item = pair_part | strip | split: '='
+      assign pair_code = pair_item[0] | strip
+      assign pair_prefix = pair_item[1] | strip | downcase
+      if pair_code == blank or pair_prefix == blank
+        continue
+      endif
+      assign pair_codes = pair_codes | append: pair_code | append: ' '
+      assign pair_prefixes = pair_prefixes | append: pair_prefix | append: ' '
+      if local_entry_lang == blank
+        assign pair_head = local_handle | slice: 0, pair_prefix.size
+        if pair_head == pair_prefix
+          assign local_entry_lang = pair_code | split: '-' | first | downcase
+          assign local_slug = local_handle | remove_first: pair_prefix
+        endif
+      endif
+    endfor
+    assign pair_codes = pair_codes | strip | split: ' '
+    assign pair_prefixes = pair_prefixes | strip | split: ' '
+
+    assign local_on_market_host = false
+    if hl_request_market != blank
+      for pair_code in pair_codes
+        assign pair_market = pair_code | split: '-' | last | upcase
+        if pair_market == hl_request_market
+          assign local_on_market_host = true
+          break
+        endif
+      endfor
+    endif
+
+    assign local_emit = true
+    if local_entry_lang == blank
+      assign local_emit = false
+    elsif local_on_market_host and local_entry_lang != store_locale
+      assign local_emit = false
+    endif
+
+    if local_emit
+      assign pair_x = ''
+      assign pair_links = ''
+      for pair_code in pair_codes
+        assign pair_handle = pair_prefixes[forloop.index0] | append: local_slug
+        assign pair_lang = pair_code | split: '-' | first | downcase
+        assign pair_has = false
+        if pair_lang == local_entry_lang or metaobjects[pair_type][pair_handle] != blank
+          assign pair_has = true
+        endif
+        assign pair_base = ''
+        for hl_code in hl_codes
+          if hl_code == pair_code
+            assign pair_base = hl_bases[forloop.index0]
+            break
+          endif
+        endfor
+        if pair_has and pair_base != blank
+          assign pair_url = pair_base | append: '/' | append: pair_path | append: '/' | append: pair_handle
+          if pair_x == blank
+            assign pair_x = pair_url
+          endif
+          assign pair_links = pair_links | append: '<link rel="alternate" hreflang="' | append: pair_code | append: '" href="' | append: pair_url | append: '">'
+        endif
+      endfor
+      if pair_x != blank
+        echo '<link rel="alternate" hreflang="x-default" href="' | append: pair_x | append: '">'
+        echo pair_links
+      endif
+    endif
+  %}
+  {% unless local_on_market_host %}
+    <meta name="robots" content="noindex, follow">
+  {% endunless %}
+
+{% elsif hl_scope != blank %}
+  {% comment %}
+    A page that belongs to one market (hl_scope): alternates only for that market's
+    locales, and noindex when another market's domain serves it.
+  {% endcomment %}
+  {% liquid
+    assign scope_path = subfolder | append: handle_url
+    assign scope_host = ''
+    assign scope_first = true
+    for hl_code in hl_codes
+      assign scope_market = hl_markets[forloop.index0] | remove: '_'
+      if scope_market != hl_scope
+        continue
+      endif
+      assign scope_url = hl_bases[forloop.index0] | append: '/' | append: scope_path
+      if scope_first
+        assign scope_host = hl_hosts[forloop.index0]
+        echo '<link rel="alternate" hreflang="x-default" href="' | append: scope_url | append: '">'
+        assign scope_first = false
+      endif
+      echo '<link rel="alternate" hreflang="' | append: hl_code | append: '" href="' | append: scope_url | append: '">'
+    endfor
+  %}
+  {% if scope_host != blank and request.host != scope_host %}
     <meta name="robots" content="noindex, follow">
   {% endif %}
 
 {% else %}
-  <link
-    rel="alternate"
-    hreflang="x-default"
-    href="https://playlovetoys.com/{{- subfolder -}}{{- handle_url -}}"
-  >
-  <link
-    rel="alternate"
-    hreflang="en-US"
-    href="https://playlovetoys.com/{{- subfolder -}}{{- handle_url -}}"
-  >
-  <link
-    rel="alternate"
-    hreflang="es-US"
-    href="https://playlovetoys.com/es/{{- subfolder -}}{{- handle_url -}}"
-  >
-  <link
-    rel="alternate"
-    hreflang="en-CA"
-    href="https://playlovetoys.ca/{{- subfolder -}}{{- handle_url -}}"
-  >
-  <link
-    rel="alternate"
-    hreflang="fr-CA"
-    href="https://playlovetoys.ca/fr/{{- subfolder -}}{{- handle_url -}}"
-  >
+  {% comment %}
+    The home page has no path: a base URL that is only a domain keeps its slash
+    ("https://example.com/") and a locale root has none ("https://example.com/es"),
+    matching their canonicals. Paginated listings (page 2+) have their own canonical
+    "?page=N", so their alternates carry the same page. x-default is the map's x-default
+    line, or the first listed locale when its market is left out for this page.
+  {% endcomment %}
+  {% liquid
+    assign alt_path = subfolder | append: handle_url
+    assign page_suffix = ''
+    if current_page and current_page > 1
+      assign page_suffix = '?page=' | append: current_page
+    endif
+
+    assign x_base = ''
+    assign x_host = ''
+    assign default_key = ',' | append: hl_default_market | append: ','
+    if hl_default != blank
+      unless hl_default_market != blank and hl_skip contains default_key
+        assign x_base = hl_default
+        assign x_host = hl_default | remove_first: 'https://' | remove_first: 'http://' | split: '/' | first
+      endunless
+    endif
+
+    assign alt_links = ''
+    for hl_code in hl_codes
+      assign alt_market = hl_markets[forloop.index0] | remove: '_'
+      assign alt_key = ',' | append: alt_market | append: ','
+      if alt_market != blank and hl_skip contains alt_key
+        continue
+      endif
+      assign alt_base = hl_bases[forloop.index0]
+      assign alt_host = hl_hosts[forloop.index0]
+      if x_base == blank
+        assign x_base = alt_base
+        assign x_host = alt_host
+      endif
+      if alt_path == blank
+        assign alt_bare = alt_base | remove_first: 'https://' | remove_first: 'http://'
+        if alt_bare == alt_host
+          assign alt_url = alt_base | append: '/' | append: page_suffix
+        else
+          assign alt_url = alt_base | append: page_suffix
+        endif
+      else
+        assign alt_url = alt_base | append: '/' | append: alt_path | append: page_suffix
+      endif
+      assign alt_links = alt_links | append: '<link rel="alternate" hreflang="' | append: hl_code | append: '" href="' | append: alt_url | append: '">'
+    endfor
+
+    if x_base != blank
+      if alt_path == blank
+        assign x_bare = x_base | remove_first: 'https://' | remove_first: 'http://'
+        if x_bare == x_host
+          assign x_url = x_base | append: '/' | append: page_suffix
+        else
+          assign x_url = x_base | append: page_suffix
+        endif
+      else
+        assign x_url = x_base | append: '/' | append: alt_path | append: page_suffix
+      endif
+      echo '<link rel="alternate" hreflang="x-default" href="' | append: x_url | append: '">'
+    endif
+    echo alt_links
+  %}
 {% endif %}
+{% comment %}theme-check-enable RemoteAsset{% endcomment %}

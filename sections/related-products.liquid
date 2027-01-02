@@ -1,5 +1,13 @@
-{{ 'component-card.css' | asset_url | stylesheet_tag }}
-{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{%- comment -%}
+  WP-05, cycle C31c: the recommendations are a DS ProductGrid (`plt-product-grid`) of ProductCard (`card-product`)
+  cells. The card price is the product-card-price adapter since C30 and the wrapper fills the cell with `h-full`
+  since C31a, and the section has no quick add, so it no longer loads the Dawn card and price sheets. The list
+  reset is on DS utilities; the style block only sets the column caps (`columns_mobile` below 750px,
+  `columns_desktop` from 750px). The heading keeps the Dawn heading_size classes and section-related-products.css
+  until the DS has the five heading sizes (U1).
+  C80e: color_scheme maps to a DS section surface (_plt-surface) and the product cards sit on their own `base`
+  surface.
+{%- endcomment -%}
 {{ 'section-related-products.css' | asset_url | stylesheet_tag }}
 
 {% if section.settings.image_shape == 'blob' %}
@@ -18,9 +26,18 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+
+  #shopify-section-{{ section.id }} .plt-product-grid {
+    --plt-product-grid-columns: {{ section.settings.columns_mobile }};
+  }
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} .plt-product-grid {
+      --plt-product-grid-columns: {{ section.settings.columns_desktop }};
+    }
+  }
 {%- endstyle -%}
 
-<div class="color-{{ section.settings.color_scheme }} gradient">
+<div {% render '_plt-surface', scheme_id: section.settings.color_scheme %}>
   <product-recommendations
     class="related-products page-width section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
     data-url="{{ routes.product_recommendations_url }}?limit={{ section.settings.products_to_show }}"
@@ -32,12 +49,12 @@
         {{ section.settings.heading }}
       </h2>
       <ul
-        class="grid product-grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down"
+        class="plt-product-grid list-none m-0 p-0"
         role="list"
       >
         {% assign skip_card_product_styles = false %}
         {% for recommendation in recommendations.products %}
-          <li class="grid__item">
+          <li>
             {% render 'card-product',
               card_product: recommendation,
               media_aspect_ratio: section.settings.image_ratio,
@@ -45,7 +62,8 @@
               show_secondary_image: section.settings.show_secondary_image,
               show_vendor: section.settings.show_vendor,
               show_rating: section.settings.show_rating,
-              skip_styles: skip_card_product_styles
+              skip_styles: skip_card_product_styles,
+              surface: 'base'
             %}
           </li>
           {%- assign skip_card_product_styles = true -%}
