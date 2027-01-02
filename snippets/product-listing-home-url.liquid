@@ -1,0 +1,49 @@
+{%- comment -%}
+  Prints the URL where a product_listing entry should be read when it is opened
+  under a locale that is not its own (Shopify serves every entry under every
+  domain and locale prefix):
+  1. the entry of the same translation_group that matches the storefront locale;
+  2. otherwise the entry's own home: the base URL that the market map gives its
+     locale (market-base-url), the listing path and its handle.
+  Prints nothing when neither is known. Looks at the first 50 entries of the type,
+  the Liquid limit without paginate.
+  Accepts: metaobject (product_listing), request
+{%- endcomment -%}
+{%- liquid
+  assign plh_url = ''
+  assign plh_group = metaobject.translation_group.value | strip
+  if plh_group != blank
+    for plh_candidate in metaobjects.product_listing.values
+      if plh_candidate.system.id == metaobject.system.id
+        continue
+      endif
+      assign plh_candidate_group = plh_candidate.translation_group.value | strip
+      if plh_candidate_group != plh_group
+        continue
+      endif
+      capture plh_match
+        render 'product-listing-locale-match', listing: plh_candidate
+      endcapture
+      if plh_match contains 'true'
+        assign plh_url = request.origin | append: plh_candidate.system.url
+        break
+      endif
+    endfor
+  endif
+  if plh_url == blank
+    assign plh_locale = metaobject.locale.value | strip | downcase | replace: '_', '-'
+    if plh_locale != blank and metaobject.system.handle != blank
+      capture plh_base
+        render 'market-base-url', locale: plh_locale, host: request.host
+      endcapture
+      assign plh_base = plh_base | strip
+      if plh_base != blank
+        capture plh_path
+          render 'product-listing-path'
+        endcapture
+        assign plh_url = plh_base | append: '/' | append: plh_path | strip | append: '/' | append: metaobject.system.handle
+      endif
+    endif
+  endif
+  echo plh_url
+-%}

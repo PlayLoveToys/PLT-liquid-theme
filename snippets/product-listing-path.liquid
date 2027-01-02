@@ -1,0 +1,19 @@
+{%- comment -%}
+  Prints the storefront path segment of product listing pages, without slashes.
+  It must match the URL handle of the product_listing metaobject definition
+  (Online Store capability), which serves each entry at /pages/<segment>/<handle>.
+  The value comes from the theme setting "Product listing path"
+  (settings.product_listing_path), so another store can use its own segment.
+{%- endcomment -%}
+{%- liquid
+  assign pl_path = settings.product_listing_path | default: 'pages/best-of' | strip | remove_first: '/'
+  assign pl_last = pl_path | slice: -1
+  if pl_last == '/'
+    assign pl_path = pl_path | remove_last: '/'
+  endif
+  if pl_path contains 'pages/'
+    echo pl_path
+  else
+    echo 'pages/' | append: pl_path
+  endif
+-%}

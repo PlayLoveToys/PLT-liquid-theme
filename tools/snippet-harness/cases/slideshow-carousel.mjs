@@ -118,6 +118,8 @@ export default async ({engine}) => {
   assert.match(source, /render 'ds-hero'/);
   // R4: the Dawn sheet is retired from the theme, not merely unused by this section.
   assertRetiredAsset(root, 'component-slideshow.css');
+  // R35: the Dawn slider sheet is retired too; the .slider--* nowrap parity comes from theme.css (styles/global.css).
+  assertRetiredAsset(root, 'component-slider.css');
   // R25: Dawn's pause icon is retired. snippets/icon-accordion.liquid builds file names from the merchant's icon setting
   // (pause -> icon-pause.svg), so no section, block, snippet or template may offer or save that value.
   assertRetiredAsset(root, 'icon-pause.svg');

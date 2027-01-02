@@ -1,0 +1,31 @@
+{%- comment -%}
+  Product listings are independent entries per locale. When an entry is opened
+  under another locale, send the visitor to the version for the current locale,
+  or to the entry's own home (product-listing-home-url). meta-tags points the
+  canonical to the same URL. With no known URL: noindex and send the visitor to
+  the listing index of the current locale (the Shopify page with the listing path
+  handle, if it exists).
+{%- endcomment -%}
+{%- if request.page_type == 'metaobject' and metaobject.system.type == 'product_listing' -%}
+  {%- capture pg_match -%}{%- render 'product-listing-locale-match', listing: metaobject -%}{%- endcapture -%}
+  {%- unless pg_match contains 'true' -%}
+    {%- capture pg_home -%}{%- render 'product-listing-home-url', metaobject: metaobject, request: request -%}{%- endcapture -%}
+    {%- assign pg_home = pg_home | strip -%}
+    {%- assign pg_current = canonical_url | split: '?' | first -%}
+    {%- if pg_home != blank and pg_home != pg_current -%}
+      <script>
+        window.location.replace({{ pg_home | json }});
+      </script>
+    {%- else -%}
+      <meta name="robots" content="noindex, follow">
+      {%- capture pg_path -%}{%- render 'product-listing-path' -%}{%- endcapture -%}
+      {%- assign pg_index_handle = pg_path | strip | remove_first: 'pages/' -%}
+      {%- assign pg_index = pages[pg_index_handle] -%}
+      {%- if pg_index != blank -%}
+        <script>
+          window.location.replace({{ pg_index.url | json }});
+        </script>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endif -%}

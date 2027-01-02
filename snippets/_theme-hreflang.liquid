@@ -92,6 +92,7 @@
   assign hl_skip = ','
   assign product_markets_only_host = false
   assign glossary_hreflang = false
+  assign listing_hreflang = false
   assign local_hreflang = false
   assign emit_hreflang = false
 
@@ -156,6 +157,9 @@
       if metaobject.system.type == 'glossary_term'
         assign emit_hreflang = true
         assign glossary_hreflang = true
+      elsif metaobject.system.type == 'product_listing'
+        assign emit_hreflang = true
+        assign listing_hreflang = true
       else
         assign hl_template_key = 'metaobject.' | append: metaobject.system.type
         assign handle_url = metaobject.system.handle
@@ -250,6 +254,23 @@
   {% if term_locale != blank and term_locale == store_locale %}
     <link rel="alternate" hreflang="{{ term_locale }}" href="{{ canonical_url }}">
     {% if term_locale == 'en' %}
+      <link rel="alternate" hreflang="x-default" href="{{ canonical_url }}">
+    {% endif %}
+  {% endif %}
+
+{% elsif listing_hreflang %}
+  {% comment %}
+    Product listings are independent entries per locale. An entry declares itself
+    when it is served under its own locale; entries served under another locale are
+    redirected by product-listing-locale-guard and get no hreflang.
+  {% endcomment %}
+  {%- capture listing_match -%}{%- render 'product-listing-locale-match', listing: metaobject -%}{%- endcapture -%}
+  {% if listing_match contains 'true' %}
+    {% liquid
+      assign listing_code = metaobject.locale.value | strip | downcase | replace: '_', '-'
+    %}
+    <link rel="alternate" hreflang="{{ listing_code }}" href="{{ canonical_url }}">
+    {% if listing_code == 'en' %}
       <link rel="alternate" hreflang="x-default" href="{{ canonical_url }}">
     {% endif %}
   {% endif %}

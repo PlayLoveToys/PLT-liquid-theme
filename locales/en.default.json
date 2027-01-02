@@ -29,6 +29,22 @@
     "faq_heading": "Frequently asked questions",
     "map_frame_title": "Map of {{ place }}"
   },
+  "product_listing": {
+    "breadcrumb_label": "Breadcrumb",
+    "home": "Home",
+    "reviewed": "Reviewed",
+    "quick_picks": "Our picks at a glance",
+    "product": "Product",
+    "award": "Best for",
+    "price": "Price",
+    "pros": "Pros",
+    "cons": "Cons",
+    "no_products": "The products in this list are not available in your region right now.",
+    "faqs": "Frequently asked questions",
+    "related": "Related lists",
+    "shop_collection": "Shop all {{ collection }}",
+    "index_empty": "There are no lists in this language yet."
+  },
   "glossary": {
     "browse_nav_label": "Browse glossary",
     "related_terms": "Related terms",

@@ -1,0 +1,18 @@
+{%- comment -%}
+  Prints "true" when a product_listing entry belongs to the storefront locale.
+  Entries are independent per locale. The `locale` field holds a language ("en",
+  shared by every English market) or a language with a region ("en-CA", "es-US").
+  A language matches any market of that language; a code with a region matches
+  only that language in that country.
+  Accepts: listing (product_listing metaobject)
+{%- endcomment -%}
+{%- liquid
+  assign plm_locale = listing.locale.value | strip | downcase | replace: '_', '-'
+  assign plm_lang = request.locale.iso_code | downcase | split: '-' | first
+  assign plm_full = plm_lang | append: '-' | append: localization.country.iso_code | downcase
+  if plm_locale != blank
+    if plm_locale == plm_lang or plm_locale == plm_full
+      echo 'true'
+    endif
+  endif
+-%}

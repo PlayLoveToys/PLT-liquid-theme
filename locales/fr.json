@@ -29,6 +29,22 @@
     "faq_heading": "Questions fréquentes",
     "map_frame_title": "Carte de {{ place }}"
   },
+  "product_listing": {
+    "breadcrumb_label": "Fil d’Ariane",
+    "home": "Accueil",
+    "reviewed": "Mis à jour",
+    "quick_picks": "Notre sélection en un coup d’œil",
+    "product": "Produit",
+    "award": "Idéal pour",
+    "price": "Prix",
+    "pros": "Points forts",
+    "cons": "Points faibles",
+    "no_products": "Les produits de cette liste ne sont pas disponibles dans votre région pour le moment.",
+    "faqs": "Questions fréquentes",
+    "related": "Listes associées",
+    "shop_collection": "Voir tout : {{ collection }}",
+    "index_empty": "Il n’y a pas encore de listes dans cette langue."
+  },
   "glossary": {
     "browse_nav_label": "Parcourir le glossaire",
     "related_terms": "Termes associés",

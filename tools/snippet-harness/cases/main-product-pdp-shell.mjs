@@ -15,7 +15,8 @@ export default async ({engine}) => {
   engine.registerFilter('t', (key) => key);
   engine.registerFilter('escape', (s) => String(s).replace(/"/g, '&quot;'));
 
-  const assetCss = ['section-main-product.css', 'component-slider.css', 'component-deferred-media.css']
+  // R35: component-slider.css is retired; the mobile gallery nowrap comes from theme.css (styles/global.css).
+  const assetCss = ['section-main-product.css', 'component-deferred-media.css']
     .map((file) => {
       const css = fs.readFileSync(path.join(process.cwd(), 'assets', file), 'utf8');
       return `<style data-source="${file}">${css}</style>`;
@@ -70,6 +71,8 @@ export async function verify({root}) {
   assert.doesNotMatch('"type": "share"', shareIconValue);
   assertRetiredAsset(root, 'icon-copy.svg');
   assertRetiredAsset(root, 'icon-share.svg');
+  // R35: the Dawn slider sheet is retired from the theme, not merely unused by the PDP.
+  assertRetiredAsset(root, 'component-slider.css');
   for (const dir of ['sections', 'blocks', 'snippets', 'templates']) {
     for (const file of fs.readdirSync(path.join(root, dir), {recursive: true})) {
       if (!/\.(?:liquid|json)$/.test(file)) continue;
