@@ -23,7 +23,7 @@
           "type": "link_list",
           "settings": {
             "heading": "Main Collections",
-            "menu": "footer-collections",
+            "menu": "",
             "show_thumbnails": true,
             "panel": false
           }
@@ -32,7 +32,7 @@
           "type": "link_list",
           "settings": {
             "heading": "",
-            "menu": "community-resources",
+            "menu": "",
             "show_thumbnails": true,
             "panel": false
           }
@@ -41,7 +41,7 @@
           "type": "link_list",
           "settings": {
             "heading": "Quick links",
-            "menu": "footer",
+            "menu": "",
             "show_thumbnails": false,
             "panel": false
           }

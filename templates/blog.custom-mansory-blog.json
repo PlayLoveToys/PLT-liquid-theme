@@ -65,7 +65,7 @@
         "title_htag": "h1",
         "subtitle": "{{ blog.metafields.custom.tagline.value }}",
         "subtitle_htag": "h2",
-        "content": "{{ blog.metafields.custom.description | metafield_tag }}",
+        "content": "Share information about your store with your customers.",
         "button_link": "/",
         "button_text": "Shop Now"
       }
@@ -83,7 +83,7 @@
         "paragraph_TLFAtg": {
           "type": "paragraph",
           "settings": {
-            "text": "<p>Get access to expert articles, how-to guides, and educational resources.</p>"
+            "text": "<p>Share information about your store with your customers.</p>"
           }
         },
         "email_form_ajFcih": {

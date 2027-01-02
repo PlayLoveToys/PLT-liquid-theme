@@ -35,10 +35,8 @@ export default async () => {
     assert.deepEqual(backgrounds, ['background-color: var(--plt-media-background, #fff);'], `base.css ${selector}: white media background`);
   }
 
-  const sliderCss = `<style data-source="component-slider.css">${fs.readFileSync(
-    path.join(process.cwd(), 'assets', 'component-slider.css'),
-    'utf8',
-  )}</style>`;
+  // R35: the Dawn slider sheet is retired; the .slider--* nowrap parity comes from theme.css (styles/global.css).
+  assertRetiredAsset(process.cwd(), 'component-slider.css');
 
   const search = dawnList(
     gridItems(8, 'Result'),
@@ -67,8 +65,7 @@ export default async () => {
     <div class="grid__item product__info-wrapper" style="min-height:200px">Buy box</div>
   </div>`;
 
-  return `${sliderCss}
-<section class="case" id="zone-dawn-flex-grids">
+  return `<section class="case" id="zone-dawn-flex-grids">
   <h3>Dawn flex grids parity</h3>
   <section data-zone="search" id="sub-search">${search}</section>
   <section data-zone="related" id="sub-related">${related}</section>

@@ -8,7 +8,6 @@ import { chromium } from 'playwright';
 const markup = `
 <div class="plt-container" data-id="home-ds">Home DS</div>
 <section class="page-width" data-id="legacy"><div data-id="legacy-inner">Home legacy</div></section>
-<slider-component class="page-width page-width-desktop" data-id="slider"><div data-id="slider-inner">Home slider</div></slider-component>
 <div class="page-width-desktop" data-id="desktop"><div data-id="desktop-inner">Desktop only</div></div>
 <div class="plt-container plt-section-stack py-12" data-id="glossary"><div>Glossary term</div></div>
 <div class="plt-container plt-container--content" data-id="content">Content</div>
@@ -32,7 +31,6 @@ export async function verify({root}) {
         await tab.setContent(`<!doctype html><html><head>
         <style>@layer legacy { ${read('assets/base.css')} }</style>
         <style>${read('assets/theme.css')}</style>
-        <style>${read('assets/component-slider.css')}</style>
         <style>:root{--page-width:${alias};--grid-desktop-horizontal-spacing: 16px}html{box-sizing:border-box;font-size:${width<769?10:14.3}px}*,*::before,*::after{box-sizing:inherit}body{margin:0}</style>
         </head><body>${markup}</body></html>`);
         const m = await tab.evaluate(() => {
@@ -40,13 +38,13 @@ export async function verify({root}) {
             const r = document.querySelector(`[data-id="${id}"]`).getBoundingClientRect();
             return {width:r.width,left:r.left};
           };
-          return {home:box('home-ds'), glossary:box('glossary'), legacy:box('legacy-inner'), slider:box('slider-inner'), desktop:box('desktop-inner'), content:box('content'), narrow:box('narrow'), full:box('full'), overflow:document.documentElement.scrollWidth>innerWidth};
+          return {home:box('home-ds'), glossary:box('glossary'), legacy:box('legacy-inner'), desktop:box('desktop-inner'), content:box('content'), narrow:box('narrow'), full:box('full'), overflow:document.documentElement.scrollWidth>innerWidth};
         });
         const gutter = Math.min(48, Math.max(24,24+(width-320)*24/960));
         const expected = Math.min(width - 2*gutter,2288);
         const near = (a,b,label) => assert.ok(Math.abs(a-b)<=1,`${width}px ${label}: ${a} vs ${b}`);
         near(m.home.width,expected,'DS maximum');
-        for (const [name,box] of Object.entries({glossary:m.glossary,legacy:m.legacy,slider:m.slider,...(width>=990?{desktop:m.desktop}:{})})) {
+        for (const [name,box] of Object.entries({glossary:m.glossary,legacy:m.legacy,...(width>=990?{desktop:m.desktop}:{})})) {
           near(box.width,m.home.width,`${name} content width`);
           near(box.left,m.home.left,`${name} left edge`);
         }

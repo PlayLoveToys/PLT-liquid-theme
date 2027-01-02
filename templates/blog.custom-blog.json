@@ -22,7 +22,7 @@
         "text_pfEUGt": {
           "type": "text",
           "settings": {
-            "text": "Give customers details about the banner image(s) or content on the template.",
+            "text": "Share information about your store with your customers.",
             "text_style": "body"
           }
         },
@@ -45,7 +45,7 @@
       ],
       "name": "t:sections.image-banner.presets.name",
       "settings": {
-        "image": "shopify://shop_images/cloudinary__dv0xafomh__image__upload__we-vibe-toys-1q0r2uvFYIs-unsplash_pdeviz__cld.jpg",
+        "image": "",
         "image_overlay_opacity": 0,
         "image_height": "adapt",
         "desktop_content_position": "middle-center",
@@ -105,7 +105,6 @@
         "custom_class": "custom-section-class"
       }
     },
-
     "main": {
       "type": "main-blog",
       "disabled": true,

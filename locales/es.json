@@ -29,6 +29,22 @@
     "faq_heading": "Preguntas frecuentes",
     "map_frame_title": "Mapa de {{ place }}"
   },
+  "product_listing": {
+    "breadcrumb_label": "Ruta de navegación",
+    "home": "Inicio",
+    "reviewed": "Revisado",
+    "quick_picks": "Nuestra selección de un vistazo",
+    "product": "Producto",
+    "award": "Ideal para",
+    "price": "Precio",
+    "pros": "A favor",
+    "cons": "En contra",
+    "no_products": "Los productos de esta lista no están disponibles en tu región por ahora.",
+    "faqs": "Preguntas frecuentes",
+    "related": "Listas relacionadas",
+    "shop_collection": "Ver todo en {{ collection }}",
+    "index_empty": "Todavía no hay listas en este idioma."
+  },
   "glossary": {
     "browse_nav_label": "Explorar glosario",
     "related_terms": "Términos relacionados",

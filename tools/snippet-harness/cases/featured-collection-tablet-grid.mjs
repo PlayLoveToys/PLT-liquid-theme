@@ -68,7 +68,8 @@ export default async ({engine}) => {
     items += `<li class="grid__item slider__slide">${card}</li>`;
   }
 
-  const sliderCss = ['component-slider.css', 'template-collection.css']
+  // R35: component-slider.css is retired; the .slider--* nowrap parity comes from theme.css (styles/global.css).
+  const sliderCss = ['template-collection.css']
     .map((file) => {
       const css = fs.readFileSync(path.join(process.cwd(), 'assets', file), 'utf8');
       return `<style data-source="${file}">${css}</style>`;

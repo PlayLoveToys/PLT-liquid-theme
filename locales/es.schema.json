@@ -192,6 +192,10 @@
           "label": "Ruta del glosario",
           "info": "Ruta en la que se sirven las páginas del metaobjeto glossary_term, como está en la definición del metaobjeto. Se usa en el canonical del glosario, sus redirecciones y los enlaces del índice."
         },
+        "product_listing_path": {
+          "label": "Ruta de los listados de productos",
+          "info": "Ruta en la que se sirven las páginas del metaobjeto product_listing, como está en la definición del metaobjeto. Se usa en las redirecciones, el canonical y el índice de listados."
+        },
         "duplicates": {
           "info": "Shopify también puede generar etiquetas hreflang mediante Markets. Revisa el código fuente de la página para evitar etiquetas duplicadas o conflictivas."
         }

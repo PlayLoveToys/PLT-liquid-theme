@@ -152,7 +152,7 @@
             "review_length": "medium",
             "text_size": "medium",
             "max_width": 1100,
-            "max_image_size": "small",
+            "max_image_size": "",
             "arrows_visibility": "always_shown",
             "transition_speed": 5,
             "corner_styling": "inherit",
