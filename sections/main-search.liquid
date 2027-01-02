@@ -1,7 +1,13 @@
+{%- comment -%}
+  WP-05, cycle C31a: the results are a DS ProductGrid (`plt-product-grid`) of ProductCard (`card-product`) and
+  EditorialCard (`article-card` / `plt-article-card`) cells, so the section no longer loads the Dawn card and
+  price sheets (the card price is the product-card-price adapter since C30).
+  WP-05, cycle C34: the search form is <plt-predictive-search> (snippets/plt-predictive-search.liquid, DS
+  SearchField inside the DS PredictiveSearch), the same element and bridge as the header (C21): no Dawn
+  search-form / predictive-search elements, scripts or sheets on the search template. The facets and the empty
+  states stay Dawn.
+{%- endcomment -%}
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
-{{ 'component-card.css' | asset_url | stylesheet_tag }}
-{{ 'component-price.css' | asset_url | stylesheet_tag }}
-{{ 'component-search.css' | asset_url | stylesheet_tag }}
 
 {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
   {{ 'component-facets.css' | asset_url | stylesheet_tag }}
@@ -11,20 +17,14 @@
   {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
 {%- endif -%}
 
-<script src="{{ 'main-search.js' | asset_url }}" defer="defer"></script>
-
 <style>
   .template-search__header {
     margin-bottom: 3rem;
   }
 
   .template-search__search {
-    margin: 0 auto 3.5rem;
+    margin: 3rem auto 3.5rem;
     max-width: 74.1rem;
-  }
-
-  .template-search__search .search {
-    margin-top: 3rem;
   }
 
   .template-search--empty {
@@ -35,10 +35,6 @@
     .template-search__header {
       margin-bottom: 5rem;
     }
-  }
-
-  .search__button .icon {
-    height: 1.8rem;
   }
 </style>
 
@@ -60,6 +56,21 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+
+  {%- comment -%}
+    Column caps for the DS ProductGrid, at the breakpoint of the Dawn grid classes it replaces (mobile count
+    below 990px, desktop count from 990px). The grid still steps down when cards would be narrower than the DS
+    card minimum.
+  {%- endcomment -%}
+  #shopify-section-{{ section.id }} .plt-product-grid {
+    --plt-product-grid-columns: {{ section.settings.columns_mobile }};
+  }
+
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .plt-product-grid {
+      --plt-product-grid-columns: {{ section.settings.columns_desktop }};
+    }
+  }
 {%- endstyle -%}
 
 {% paginate search.results by 24 %}
@@ -72,64 +83,20 @@
           {{- 'general.search.search' | t -}}
         {%- endif -%}
       </h1>
-      <div class="template-search__search">
-        {%- if settings.predictive_search_enabled -%}
-          <predictive-search data-loading-text="{{ 'accessibility.loading' | t }}">
-        {%- endif -%}
-        <main-search>
-          <form action="{{ routes.search_url }}" method="get" role="search" class="search">
-            <div class="field">
-              <input
-                class="search__input field__input"
-                id="Search-In-Template"
-                type="search"
-                name="q"
-                value="{{ search.terms | escape }}"
-                placeholder="{{ 'general.search.search' | t }}"
-                {%- if settings.predictive_search_enabled -%}
-                  role="combobox"
-                  aria-expanded="false"
-                  aria-owns="predictive-search-results"
-                  aria-controls="predictive-search-results"
-                  aria-haspopup="listbox"
-                  aria-autocomplete="list"
-                  autocorrect="off"
-                  autocomplete="off"
-                  autocapitalize="off"
-                  spellcheck="false"
-                {%- endif -%}
-              >
-              <label class="field__label" for="Search-In-Template">{{ 'general.search.search' | t }}</label>
-              <input name="options[prefix]" type="hidden" value="last">
-
-              {%- if settings.predictive_search_enabled -%}
-                <div class="predictive-search predictive-search--search-template" tabindex="-1" data-predictive-search>
-                  {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
-                </div>
-
-                <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
-              {%- endif -%}
-
-              <button
-                type="reset"
-                class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}"
-                aria-label="{{ 'general.search.reset' | t }}"
-              >
-                <span class="svg-wrapper">
-                  {{- 'icon-reset.svg' | inline_asset_content -}}
-                </span>
-              </button>
-              <button type="submit" class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
-                <span class="svg-wrapper">
-                  {{- 'icon-search.svg' | inline_asset_content -}}
-                </span>
-              </button>
-            </div>
-          </form>
-        </main-search>
-        {%- if settings.predictive_search_enabled -%}
-          </predictive-search>
-        {%- endif -%}
+      <div
+        class="template-search__search"
+        data-search-prefix="last"
+        {% if settings.predictive_search_enabled %}
+          data-plt-predictive-search-bridge
+          data-search-url="{{ routes.predictive_search_url }}"
+          data-section-id="plt-predictive-search-results"
+        {% endif %}
+      >
+        {%- liquid
+          assign search_label = 'general.search.search' | t
+          assign loading_label = 'accessibility.loading' | t
+          render 'plt-predictive-search', id: 'Search-In-Template', action: routes.search_url, value: search.terms, placeholder: search_label, input_label: search_label, submit_label: search_label, loading_label: loading_label, script_url: 'none'
+        -%}
       </div>
       {%- if search.performed -%}
         {%- unless section.settings.enable_filtering or section.settings.enable_sorting -%}
@@ -215,10 +182,7 @@
               data-id="{{ section.id }}"
             >
               <div class="loading-overlay gradient"></div>
-              <ul
-                class="grid product-grid  grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop"
-                role="list"
-              >
+              <ul class="plt-product-grid list-none m-0 p-0" role="list">
                 {%- assign skip_card_product_styles = false -%}
                 {%- for item in search.results -%}
                   {% assign lazy_load = false %}
@@ -227,8 +191,8 @@
                   {%- endif -%}
 
                   <li
-                    class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                     {% if settings.animations_reveal_on_scroll %}
+                      class="scroll-trigger animate--slide-in"
                       data-cascade
                     {% endif %}
                   >
@@ -251,31 +215,21 @@
                           show_image: true,
                           show_date: section.settings.article_show_date,
                           show_author: section.settings.article_show_author,
-                          show_badge: true,
-                          media_aspect_ratio: 1,
-                          lazy_load: lazy_load
+                          show_badge: true
                         %}
                       {%- when 'page' -%}
-                        <div class="article-card-wrapper card-wrapper underline-links-hover">
-                          <div
-                            class="card card--card card--text ratio color-{{ settings.blog_card_color_scheme }}"
-                            style="--ratio-percent: 100%;"
-                          >
-                            <div class="card__content">
-                              <div class="card__information">
-                                <h3 class="card__heading">
-                                  <a href="{{ item.url }}" class="full-unstyled-link">
-                                    {{ item.title | truncate: 50 | escape }}
-                                  </a>
-                                </h3>
-                              </div>
-                              <div class="card__badge {{ settings.badge_position }}">
-                                <span class="d-badge theme-label-bold">
-                                  {{- 'templates.search.page' | t -}}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
+                        <div class="article-card-wrapper h-full">
+                          {%- liquid
+                            assign page_card_title = item.title | truncate: 100
+                            assign page_card_meta = 'templates.search.page' | t
+                            assign page_card_action = 'general.read_more' | t
+                          -%}
+                          {%- render 'plt-article-card',
+                            title: page_card_title,
+                            url: item.url,
+                            meta: page_card_meta,
+                            action_label: page_card_action
+                          -%}
                         </div>
                     {%- endcase -%}
                   </li>

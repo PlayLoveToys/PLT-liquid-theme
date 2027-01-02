@@ -1,0 +1,34 @@
+{% comment %}
+  Shopify option mapper; shared DS owns the visual swatch and option-button styles.
+  Unavailable choices remain selectable: Section Rendering determines the result.
+{% endcomment %}
+{%- liquid
+  assign value_name = option_value.name | default: option_value
+  assign accessible_label = value_name
+  assign option_status = 'available'
+  unless option_value.available
+    assign accessible_label = 'products.product.value_unavailable' | t: option_value: value_name
+    assign option_status = 'unavailable'
+  endunless
+-%}
+<label
+  for="{{ input_id | escape }}"
+  class="d-btn {% if option_value.selected %}d-btn-primary{% else %}d-btn-outline{% endif %} theme-bordered theme-label-bold plt-variant-picker__value"
+  data-plt-swatch-choice
+  data-status="{{ option_status }}"
+>
+  <input
+    type="radio"
+    class="plt-variant-picker__input"
+    id="{{ input_id | escape }}"
+    name="{{ input_name | escape }}"
+    value="{{ value_name | escape }}"
+    form="{{ product_form_id | escape }}"
+    aria-label="{{ accessible_label | escape }}"
+    data-product-url="{{ option_value.product_url | escape }}"
+    data-option-value-id="{{ option_value.id | escape }}"
+    {% if option_value.selected %}checked{% endif %}
+  >
+  <span aria-hidden="true">{%- render 'product-option-swatch-preview', option_value: option_value, shape: shape -%}</span>
+  <span class="plt-variant-picker__label">{{ value_name | escape }}</span>
+</label>

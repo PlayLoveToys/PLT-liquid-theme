@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Validate template JSON with an explicit allowlist for known-bad files (baseline 40/42).
+ * Validate template JSON with an explicit allowlist for known-bad files (baseline 41/43).
  */
 import fs from 'node:fs';
 import path from 'node:path';

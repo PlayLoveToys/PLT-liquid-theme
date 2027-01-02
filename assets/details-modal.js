@@ -32,7 +32,8 @@ class DetailsModal extends HTMLElement {
 
     trapFocus(
       this.detailsContainer.querySelector('[tabindex="-1"]'),
-      this.detailsContainer.querySelector('input:not([type="hidden"])')
+      // C21: skip the disabled no-JS fallback input that <plt-predictive-search> keeps hidden.
+      this.detailsContainer.querySelector('input:not([type="hidden"]):not(:disabled)')
     );
   }
 

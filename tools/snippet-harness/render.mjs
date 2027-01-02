@@ -11,7 +11,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {Liquid} from 'liquidjs';
+import {Liquid, Hash} from 'liquidjs';
+import assert from 'node:assert/strict';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const theme = path.resolve(here, '..', '..');
@@ -36,6 +37,18 @@ const engine = new Liquid({
   extname: '.liquid',
   strictFilters: false,
 });
+// Shopify exposes `settings` as a global inside {% render %}'d snippets; liquidjs isolates the
+// render scope. Promote the caller's top-level `settings` to a per-render global so rendered
+// snippets (e.g. _plt-ds-token-vars.liquid from the layouts) read the same settings as production.
+const parseAndRender = engine.parseAndRender.bind(engine);
+engine.parseAndRender = (source, scope = {}, renderOptions = {}) =>
+  parseAndRender(source, scope, {
+    ...renderOptions,
+    globals: {
+      ...renderOptions.globals,
+      ...(scope.settings !== undefined ? {settings: scope.settings} : {}),
+    },
+  });
 engine.registerTag('doc', {
   parse(_token, remaining) {
     while (remaining.length) {
@@ -46,7 +59,11 @@ engine.registerTag('doc', {
 });
 engine.registerTag('form', {
   parse(tagToken, remainTokens) {
-    this.hash = tagToken.hash;
+    // Shopify form has positional arguments before the named HTML attributes.
+    // LiquidJS's generic tag hash starts at the first positional argument, so
+    // parse the named suffix explicitly and evaluate it in the render context.
+    const named = tagToken.args.match(/,\s*(?:id|class|novalidate|data-type)\s*:/);
+    this.formHash = new Hash(named ? tagToken.args.slice(named.index + 1) : '');
     this.templates = [];
     const stream = this.liquid.parser.parseStream(remainTokens);
     stream
@@ -58,14 +75,50 @@ engine.registerTag('form', {
     stream.start();
   },
   *render(ctx, emitter) {
-    const id = this.hash?.id ? ` id="${this.hash.id}"` : '';
-    const klass = this.hash?.class ? ` class="${this.hash.class}"` : '';
-    emitter.write(`<form${id}${klass} method="post" action="/cart/add" data-harness-form>`);
-    yield this.liquid.renderer.renderTemplates(this.templates, ctx);
+    const attrs = yield this.formHash.render(ctx);
+    const escapeAttr = (value) => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    const namedAttrs = ['id', 'class', 'novalidate', 'data-type']
+      .filter((key) => attrs[key] != null && attrs[key] !== false && attrs[key] !== '')
+      .map((key) => ` ${key}="${escapeAttr(attrs[key])}"`).join('');
+    emitter.write(`<form${namedAttrs} method="post" action="/cart/add" data-harness-form>`);
+    // Pass the caller's emitter; without it LiquidJS creates a separate buffer
+    // and the returned body is discarded, resulting in an empty form.
+    yield this.liquid.renderer.renderTemplates(this.templates, ctx, emitter);
     emitter.write('</form>');
   },
 });
 engine.registerTag('endform', {
+  parse() {},
+  *render() {},
+});
+// Regression: use a real Liquid form with a variable id, literal class,
+ // nested conditional and input; the harness must not silently drop its body.
+const formProbe = await engine.parseAndRender(
+  "{% form 'product', product, id: form_id, class: 'form', data-type: 'add-to-cart-form' %}{% if product.available %}<input name=\"id\" value=\"{{ product.id }}\"><button>Buy</button>{% endif %}{% endform %}",
+  {product: {id: 101, available: true}, form_id: 'probe-form'},
+);
+assert.match(formProbe, /<form id="probe-form" class="form" data-type="add-to-cart-form"/);
+assert.match(formProbe, /<input name="id" value="101"><button>Buy<\/button><\/form>/);
+
+// Shopify paginate chunks a collection (by N) before the inner for loop; the harness
+// has no pages, so render the body once over the full collection.
+engine.registerTag('paginate', {
+  parse(tagToken, remainTokens) {
+    this.templates = [];
+    const stream = this.liquid.parser.parseStream(remainTokens);
+    stream
+      .on('tag:endpaginate', () => stream.stop())
+      .on('template', (tpl) => this.templates.push(tpl))
+      .on('end', () => {
+        throw new Error('paginate: missing endpaginate');
+      });
+    stream.start();
+  },
+  *render(ctx, emitter) {
+    yield this.liquid.renderer.renderTemplates(this.templates, ctx, emitter);
+  },
+});
+engine.registerTag('endpaginate', {
   parse() {},
   *render() {},
 });
@@ -82,7 +135,13 @@ engine.registerFilter('t', (key, ...rest) =>
   translate(key, Object.fromEntries(rest.filter(Array.isArray))),
 );
 engine.registerFilter('money_without_currency', (cents) => (Number(cents) / 100).toFixed(2));
+engine.registerFilter('money_without_trailing_zeros', (cents) => '$' + (Number(cents) / 100).toFixed(2).replace(/\.00$/, ''));
 engine.registerFilter('asset_url', (file) => `../../../assets/${file}`);
+engine.registerFilter('image_url', (image, ...args) => {
+  const width = (args.find((arg) => Array.isArray(arg) && arg[0] === 'width') || [])[1];
+  const file = String(image?.src ?? image).split('/').pop();
+  return `//cdn.example/files/${file}${width ? `?width=${width}` : ''}`;
+});
 
 const hexToRgb = (hex) => {
   const h = String(hex).replace('#', '');
@@ -124,23 +183,12 @@ const pltDsTokenStyle = async () => {
     type_header_font: harnessFont(raw.type_header_font, 'Roboto Condensed'),
     type_body_font: harnessFont(raw.type_body_font, 'Inter'),
   };
-  const color_schemes = Object.entries(raw.color_schemes ?? {}).map(([id, entry]) => ({
-    id,
-    settings: entry.settings ?? entry,
-  }));
-  if (color_schemes.length === 0) return '';
-  const first = color_schemes[0];
-  const tokenTpl = `{% for scheme in color_schemes -%}
-{% if forloop.first %}:root,{% endif %}
-.color-{{ scheme.id }} {
-{% render '_plt-ds-token-vars', scope: 'color_scheme', scheme: scheme %}
-}
-{% endfor -%}
-:root {
+  // C80kc: the layouts no longer emit per-scheme loops; only the global :root tokens remain.
+  const tokenTpl = `:root {
 {% render '_plt-ds-token-vars', scope: 'global' %}
 }
 `;
-  const css = await engine.parseAndRender(tokenTpl, {color_schemes, settings, scheme: first});
+  const css = await engine.parseAndRender(tokenTpl, {settings});
   return `<style data-source="plt-ds-tokens">${css}</style>`;
 };
 
@@ -172,18 +220,17 @@ const CAROUSEL_HARNESS_CASES = new Set([
   'carousel-collection-card',
   'collection-list-carousel',
   'b-carousel-desktop',
+  'slideshow-carousel',
+  'multicolumn-carousel',
+  'multicolumn-2x2',
+  'pdp-complementary',
+  'featured-collection-product-grid',
+  'featured-blog-slider',
 ]);
+// R32: plt-carousel-compat.css is retired; its rules live in theme.css (inlined below).
 const carouselExtras = CAROUSEL_HARNESS_CASES.has(name)
-  ? [
-      `<style data-source="plt-carousel-compat.css">${readAsset('plt-carousel-compat.css')}</style>`,
-      `<script defer>${readAsset('plt-carousel.js')}</script>`,
-    ].join('\n')
+  ? `<script defer>${readAsset('plt-carousel.js')}</script>`
   : '';
-const PLT_HEADER_NAV_CASES = new Set(['header']);
-const pltHeaderNavExtra = PLT_HEADER_NAV_CASES.has(name)
-  ? `<style data-source="plt-header-nav-compat.css">${readAsset('plt-header-nav-compat.css')}</style>`
-  : '';
-
 const PLT_CUSTOM_STYLE_CASES = new Set([
   'article-card-legacy-bulma',
   'a-matrix-blocks',
@@ -198,7 +245,6 @@ const styles = [
   legacyLayer ? '<style>@layer legacy, theme, base, components, utilities;</style>' : '',
   pltTokens,
   `<style data-source="theme.css">${readAsset('theme.css')}</style>`,
-  pltHeaderNavExtra,
   pltCustomStyleExtra,
   ...['base.css'].map(legacyStyle),
   carouselExtras,

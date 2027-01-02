@@ -31,28 +31,28 @@
 <script src="{{ 'share.js' | asset_url }}" defer="defer"></script>
 
 <share-button id="Share-{{ section.id }}" class="share-button quick-add-hidden" {{ shopify_attributes }}>
-  <button class="share-button__button hidden">
+  <button class="share-button__button hidden {% render '_plt-surface', scheme_id: section.settings.color_scheme, ink_class: true %}">
     <span class="svg-wrapper me-3">{{ 'share-hub-icon.svg' | inline_asset_content }}</span>
     {{ share_label }}
   </button>
   <details id="Details-{{ block.id }}-{{ section.id }}">
-    <summary class="share-button__button">
+    <summary class="share-button__button {% render '_plt-surface', scheme_id: section.settings.color_scheme, ink_class: true %}">
       <span class="svg-wrapper me-3">{{ 'share-hub-icon.svg' | inline_asset_content }}</span>
       {{ share_label }}
     </summary>
     <div class="share-button__fallback motion-reduce">
-      <div class="field">
+      <div class="flex flex-col gap-1">
         <span id="ShareMessage-{{ section.id }}" class="share-button__message hidden" role="status"> </span>
         <input
           type="text"
-          class="field__input"
+          class="d-input box-border w-full text-base"
           id="ShareUrl-{{ section.id }}"
           value="{{ share_link }}"
           placeholder="{{ 'general.share.share_url' | t }}"
           onclick="this.select();"
           readonly
         >
-        <label class="field__label" for="ShareUrl-{{ section.id }}">{{ 'general.share.share_url' | t }}</label>
+        <label class="d-label" for="ShareUrl-{{ section.id }}">{{ 'general.share.share_url' | t }}</label>
       </div>
       <button class="share-button__close hidden">
         <span class="svg-wrapper">

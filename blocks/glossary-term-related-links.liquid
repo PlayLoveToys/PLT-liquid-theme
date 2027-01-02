@@ -7,9 +7,45 @@
 {% liquid
   assign ai_gen_id = block.id | replace: '_', '' | downcase
   assign related_links = metaobject.related_links.value
+  assign root_path = routes.root_url
+  if root_path == '/'
+    assign root_path = ''
+  endif
 %}
 
-{% if related_links != blank and related_links.size > 0 %}
+{% capture link_items %}
+  {% for link in related_links %}
+    {% liquid
+      assign href = link.url | default: ''
+      if href == blank and link.handle != blank
+        case link.type
+          when 'product'
+            assign href = root_path | append: '/products/' | append: link.handle
+          when 'collection'
+            assign href = root_path | append: '/collections/' | append: link.handle
+          when 'article'
+            if link.blog_handle != blank
+              assign href = root_path | append: '/blogs/' | append: link.blog_handle | append: '/' | append: link.handle
+            endif
+          when 'metaobject'
+            if link.url_handle != blank
+              assign href = root_path | append: '/pages/' | append: link.url_handle | append: '/' | append: link.handle
+            endif
+        endcase
+      endif
+    %}
+    {% if href != blank and link.label != blank %}
+      <li>
+        <a href="{{ href | escape }}" class="glossary-related__link-{{ ai_gen_id }}">
+          {{ link.label | escape }}
+        </a>
+      </li>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign link_items = link_items | strip %}
+
+{% if link_items != blank %}
   {% style %}
     .glossary-related-{{ ai_gen_id }} {
       margin: {{ block.settings.margin_top }}px auto {{ block.settings.margin_bottom }}px;
@@ -66,15 +102,7 @@
     {% endif %}
 
     <ul class="glossary-related__grid-{{ ai_gen_id }}">
-      {% for link in related_links %}
-        {% if link.url != blank and link.label != blank %}
-          <li>
-            <a href="{{ link.url }}" class="glossary-related__link-{{ ai_gen_id }}">
-              {{ link.label }}
-            </a>
-          </li>
-        {% endif %}
-      {% endfor %}
+      {{ link_items }}
     </ul>
   </div>
 {% endif %}

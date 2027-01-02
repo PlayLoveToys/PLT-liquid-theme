@@ -1,0 +1,39 @@
+{% doc %}
+  PDP collapsible tab block adapter (WP-03.5, cycle C13b): one DS disclosure on the Faq anatomy that the
+  design system uses for product details (`.plt-faq` wrapper, daisyUI `d-collapse d-collapse-arrow` on a
+  native `<details>`, `d-collapse-title` summary, `d-collapse-content` panel, `plt-prose` body).
+
+  Shopify contracts kept: `Details-<block>-<section>` on the `<details>` and `ProductAccordion-<block>-<section>`
+  on the panel right after the summary (global.js gives every `[id^="Details-"] summary` role="button",
+  aria-expanded, aria-controls and Escape-to-close), the h2 heading (text setting, falling back to the page
+  title), the merchant icon, rich text followed by the page content, quick-add-hidden and the editor
+  attributes. The icon SVG gets `fill="currentColor"` so it follows the text colour without local CSS.
+
+  @param {object} block - Shopify `collapsible_tab` block (settings.heading, icon, content, page)
+  @param {string} section_id - Section id used in the element ids
+
+  @example
+  {% render 'product-detail-disclosure', block: block, section_id: section.id %}
+{% enddoc %}
+{%- liquid
+  assign disclosure_heading = block.settings.heading | default: block.settings.page.title
+  capture disclosure_icon
+    render 'icon-accordion', icon: block.settings.icon
+  endcapture
+  assign disclosure_icon = disclosure_icon | strip | replace: '<svg ', '<svg fill="currentColor" aria-hidden="true" focusable="false" '
+  capture disclosure_body
+    echo block.settings.content
+    echo block.settings.page.content
+  endcapture
+-%}
+<div class="plt-faq quick-add-hidden" {{ block.shopify_attributes }}>
+  <details id="Details-{{ block.id }}-{{ section_id }}" class="d-collapse d-collapse-arrow theme-bordered">
+    <summary class="d-collapse-title flex items-center gap-3">
+      {{- disclosure_icon -}}
+      <h2 class="theme-label-bold m-0">{{ disclosure_heading | escape }}</h2>
+    </summary>
+    <div class="d-collapse-content" id="ProductAccordion-{{ block.id }}-{{ section_id }}">
+      {% render 'plt-prose', body: disclosure_body %}
+    </div>
+  </details>
+</div>

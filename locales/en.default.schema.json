@@ -6,23 +6,53 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */
-{
+ */{
   "settings_schema": {
+    "sentry": {
+      "name": "Sentry error monitoring",
+      "settings": {
+        "enabled": {
+          "label": "Enable Sentry error monitoring",
+          "info": "Off by default. Enable only after the Sentry project, public key, CSP and consent decision are ready."
+        },
+        "public_key": {
+          "label": "Sentry public key",
+          "info": "The public key from the Sentry Loader Script URL, without the DSN or URL."
+        },
+        "traces_sample_rate": {
+          "label": "Sentry performance sample rate",
+          "info": "Percentage of visits sampled for tracing. Keep at 0 to collect errors only."
+        }
+      }
+    },
     "hreflang": {
       "name": "Hreflang (SEO)",
       "settings": {
         "enabled": {
           "label": "Enable custom hreflang tags"
         },
-        "append_path": {
-          "label": "Append current page path to each base URL",
-          "info": "Uses request.path so product and collection URLs stay aligned across locales (for example /products/handle)."
-        },
         "alternates": {
           "label": "Alternate locales",
-          "info": "One entry per line: hreflang code, pipe, base URL. Lines starting with # are ignored.",
+          "info": "One line per locale: hreflang code, pipe, base URL (for example en-CA|https://example.ca). Codes with the same region (CA in en-CA) form one market, served by the domain of its first URL. An x-default line sets the default. Alternates are printed in line order. Lines starting with # are ignored.",
           "placeholder": "x-default|https://example.com\nen-CA|https://example.ca"
+        },
+        "market_templates": {
+          "label": "One-market templates",
+          "info": "One line per template: template, pipe, market (the region of a locale code, such as CA), and for a metaobject, pipe and the path its entries are served under. For example page.our-locations|CA or metaobject.location_page|CA|pages/canada-location. Those pages only list that market's locales and are noindex on other markets' domains.",
+          "placeholder": "page.our-locations|CA\nmetaobject.city|CA|pages/city"
+        },
+        "language_pairs": {
+          "label": "Language pairs",
+          "info": "For metaobjects with one entry per language. One line per type: template, pipe, path, then pipe and code=handle prefix for each language. For example metaobject.local_page|pages/location|en-US=en-us-|es-US=es-us-. The entries with the same name after the prefix become each other's alternates.",
+          "placeholder": "metaobject.city|pages/city|en-US=en-|es-US=es-"
+        },
+        "glossary_path": {
+          "label": "Glossary path",
+          "info": "Path that glossary_term metaobject pages are served under, as set in the metaobject definition. Used for the glossary canonical, its redirects and the glossary index links."
+        },
+        "product_listing_path": {
+          "label": "Product listing path",
+          "info": "Path that product_listing metaobject pages are served under, as set in the metaobject definition. Used for listing redirects, the canonical and the listing index."
         },
         "duplicates": {
           "info": "Shopify may also output hreflang tags via Markets. Review page source to avoid duplicate or conflicting tags."
@@ -131,12 +161,6 @@
             "label": "Top right"
           },
           "label": "Position on cards"
-        },
-        "sale_badge_color_scheme": {
-          "label": "Sale badge color scheme"
-        },
-        "sold_out_badge_color_scheme": {
-          "label": "Sold out badge color scheme"
         }
       }
     },
@@ -359,6 +383,10 @@
         "show_cart_note": {
           "label": "Cart note"
         },
+        "free_shipping_threshold": {
+          "label": "Free shipping threshold",
+          "info": "Order amount, in the currency the customer sees, from which shipping is free. Shows the free shipping note on product cards and product pages, and replaces [free_shipping_threshold] in text. Leave empty to hide the note."
+        },
         "cart_drawer": {
           "header": "Cart drawer",
           "collection": {
@@ -438,6 +466,12 @@
         },
         "options__5": {
           "label": "Extra extra large"
+        },
+        "options__6": {
+          "label": "Extra small"
+        },
+        "options__7": {
+          "label": "Extra extra small"
         }
       },
       "image_shape": {
@@ -478,11 +512,11 @@
           "label": "Change every"
         },
         "heading_utilities": {
-         "content": "Utilities"
+          "content": "Utilities"
         },
         "paragraph": {
           "content": "Appear only on large screens"
-        },                     
+        },
         "show_social": {
           "label": "Social media icons",
           "info": "[Manage social accounts](/editor?context=theme&category=social%20media)"
@@ -546,7 +580,7 @@
         },
         "header_layout": {
           "content": "Layout"
-        },            
+        },
         "desktop_layout": {
           "label": "Layout",
           "options__1": {
@@ -637,9 +671,9 @@
           "default": "Collections",
           "label": "Heading"
         },
-         "header_layout": {
-        "content": "Layout"
-        },        
+        "header_layout": {
+          "content": "Layout"
+        },
         "image_ratio": {
           "label": "Image ratio",
           "options__1": {
@@ -721,17 +755,17 @@
           "label": "Heading"
         },
         "layout_header": {
-        "content": "Layout"
+          "content": "Layout"
         },
         "text_header": {
-        "content": "Text"
-        },        
+          "content": "Text"
+        },
         "blog": {
           "label": "Blog"
         },
         "post_limit": {
           "label": "Post count"
-        }, 
+        },
         "columns_desktop": {
           "label": "Columns"
         },
@@ -757,7 +791,7 @@
       "name": "Featured collection",
       "settings": {
         "header_text": {
-        "content": "Text"
+          "content": "Text"
         },
         "title": {
           "label": "Heading",
@@ -785,8 +819,8 @@
           "content": "Collection layout"
         },
         "header_mobile": {
-        "content": "Mobile layout"
-        },                 
+          "content": "Mobile layout"
+        },
         "collection": {
           "label": "Collection"
         },
@@ -1133,9 +1167,6 @@
         "header__1": {
           "content": "Color"
         },
-        "menu_color_scheme": {
-          "label": "Menu color scheme"
-        },
         "sticky_header_type": {
           "label": "Sticky header",
           "options__1": {
@@ -1206,7 +1237,7 @@
           "options__4": {
             "label": "Large"
           }
-          },
+        },
         "content": {
           "content": "Content"
         },
@@ -1311,9 +1342,9 @@
         "buttons": {
           "name": "Buttons",
           "settings": {
-          "header_1":{
-          "content": "Button 1"
-          },
+            "header_1": {
+              "content": "Button 1"
+            },
             "button_label_1": {
               "label": "Label",
               "info": "Leave blank to hide",
@@ -1325,7 +1356,7 @@
             "button_style_secondary_1": {
               "label": "Outline style"
             },
-            "header_2":{
+            "header_2": {
               "content": "Button 2"
             },
             "button_label_2": {
@@ -1349,12 +1380,12 @@
     "image-with-text": {
       "name": "Image with text",
       "settings": {
-      "header": {
-      "content": "Content"
-      },
-      "header_colors": {
-      "content": "Colors" 
-      },
+        "header": {
+          "content": "Content"
+        },
+        "header_colors": {
+          "content": "Colors"
+        },
         "image": {
           "label": "Image"
         },
@@ -1525,15 +1556,15 @@
         "image": {
           "label": "Image"
         },
-        "header":{
-        "content": "Image"
+        "header": {
+          "content": "Image"
         },
-        "header_2":{
-        "content": "Content"
+        "header_2": {
+          "content": "Content"
         },
-        "header_3":{
-        "content": "Colors"
-        },        
+        "header_3": {
+          "content": "Colors"
+        },
         "image_height": {
           "options__1": {
             "label": "Adapt to image"
@@ -1744,6 +1775,9 @@
           },
           "options__2": {
             "label": "Collage"
+          },
+          "options__3": {
+            "label": "Masonry"
           }
         },
         "image_height": {
@@ -1760,6 +1794,21 @@
           "options__4": {
             "label": "Large"
           }
+        },
+        "grid_settings": {
+          "label": "Article grid"
+        },
+        "columns_mobile": {
+          "label": "Columns on mobile"
+        },
+        "columns_tablet": {
+          "label": "Columns on tablet"
+        },
+        "columns_desktop": {
+          "label": "Columns on desktop"
+        },
+        "columns_wide": {
+          "label": "Columns on wide screens"
         }
       }
     },
@@ -2327,7 +2376,7 @@
             },
             "pairing_2": {
               "label": "Pairing 2"
-            },            
+            },
             "icon_2": {
               "label": "Icon"
             },
@@ -2339,8 +2388,8 @@
               "default": "Heading"
             },
             "pairing_3": {
-            "label": "Pairing 3"
-            },             
+              "label": "Pairing 3"
+            },
             "icon_3": {
               "label": "Icon"
             },
@@ -2350,6 +2399,10 @@
             "heading_3": {
               "label": "Heading",
               "default": "Heading"
+            },
+            "content": {
+              "label": "Content",
+              "info": "Choose an icon or add an image for each pairing"
             }
           }
         }
@@ -2461,7 +2514,7 @@
           "options__2": {
             "label": "2"
           }
-        },        
+        },
         "image_ratio": {
           "label": "Image ratio",
           "options__1": {
@@ -2513,10 +2566,10 @@
         },
         "header_layout": {
           "content": "Layout"
-        },                            
+        },
         "header_button": {
           "content": "Button"
-        }, 
+        },
         "image_width": {
           "label": "Width",
           "options__1": {
@@ -2723,7 +2776,7 @@
         },
         "content_header": {
           "content": "Content"
-        },        
+        },
         "desktop_content_alignment": {
           "options__1": {
             "label": "Left"
@@ -2955,8 +3008,8 @@
           "name": "Buttons",
           "settings": {
             "header_button1": {
-            "content": "Button 1"
-            }, 
+              "content": "Button 1"
+            },
             "button_label_1": {
               "label": "Label",
               "info": "Leave blank to hide",
@@ -2970,7 +3023,7 @@
             },
             "header_button2": {
               "content": "Button 2"
-            },             
+            },
             "button_label_2": {
               "label": "Label",
               "info": "Leave label blank to hide"
@@ -3110,7 +3163,7 @@
               "default": "Tell your brand's story through images"
             },
             "header_button": {
-            "content": "Button"      
+              "content": "Button"
             },
             "button_label": {
               "label": "Label",
@@ -3124,7 +3177,7 @@
               "label": "Outline style"
             },
             "box_align": {
-              "label": "Content position",              
+              "label": "Content position",
               "options__1": {
                 "label": "Top left"
               },
@@ -3154,7 +3207,7 @@
               }
             },
             "header_layout": {
-            "content": "Layout"                 
+              "content": "Layout"
             },
             "show_text_box": {
               "label": "Container"
@@ -3175,11 +3228,11 @@
               "label": "Overlay opacity"
             },
             "header_text": {
-            "content": "Text"      
+              "content": "Text"
             },
             "header_colors": {
-            "content": "Colors"                 
-            },            
+              "content": "Colors"
+            },
             "text_alignment_mobile": {
               "label": "Mobile content alignment",
               "options__1": {
@@ -3240,8 +3293,8 @@
           "label": "Container color scheme"
         },
         "section_color_scheme": {
-        "label": "Section color scheme"
-        },        
+          "label": "Section color scheme"
+        },
         "open_first_collapsible_row": {
           "label": "Open first row"
         },
@@ -3429,5 +3482,82 @@
         "name": "Collapsible content"
       }
     }
+  },
+  "text_defaults": {
+    "button_label": "Shop now",
+    "be_bold": "Be bold."
+  },
+  "names": {
+    "group": "Group",
+    "jumbo_text": "Jumbo text",
+    "logo": "Logo"
+  },
+  "settings": {
+    "icon": "Icon",
+    "image_icon": "Image icon",
+    "width": "Width",
+    "link": "Link",
+    "open_new_tab": "Open in new tab"
+  },
+  "options": {
+    "none": "None",
+    "apple": "Apple",
+    "arrow": "Arrow",
+    "banana": "Banana",
+    "bottle": "Bottle",
+    "box": "Box",
+    "carrot": "Carrot",
+    "chat_bubble": "Chat bubble",
+    "check_box": "Check box",
+    "clipboard": "Clipboard",
+    "dairy": "Dairy",
+    "dairy_free": "Dairy free",
+    "dryer": "Dryer",
+    "eye": "Eye",
+    "fire": "Fire",
+    "gluten_free": "Gluten free",
+    "heart": "Heart",
+    "iron": "Iron",
+    "leaf": "Leaf",
+    "leather": "Leather",
+    "lightning_bolt": "Lightning bolt",
+    "lipstick": "Lipstick",
+    "lock": "Lock",
+    "map_pin": "Map pin",
+    "nut_free": "Nut free",
+    "pants": "Pants",
+    "paw_print": "Paw print",
+    "pepper": "Pepper",
+    "perfume": "Perfume",
+    "plane": "Plane",
+    "plant": "Plant",
+    "price_tag": "Price tag",
+    "question_mark": "Question mark",
+    "recycle": "Recycle",
+    "return": "Return",
+    "ruler": "Ruler",
+    "serving_dish": "Serving dish",
+    "shirt": "Shirt",
+    "shoe": "Shoe",
+    "silhouette": "Silhouette",
+    "social_bluesky": "Bluesky",
+    "social_facebook": "Facebook",
+    "social_instagram": "Instagram",
+    "social_linkedin": "LinkedIn",
+    "social_pinterest": "Pinterest",
+    "social_snapchat": "Snapchat",
+    "social_spotify": "Spotify",
+    "social_threads": "Threads",
+    "social_tiktok": "TikTok",
+    "social_tumblr": "Tumblr",
+    "social_twitter": "X (Twitter)",
+    "social_vimeo": "Vimeo",
+    "social_youtube": "YouTube",
+    "social_whatsapp": "WhatsApp",
+    "snowflake": "Snowflake",
+    "star": "Star",
+    "stopwatch": "Stopwatch",
+    "truck": "Truck",
+    "washing": "Washing"
   }
 }

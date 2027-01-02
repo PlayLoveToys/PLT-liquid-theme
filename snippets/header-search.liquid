@@ -1,101 +1,67 @@
 {% comment %}
   Renders a header search modal. Should be used with 'header.liquid'
 
+  WP-04 (C21): the field is <plt-predictive-search> (snippets/plt-predictive-search.liquid, DS
+  PredictiveSearch). With settings.predictive_search_enabled, assets/plt-predictive-search-bridge.js
+  answers its queries through sections/plt-predictive-search-results.liquid. The details-modal shell
+  (details-modal.js, sticky-header.js) is unchanged.
+
   Accepts:
-  - input_id: {String} Id for the search input element (required)
+  - input_id: {String} Id of the <plt-predictive-search> element (required)
+  - class: {String} Visibility and grid placement of the toggle, decided by header.liquid
+
+  C22db: DS utilities, no Dawn header or search-modal rules. `modal-overlay` stays as the details-modal.js hook for a
+  click on the scrim (`block`: base.css hides empty divs); the panel grows with its field, so a wrapped submit button is never clipped.
 
   Usage:
   {% render 'header-search', input_id: 'My-Id'%}
 {% endcomment %}
 
-<details-modal class="header__search">
-  <details>
+<details-modal class="header__search inline-flex leading-[0]{% if class != blank %} {{ class }}{% endif %}">
+  <details class="group">
     <summary
-      class="header__icon header__icon--search header__icon--summary link focus-inset modal__toggle"
+      class="header__icon header__icon--search header__icon--summary plt-navbar__icon-action d-btn d-btn-ghost d-btn-square box-border"
       aria-haspopup="dialog"
       aria-label="{{ 'general.search.search' | t }}"
     >
-      <span>
-        <span class="svg-wrapper">
+      <span class="flex h-full items-center justify-center">
+        <span class="svg-wrapper size-11 min-[990px]:[&>svg]:size-7">
           {{- 'icon-search.svg' | inline_asset_content -}}
         </span>
-        <span class="svg-wrapper header__icon-close">
+        <span class="svg-wrapper size-11 not-group-open:hidden min-[990px]:[&>svg]:size-7">
           {{- 'icon-close.svg' | inline_asset_content -}}
         </span>
       </span>
     </summary>
     <div
-      class="search-modal modal__content gradient"
+      class="search-modal plt-surface-reset absolute inset-x-0 top-0 z-10 flex min-h-full flex-col border-b border-base-300 leading-normal"
       role="dialog"
       aria-modal="true"
       aria-label="{{ 'general.search.search' | t }}"
     >
-      <div class="modal-overlay"></div>
+      <div class="modal-overlay block after:absolute after:inset-x-0 after:top-full after:h-screen after:bg-neutral/45 after:content-['']"></div>
       <div
-        class="search-modal__content{% if settings.inputs_shadow_vertical_offset != 0 and settings.inputs_shadow_vertical_offset < 0 %} search-modal__content-top{% else %} search-modal__content-bottom{% endif %}"
+        class="relative flex flex-1 items-center justify-center py-2 pr-12 pl-2.5 min-[750px]:px-16"
         tabindex="-1"
       >
-        {%- if settings.predictive_search_enabled -%}
-          <predictive-search class="search-modal__form" data-loading-text="{{ 'accessibility.loading' | t }}">
-        {%- else -%}
-          <search-form class="search-modal__form">
-        {%- endif -%}
-        <form action="{{ routes.search_url }}" method="get" role="search" class="search search-modal__form">
-          <div class="field">
-            <input
-              class="search__input field__input d-input"
-              id="{{ input_id }}"
-              type="search"
-              name="q"
-              value="{{ search.terms | escape }}"
-              placeholder="{{ 'general.search.search' | t }}"
-              {%- if settings.predictive_search_enabled -%}
-                role="combobox"
-                aria-expanded="false"
-                aria-owns="predictive-search-results"
-                aria-controls="predictive-search-results"
-                aria-haspopup="listbox"
-                aria-autocomplete="list"
-                autocorrect="off"
-                autocomplete="off"
-                autocapitalize="off"
-                spellcheck="false"
-              {%- endif -%}
-            >
-            <label class="field__label theme-label-bold" for="{{ input_id }}">{{ 'general.search.search' | t }}</label>
-            <input type="hidden" name="options[prefix]" value="last">
-            <button
-              type="reset"
-              class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}"
-              aria-label="{{ 'general.search.reset' | t }}"
-            >
-              <span class="svg-wrapper">
-                {{- 'icon-reset.svg' | inline_asset_content -}}
-              </span>
-            </button>
-            <button class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
-              <span class="svg-wrapper">
-                {{- 'icon-search.svg' | inline_asset_content -}}
-              </span>
-            </button>
-          </div>
-
-          {%- if settings.predictive_search_enabled -%}
-            <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>
-              {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
-            </div>
-
-            <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
-          {%- endif -%}
-        </form>
-        {%- if settings.predictive_search_enabled -%}
-          </predictive-search>
-        {%- else -%}
-          </search-form>
-        {%- endif -%}
+        <div
+          class="w-full min-[990px]:max-w-5xl"
+          data-search-prefix="last"
+          {% if settings.predictive_search_enabled %}
+            data-plt-predictive-search-bridge
+            data-search-url="{{ routes.predictive_search_url }}"
+            data-section-id="plt-predictive-search-results"
+          {% endif %}
+        >
+          {%- liquid
+            assign search_label = 'general.search.search' | t
+            assign loading_label = 'accessibility.loading' | t
+            render 'plt-predictive-search', id: input_id, action: routes.search_url, value: search.terms, placeholder: search_label, input_label: search_label, submit_label: search_label, loading_label: loading_label, script_url: 'none'
+          -%}
+        </div>
         <button
           type="button"
-          class="search-modal__close-button modal__close-button link link--text focus-inset"
+          class="d-btn d-btn-ghost d-btn-square absolute right-1 min-[750px]:right-2.5 min-[990px]:static min-[990px]:ml-1.5"
           aria-label="{{ 'accessibility.close' | t }}"
         >
           <span class="svg-wrapper">

@@ -1,18 +1,14 @@
 <product-info
   id="MainProduct-{{ section.id }}"
-  class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}"
+  class="section-{{ section.id }}-padding"
+  {% render '_plt-surface', scheme_id: section.settings.color_scheme %}
   data-section="{{ section.id }}"
   data-product-id="{{ product.id }}"
   data-update-url="true"
   data-url="{{ product.url }}"
-  {% if section.settings.image_zoom == 'hover' %}
-    data-zoom-on-hover
-  {% endif %}
 >
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
   {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
-  {{ 'component-price.css' | asset_url | stylesheet_tag }}
-  {{ 'component-slider.css' | asset_url | stylesheet_tag }}
   {{ 'component-rating.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
 
@@ -46,9 +42,6 @@
     <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
   {%- endif -%}
 
-  {% if section.settings.image_zoom == 'hover' %}
-    <script id="EnableZoomOnHover-main" src="{{ 'magnify.js' | asset_url }}" defer="defer"></script>
-  {% endif %}
   {%- if request.design_mode -%}
     <script src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>
   {%- endif -%}
@@ -73,20 +66,14 @@
   {%- endif -%}
 
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
-  <div class="page-width">
-    <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
-      <div class="grid__item product__media-wrapper">
-        {% render 'product-media-gallery', variant_images: variant_images %}
-      </div>
-      <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-        <section
-          id="ProductInfo-{{ section.id }}"
-          class="product__info-container{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
-        >
-          {%- assign product_form_id = 'product-form-' | append: section.id -%}
-
-          {%- for block in section.blocks -%}
-            {%- case block.type -%}
+  {%- assign product_form_id = 'product-form-' | append: section.id -%}
+  {%- assign hero_blocks_html = '' -%}
+  {%- assign description_blocks_html = '' -%}
+  {%- assign extra_blocks_html = '' -%}
+  {%- assign seen_buy_buttons = false -%}
+  {%- for block in section.blocks -%}
+    {%- capture block_html -%}
+      {%- case block.type -%}
               {%- when '@app' -%}
                 {% render block %}
               {%- when 'text' -%}
@@ -97,49 +84,9 @@
                   {{- block.settings.text -}}
                 </p>
               {%- when 'title' -%}
-                <div class="product__title" {{ block.shopify_attributes }}>
-                  <h1>{{ product.title | escape }}</h1>
-                  <a href="{{ product.url }}" class="product__title">
-                    <h2 class="h1">
-                      {{ product.title | escape }}
-                    </h2>
-                  </a>
-                </div>
+                {%- render 'product-detail-title', product: product, block: block -%}
               {%- when 'price' -%}
-                <div id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
-                  {%- render 'price',
-                    product: product,
-                    use_variant: true,
-                    show_badges: true,
-                    price_class: 'price--large'
-                  -%}
-                </div>
-                {%- if product.quantity_price_breaks_configured? -%}
-                  <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
-                    <span>{{ 'products.product.volume_pricing.note' | t }}</span>
-                  </div>
-                {%- endif -%}
-                {%- if cart.taxes_included or cart.duties_included or shop.shipping_policy.body != blank -%}
-                  <div class="product__tax caption rte">
-                    {%- if cart.duties_included and cart.taxes_included -%}
-                      {{ 'products.product.duties_and_taxes_included' | t }}
-                    {%- elsif cart.taxes_included -%}
-                      {{ 'products.product.taxes_included' | t }}
-                    {%- elsif cart.duties_included -%}
-                      {{ 'products.product.duties_included' | t }}
-                    {%- endif -%}
-                    {%- if shop.shipping_policy.body != blank -%}
-                      {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
-                    {%- endif -%}
-                  </div>
-                {%- endif -%}
-                <div {{ block.shopify_attributes }}>
-                  {%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
-                  {%- form 'product', product, id: product_form_installment_id, class: 'installment caption-large' -%}
-                    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-                    {{ form | payment_terms }}
-                  {%- endform -%}
-                </div>
+                {%- render 'product-detail-price', product: product, block: block, section_id: section.id -%}
               {%- when 'inventory' -%}
                 <p
                   class="product__inventory{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.inventory_management != 'shopify' %} visibility-hidden{% endif %}"
@@ -192,52 +139,7 @@
                   {%- endif -%}
                 </p>
               {%- when 'description' -%}
-                {%- if product.description != blank -%}
-                  {% comment %} TODO: Fix unclosed HTML element - ensure proper opening/closing tags {% endcomment %}
-                  <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
-                    {{ product.description }}
-                    <br>
-
-                    {% if product.collections.size > 0 %}
-                      <div class="product-collections">
-                        <p>
-                          {% if product.collections.size == 1 %}
-                            This product belongs to our
-                            <a
-                              href="{{ product.collections.first.url }}"
-                              title="View all products in {{ product.collections.first.title }}"
-                            >
-                              {{- product.collections.first.title -}}
-                            </a>
-                            collection.
-                          {% elsif product.collections.size == 2 %}
-                            This product is available in our
-                            <a href="{{ product.collections[0].url }}" title="View {{ product.collections[0].title }}">
-                              {{- product.collections[0].title -}}
-                            </a>
-                            and
-                            <a href="{{ product.collections[1].url }}" title="View {{ product.collections[1].title }}">
-                              {{- product.collections[1].title -}}
-                            </a>
-                            collections.
-                          {% else %}
-                            {% assign last_index = forloop.length | minus: 1 %}
-                            This product is available in our
-                            {% for collection in product.collections %}
-                              <a href="{{ collection.url }}" title="View all products in {{ collection.title }}">
-                                {{- collection.title -}}
-                              </a>
-                              {%- unless forloop.last -%}
-                                {%- if forloop.index == last_index %} and {% else %}, {% endif -%}
-                              {%- endunless %}
-                            {% endfor %}
-                            collections.
-                          {% endif %}
-                        </p>
-                      </div>
-                    {% endif %}
-                  </div>
-                {%- endif -%}
+                {%- render 'product-description', product: product, block: block -%}
               {%- when 'sku' -%}
                 <p
                   class="product__sku{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.sku.size == 0 %} visibility-hidden{% endif %}"
@@ -251,23 +153,7 @@
               {%- when 'custom_liquid' -%}
                 {{ block.settings.custom_liquid }}
               {%- when 'collapsible_tab' -%}
-                <div class="product__accordion accordion quick-add-hidden" {{ block.shopify_attributes }}>
-                  <details id="Details-{{ block.id }}-{{ section.id }}">
-                    <summary>
-                      <div class="summary__title">
-                        {% render 'icon-accordion', icon: block.settings.icon %}
-                        <h2 class="h4 accordion__title inline-richtext">
-                          {{ block.settings.heading | default: block.settings.page.title | escape }}
-                        </h2>
-                      </div>
-                      {{- 'icon-caret.svg' | inline_asset_content -}}
-                    </summary>
-                    <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
-                      {{ block.settings.content }}
-                      {{ block.settings.page.content }}
-                    </div>
-                  </details>
-                </div>
+                {% render 'product-detail-disclosure', block: block, section_id: section.id %}
               {%- when 'quantity_selector' -%}
                 <div
                   id="Quantity-Form-{{ section.id }}"
@@ -329,7 +215,7 @@
                       %}
                     {%- endcapture -%}
                     {%- liquid
-                      assign plt_qty_host_attrs = ' class="quantity" data-cart-quantity="' | append: cart_qty | append: '" data-min="' | append: qty_rule_min | append: '"'
+                      assign plt_qty_host_attrs = ' data-cart-quantity="' | append: cart_qty | append: '" data-min="' | append: qty_rule_min | append: '"'
                       if qty_rule_max != null
                         assign plt_qty_host_attrs = plt_qty_host_attrs | append: ' data-max="' | append: qty_rule_max | append: '"'
                       endif
@@ -506,7 +392,7 @@
                 >
                   <button
                     id="ProductPopup-{{ block.id }}"
-                    class="product-popup-modal__button link"
+                    class="product-popup-modal__button link {% render '_plt-surface', scheme_id: section.settings.color_scheme, ink_class: true %}"
                     type="button"
                     aria-haspopup="dialog"
                   >
@@ -575,152 +461,78 @@
                   data-product-id="{{ product.id }}"
                 >
                   {%- if recommendations.performed and recommendations.products_count > 0 -%}
-                    <aside
-                      aria-label="{{ 'accessibility.complementary_products' | t }}"
-                      {{ block.shopify_attributes -}}
-                      {% if block.settings.make_collapsible_row %}
-                        class="product__accordion accordion"
-                      {% endif %}
-                    >
-                      <div class="complementary-products__container">
-                        {%- if block.settings.make_collapsible_row -%}
-                          <details id="Details-{{ block.id }}-{{ section.id }}" open>
-                            <summary>
-                        {%- endif %}
-                        <div class="summary__title">
-                          {%- if block.settings.make_collapsible_row -%}
-                            {% render 'icon-accordion', icon: block.settings.icon %}
-                            <h2 class="h4 accordion__title">{{ block.settings.block_heading }}</h2>
-                          {%- else -%}
-                            <h2 class="h3 accordion__title">{{ block.settings.block_heading }}</h2>
-                          {%- endif -%}
-                        </div>
-                        {%- if block.settings.make_collapsible_row -%}
-                          {{- 'icon-caret.svg' | inline_asset_content -}}
-                          </summary>
-                        {%- endif -%}
-                        <slideshow-component class="slider-mobile-gutter">
-                          {%- assign number_of_slides = recommendations.products_count
-                            | plus: 0.0
-                            | divided_by: block.settings.products_per_page
-                            | ceil
-                          -%}
-                          <div
-                            id="Slider-{{ block.id }}"
-                            class="contains-card contains-card--product complementary-slider grid grid--1-col slider slider--everywhere"
-                            role="list"
-                            {% if number_of_slides > 1 %}
-                              aria-label="{{ 'general.slider.name' | t }}"
-                            {% endif %}
-                          >
-                            {% assign skip_card_product_styles = false %}
-                            {%- for i in (1..number_of_slides) -%}
-                              <div
-                                id="Slide-{{ block.id }}-{{ forloop.index }}"
-                                class="complementary-slide complementary-slide--{{ settings.card_style }} grid__item slider__slide slideshow__slide"
-                                tabindex="-1"
-                                role="group"
-                                {% if number_of_slides > 1 %}
-                                  aria-roledescription="{{ 'sections.slideshow.slide' | t }}"
-                                  aria-label="{{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
-                                {% endif %}
-                              >
-                                <ul class="list-unstyled" role="list">
-                                  {%- assign offset_value = forloop.index0 | times: block.settings.products_per_page -%}
-                                  {%- for product in recommendations.products
-                                    limit: block.settings.products_per_page
-                                    offset: offset_value
-                                  -%}
-                                    <li>
-                                      {%- if block.settings.enable_quick_add -%}
-                                        {% assign quick_add = 'standard' %}
-                                      {%- else -%}
-                                        {% assign quick_add = 'none' %}
-                                      {%- endif -%}
-                                      {% render 'card-product',
-                                        card_product: product,
-                                        media_aspect_ratio: block.settings.image_ratio,
-                                        show_secondary_image: false,
-                                        lazy_load: false,
-                                        skip_styles: skip_card_product_styles,
-                                        quick_add: quick_add,
-                                        section_id: section.id,
-                                        horizontal_class: true,
-                                        horizontal_quick_add: true
-                                      %}
-                                    </li>
-                                    {%- assign skip_card_product_styles = true -%}
-                                  {%- endfor -%}
-                                </ul>
-                              </div>
-                            {%- endfor -%}
-                          </div>
-                          {%- if number_of_slides > 1 -%}
-                            <div class="slider-buttons">
-                              <button
-                                type="button"
-                                class="slider-button slider-button--prev"
-                                name="previous"
-                                aria-label="{{ 'general.slider.previous_slide' | t }}"
-                              >
-                                <span class="svg-wrapper">
-                                  {{- 'icon-caret.svg' | inline_asset_content -}}
-                                </span>
-                              </button>
-                              <div class="slider-counter slider-counter--{{ block.settings.pagination_style }}{% if block.settings.pagination_style == 'counter' or block.settings.pagination_style == 'numbers' %} caption{% endif %}">
-                                {%- if block.settings.pagination_style == 'counter' -%}
-                                  <span class="slider-counter--current">1</span>
-                                  <span aria-hidden="true"> / </span>
-                                  <span class="visually-hidden">{{ 'general.slider.of' | t }}</span>
-                                  <span class="slider-counter--total">{{ number_of_slides }}</span>
-                                {%- else -%}
-                                  <div class="slideshow__control-wrapper">
-                                    {%- for i in (1..number_of_slides) -%}
-                                      <button
-                                        class="slider-counter__link slider-counter__link--{{ block.settings.pagination_style }} link"
-                                        aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
-                                        aria-controls="Slider-{{ block.id }}"
-                                      >
-                                        {%- if block.settings.pagination_style == 'numbers' -%}
-                                          {{ forloop.index -}}
-                                        {%- else -%}
-                                          <span class="dot"></span>
-                                        {%- endif -%}
-                                      </button>
-                                    {%- endfor -%}
-                                  </div>
-                                {%- endif -%}
-                              </div>
-                              <button
-                                type="button"
-                                class="slider-button slider-button--next"
-                                name="next"
-                                aria-label="{{ 'general.slider.next_slide' | t }}"
-                              >
-                                <span class="svg-wrapper">
-                                  {{- 'icon-caret.svg' | inline_asset_content -}}
-                                </span>
-                              </button>
-                            </div>
-                          {%- endif -%}
-                        </slideshow-component>
-                        {%- if block.settings.make_collapsible_row -%}
-                          </details>
-                        {%- endif -%}
-                      </div>
-                    </aside>
+                    {% render 'product-detail-complementary',
+                      block: block,
+                      section_id: section.id,
+                      products: recommendations.products
+                    %}
                   {%- endif -%}
                   {{ 'component-card.css' | asset_url | stylesheet_tag }}
-                  {{ 'component-complementary-products.css' | asset_url | stylesheet_tag }}
                   {%- if block.settings.enable_quick_add -%}
-                    {{ 'quick-add.css' | asset_url | stylesheet_tag }}
-                    <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+                    <script src="{{ 'plt-quick-view-bridge.js' | asset_url }}" defer="defer"></script>
                   {%- endif -%}
                 </product-recommendations>
               {%- when 'icon-with-text' -%}
                 {% render 'icon-with-text', block: block %}
-            {%- endcase -%}
-          {%- endfor -%}
+      {%- endcase -%}
+    {%- endcapture -%}
+    {%- liquid
+      if block.type == 'description'
+        assign description_blocks_html = description_blocks_html | append: block_html
+      elsif block.type == 'share' or block.type == 'collapsible_tab' or block.type == 'complementary' or block.type == 'popup' or block.type == 'icon-with-text'
+        assign extra_blocks_html = extra_blocks_html | append: block_html
+      elsif block.type == '@app' and seen_buy_buttons
+        assign extra_blocks_html = extra_blocks_html | append: block_html
+      else
+        assign hero_blocks_html = hero_blocks_html | append: block_html
+        if block.type == 'buy_buttons'
+          assign seen_buy_buttons = true
+        endif
+      endif
+    -%}
+  {%- endfor -%}
+
+  <div class="page-width">
+    <div class="product product-hero product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
+      <div class="grid__item product__media-wrapper">
+        {%- liquid
+          case section.settings.media_size
+            when 'large'
+              assign gallery_vw = 65
+            when 'small'
+              assign gallery_vw = 45
+            else
+              assign gallery_vw = 55
+          endcase
+          assign gallery_columns = 1
+          if section.settings.gallery_layout == 'columns'
+            assign gallery_columns = 2
+          endif
+          assign gallery_mobile_columns = 1
+          if section.settings.mobile_thumbnails == 'columns'
+            assign gallery_mobile_columns = 2
+          endif
+          assign gallery_sizes = '(min-width: 990px) calc((' | append: gallery_vw | append: 'vw - 10rem) / ' | append: gallery_columns | append: '), (min-width: 750px) calc((100vw - 11.5rem) / ' | append: gallery_columns | append: '), calc((100vw - 4rem) / ' | append: gallery_mobile_columns | append: ')'
+          assign gallery_id = 'ProductGallery-' | append: section.id
+        -%}
+        {% render 'product-gallery',
+          product: product,
+          variant_images: variant_images,
+          hide_variants: section.settings.hide_variants,
+          image_zoom: section.settings.image_zoom,
+          loop: section.settings.enable_video_looping,
+          sizes: gallery_sizes,
+          gallery_id: gallery_id,
+          layout: section.settings.gallery_layout,
+          mobile_layout: section.settings.mobile_thumbnails
+        %}
+      </div>
+      <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        <section
+          id="ProductInfo-{{ section.id }}"
+          class="product__info-container{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
+        >
+          {{ hero_blocks_html }}
           <a href="{{ product.url }}" class="link product__view-details animate-arrow">
             {{ 'products.product.view_full_details' | t }}
             {{- 'icon-arrow.svg' | inline_asset_content -}}
@@ -729,7 +541,17 @@
       </div>
     </div>
 
-    {% render 'product-media-modal', variant_images: variant_images %}
+    {%- if description_blocks_html != blank -%}
+      <div class="product__description-row mt-8">
+        {{ description_blocks_html }}
+      </div>
+    {%- endif -%}
+
+    {%- if extra_blocks_html != blank -%}
+      <div class="product__extra-row mt-8 flex flex-col gap-6">
+        {{ extra_blocks_html }}
+      </div>
+    {%- endif -%}
 
     {% assign popups = section.blocks | where: 'type', 'popup' %}
     {%- for block in popups -%}
@@ -757,11 +579,6 @@
       </modal-dialog>
     {%- endfor -%}
 
-    {%- if product.media.size > 0 -%}
-      <script src="{{ 'product-modal.js' | asset_url }}" defer="defer"></script>
-      <script src="{{ 'media-gallery.js' | asset_url }}" defer="defer"></script>
-    {%- endif -%}
-
     {%- if first_3d_model -%}
       <script type="application/json" id="ProductJSON-{{ product.id }}">
         {{ product.media | where: 'media_type', 'model' | json }}
@@ -788,8 +605,14 @@
               {% if selected_variant.sku != blank %}
               "sku": {{ selected_variant.sku | json }},
               {% endif %}
-              {% if selected_variant.barcode != blank %}
-              "gtin": {{ selected_variant.barcode | json }},
+              {%- assign barcode_len = selected_variant.barcode | strip | size -%}
+              {%- assign barcode_num = selected_variant.barcode | strip | plus: 0 -%}
+              {%- assign barcode_valid = false -%}
+              {%- if barcode_len == 8 or barcode_len == 12 or barcode_len == 13 or barcode_len == 14 -%}
+                {%- if barcode_num > 0 -%}{%- assign barcode_valid = true -%}{%- endif -%}
+              {%- endif -%}
+              {% if barcode_valid %}
+              "gtin": {{ selected_variant.barcode | strip | json }},
               {% endif %}
               {% if product.vendor != blank %}
               "brand": {
@@ -804,11 +627,12 @@
       ],
               "offers": {
                 "@type": "AggregateOffer",
-                "priceCurrency": {{ shop.currency | json }},
+                "priceCurrency": {{ cart.currency.iso_code | json }},
                 "offerCount": {{ product.variants.size }},
                 "lowPrice": {{ product.price_min | divided_by: 100.0 | json }},
                 "highPrice": {{ product.price_max | divided_by: 100.0 | json }},
-                "availability": "https://schema.org/{% if selected_variant.available %}InStock{% else %}OutOfStock{% endif %}",
+                "url": {{ request.origin | append: product.url | json }},
+                "availability": "https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}",
                 "seller": {
                   "@type": "Organization",
                   "name": {{ shop.name | json }}

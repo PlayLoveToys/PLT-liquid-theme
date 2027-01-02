@@ -8,6 +8,72 @@
  * ------------------------------------------------------------
  */
 {
+  "locations_index": {
+    "title": "Zonas de servicio en Estados Unidos",
+    "intro": "Enviamos con total discreción a todo Estados Unidos. Elige tu estado y tu ciudad para ver los detalles de entrega y los favoritos locales.",
+    "states_nav": "Estados",
+    "empty": "Nuestras zonas de servicio en EE. UU. no están disponibles en este momento."
+  },
+  "local_page": {
+    "categories": "Compra por categoría",
+    "best_sellers": "Lo más vendido en {{ city }}",
+    "view_all": "Ver todo",
+    "brands": "Marcas que vendemos",
+    "values_heading": "Nuestros valores",
+    "value_quality_label": "Productos seguros y de calidad",
+    "value_quality_body": "Seleccionamos juguetes para adultos y productos de bienestar de calidad y seguros para el cuerpo para {{ city }}.",
+    "value_privacy_label": "Privacidad y discreción",
+    "value_privacy_body": "Cada pedido a {{ city }} llega en un empaque discreto y sin marcas.",
+    "value_inclusive_label": "Inclusión y respeto",
+    "value_inclusive_body": "Placer para todos en {{ city }}, sin importar tu género, orientación o relación.",
+    "faq_heading": "Preguntas frecuentes",
+    "map_frame_title": "Mapa de {{ place }}"
+  },
+  "product_listing": {
+    "breadcrumb_label": "Ruta de navegación",
+    "home": "Inicio",
+    "reviewed": "Revisado",
+    "quick_picks": "Nuestra selección de un vistazo",
+    "product": "Producto",
+    "award": "Ideal para",
+    "price": "Precio",
+    "pros": "A favor",
+    "cons": "En contra",
+    "no_products": "Los productos de esta lista no están disponibles en tu región por ahora.",
+    "faqs": "Preguntas frecuentes",
+    "related": "Listas relacionadas",
+    "shop_collection": "Ver todo en {{ collection }}",
+    "index_empty": "Todavía no hay listas en este idioma."
+  },
+  "glossary": {
+    "browse_nav_label": "Explorar glosario",
+    "related_terms": "Términos relacionados",
+    "synonyms": "Sinónimos",
+    "related_topics": "Temas relacionados",
+    "external_references": "Referencias externas",
+    "related_collections": "Colecciones relacionadas",
+    "related_products": "Productos relacionados",
+    "related_articles": "Artículos relacionados",
+    "read_article": "Leer artículo",
+    "term_unavailable": "Este término no está disponible en tu idioma y país."
+  },
+  "glossary_index": {
+    "title": "Glosario",
+    "search": "Buscar en el glosario",
+    "navigation": "Explorar las secciones del glosario",
+    "count": "{{ count }} términos",
+    "empty": "No hay términos disponibles para este idioma y país.",
+    "no_results": "No se encontraron términos."
+  },
+  "blogs_index": {
+    "title": "Blogs",
+    "search": "Buscar artículos",
+    "navigation": "Explorar blogs",
+    "count": "{{ count }} artículos",
+    "view_blog": "Ver blog",
+    "empty": "No hay blogs ni artículos disponibles para este idioma y país.",
+    "no_results": "No se encontraron artículos."
+  },
   "general": {
     "password_page": {
       "login_form_heading": "Entrar a la tienda usando contraseña:",
@@ -129,6 +195,7 @@
       "description": "Descripción",
       "on_sale": "Oferta",
       "free_shipping_badge": "Gratis",
+      "free_shipping": "Envío gratis",
       "savings_percentage_off": "{{ percent }}% dto.",
       "quantity": {
         "label": "Cantidad",
@@ -331,6 +398,7 @@
         "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Inicia sesión</a> para finalizar tus compras con mayor rapidez."
       },
       "estimated_total": "Total estimado",
+      "summary": "Resumen del pedido",
       "new_estimated_total": "Nuevo total estimado",
       "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Aranceles e impuestos incluidos. Descuentos y <a href=\"{{ link }}\">envío</a> calculados en la pantalla de pago.",
       "duties_and_taxes_included_shipping_at_checkout_without_policy": "Aranceles e impuestos incluidos. Descuentos y envío calculados en la pantalla de pago.",
@@ -342,7 +410,8 @@
       "taxes_at_checkout_shipping_at_checkout_without_policy": "Impuestos, descuentos y envío calculados en la pantalla de pago."
     },
     "footer": {
-      "payment": "Formas de pago"
+      "payment": "Formas de pago",
+      "view_all": "Ver todo en {{ title }}"
     },
     "featured_blog": {
       "view_all": "Ver todo",
@@ -564,5 +633,13 @@
       "expanded": "Formulario del destinatario de la tarjeta de regalo expandido",
       "collapsed": "Formulario del destinatario de tarjeta de regalo contraído"
     }
+  },
+  "breadcrumbs": {
+    "label": "Ruta de navegación",
+    "home": "Inicio",
+    "cart": "Carrito",
+    "search": "Buscar",
+    "search_results": "Resultados de búsqueda de “{{ terms }}”",
+    "not_found": "Página no encontrada"
   }
 }

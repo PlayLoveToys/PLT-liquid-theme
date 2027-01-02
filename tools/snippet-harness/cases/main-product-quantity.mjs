@@ -2,9 +2,11 @@
  * JS-Q3: main-product quantity block markup (plt-quantity-selector + product-info data-*).
  * Scenarios: quantity rules (min/step/max) and cart_qty > 0 on the WC host.
  */
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 import {harnessOutPath} from '../lib/verify-carousel-slides.mjs';
 
 const buildHostQuantity = async ({ engine }, opts) => {
@@ -50,7 +52,7 @@ const buildHostQuantity = async ({ engine }, opts) => {
     quantity_label: inputLabel,
   },
   );
-  let hostAttrs = ` class="quantity" data-cart-quantity="${cartQty}" data-min="${min}"`;
+  let hostAttrs = ` data-cart-quantity="${cartQty}" data-min="${min}"`;
   if (max != null) hostAttrs += ` data-max="${max}"`;
   hostAttrs += ` data-form="${productFormId}"`;
   html = html.replace('<plt-quantity-selector', `<plt-quantity-selector${hostAttrs}`);
@@ -93,31 +95,80 @@ export default async function build({ engine }) {
   `;
 }
 
+/**
+ * Throws if the quantity host draws anything of its own around the design-system control.
+ *
+ * @param {object} measured
+ * @param {{width: number, height: number}} measured.host     <plt-quantity-selector>
+ * @param {{width: number, height: number}} measured.control  its inner .plt-quantity-selector
+ * @param {{width: number, height: number}[]} measured.buttons  decrease / increase
+ * @param {string} measured.before  computed `content` of host::before ('none' when absent)
+ * @param {string} measured.after   computed `content` of host::after
+ */
+function assertNoLegacyFrame(measured) {
+  const {before, after, host, control, buttons} = measured;
+  if (before !== 'none' || after !== 'none') {
+    throw new Error(
+      `Quantity host pseudo-element content: ::before=${JSON.stringify(before)}, ::after=${JSON.stringify(after)}. Expected both to be 'none'.`,
+    );
+  }
+
+  const widthTolerance = 1;
+  if (Math.abs(host.width - control.width) > widthTolerance) {
+    throw new Error(
+      `Quantity host width ${host.width}px differs from control width ${control.width}px. Expected a difference of at most ${widthTolerance}px.`,
+    );
+  }
+
+  if (buttons.length !== 2) {
+    throw new Error(`Expected 2 quantity buttons, found ${buttons.length}.`);
+  }
+
+  const minButtonSize = 24;
+  for (const [index, {width, height}] of buttons.entries()) {
+    if (width < minButtonSize || height < minButtonSize) {
+      throw new Error(
+        `Quantity button ${index + 1} measures ${width} × ${height}px. Expected at least ${minButtonSize} × ${minButtonSize}px.`,
+      );
+    }
+  }
+}
+
 export async function verify({root}) {
+  // R24, R26: Dawn's minus and plus icons are retired. snippets/icon-accordion.liquid builds file names from the
+  // merchant's icon setting (minus -> icon-minus.svg), so no section, block, snippet or template may offer or save those values.
+  assertRetiredAsset(root, 'icon-minus.svg');
+  assertRetiredAsset(root, 'icon-plus.svg');
+  for (const dir of ['sections', 'blocks', 'snippets', 'templates']) {
+    for (const file of fs.readdirSync(path.join(root, dir), {recursive: true})) {
+      if (!/\.(?:liquid|json)$/.test(file)) continue;
+      assert.doesNotMatch(fs.readFileSync(path.join(root, dir, file), 'utf8'), /['"](?:minus|plus)['"]/, `${dir}/${file}`);
+    }
+  }
+
   const htmlPath = harnessOutPath(root, 'main-product-quantity');
   const {chromium} = await import('playwright');
   const browser = await chromium.launch({headless: true});
   try {
     const page = await browser.newPage({viewport: {width: 1280, height: 900}});
     await page.goto(pathToFileURL(path.resolve(htmlPath)).href, {waitUntil: 'load'});
-    const result = await page.evaluate(() => {
-      const host = document.querySelector('#zone-pdp-quantity plt-quantity-selector.quantity');
-      if (!host) return {ok: false, reason: 'missing plt-quantity-selector.quantity'};
-      const {width, height} = host.getBoundingClientRect();
-      const display = getComputedStyle(host).display;
-      return {ok: true, width, height, display};
+    // The bundle is an inline module: wait for the element to upgrade and render.
+    await page.waitForSelector('#zone-pdp-quantity .plt-quantity-selector button');
+    const measured = await page.evaluate(() => {
+      const host = document.querySelector('#zone-pdp-quantity plt-quantity-selector');
+      const size = (el) => {
+        const {width, height} = el.getBoundingClientRect();
+        return {width, height};
+      };
+      return {
+        host: size(host),
+        control: size(host.querySelector('.plt-quantity-selector')),
+        buttons: [...host.querySelectorAll('.plt-quantity-selector button')].map(size),
+        before: getComputedStyle(host, '::before').content,
+        after: getComputedStyle(host, '::after').content,
+      };
     });
-    if (!result.ok) throw new Error(result.reason);
-    if (result.display !== 'flex') {
-      throw new Error(`quantity host display ${result.display}, expected flex`);
-    }
-    const minW = 60;
-    const minH = 44;
-    if (result.width < minW || result.height < minH) {
-      throw new Error(
-        `quantity host ${result.width.toFixed(1)}×${result.height.toFixed(1)}px below ${minW}×${minH}px`,
-      );
-    }
+    assertNoLegacyFrame(measured);
   } finally {
     await browser.close();
   }

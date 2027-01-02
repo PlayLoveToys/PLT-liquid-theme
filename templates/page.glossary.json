@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "wagtail-root-index",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

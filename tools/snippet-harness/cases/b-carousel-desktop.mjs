@@ -1,5 +1,6 @@
 /** b-carousel block markup: plt-carousel-track + carousel-item @ 1280px. */
 import {harnessOutPath, verifyCarouselSlides} from '../lib/verify-carousel-slides.mjs';
+import {assertRetiredAsset} from '../lib/assert-retired-asset.mjs';
 
 export default async ({engine}) => {
   engine.registerFilter('image_url', (source) => {
@@ -63,6 +64,7 @@ export default async ({engine}) => {
 };
 
 export async function verify({root}) {
+  assertRetiredAsset(root, 'plt-carousel-compat.css');
   await verifyCarouselSlides(harnessOutPath(root, 'b-carousel-desktop'), {
     track: '.plt-carousel__track.plt-carousel-track',
     slide: '.carousel-item',

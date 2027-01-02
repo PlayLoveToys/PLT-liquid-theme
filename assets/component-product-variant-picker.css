@@ -26,7 +26,7 @@ variant-selects {
   margin-bottom: 0.2rem;
 }
 
-.product-form__input input[type='radio'] {
+.product-form__input input[type='radio']:not(.d-btn) {
   clip: rect(0, 0, 0, 0);
   overflow: hidden;
   position: absolute;

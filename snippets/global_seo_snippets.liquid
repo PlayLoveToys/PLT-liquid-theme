@@ -1,8 +1,5 @@
 {% if collection.metafields.custom.faqs %}
-  <!-- FAQ METADATA COLLECTIONS -->
-  <script type="application/ld+json">
-    {{ collection.metafields.custom.faqs }}
-  </script>
+  {% render 'json-ld-raw', value: collection.metafields.custom.faqs, label: 'FAQ METADATA COLLECTIONS' %}
 {% endif %}
 
 {% if article %}
@@ -11,10 +8,7 @@
     {{ article | structured_data }}
   </script>
   {% if article.metafields.custom.json_faqs %}
-    <!-- FAQ Article -->
-    <script type="application/ld+json">
-      {{ article.metafields.custom.json_faqs }}
-    </script>
+    {% render 'json-ld-raw', value: article.metafields.custom.json_faqs, label: 'FAQ Article' %}
   {% endif %}
 {% endif %}
 

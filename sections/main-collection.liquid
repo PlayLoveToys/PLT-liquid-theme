@@ -3,8 +3,44 @@
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'component-facets.css' | asset_url | stylesheet_tag }}
 
+{%- style -%}
+  {%- comment -%}
+    Phones: collection pages use an 8px side gutter (instead of the DS page gutter, ~15-25px) so the product
+    cards get the width. Every .page-width / .plt-container in this section reads --plt-page-margin.
+  {%- endcomment -%}
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} {
+      --plt-page-margin: 8px;
+    }
+  }
+  #shopify-section-{{ section.id }} .plt-product-grid {
+    --plt-product-grid-columns: 2;
+  }
+  {%- comment -%} Phones: horizontal cards one per row (the id selector above outranks the DS :has rule). {%- endcomment -%}
+  @media screen and (max-width: 640px) {
+    #shopify-section-{{ section.id }} .plt-product-grid:has(.plt-product-card--row) {
+      --plt-product-grid-columns: 1;
+    }
+  }
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .plt-product-grid {
+      --plt-product-grid-columns: 4;
+    }
+  }
+  @media screen and (min-width: 1200px) {
+    #shopify-section-{{ section.id }} .plt-product-grid {
+      --plt-product-grid-columns: 5;
+    }
+  }
+{%- endstyle -%}
+
 {%- paginate collection.products by 20 -%}
   {%- liquid
+    # Horizontal cards on phones (DS plt-product-card--row). Unset (sections saved before the setting) = on.
+    assign row_cards_mobile = true
+    if section.settings.row_cards_mobile == false
+      assign row_cards_mobile = false
+    endif
     assign collection_sort_by = collection.sort_by | default: collection.default_sort_by
     assign collection_sort_label = 'products.facets.sort_by_label' | t
   -%}
@@ -19,7 +55,7 @@
     data-plt-section-id="{{ section.id }}"
     data-plt-morph-target="#product-grid-container"
   >
-    <div class="facets facets-vertical-sort page-width small-hide" id="FacetSortForm">
+    <div class="facets facets-vertical-sort small-hide" id="FacetSortForm">
       {% render 'plt-sort-select',
         options: collection.sort_options,
         current: collection_sort_by,
@@ -42,7 +78,7 @@
     <div class="product-grid-container" id="ProductGridContainer">
       {%- if collection.products.size == 0 -%}
         <div
-          class="collection collection--empty page-width"
+          class="collection collection--empty"
           id="product-grid"
           data-id="{{ section.id }}"
         >
@@ -59,10 +95,11 @@
           </div>
         </div>
       {%- else -%}
-        <div class="collection page-width" id="product-grid" data-id="{{ section.id }}">
+        {% comment %} No .page-width here: #product-grid-container already sets the page gutter. {% endcomment %}
+        <div class="collection" id="product-grid" data-id="{{ section.id }}">
           <div class="loading-overlay gradient" style="display: none;"></div>
           <ul
-            class="grid product-grid contains-card contains-card--product{% if settings.card_style == 'standard' %} contains-card--standard{% endif %} grid--2-col-tablet-down grid--4-col-desktop grid--5-col-widescreen"
+            class="plt-product-grid list-none m-0 p-0"
             role="list"
           >
             {%- assign skip_card_product_styles = false -%}
@@ -72,7 +109,7 @@
                 {%- if forloop.index > 2 -%}
                   {%- assign lazy_load = true -%}
                 {%- endif -%}
-                <li class="grid__item">
+                <li{% if row_cards_mobile %} class="max-sm:w-full max-sm:max-w-full"{% endif %}>
                   {%- comment -%}
                     Colección: flags de paridad con legacy sanity solo aquí. Precios vía snippet
                     price.liquid (money vs money_with_currency según settings.currency_code_enabled).
@@ -86,6 +123,7 @@
                     media_aspect_ratio: 'square',
                     pad_color: 'ffffff',
                     lazy_load: lazy_load,
+                    row_mobile: row_cards_mobile,
                     skip_styles: skip_card_product_styles
                   %}
                   {%- assign skip_card_product_styles = true -%}
@@ -107,6 +145,15 @@
 {
   "name": "Collection Product Grid",
   "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "row_cards_mobile",
+      "label": "Horizontal product cards on mobile",
+      "info": "Below 640px: one card per row, photo on the left and details on the right (DS ProductCard row variant).",
+      "default": true
+    }
+  ],
   "presets": [
     {
       "category": "Collections",

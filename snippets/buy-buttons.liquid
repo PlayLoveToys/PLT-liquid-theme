@@ -18,6 +18,15 @@
         assign gift_card_recipient_feature_active = true
       endif
 
+      assign quantity_rule_soldout = false
+      if product.selected_or_first_available_variant != null
+        if product.selected_or_first_available_variant.inventory_management == 'shopify' and product.selected_or_first_available_variant.inventory_policy != 'continue'
+          if product.selected_or_first_available_variant.quantity_rule.min > product.selected_or_first_available_variant.inventory_quantity
+            assign quantity_rule_soldout = true
+          endif
+        endif
+      endif
+
       assign show_dynamic_checkout = false
       if block.settings.show_dynamic_checkout and gift_card_recipient_feature_active == false
         assign show_dynamic_checkout = true
@@ -29,11 +38,12 @@
       data-hide-errors="{{ gift_card_recipient_feature_active }}"
       data-section-id="{{ section.id }}"
     >
-      <div class="product-form__error-message-wrapper" role="alert" hidden>
-        <span class="svg-wrapper">
-          {{- 'icon-error.svg' | inline_asset_content -}}
-        </span>
-        <span class="product-form__error-message"></span>
+      <div data-plt-product-error role="alert" hidden>
+        <div class="rounded-box mb-4" data-plt-surface="base">
+          <div class="d-alert d-alert-error">
+            <span class="product-form__error-message"></span>
+          </div>
+        </div>
       </div>
 
       {%- form 'product',
@@ -61,23 +71,12 @@
         {%- endif -%}
 
         <div class="product-form__buttons">
-          {%- liquid
-            assign check_against_inventory = true
-            if product.selected_or_first_available_variant.inventory_management != 'shopify' or product.selected_or_first_available_variant.inventory_policy == 'continue'
-              assign check_against_inventory = false
-            endif
-            if product.selected_or_first_available_variant.quantity_rule.min > product.selected_or_first_available_variant.inventory_quantity and check_against_inventory
-              assign quantity_rule_soldout = true
-            endif
-          -%}
           <button
             id="ProductSubmitButton-{{ section_id }}"
             type="submit"
             name="add"
-            class="
-              product-form__submit button
-              button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}
-            "
+            class="product-form__submit d-btn d-btn-block theme-label-bold {% if show_dynamic_checkout %}d-btn-outline{% else %}d-btn-primary{% endif %}"
+            aria-busy="false"
             {% if product.selected_or_first_available_variant.available == false
               or quantity_rule_soldout
               or product.selected_or_first_available_variant == null
@@ -94,7 +93,7 @@
                 {{ 'products.product.add_to_cart' | t }}
               {%- endif -%}
             </span>
-            {%- render 'loading-spinner' -%}
+            {%- render 'loading-spinner', class: 'loading__spinner hidden static' -%}
           </button>
           {%- if show_dynamic_checkout -%}
             {{ form | payment_button }}
@@ -108,7 +107,7 @@
         <button
           type="submit"
           name="add"
-          class="product-form__submit button button--full-width button--primary"
+          class="product-form__submit d-btn d-btn-block d-btn-primary theme-label-bold"
           disabled
         >
           {{ 'products.product.sold_out' | t }}
@@ -124,6 +123,12 @@
       | where: 'pick_up_enabled', true
     -%}
 
+    {%- comment -%} The pickup drawer is moved to <body>, so it carries the section's scheme and DS surface. {%- endcomment -%}
+    {%- capture pickup_surface -%}
+      {%- render '_plt-surface', scheme_id: section.settings.color_scheme, attribute_only: true -%}
+    {%- endcapture -%}
+    {%- assign pickup_surface = pickup_surface | split: '"' -%}
+
     <pickup-availability
       class="product__pickup-availabilities quick-add-hidden"
       {% if product.selected_or_first_available_variant.available and pick_up_availabilities.size > 0 %}
@@ -132,7 +137,8 @@
       data-root-url="{{ routes.root_url }}"
       data-variant-id="{{ product.selected_or_first_available_variant.id }}"
       data-has-only-default-variant="{{ product.has_only_default_variant }}"
-      data-product-page-color-scheme="gradient color-{{ section.settings.color_scheme }}"
+      data-product-page-color-scheme="gradient"
+      data-product-page-surface="{{ pickup_surface[1] }}"
     >
       <template>
         <pickup-availability-preview class="pickup-availability-preview">

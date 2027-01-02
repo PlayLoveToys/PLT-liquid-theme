@@ -6,9 +6,25 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */
-{
+ */{
   "settings_schema": {
+    "sentry": {
+      "name": "Surveillance des erreurs avec Sentry",
+      "settings": {
+        "enabled": {
+          "label": "Activer la surveillance des erreurs avec Sentry",
+          "info": "Désactivé par défaut. Activez-le uniquement lorsque le projet, la clé publique, la CSP et la décision de consentement sont prêts."
+        },
+        "public_key": {
+          "label": "Clé publique Sentry",
+          "info": "La clé publique de l’URL du Loader Script Sentry, sans le DSN ni l’URL."
+        },
+        "traces_sample_rate": {
+          "label": "Taux d’échantillonnage des performances Sentry",
+          "info": "Pourcentage de visites échantillonnées pour le tracing. Laissez 0 pour collecter uniquement les erreurs."
+        }
+      }
+    },
     "colors": {
       "name": "Couleurs",
       "settings": {
@@ -157,14 +173,28 @@
         "enabled": {
           "label": "Activer les balises hreflang personnalisées"
         },
-        "append_path": {
-          "label": "Ajouter le chemin de la page actuelle à chaque URL de base",
-          "info": "Utilise request.path pour que les URL de produits et collections restent alignées entre les locales (par exemple /products/handle)."
-        },
         "alternates": {
           "label": "Locales alternatives",
-          "info": "Une entrée par ligne : code hreflang, barre verticale, URL de base. Les lignes commençant par # sont ignorées.",
+          "info": "Une ligne par locale : code hreflang, barre verticale, URL de base (par exemple en-CA|https://example.ca). Les codes de même région (CA dans en-CA) forment un marché, servi par le domaine de sa première URL. Une ligne x-default fixe la valeur par défaut. Les alternatives sortent dans l'ordre des lignes. Les lignes commençant par # sont ignorées.",
           "placeholder": "x-default|https://example.com\nen-CA|https://example.ca"
+        },
+        "market_templates": {
+          "label": "Modèles d'un seul marché",
+          "info": "Une ligne par modèle : modèle, barre verticale, marché (la région d'un code de locale, comme CA) et, pour un métaobjet, barre verticale et le chemin où ses entrées sont servies. Par exemple page.our-locations|CA ou metaobject.location_page|CA|pages/canada-location. Ces pages ne listent que les locales de ce marché et sont noindex sur les domaines des autres marchés.",
+          "placeholder": "page.our-locations|CA\nmetaobject.city|CA|pages/city"
+        },
+        "language_pairs": {
+          "label": "Paires de langues",
+          "info": "Pour les métaobjets avec une entrée par langue. Une ligne par type : modèle, barre verticale, chemin, puis barre verticale et code=préfixe de handle pour chaque langue. Par exemple metaobject.local_page|pages/location|en-US=en-us-|es-US=es-us-. Les entrées de même nom après le préfixe deviennent des alternatives entre elles.",
+          "placeholder": "metaobject.city|pages/city|en-US=en-|es-US=es-"
+        },
+        "glossary_path": {
+          "label": "Chemin du glossaire",
+          "info": "Chemin sous lequel les pages du métaobjet glossary_term sont servies, comme défini dans le métaobjet. Sert au canonical du glossaire, à ses redirections et aux liens de l'index."
+        },
+        "product_listing_path": {
+          "label": "Chemin des listes de produits",
+          "info": "Chemin sous lequel les pages du métaobjet product_listing sont servies, comme défini dans le métaobjet. Sert aux redirections, au canonical et à l’index des listes."
         },
         "duplicates": {
           "info": "Shopify peut également générer des balises hreflang via Markets. Vérifiez le code source de la page pour éviter les balises en double ou conflictuelles."
@@ -231,12 +261,6 @@
             "label": "En haut à droite"
           },
           "label": "Position sur les cartes"
-        },
-        "sale_badge_color_scheme": {
-          "label": "Nuancier de couleurs du badge de vente"
-        },
-        "sold_out_badge_color_scheme": {
-          "label": "Nuancier de couleurs du badge de rupture de stock"
         }
       }
     },
@@ -283,6 +307,10 @@
         },
         "show_cart_note": {
           "label": "Note de panier"
+        },
+        "free_shipping_threshold": {
+          "label": "Seuil de livraison gratuite",
+          "info": "Montant de commande, dans la devise affichée au client, à partir duquel la livraison est gratuite. Affiche la mention de livraison gratuite sur les cartes et fiches produit et remplace [free_shipping_threshold] dans les textes. Laisser vide pour masquer la mention."
         },
         "cart_drawer": {
           "header": "Panier coulissant",
@@ -420,6 +448,12 @@
         },
         "options__5": {
           "label": "Très très grand"
+        },
+        "options__6": {
+          "label": "Très petit"
+        },
+        "options__7": {
+          "label": "Très très petit"
         }
       },
       "image_shape": {
@@ -1013,9 +1047,6 @@
         "header__1": {
           "content": "Couleur"
         },
-        "menu_color_scheme": {
-          "label": "Nuancier de couleurs de menu"
-        },
         "enable_customer_avatar": {
           "label": "Avatar de compte client",
           "info": "Visible uniquement lorsque les clients sont connectés avec Shop. [Gérer les comptes clients](/admin/settings/customer_accounts)"
@@ -1431,6 +1462,9 @@
           },
           "options__2": {
             "label": "Collage"
+          },
+          "options__3": {
+            "label": "Masonry"
           }
         },
         "image_height": {
@@ -1447,6 +1481,21 @@
           "options__4": {
             "label": "Grand"
           }
+        },
+        "grid_settings": {
+          "label": "Grille d’articles"
+        },
+        "columns_mobile": {
+          "label": "Colonnes sur mobile"
+        },
+        "columns_tablet": {
+          "label": "Colonnes sur tablette"
+        },
+        "columns_desktop": {
+          "label": "Colonnes sur ordinateur"
+        },
+        "columns_wide": {
+          "label": "Colonnes sur grand écran"
         }
       }
     },
@@ -1987,6 +2036,10 @@
             },
             "pairing_3": {
               "label": "Jumelage 3"
+            },
+            "content": {
+              "label": "Contenu",
+              "info": "Choisissez une icône ou ajoutez une image pour chaque paire"
             }
           }
         },
@@ -3429,5 +3482,82 @@
         "name": "Liste rapide des commandes"
       }
     }
+  },
+  "text_defaults": {
+    "button_label": "Acheter maintenant",
+    "be_bold": "Osez."
+  },
+  "names": {
+    "group": "Groupe",
+    "jumbo_text": "Texte géant",
+    "logo": "Logo"
+  },
+  "settings": {
+    "icon": "Icône",
+    "image_icon": "Image de l’icône",
+    "width": "Largeur",
+    "link": "Lien",
+    "open_new_tab": "Ouvrir dans un nouvel onglet"
+  },
+  "options": {
+    "none": "Aucun",
+    "apple": "Pomme",
+    "arrow": "Flèche",
+    "banana": "Banane",
+    "bottle": "Bouteille",
+    "box": "Boîte",
+    "carrot": "Carotte",
+    "chat_bubble": "Bulle de discussion",
+    "check_box": "Case à cocher",
+    "clipboard": "Presse-papiers",
+    "dairy": "Produits laitiers",
+    "dairy_free": "Sans produits laitiers",
+    "dryer": "Sèche-linge",
+    "eye": "Œil",
+    "fire": "Feu",
+    "gluten_free": "Sans gluten",
+    "heart": "Cœur",
+    "iron": "Fer à repasser",
+    "leaf": "Feuille",
+    "leather": "Cuir",
+    "lightning_bolt": "Éclair",
+    "lipstick": "Rouge à lèvres",
+    "lock": "Cadenas",
+    "map_pin": "Repère de carte",
+    "nut_free": "Sans noix",
+    "pants": "Pantalon",
+    "paw_print": "Empreinte de patte",
+    "pepper": "Poivron",
+    "perfume": "Parfum",
+    "plane": "Avion",
+    "plant": "Plante",
+    "price_tag": "Étiquette de prix",
+    "question_mark": "Point d’interrogation",
+    "recycle": "Recycler",
+    "return": "Retour",
+    "ruler": "Règle",
+    "serving_dish": "Plat de service",
+    "shirt": "Chemise",
+    "shoe": "Chaussure",
+    "silhouette": "Silhouette",
+    "social_bluesky": "Bluesky",
+    "social_facebook": "Facebook",
+    "social_instagram": "Instagram",
+    "social_linkedin": "LinkedIn",
+    "social_pinterest": "Pinterest",
+    "social_snapchat": "Snapchat",
+    "social_spotify": "Spotify",
+    "social_threads": "Threads",
+    "social_tiktok": "TikTok",
+    "social_tumblr": "Tumblr",
+    "social_twitter": "X (Twitter)",
+    "social_vimeo": "Vimeo",
+    "social_youtube": "YouTube",
+    "social_whatsapp": "WhatsApp",
+    "snowflake": "Flocon de neige",
+    "star": "Étoile",
+    "stopwatch": "Chronomètre",
+    "truck": "Camion",
+    "washing": "Lavage"
   }
 }

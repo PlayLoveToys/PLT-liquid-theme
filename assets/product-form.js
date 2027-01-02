@@ -14,18 +14,19 @@ if (!customElements.get('product-form')) {
         this.hideErrors = this.dataset.hideErrors === 'true';
       }
 
-      /** plt-cart-drawer host (Fase 3) or legacy cart-notification CE. */
+      /** plt-cart-drawer host (Fase 3). */
       getCartHost() {
-        return window.PltCartDrawerHost || document.querySelector('cart-notification') || null;
+        return window.PltCartDrawerHost || null;
       }
 
       onSubmitHandler(evt) {
         evt.preventDefault();
-        if (this.submitButton.getAttribute('aria-disabled') === 'true') return;
+        if (this.submitButton.disabled || this.submitButton.getAttribute('aria-disabled') === 'true') return;
 
         this.handleErrorMessage();
 
         this.submitButton.setAttribute('aria-disabled', true);
+        this.submitButton.setAttribute('aria-busy', 'true');
         this.submitButton.classList.add('loading');
         this.querySelector('.loading__spinner').classList.remove('hidden');
 
@@ -82,8 +83,23 @@ if (!customElements.get('product-form')) {
                 CartPerformance.measureFromMarker('add:wait-for-subscribers', startMarker);
               });
             this.error = false;
+            // DS Quick View (C32): close the dialog first, then open the cart drawer.
+            const quickView = this.closest('plt-quick-view');
             const quickAddModal = this.closest('quick-add-modal');
-            if (quickAddModal) {
+            if (quickView?.open) {
+              quickView.addEventListener(
+                'plt:quick-view-close',
+                () => {
+                  setTimeout(() => {
+                    CartPerformance.measure('add:paint-updated-sections', () => {
+                      cart.renderContents(response);
+                    });
+                  });
+                },
+                { once: true }
+              );
+              quickView.close();
+            } else if (quickAddModal) {
               document.body.addEventListener(
                 'modalClosed',
                 () => {
@@ -107,6 +123,7 @@ if (!customElements.get('product-form')) {
           })
           .finally(() => {
             this.submitButton.classList.remove('loading');
+            this.submitButton.setAttribute('aria-busy', 'false');
             if (cart && cart.classList?.contains('is-empty')) cart.classList.remove('is-empty');
             if (!this.error) this.submitButton.removeAttribute('aria-disabled');
             this.querySelector('.loading__spinner').classList.add('hidden');
@@ -119,7 +136,7 @@ if (!customElements.get('product-form')) {
         if (this.hideErrors) return;
 
         this.errorMessageWrapper =
-          this.errorMessageWrapper || this.querySelector('.product-form__error-message-wrapper');
+          this.errorMessageWrapper || this.querySelector('[data-plt-product-error], .product-form__error-message-wrapper');
         if (!this.errorMessageWrapper) return;
         this.errorMessage = this.errorMessage || this.errorMessageWrapper.querySelector('.product-form__error-message');
 
