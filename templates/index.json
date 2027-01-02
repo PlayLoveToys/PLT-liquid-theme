@@ -9,6 +9,15 @@
  */
 {
   "sections": {
+    "market_hero": {
+      "type": "market-hero",
+      "settings": {
+        "metaobject_type": "home_page",
+        "handle_prefix": "home-",
+        "image_height": "medium",
+        "image_overlay_opacity": 30
+      }
+    },
     "a_matrix_KPxFQ3": {
       "type": "a-matrix",
       "blocks": {
@@ -772,6 +781,7 @@
     }
   },
   "order": [
+    "market_hero",
     "a_matrix_KPxFQ3",
     "a_matrix_nYMPFj",
     "a_logo_motto_47YBzW",
